@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision Notes | GATE CS 2027</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body data-page="notes">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">GATE 2027</span>
+        <span class="brand-text">
+          <span class="brand-title">CS Exam Prep</span>
+          <span class="brand-subtitle">Revision Notebook</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Dashboard</a></li>
+          <li><a href="notes.html" class="nav-link active" aria-current="page">Notes</a></li>
+          <li><a href="pyqs.html" class="nav-link">Chapter PYQs</a></li>
+          <li><a href="workout.html" class="nav-link">Practice Drills</a></li>
+          <li><a href="mocks.html" class="nav-link">10-Test Mocks</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container container-narrow">
+
+      <section class="toolbar-panel">
+        <div class="study-toolbar-top">
+          <div class="study-title-group">
+            <label for="notesSubjectSelect" class="sr-only">Select subject</label>
+            <select id="notesSubjectSelect" class="form-select select-subject" aria-label="Subject">
+              <option value="">Loading subjects...</option>
+            </select>
+            <h1 id="notesTitle" class="page-title page-title-compact">Loading Notes...</h1>
+          </div>
+          <div class="study-toolbar-actions">
+            <a id="notesPyqsLink" href="pyqs.html" class="btn btn-primary btn-sm">Chapter PYQs</a>
+            <a id="notesDrillsLink" href="workout.html" class="btn btn-secondary btn-sm">Practice Drills</a>
+            <button type="button" id="notesAskAiBtn" class="btn btn-outline btn-sm">Ask AI</button>
+          </div>
+        </div>
+        <div id="notesMeta" class="study-meta-line">Loading subject metadata...</div>
+      </section>
+
+      <div class="chapter-tabs" id="notesChapterNav" role="tablist" aria-label="Chapters"></div>
+
+      <div id="notebookBody">
+        <div class="panel state-box">Loading structured revision notebook...</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Zoomed image viewer" aria-hidden="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption" class="lightbox-caption">Image Preview</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightboxZoomOut" title="Zoom out">−</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomFit" title="Fit to screen">Fit</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomIn" title="Zoom in">+</button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="Zoomed reference sheet" class="lightbox-img">
+    </div>
+  </div>
+
+  <!-- AI Mentor Modal -->
+  <div class="modal-overlay" id="aiModalOverlay" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="aiModalTitle" class="modal-title">Grounded Gemini AI Mentor</h3>
+        <button type="button" id="aiModalClose" class="btn btn-outline btn-sm" aria-label="Close AI mentor">✕</button>
+      </div>
+      <div class="modal-body" id="aiModalBody"></div>
+      <div class="modal-footer">
+        <input type="text" id="aiQueryInput" class="form-input ai-input" placeholder="Ask about a formula twist, proof, or edge case..." />
+        <button type="button" id="aiSendBtn" class="btn btn-primary btn-sm">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      GATE CS 2027 Revision Notebook &middot; Offline KaTeX &middot; Press Esc to close previews
+    </div>
+  </footer>
+
+  <script src="assets/vendor/dompurify/purify.min.js"></script>
+  <script src="assets/js/shared.js?v=6.0"></script>
+  <script src="assets/js/calculator.js?v=5.0"></script>
+  <script src="assets/js/notes.js?v=6.0"></script>
+</body>
+</html>

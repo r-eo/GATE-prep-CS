@@ -1,0 +1,334 @@
+{
+  "subject_id": "theory_of_computation",
+  "subject_name": "Theory of Computation",
+  "code": "TOC",
+  "tier": "tier2",
+  "priority_label": "Tier 2 — Core",
+  "weightage": "7-9 Marks",
+  "chapters": [
+    {
+      "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+      "title": "Theory of Computation",
+      "one_line_hook": "Every TOC problem is one of 3 moves: count equivalence classes (DFA), classify memory need (stack count), or run the Closure/Decidability/Rice lookup.",
+      "must_know_order": [
+        "1. Minimal DFA State Counting & Myhill-Nerode Theorem",
+        "2. Regular Expressions, Arden's Lemma & NFA-to-DFA ($2^n$)",
+        "3. Regular Pumping Lemma & Unary Ultimate Periodicity",
+        "4. CFG, Ambiguity, CNF/GNF & DPDA vs NPDA",
+        "5. Full Closure Properties Matrix (6 Language Classes)",
+        "6. Turing Machines, REC vs RE & Post's Theorem",
+        "7. Full Decidability Matrix (catch DCFL Universality & Equiv!)",
+        "8. Mapping Reductions, Rice's Theorem & PCP"
+      ],
+      "formulas": [
+        {
+          "name": "Subset Construction & Product Automaton Bounds",
+          "latex": "$$|Q_{\\text{DFA}}| \\le 2^{|Q_{\\text{NFA}}|}, \\qquad |Q_{M_1 \\times M_2}| \\le |Q_1| \\cdot |Q_2|$$",
+          "variables": [
+            {"symbol": "$|Q_{\\text{NFA}}|$", "meaning": "State count of input NFA", "constraint": "Includes $\\epsilon$-NFA"},
+            {"symbol": "$|Q_1|, |Q_2|$", "meaning": "State counts of complete DFAs $M_1, M_2$", "constraint": "Include trap state if needed!"}
+          ],
+          "twists": [
+            {
+              "label": "Tight $2^n$ Example ($n$-th Symbol from End)",
+              "derived_latex": "$$L_n = \\Sigma^* 1 \\Sigma^{n-1}: \\quad |Q_{\\text{NFA}}| = n+1, \\quad |Q_{\\min\\text{DFA}}| = 2^n$$",
+              "when_used": "Proves the $2^n$ upper bound is tight!"
+            },
+            {
+              "label": "Accepting Sets for Boolean Ops",
+              "derived_latex": "$$F_{\\cap} = F_1 \\times F_2, \\quad F_{\\cup} = (F_1 \\times Q_2) \\cup (Q_1 \\times F_2), \\quad F_{\\setminus} = F_1 \\times (Q_2 \\setminus F_2)$$",
+              "when_used": "Exact state-set formula for intersection, union, difference."
+            }
+          ],
+          "partial_uses": [
+            "For minimal DFA union/intersection of $m$-state and $n$-state DFAs, upper bound is $mn$ (tight in general!).",
+            "Always drop unreachable states BEFORE minimization."
+          ]
+        },
+        {
+          "name": "Minimal DFA State Count Shortcuts",
+          "latex": "$$\\text{div by } k \\text{ in base } b: k \\text{ states}, \\qquad \\text{ends in pattern of len } L: L + 1 \\text{ states}$$",
+          "variables": [
+            {"symbol": "$k$", "meaning": "Divisor modulus (remainders $0..k-1$)", "constraint": "MSB-first input"},
+            {"symbol": "$L$", "meaning": "Exact length of fixed suffix/substring pattern", "constraint": "Length $\\ge 1$"}
+          ],
+          "twists": [
+            {
+              "label": "Starts-With vs Contains Pattern (len $L$)",
+              "derived_latex": "$$\\text{starts with } p: L + 2 \\text{ (+1 dead state)}, \\qquad \\text{contains } p: L + 1, \\qquad |w| = L: L + 2$$",
+              "when_used": "Count prefix-match states $0..L$, plus 1 trap state when mismatch cannot recover!"
+            },
+            {
+              "label": "Binary Mod-$k$ Transition Rule",
+              "derived_latex": "$$\\delta(r, d) = (b \\cdot r + d) \\bmod k$$",
+              "when_used": "Read binary ($b=2$): `0` maps $r\\to 2r\\bmod k$, `1` maps $r\\to (2r+1)\\bmod k$."
+            }
+          ],
+          "partial_uses": [
+            "Divisible by $k$ AND $m$ (coprime) $\\implies$ $\\operatorname{lcm}(k, m) = km$ states!",
+            "Strings of length $\\ge L$: $L+1$ states; length $\\le L$: $L+2$ states (1 dead state for $L+1$)."
+          ]
+        },
+        {
+          "name": "Myhill-Nerode Theorem (Equivalence Index)",
+          "latex": "$$x \\equiv_L y \\iff \\forall z \\in \\Sigma^*\\,(xz \\in L \\iff yz \\in L), \\qquad |Q_{\\min\\text{DFA}}| = \\operatorname{index}(\\equiv_L)$$",
+          "variables": [
+            {"symbol": "$x, y$", "meaning": "Prefix strings in $\\Sigma^*$", "constraint": "Distinct classes need witness $z$"},
+            {"symbol": "$\\operatorname{index}(\\equiv_L)$", "meaning": "Number of equivalence classes of $\\equiv_L$", "constraint": "Finite $\\iff L$ is regular!"}
+          ],
+          "twists": [
+            {
+              "label": "Instant Non-Regularity Proof",
+              "derived_latex": "$$\\{x_1, x_2, \\dots\\} \\text{ pairwise distinguishable} \\implies \\operatorname{index}(\\equiv_L) = \\infty \\implies L \\notin \\text{REG}$$",
+              "when_used": "Often cleaner than Pumping Lemma! E.g. for $a^n b^n$, pick $x_i = a^i$; witness $z = b^i$ separates all $i\\ne j$."
+            }
+          ],
+          "partial_uses": [
+            "Even for $L = \\{a^n b^n\\}$ with $|w| \\le k$, prefix classes count exact unmatched $a$ count plus reject class!"
+          ]
+        },
+        {
+          "name": "Arden's Lemma (State Elimination / RE Equations)",
+          "latex": "$$R = Q + RP \\implies R = QP^* \\qquad (\\text{unique iff } \\epsilon \\notin P)$$",
+          "variables": [
+            {"symbol": "$R$", "meaning": "Unknown regular expression (language of a state)", "constraint": "Algebraic target"},
+            {"symbol": "$Q$", "meaning": "Entry/base language independent of $R$", "constraint": "Regular expression"},
+            {"symbol": "$P$", "meaning": "Self-loop language multiplying $R$", "constraint": "Must NOT contain $\\epsilon$ for uniqueness!"}
+          ],
+          "twists": [
+            {
+              "label": "Left-Recursion Form",
+              "derived_latex": "$$R = Q + PR \\implies R = P^* Q \\qquad (\\text{unique iff } \\epsilon \\notin P)$$",
+              "when_used": "Order matters because concatenation is NOT commutative!"
+            }
+          ],
+          "partial_uses": [
+            "If $\\epsilon \\in P$, then $R = (Q + S)P^*$ solves $R = Q + RP$ for ANY language $S$ (not unique!)."
+          ]
+        },
+        {
+          "name": "Pumping Lemma for Regular Languages",
+          "latex": "$$\\forall s \\in L,\\; |s|\\ge p \\implies \\exists xyz = s:\\; |xy|\\le p,\\; |y|\\ge 1,\\; \\forall i\\ge 0\\; xy^iz \\in L$$",
+          "variables": [
+            {"symbol": "$p$", "meaning": "Pumping length (exists from DFA state count $|Q|$)", "constraint": "$p \\ge 1$"},
+            {"symbol": "$y$", "meaning": "Non-empty pumped substring inside first $p$ chars", "constraint": "$1 \\le |y| \\le p$"},
+            {"symbol": "$i$", "meaning": "Pump count chosen by YOU to break $L$", "constraint": "$i \\in \\{0, 1, 2, \\dots\\}$ ($i=0$ deletes $y$!)"}
+          ],
+          "twists": [
+            {
+              "label": "Unary Language Gap Rule",
+              "derived_latex": "$$L \\subseteq a^* \\text{ is REG} \\iff \\{|w|: w\\in L\\} \\text{ is ultimately periodic}$$",
+              "when_used": "Instant kill: $\\{a^{n^2}\\},\\, \\{a^{2^n}\\},\\, \\{a^{p\\text{ prime}}\\}\\notin\\text{REG}$ (gaps grow unboundedly!)."
+            }
+          ],
+          "partial_uses": [
+            "ONE-WAY only: Pumping Lemma can prove $L$ is NOT regular — NEVER that $L$ IS regular (non-regular languages exist that satisfy PL!).",
+            "Always try $i=0$ (pumping down) first; it breaks equality constraints in 1 line."
+          ]
+        },
+        {
+          "name": "CFG Normal Forms: CNF & GNF Derivation Steps",
+          "latex": "$$\\text{CNF } (A\\to BC \\mid a):\\; 2n - 1 \\text{ steps}, \\qquad \\text{GNF } (A\\to a\\alpha):\\; n \\text{ steps}$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Length of derived terminal string $w$", "constraint": "$n \\ge 1$ (if $\\epsilon\\in L$, allow $S\\to\\epsilon$)"},
+            {"symbol": "$A, B, C$", "meaning": "Non-terminal variables ($B,C \\ne S$ if $S\\to\\epsilon$)", "constraint": "No unit/useless/$\\epsilon$-prods"},
+            {"symbol": "$a, \\alpha$", "meaning": "Single terminal $a$, variable string $\\alpha \\in V^*$", "constraint": "GNF starts w/ 1 terminal"}
+          ],
+          "twists": [
+            {
+              "label": "CNF Parse Tree Node Count & CYK Cost",
+              "derived_latex": "$$\\text{Non-terminal nodes} = 2n - 1,\\quad \\text{Total nodes} = 3n - 1,\\quad T_{\\text{CYK}} = O(n^3 |G|)$$",
+              "when_used": "$n-1$ binary steps + $n$ terminal steps = $2n-1$ steps; $n$ leaves add $n$ nodes."
+            }
+          ],
+          "partial_uses": [
+            "For any CNF grammar, max string length derivable in $k$ steps is $2^{(k-1)/2}$ (or tree height $h \\implies |w| \\le 2^{h-1}$!)."
+          ]
+        },
+        {
+          "name": "Pumping Lemma for Context-Free Languages",
+          "latex": "$$\\forall s\\in L,\\; |s|\\ge p \\implies \\exists uvwxy=s:\\; |vwx|\\le p,\\; |vx|\\ge 1,\\; \\forall i\\ge 0\\; uv^iwx^iy\\in L$$",
+          "variables": [
+            {"symbol": "$p$", "meaning": "CFL pumping length", "constraint": "$p \\ge 1$"},
+            {"symbol": "$v, x$", "meaning": "Twin pumped substrings (can be separated by $w$)", "constraint": "$|vx| \\ge 1$ (one may be $\\epsilon$)"},
+            {"symbol": "$vwx$", "meaning": "Window spanning both pumps", "constraint": "$|vwx| \\le p$ (at most 2 blocks!)"}
+          ],
+          "twists": [
+            {
+              "label": "Parikh's Theorem (Unary CFL Shortcut!)",
+              "derived_latex": "$$L \\subseteq \\{a\\}^*:\\; L \\in \\text{CFL} \\iff L \\in \\text{REG}$$",
+              "when_used": "Over a 1-letter alphabet, CFLs collapse to Regular! So $\\{a^{n^2}\\}$ and $\\{a^{p\\text{ prime}}\\}\\notin\\text{CFL}$ too!"
+            }
+          ],
+          "partial_uses": [
+            "Classic kill: $s=a^pb^pc^p$ — since $|vwx|\\le p$, $vx$ touches at most 2 of $\\{a,b,c\\}$, breaking equality when $i=2$."
+          ]
+        },
+        {
+          "name": "Post's Complement Theorem (REC vs RE)",
+          "latex": "$$L \\in \\text{REC} \\iff \\big(L \\in \\text{RE} \\;\\land\\; \\bar{L} \\in \\text{RE}\\big)$$",
+          "variables": [
+            {"symbol": "$L$", "meaning": "Any formal language over $\\Sigma^*$", "constraint": "$\\bar{L} = \\Sigma^* \\setminus L$"},
+            {"symbol": "$\\text{REC}$", "meaning": "Recursive / Turing-Decidable (always halts)", "constraint": "Closed under complement"},
+            {"symbol": "$\\text{RE}$", "meaning": "Recursively Enumerable / Recognizable (may loop on $w\\notin L$)", "constraint": "NOT closed under complement"}
+          ],
+          "twists": [
+            {
+              "label": "Instant Complement Classification",
+              "derived_latex": "$$L \\in \\text{RE} \\setminus \\text{REC} \\implies \\bar{L} \\notin \\text{RE}$$",
+              "when_used": "$A_{TM}, HALT_{TM} \\in \\text{RE}\\setminus\\text{REC} \\implies \\overline{A_{TM}}, \\overline{HALT_{TM}} \\notin \\text{RE}$!"
+            }
+          ],
+          "partial_uses": [
+            "3-way partition of all languages: (1) REC (both $L,\\bar L\\in$RE), (2) RE$\\setminus$REC ($L$ RE, $\\bar L$ non-RE), (3) co-RE$\\setminus$REC ($L$ non-RE, $\\bar L$ RE), plus (4) neither $L$ nor $\\bar L$ in RE (e.g., $EQ_{TM}$!)."
+          ]
+        },
+        {
+          "name": "Mapping Reduction Rules ($A \\le_m B$)",
+          "latex": "$$w \\in A \\iff f(w) \\in B \\qquad (f \\text{ computable, total})$$",
+          "variables": [
+            {"symbol": "$A, B$", "meaning": "Source (known) & target languages", "constraint": "Direction: $A$ reduces TO $B$ ($B$ is harder!)"},
+            {"symbol": "$f$", "meaning": "Always-halting TM computing translation", "constraint": "No oracle calls"}
+          ],
+          "twists": [
+            {
+              "label": "All 4 Propagation Rules",
+              "derived_latex": "$$B\\in\\text{REC}\\Rightarrow A\\in\\text{REC};\\quad A\\notin\\text{REC}\\Rightarrow B\\notin\\text{REC};\\quad B\\in\\text{RE}\\Rightarrow A\\in\\text{RE};\\quad A\\notin\\text{RE}\\Rightarrow B\\notin\\text{RE}$$",
+              "when_used": "Read strictly: 'Easiness flows LEFT ($B\\to A$); Hardness flows RIGHT ($A\\to B$)'!"
+            },
+            {
+              "label": "Complement Flip",
+              "derived_latex": "$$A \\le_m B \\iff \\bar{A} \\le_m \\bar{B}$$",
+              "when_used": "Proves $\\overline{HALT_{TM}} \\le_m E_{TM}$ etc. $\\Rightarrow E_{TM}$ is non-RE!"
+            }
+          ],
+          "partial_uses": [
+            "To prove $B$ is undecidable, reduce a KNOWN undecidable $A$ TO $B$ ($A \\le_m B$), never $B \\le_m A$!"
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "FULL Closure Properties Matrix (All 6 Classes)",
+          "trigger_in_question": "Is class $C$ closed under union, intersection, complement, star, reversal, homomorphism, quotient, $\\cap\\text{REG}$?",
+          "exact_rule": "Order = [REG | DCFL | CFL | CSL | REC | RE]:\n• Union: [Y | N | Y | Y | Y | Y]\n• Intersection: [Y | N | N | Y | Y | Y]\n• Complement: [Y | Y | N | Y | Y | N]\n• Set Diff ($L_1\\setminus L_2$): [Y | N | N | Y | Y | N]\n• Concat: [Y | N | Y | Y | Y | Y]\n• Kleene Star: [Y | N | Y | Y | Y | Y]\n• Reversal ($L^R$): [Y | N | Y | Y | Y | Y]\n• $L \\cap \\text{REG}$: [Y | Y | Y | Y | Y | Y]\n• Homomorphism $h(L)$: [Y | N | Y | N* | N* | Y] (*$\\epsilon$-free: Y)\n• Inverse Hom. $h^{-1}(L)$: [Y | Y | Y | Y | Y | Y]\n• Right Quotient $L/R$ ($R$ REG): [Y | Y | Y | N | N | Y]\n• Prefix: [Y | Y | Y | N | N | Y] (Suffix/Substr: DCFL=N!)\n• Subset / Superset / Inf. Union: [N | N | N | N | N | N]",
+          "mini_example": "CFL $\\cap$ CFL trap: $\\{a^nb^nc^m\\} \\cap \\{a^mb^nc^n\\} = \\{a^nb^nc^n\\} \\notin$ CFL. DCFL rev trap: $\\{0a^nb^n\\}\\cup\\{1a^nb^{2n}\\}$ is DCFL, reversal is NOT!"
+        },
+        {
+          "title": "FULL Decidability Matrix (All 6 Classes — Incl. DCFL Traps!)",
+          "trigger_in_question": "Is membership, emptiness, finiteness, universality, equivalence, subset, regularity, or ambiguity decidable?",
+          "exact_rule": "Order = [REG | DCFL | CFL | CSL | REC | RE] (D=Decidable, U=Undecidable):\n• Membership ($w\\in L$): [D | D | D | D | D | U]\n• Emptiness ($L=\\emptyset$): [D | D | D | U | U | U]\n• Finiteness ($|L|<\\infty$): [D | D | D | U | U | U]\n• Universality ($L=\\Sigma^*$): [D | D* | U | U | U | U] (*DCFL: check $\\bar{L}=\\emptyset$!)\n• Equivalence ($L_1=L_2$): [D | D* | U | U | U | U] (*Sénizergues 1997!)\n• Subset ($L_1\\subseteq L_2$): [D | U | U | U | U | U]\n• Disjointness ($L_1\\cap L_2=\\emptyset$): [D | U | U | U | U | U]\n• Is $L$ Regular?: [D | D* | U | U | U | U] (*Stearns 1967)\n• $L = R$ (fixed REG): [D | D | U | U | U | U]\n• CFG Ambiguity: U | Is CFG a DCFL?: U | TM $L=\\emptyset/\\Sigma^*$: U (non-RE!).",
+          "mini_example": "DCFL Universality IS decidable: complement the DPDA $\\to$ check emptiness of the resulting DCFL/CFL!"
+        },
+        {
+          "title": "Rice's Theorem (Semantic vs Syntactic + Trivial Check)",
+          "trigger_in_question": "Given $\\langle M \\rangle$, is property $P$ of a Turing Machine decidable or undecidable?",
+          "exact_rule": "Rice's Theorem: Every NON-TRIVIAL SEMANTIC property of RE languages is UNDECIDABLE. Check 3 boxes: (1) Input is an arbitrary TM $\\langle M \\rangle$ (NOT DFA/CFG!). (2) SEMANTIC = depends ONLY on $L(M)$ (if $L(M_1)=L(M_2)$ then same answer). (3) NON-TRIVIAL = true for some RE language and false for another (kills 'always YES' or 'is $L(M)$ RE?'). Fails for SYNTACTIC/bounded properties: 'has $\\le 10$ states', 'halts within $k$ steps on $w$', 'visits state $q$ on $w$ in 50 steps' $\\Rightarrow$ ALL DECIDABLE!",
+          "mini_example": "`L(M) is empty / finite / regular / CFL / contains \"01\"` $\\Rightarrow$ UNDECIDABLE (Rice). `M moves left on blank tape` or `M has 5 states` $\\Rightarrow$ DECIDABLE (syntactic!)."
+        },
+        {
+          "title": "NFA Complementation Trap & Trap States",
+          "trigger_in_question": "Swap final & non-final states of NFA/DFA to complement $L$",
+          "exact_rule": "Swap $F \\leftrightarrow Q\\setminus F$ works ONLY on a COMPLETE DFA (with explicit trap state included!). On an NFA, a string with BOTH accepting and rejecting paths would be accepted by both $N$ and swapped $N$ — WRONG! Convert NFA $\\to$ complete DFA first. Also: incomplete DFA missing transitions must add a trap state before swapping!",
+          "mini_example": "4-state complete DFA with 1 accepting state $\\implies$ complement DFA has $4-1 = 3$ accepting states (add 1 trap first if incomplete!)."
+        },
+        {
+          "title": "DPDA vs NPDA, Empty Stack & Palindromes",
+          "trigger_in_question": "DPDA acceptance by final state vs empty stack; $ww^R$ vs $wcw^R$",
+          "exact_rule": "NPDA: Final state $\\equiv$ Empty stack (both = full CFL). DPDA: Final state (all DCFLs) is STRICTLY MORE powerful than Empty stack (only prefix-free DCFLs!). Marked palindromes $\\{wcw^R\\}$ = DCFL; unmarked $\\{ww^R\\}$ = non-det CFL (NOT DCFL!). $\\{ww\\}$ = CSL (NOT CFL!).",
+          "mini_example": "$L = \\{a^n : n \\ge 0\\}$ is regular & DCFL, accepted by DPDA via final state, NOT via empty stack (since $\\epsilon, a, aa$ violate prefix-free!)."
+        },
+        {
+          "title": "Inherently Ambiguous CFLs & Finite Exceptions",
+          "trigger_in_question": "Every CFG for $L$ is ambiguous; add/remove finite set of strings from $L$",
+          "exact_rule": "Inherently ambiguous classic: $\\{a^i b^j c^k : i=j \\lor j=k\\}$ (because $a^n b^n c^n$ must have $\\ge 2$ parse trees in ANY CFG). Adding or removing a FINITE set of strings $F$ NEVER changes class membership across REG, DCFL, CFL, CSL, REC, or RE! Also $L^*$ can be regular even if $L$ is NOT regular!",
+          "mini_example": "$L = \\{a^p : p \\text{ prime}\\}$ is non-regular (not even CFL!), yet $L^* = \\{a^n : n \\ne 1\\}$ is regular!"
+        },
+        {
+          "title": "Countable vs Uncountable Sets & Non-RE Proof",
+          "trigger_in_question": "Cardinality of all TMs, all regular languages, all languages over $\\Sigma$",
+          "exact_rule": "Countable ($\\aleph_0$): $\\Sigma^*$, all finite strings, all DFAs, all REs, all CFGs, all TMs, all REG/CFL/REC/RE languages. Uncountable ($2^{\\aleph_0} = \\mathfrak{c}$): $\\mathcal{P}(\\Sigma^*)$ (ALL languages over $\\Sigma$), ALL infinite strings $\\Sigma^\\omega$, set of all functions $\\mathbb{N}\\to\\{0,1\\}$. Since TMs are countable & languages are uncountable, non-RE languages MUST exist!",
+          "mini_example": "Power set of a countably infinite set $\\Sigma^*$ is uncountable by Cantor's diagonalization."
+        },
+        {
+          "title": "PCP, Unary PCP & Multi-Tape / NTM Equivalence",
+          "trigger_in_question": "Post Correspondence Problem over $|\\Sigma|=1$ vs $|\\Sigma|\\ge 2$; $k$-tape TM / NTM power",
+          "exact_rule": "PCP is UNDECIDABLE for $|\\Sigma| \\ge 2$, DECIDABLE for $|\\Sigma| = 1$ (unary!). Modified PCP proves CFG ambiguity, $L(G_1)\\cap L(G_2)=\\emptyset$, and $L(G)=\\Sigma^*$ undecidable. Single-tape TM $\\equiv$ Multi-tape TM ($O(T^2)$ sim) $\\equiv$ Non-det TM ($2^{O(T)}$ sim) $\\equiv$ RAM: identical computability class (REC/RE)!",
+          "mini_example": "Adding 10 tapes or non-determinism to a TM speeds it up polynomially/exponentially, NEVER computes a single extra language."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Chomsky Hierarchy Ladder (Strict Inclusions)",
+          "points": [
+            "$\\text{Finite} \\subsetneq \\text{REG (Type 3, DFA)} \\subsetneq \\text{DCFL (DPDA)} \\subsetneq \\text{CFL (Type 2, NPDA)} \\subsetneq \\text{CSL (Type 1, LBA)} \\subsetneq \\text{REC (Halting TM)} \\subsetneq \\text{RE (Type 0, TM)}$",
+            "Always remember: `a^n b^n` = DCFL | `a^n b^n c^n` = CSL (not CFL) | `a^n b^n c^n d^n` = CSL | `ww` = CSL | `a^{n!}` = CSL",
+            "Stack count rule of thumb: 0 stacks=REG, 1 stack=CFL (compares 2 lengths), 2 stacks = TM!"
+          ]
+        },
+        {
+          "heading": "Non-RE Classics to Memorize Cold",
+          "points": [
+            "$A_{TM}, HALT_{TM}$: RE, NOT REC $\\implies$ complements $\\overline{A_{TM}}, \\overline{HALT_{TM}}$: NOT RE!",
+            "$E_{TM}$ ($L=\\emptyset$): co-RE (NOT RE!) | $\\overline{E_{TM}}$ ($L\\ne\\emptyset$): RE (NOT REC!)",
+            "$EQ_{TM}$ ($L_1=L_2$), $ALL_{TM}$ ($L=\\Sigma^*$), $REG_{TM}$ ($L$ regular): NEITHER RE nor co-RE!"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Marking DCFL Universality ($L=\\Sigma^*$) as Undecidable",
+          "reality": "DCFL is closed under complement and CFL emptiness is decidable $\\implies L=\\Sigma^* \\iff \\bar L=\\emptyset$ is DECIDABLE!",
+          "quick_check": "Only CFL (non-det) universality is undecidable; DCFL universality & equivalence are BOTH decidable."
+        },
+        {
+          "mistake": "Using Rice's Theorem on 'Does $M$ halt in 100 steps?' or 'Does $M$ have 5 states?'",
+          "reality": "Bounded step count and state count are SYNTACTIC/decidable (just simulate 100 steps or read $\\langle M\\rangle$).",
+          "quick_check": "Rice's applies ONLY to unbounded properties of the language $L(M)$, never syntax/step-bounds."
+        },
+        {
+          "mistake": "Claiming $\\text{CFL}$ is closed under intersection or complement",
+          "reality": "Both FALSE! Only $\\text{CFL} \\cap \\text{REG} = \\text{CFL}$ holds.",
+          "quick_check": "Quick proof: $\\text{CFL} \\cap \\text{CFL}$ would give $a^nb^nc^n$; complement + union gives intersection via De Morgan!"
+        },
+        {
+          "mistake": "Swapping accepting states of an NFA (or incomplete DFA) to complement",
+          "reality": "Fails unless the machine is a COMPLETE DFA (every symbol has exactly 1 transition).",
+          "quick_check": "Check deterministic + complete (trap state present) before flipping $F$."
+        },
+        {
+          "mistake": "Saying $L$ non-regular $\\implies L^*$ non-regular, or Pumping Lemma proves $L$ is regular",
+          "reality": "Counterexample: $\\{a^p:p\\text{ prime}\\}^*=\\{a^n:n\\ne 1\\}$ is regular; PL is necessary only, never sufficient.",
+          "quick_check": "To prove regular: build DFA/NFA/RE. Never cite Pumping Lemma!"
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Binary Divisibility + Pattern",
+          "problem": "Min DFA states for binary strings divisible by 3 AND ending in `1`?",
+          "solution_lines": [
+            "Mod-3 states: $3$ (`r=0,1,2`). Last-bit states: $2$ (`last=0/1`).",
+            "Product automaton upper bound: $3\\times 2 = 6$ states (all reachable & distinguishable $\\Rightarrow$ 6 states)."
+          ]
+        },
+        {
+          "title": "Post's Theorem + Rice Check",
+          "problem": "Classify: (a) $\\{\\langle M\\rangle : L(M)\\ne\\emptyset\\}$, (b) $\\{\\langle M\\rangle : L(M)=\\emptyset\\}$, (c) $\\{\\langle M\\rangle : M$ uses $\\le 50$ steps on $\\epsilon\\}$.",
+          "solution_lines": [
+            "(a) Undecidable (Rice), RE (dovetail all strings $w$, accept if any accepts).",
+            "(b) Undecidable (Rice), NOT RE (complement of (a), by Post's theorem!).",
+            "(c) DECIDABLE (simulate $M$ on $\\epsilon$ for 50 steps and halt)."
+          ]
+        },
+        {
+          "title": "CNF Steps & Intersection Check",
+          "problem": "CNF derives $|w|=12$; steps? Is $\\{a^nb^n\\} \\cap (a^*b^*)$ CFL?",
+          "solution_lines": [
+            "CNF steps $= 2(12) - 1 = 23$ steps.",
+            "CFL $\\cap$ REG $= $ CFL $\\implies$ YES (gives $\\{a^nb^n\\}$)."
+          ]
+        }
+      ]
+    }
+  ]
+}

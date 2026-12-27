@@ -1,0 +1,637 @@
+{
+  "subject_id": "computer_organization",
+  "subject_name": "Computer Organization & Architecture",
+  "code": "COA",
+  "tier": "high_yield",
+  "priority_label": "Tier 3 — High-Yield Only",
+  "weightage": "8-10 Marks (Focus: Top 5 Patterns)",
+  "chapters": [
+    {
+      "chapter_id": "computer_organization_ch01_co_architecture",
+      "title": "CO & Architecture",
+      "one_line_hook": "Skip the textbook fluff — 80% of COA marks come from 5 math templates: Cache tag bits, AMAT/CPI, Pipeline stalls & latch overhead, TLB EMAT, and PC-relative/expanding opcodes.",
+      "must_know_order": [
+        "1. Cache address split (Tag | Set | Offset) + Tag RAM overhead (most frequent numerical in COA).",
+        "2. AMAT (1-level & 2-level) + Memory-Stall CPI / CPU time (Iron Law).",
+        "3. Pipelining clock period (max stage + latch), speedup, RAW forwarding & Load-Use 1-stall rule.",
+        "4. Virtual Memory + TLB Effective Memory Access Time (single & multi-level paging).",
+        "5. Expanding opcodes & Addressing Modes (especially PC-relative EA = PC + L + Disp).",
+        "6. Amdahl's Law upper-bound speedup & DMA Cycle-Stealing slowdown (easy 1–2 mark freebies)."
+      ],
+      "formulas": [
+        {
+          "name": "Cache Address Split & Tag Directory Overhead",
+          "latex": "$$A = t + s + b, \\quad b = \\log_2 B, \\quad S = \\frac{C}{k B}, \\quad s = \\log_2 S, \\quad \\text{Tag RAM} = \\frac{C}{B}(t + v + d)$$",
+          "variables": [
+            {
+              "symbol": "$A$",
+              "meaning": "Memory address width used to index/tag the cache (in bits)",
+              "constraint": "Use Physical Address width unless cache is explicitly virtual"
+            },
+            {
+              "symbol": "$B$",
+              "meaning": "Block / cache line size (bytes, or words if word-addressable)",
+              "constraint": "Power of 2; determines offset bits"
+            },
+            {
+              "symbol": "$b$",
+              "meaning": "Block offset bits selecting byte/word inside a line",
+              "constraint": "$b = \\log_2 B$"
+            },
+            {
+              "symbol": "$C$",
+              "meaning": "Cache data capacity (bytes, or words if word-addressable)",
+              "constraint": "Excludes tag/metadata bits unless explicitly called total size"
+            },
+            {
+              "symbol": "$k$",
+              "meaning": "Associativity (lines per set)",
+              "constraint": "$k = 1$ direct-mapped; $k = C/B$ fully associative"
+            },
+            {
+              "symbol": "$S$",
+              "meaning": "Number of cache sets",
+              "constraint": "$S = C / (kB) \\ge 1$"
+            },
+            {
+              "symbol": "$s$",
+              "meaning": "Set index bits",
+              "constraint": "$s = \\log_2 S$; $s = 0$ for fully associative"
+            },
+            {
+              "symbol": "$t$",
+              "meaning": "Tag bits per cache line",
+              "constraint": "$t = A - s - b$"
+            },
+            {
+              "symbol": "$v, d$",
+              "meaning": "Valid bit(s) and Dirty/Modified bit(s) per line",
+              "constraint": "Usually $v = 1$; $d = 1$ for Write-Back, $d = 0$ for Write-Through"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Direct-Mapped vs Fully Associative",
+              "derived_latex": "$$\\text{DM: } t = A - \\log_2(C/B) - b, \\qquad \\text{FA: } s = 0,\\; t = A - b$$",
+              "when_used": "Quick edge-case splits when $k=1$ or $k=N_{\\text{lines}}$"
+            },
+            {
+              "label": "Word-Addressable Memory",
+              "derived_latex": "$$A = \\log_2(\\text{RAM words}), \\quad b = \\log_2(\\text{words per block})$$",
+              "when_used": "Question says 'word-addressable' or gives block size in words"
+            },
+            {
+              "label": "LRU Replacement Bits in Overhead",
+              "derived_latex": "$$\\text{Tag RAM} = \\frac{C}{B}\\left(t + v + d + \\lceil \\log_2 k \\rceil\\right)$$",
+              "when_used": "Question asks total metadata bits including per-line LRU/counter bits (note: exact full-LRU ordering per set takes $\\lceil \\log_2(k!) \\rceil$ bits)"
+            },
+            {
+              "label": "Total Cache Hardware Size",
+              "derived_latex": "$$\\text{Total Bits} = 8C + \\frac{C}{B}(t + v + d)$$",
+              "when_used": "Question asks 'total memory required to build cache' (Data + Tag + control)"
+            }
+          ],
+          "partial_uses": [
+            "Doubling associativity $k$ (with $C, B, A$ fixed) halves $S$, shrinks $s$ by 1, and grows $t$ by 1 — adding exactly $C/B$ bits to the tag directory.",
+            "If only Tag bits and $B$ are asked on a known $S$, skip $C$ completely: $t = A - \\log_2 S - \\log_2 B$.",
+            "Number of tag comparators needed in parallel = $k$ (1 for DM, $k$ for $k$-way, $C/B$ for FA)."
+          ]
+        },
+        {
+          "name": "Average Memory Access Time (AMAT) — Multi-Level Hierarchy",
+          "latex": "$$\\text{AMAT} = T_1 + (1 - h_1)\\Big[T_2 + (1 - h_2)\\,T_m\\Big]$$",
+          "variables": [
+            {
+              "symbol": "$T_1, T_2$",
+              "meaning": "Hit access time of L1 and L2 caches",
+              "constraint": "Same time unit (ns or cycles)"
+            },
+            {
+              "symbol": "$T_m$",
+              "meaning": "Main memory (DRAM) miss penalty / access time",
+              "constraint": "Same unit as $T_1, T_2$; add write-back time if dirty line evicted"
+            },
+            {
+              "symbol": "$h_1$",
+              "meaning": "L1 cache hit rate",
+              "constraint": "$0 \\le h_1 \\le 1$"
+            },
+            {
+              "symbol": "$h_2$",
+              "meaning": "Local hit rate of L2 (hits out of accesses that missed L1)",
+              "constraint": "$0 \\le h_2 \\le 1$; NOT global hit rate"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Single-Level Cache",
+              "derived_latex": "$$\\text{AMAT} = T_1 + (1 - h_1)\\,P_{\\text{miss}}$$",
+              "when_used": "Only L1 given; $P_{\\text{miss}}$ is extra penalty after detecting an L1 miss"
+            },
+            {
+              "label": "Simultaneous (Parallel) Access",
+              "derived_latex": "$$\\text{AMAT}_{\\text{par}} = h_1 T_1 + (1-h_1)h_2 T_2 + (1-h_1)(1-h_2)T_m$$",
+              "when_used": "Question explicitly says L1, L2, and RAM are probed simultaneously (not sequentially)"
+            },
+            {
+              "label": "Write-Back Dirty Eviction Penalty",
+              "derived_latex": "$$P_{\\text{eff}} = T_m + p_d\\,T_{\\text{wb}}$$",
+              "when_used": "Fraction $p_d$ of evicted blocks are dirty and must be written back before/during refill"
+            }
+          ],
+          "partial_uses": [
+            "Global L2 miss rate $= (1 - h_1)(1 - h_2)$; if given directly as $m_2$, plug $\\text{AMAT} = T_1 + (1-h_1)T_2 + m_2 T_m$.",
+            "Read 'miss penalty = 100 ns' carefully: in hierarchical mode, total miss access time is $T_1 + 100$, so do NOT forget $T_1$."
+          ]
+        },
+        {
+          "name": "Memory-Stall CPI & CPU Execution Time (Iron Law)",
+          "latex": "$$\\text{CPI}_{\\text{eff}} = \\text{CPI}_{\\text{ideal}} + f_{\\text{mem}}(1 - h)\\,P_{\\text{miss}}, \\qquad T_{\\text{CPU}} = \\frac{I \\cdot \\text{CPI}_{\\text{eff}}}{f_{\\text{clk}}}$$",
+          "variables": [
+            {
+              "symbol": "$\\text{CPI}_{\\text{ideal}}$",
+              "meaning": "Cycles per instruction assuming 100% cache hit rate",
+              "constraint": "Usually 1.0 unless ALU/branch CPI stated"
+            },
+            {
+              "symbol": "$f_{\\text{mem}}$",
+              "meaning": "Cache accesses per instruction",
+              "constraint": "1.0 for I-only; $1 + f_{\\text{ld/st}}$ for unified I+D cache"
+            },
+            {
+              "symbol": "$h$",
+              "meaning": "Cache hit rate",
+              "constraint": "$0 \\le h \\le 1$"
+            },
+            {
+              "symbol": "$P_{\\text{miss}}$",
+              "meaning": "Miss penalty measured in CPU clock cycles",
+              "constraint": "Convert ns to cycles via $\\lceil T_{\\text{miss}} / \\tau \\rceil$ if clock changes"
+            },
+            {
+              "symbol": "$I$",
+              "meaning": "Dynamic instruction count executed",
+              "constraint": "Cancels out when comparing two microarchitectures running the same binary"
+            },
+            {
+              "symbol": "$f_{\\text{clk}}$",
+              "meaning": "CPU clock frequency (Hz); $\\tau = 1/f_{\\text{clk}}$",
+              "constraint": "Keep $T_{\\text{CPU}}$ in seconds or ns consistently"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Split I-Cache & D-Cache (Harvard)",
+              "derived_latex": "$$\\text{CPI}_{\\text{eff}} = \\text{CPI}_{\\text{ideal}} + (1 - h_I)P_I + f_{\\text{ld/st}}(1 - h_D)P_D$$",
+              "when_used": "Separate instruction and data caches with different miss rates/penalties"
+            },
+            {
+              "label": "Multi-Level Cache Stalls per Instruction",
+              "derived_latex": "$$\\text{CPI}_{\\text{eff}} = \\text{CPI}_{\\text{ideal}} + f_{\\text{mem}}\\big[m_1 P_2 + m_1(1-h_2)P_m\\big]$$",
+              "when_used": "L1 miss stalls $P_2$ cycles (L2 hit), L2 miss adds $P_m$ more cycles"
+            }
+          ],
+          "partial_uses": [
+            "Relative speedup between Machine A and B with same ISA: $S = \\frac{\\text{CPI}_A \\cdot f_B}{\\text{CPI}_B \\cdot f_A}$.",
+            "MIPS rating shortcut: $\\text{MIPS} = \\frac{f_{\\text{clk}}}{\\text{CPI}_{\\text{eff}} \\times 10^6}$."
+          ]
+        },
+        {
+          "name": "Pipeline Clock Period, Execution Time & Speedup",
+          "latex": "$$\\tau = \\max_i(t_i) + t_r, \\qquad T_{\\text{pipe}} = (k + N - 1)\\,\\tau, \\qquad S = \\frac{N \\cdot T_{\\text{np}}}{(k + N - 1)\\,\\tau}$$",
+          "variables": [
+            {
+              "symbol": "$k$",
+              "meaning": "Number of pipeline stages",
+              "constraint": "Integer $\\ge 1$"
+            },
+            {
+              "symbol": "$N$",
+              "meaning": "Number of instructions executed",
+              "constraint": "As $N \\to \\infty$, $(k+N-1)/N \\to 1$"
+            },
+            {
+              "symbol": "$t_i$",
+              "meaning": "Combinational delay of stage $i$ ($i = 1,\\dots,k$)",
+              "constraint": "Pipeline clock is bottlenecked by the slowest stage $\\max_i(t_i)$"
+            },
+            {
+              "symbol": "$t_r$",
+              "meaning": "Inter-stage pipeline register (latch) delay per stage",
+              "constraint": "Added once per clock period in pipelined mode; 0 if ideal"
+            },
+            {
+              "symbol": "$\\tau$",
+              "meaning": "Pipeline clock cycle period",
+              "constraint": "Minimum valid clock period; max freq $= 1/\\tau$"
+            },
+            {
+              "symbol": "$T_{\\text{np}}$",
+              "meaning": "Non-pipelined execution time per instruction",
+              "constraint": "Usually $\\sum_{i=1}^k t_i$ (NO latch delay $t_r$ unless specified)"
+            },
+            {
+              "symbol": "$S$",
+              "meaning": "Speedup of pipeline over non-pipelined baseline",
+              "constraint": "Strict upper bound $S \\le T_{\\text{np}}/\\tau \\le k$"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Steady-State Speedup & Throughput ($N \\to \\infty$)",
+              "derived_latex": "$$S_{\\max} = \\frac{T_{\\text{np}}}{\\tau}, \\qquad \\text{Throughput} = \\frac{1}{\\tau}$$",
+              "when_used": "No instruction count $N$ given ('steady-state / maximum speedup')"
+            },
+            {
+              "label": "With Average Stall Cycles $s$ per Instruction",
+              "derived_latex": "$$T_{\\text{pipe}} = (k + N - 1 + N s)\\,\\tau \\implies S_{\\max} = \\frac{T_{\\text{np}}}{(1 + s)\\,\\tau}$$",
+              "when_used": "Pipeline has structural/data/control stalls averaging $s$ bubbles/instr"
+            },
+            {
+              "label": "Splitting the Bottleneck Stage into $m$ Parts",
+              "derived_latex": "$$\\tau_{\\text{new}} = \\max\\!\\left(\\frac{t_{\\max}}{m},\\; t_{\\text{2nd\\_max}}\\right) + t_r$$",
+              "when_used": "Question splits slowest stage in 2 to boost throughput by $\\tau_{\\text{old}}/\\tau_{\\text{new}}$"
+            }
+          ],
+          "partial_uses": [
+            "Wait for a trap: splitting a 12 ns stage into two 6 ns stages when another stage is 8 ns gives $\\tau = 8 + t_r$, NOT $6 + t_r$!",
+            "Pipeline utilization/efficiency: $\\eta = \\frac{N}{k + N - 1 + N s}$."
+          ]
+        },
+        {
+          "name": "Pipeline Hazards & Branch Penalty CPI",
+          "latex": "$$\\text{CPI}_{\\text{pipe}} = 1 + f_{\\text{br}}\\,p_{\\text{mis}}\\,b_{\\text{pen}} + f_{\\text{lu}}\\,s_{\\text{lu}}, \\qquad b_{\\text{pen}} = k_{\\text{res}} - 1$$",
+          "variables": [
+            {
+              "symbol": "$f_{\\text{br}}$",
+              "meaning": "Fraction of dynamic instructions that are branches",
+              "constraint": "$0 \\le f_{\\text{br}} \\le 1$"
+            },
+            {
+              "symbol": "$p_{\\text{mis}}$",
+              "meaning": "Probability a branch causes a flush/stall",
+              "constraint": "1.0 if always stalled; equals $p_{\\text{taken}}$ for 'predict not-taken'"
+            },
+            {
+              "symbol": "$k_{\\text{res}}$",
+              "meaning": "1-indexed stage where branch target & outcome are resolved",
+              "constraint": "ID=2 ($b_{\\text{pen}}=1$), EX=3 ($b_{\\text{pen}}=2$), MEM=4 ($b_{\\text{pen}}=3$)"
+            },
+            {
+              "symbol": "$b_{\\text{pen}}$",
+              "meaning": "Flush/stall cycles per wrong branch prediction",
+              "constraint": "Zero if branch resolved in IF or delay slot fully hides it"
+            },
+            {
+              "symbol": "$f_{\\text{lu}}$",
+              "meaning": "Fraction of instructions causing a load-use dependency",
+              "constraint": "Only when consumer immediately uses loaded register"
+            },
+            {
+              "symbol": "$s_{\\text{lu}}$",
+              "meaning": "Stall cycles per load-use hazard",
+              "constraint": "In 5-stage MIPS: 1 with forwarding, 2 without forwarding"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Delayed Branch (1 Delay Slot)",
+              "derived_latex": "$$b_{\\text{eff}} = (1 - u)\\cdot 1$$",
+              "when_used": "Fraction $u$ of delay slots filled with useful independent instructions"
+            },
+            {
+              "label": "Comparing Pipeline Speedup with Stalls & Clock",
+              "derived_latex": "$$S_{B/A} = \\frac{\\text{CPI}_A \\cdot \\tau_A}{\\text{CPI}_B \\cdot \\tau_B}$$",
+              "when_used": "Forwarding removes stalls but slightly lengthens clock period $\\tau_B > \\tau_A$"
+            }
+          ],
+          "partial_uses": [
+            "Fast rule for 'taken/untaken': average branch stall $= p_{\\text{taken}} b_{\\text{taken}} + (1 - p_{\\text{taken}}) b_{\\text{not-taken}}$.",
+            "Total cycles for a short straight-line code snippet $= k + (N - 1) + \\text{sum of inserted stall bubbles}$."
+          ]
+        },
+        {
+          "name": "PC-Relative Effective Address & Expanding Opcode Law",
+          "latex": "$$EA_{\\text{rel}} = (\\text{PC} + L) + \\text{Disp}, \\qquad N_{k-1} = \\left(2^{n - k b} - N_k\\right)\\cdot 2^b$$",
+          "variables": [
+            {
+              "symbol": "$\\text{PC}$",
+              "meaning": "Starting address of the current branch instruction",
+              "constraint": "Address unit matches $L$ and $\\text{Disp}$ (usually bytes)"
+            },
+            {
+              "symbol": "$L$",
+              "meaning": "Length of the current instruction",
+              "constraint": "Add $L$ because PC increments during fetch before EX/ID computes target"
+            },
+            {
+              "symbol": "$\\text{Disp}$",
+              "meaning": "Signed relative offset embedded in instruction",
+              "constraint": "Two's complement; negative value jumps backward"
+            },
+            {
+              "symbol": "$n$",
+              "meaning": "Fixed instruction word width in bits",
+              "constraint": "Fixed across all instruction formats"
+            },
+            {
+              "symbol": "$b$",
+              "meaning": "Bits per operand/register specifier field",
+              "constraint": "For $R$ registers, $b = \\lceil \\log_2 R \\rceil$"
+            },
+            {
+              "symbol": "$k, N_k$",
+              "meaning": "Arity (operands count) and number of opcodes allocated to $k$-operand format",
+              "constraint": "$N_k \\le 2^{n - kb}$"
+            },
+            {
+              "symbol": "$N_{k-1}$",
+              "meaning": "Maximum remaining $(k-1)$-operand opcodes via escape prefixes",
+              "constraint": "Reclaiming one field multiplies leftover opcodes by $2^b$"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Multi-Level Expansion (3→2→1→0 addr)",
+              "derived_latex": "$$N_{\\text{free}} \\leftarrow (N_{\\text{free}} - N_{\\text{used}})\\cdot 2^b$$",
+              "when_used": "Cascading unused opcodes down multiple operand formats; apply once per dropped field"
+            },
+            {
+              "label": "Minimum Bit-Length Feasibility Check",
+              "derived_latex": "$$\\left\\lceil \\frac{N_1}{2^b} \\right\\rceil + N_2 \\le 2^{n - 2b}$$",
+              "when_used": "Checking if a fixed $n$-bit instruction can fit required $N_2$ 2-addr and $N_1$ 1-addr opcodes"
+            },
+            {
+              "label": "Auto-Increment vs Auto-Decrement",
+              "derived_latex": "$$\\text{Auto-Inc: } EA=[R],\\; R \\leftarrow R+d \\qquad \\text{Auto-Dec: } R \\leftarrow R-d,\\; EA=[R]$$",
+              "when_used": "Hardware stack push/pop or array loops ($d$ = operand size in bytes)"
+            }
+          ],
+          "partial_uses": [
+            "PC-relative and Base-register are the two addressing modes that support position-independent / relocatable code.",
+            "If operand fields have unequal widths (e.g., mem $a$ bits vs reg $r$ bits), multiply remaining opcodes by $2^{\\text{freed field bits}}$."
+          ]
+        },
+        {
+          "name": "Virtual Memory & TLB Effective Memory Access Time (EMAT)",
+          "latex": "$$\\text{EMAT} = h(t_{\\text{tlb}} + t_m) + (1 - h)\\big(t_{\\text{tlb}} + (m + 1)t_m\\big) = t_{\\text{tlb}} + t_m + (1 - h)\\,m\\,t_m$$",
+          "variables": [
+            {
+              "symbol": "$h$",
+              "meaning": "TLB hit ratio",
+              "constraint": "$0 \\le h \\le 1$"
+            },
+            {
+              "symbol": "$t_{\\text{tlb}}$",
+              "meaning": "TLB lookup latency",
+              "constraint": "Paid on both hits and misses"
+            },
+            {
+              "symbol": "$t_m$",
+              "meaning": "Main memory (DRAM) access latency",
+              "constraint": "Same time unit as $t_{\\text{tlb}}$"
+            },
+            {
+              "symbol": "$m$",
+              "meaning": "Number of page table levels stored in RAM",
+              "constraint": "$m = 1$ for single-level paging; $m = 2$ for 2-level, etc."
+            }
+          ],
+          "twists": [
+            {
+              "label": "Single-Level Paging Shortcut ($m = 1$)",
+              "derived_latex": "$$\\text{EMAT}_{m=1} = t_{\\text{tlb}} + (2 - h)\\,t_m$$",
+              "when_used": "Most common 1-mark GATE question: 1 RAM read for page table + 1 for data"
+            },
+            {
+              "label": "TLB + Cache (Sequential Lookup)",
+              "derived_latex": "$$\\text{EMAT} = t_{\\text{tlb}} + \\text{AMAT}_{\\text{cache}} + (1 - h)\\,m\\,t_m$$",
+              "when_used": "Cache hit time replaces final $t_m$ (page table walk still hits RAM)"
+            },
+            {
+              "label": "Including Page Faults (rate $p_{\\text{pf}}$)",
+              "derived_latex": "$$\\text{EMAT}_{\\text{pf}} = \\text{EMAT} + (1 - h)\\,p_{\\text{pf}}\\,T_{\\text{pf}}$$",
+              "when_used": "Note: page fault happens only on a TLB miss (unless specified overall rate)"
+            },
+            {
+              "label": "TLB Reach",
+              "derived_latex": "$$\\text{TLB Reach} = E_{\\text{tlb}} \\times P_{\\text{size}}$$",
+              "when_used": "Max working set mapped without TLB misses; doubling page size doubles reach and halves PT entries"
+            }
+          ],
+          "partial_uses": [
+            "Parallel TLB + Cache lookup (VIPT): on TLB hit, time is $\\max(t_{\\text{tlb}}, t_c)$ instead of $t_{\\text{tlb}} + t_c$!",
+            "Use the simplified form $t_{\\text{tlb}} + t_m + (1-h)mt_m$ to save 20 seconds and avoid algebra slips."
+          ]
+        },
+        {
+          "name": "Amdahl's Law & DMA Cycle-Stealing Overhead",
+          "latex": "$$S_{\\text{overall}} = \\frac{1}{(1 - f) + \\frac{f}{s}}, \\qquad \\text{DMA Slowdown} = \\frac{R_{\\text{dev}}}{W} \\cdot t_{\\text{bus}}$$",
+          "variables": [
+            {
+              "symbol": "$f$",
+              "meaning": "Fraction of ORIGINAL execution time affected by optimization",
+              "constraint": "$0 \\le f \\le 1$ (fraction of time, NOT instructions)"
+            },
+            {
+              "symbol": "$s$",
+              "meaning": "Speedup factor of the enhanced portion alone",
+              "constraint": "$s \\ge 1$; $s \\to \\infty$ gives theoretical ceiling"
+            },
+            {
+              "symbol": "$S_{\\text{overall}}$",
+              "meaning": "End-to-end program speedup",
+              "constraint": "Always strictly less than $1/(1-f)$ for finite $s$"
+            },
+            {
+              "symbol": "$R_{\\text{dev}}$",
+              "meaning": "I/O device data transfer rate",
+              "constraint": "MUST be in bytes/sec (divide bits/sec by 8!)"
+            },
+            {
+              "symbol": "$W$",
+              "meaning": "Bytes transferred per DMA bus cycle (word/bus width)",
+              "constraint": "$R_{\\text{dev}}/W$ = words transferred per second"
+            },
+            {
+              "symbol": "$t_{\\text{bus}}$",
+              "meaning": "Duration of one stolen memory bus cycle (seconds)",
+              "constraint": "Use bus cycle time, NOT CPU clock period unless equal"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Infinite Enhancement Limit ($s \\to \\infty$)",
+              "derived_latex": "$$S_{\\max} = \\frac{1}{1 - f}$$",
+              "when_used": "Upper-bound speedup if the enhanced subsystem becomes instantaneous"
+            },
+            {
+              "label": "Two Independent Optimizations",
+              "derived_latex": "$$S = \\frac{1}{(1 - f_1 - f_2) + \\frac{f_1}{s_1} + \\frac{f_2}{s_2}}$$",
+              "when_used": "Non-overlapping portions $f_1, f_2$ sped up by $s_1, s_2$"
+            },
+            {
+              "label": "DMA Burst Mode Halt Time",
+              "derived_latex": "$$T_{\\text{burst}} = \\frac{\\text{Block Size (bytes)}}{B_{\\text{bus}} \\text{ (bytes/s)}}$$",
+              "when_used": "CPU locked off the bus for the full block transfer duration"
+            }
+          ],
+          "partial_uses": [
+            "Invert Amdahl to check feasibility: to achieve target $S$, $S < \\frac{1}{1-f}$ is mandatory; required $s = \\frac{f}{1/S - (1-f)}$.",
+            "Multiply DMA Slowdown by 100 for '% CPU time stolen'; remaining CPU throughput = $(1 - \\text{slowdown}) \\times \\text{normal}$."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Load-Use Hazard vs ALU-ALU & Load-Store Forwarding",
+          "trigger_in_question": "Code snippet like `LW R1, 0(R2); ADD R3, R1, R4` or `LW R1, 0(R2); SW R1, 0(R3)` asking stall count 'with operand forwarding'.",
+          "exact_rule": "In 5-stage MIPS (IF-ID-EX-MEM-WB): ALU->ALU = 0 stalls (EX/MEM -> EX). LW->ALU = 1 MANDATORY stall (data ready end of MEM, needed start of EX). LW->SW (data operand only, not address reg!) = 0 stalls (MEM/WB -> MEM). Branch depending on ALU = 1 stall if branch in ID; 0 if EX.",
+          "mini_example": "`LW R1,0(R2); ADD R3,R1,R4; SUB R5,R3,R6` with forwarding => 1 stall (between LW and ADD) + 0 stalls (between ADD and SUB) = 1 total stall."
+        },
+        {
+          "title": "Conflict Misses, Thrashing & LRU vs FIFO Traces",
+          "trigger_in_question": "Address reference stream mapped to a direct-mapped or $k$-way cache asking hit/miss count, or array stride conflict.",
+          "exact_rule": "Compute `block_no = addr / B`, then `set = block_no mod S`. Two blocks thrash in DM cache whenever `|b1 - b2|` is a multiple of `S`. LRU is a stack algorithm (never suffers Belady's anomaly); FIFO can get MORE misses with more frames/lines.",
+          "mini_example": "4-line DM cache, stream `0, 4, 0, 4, 0, 4`: all map to set `0 mod 4 = 0` -> 0% hit rate (100% conflict misses). Switching to 2-way (2 sets) gives 67% hit rate (4 hits after 2 cold misses)."
+        },
+        {
+          "title": "VIPT Cache (Parallel TLB + Cache Zero-Aliasing Rule)",
+          "trigger_in_question": "'Virtually Indexed, Physically Tagged' cache asking max cache size allowed so TLB & cache run in parallel with zero aliasing.",
+          "exact_rule": "Set Index + Block Offset must fit completely inside the Page Offset (which is identical in Virtual & Physical addresses): `s + b <= p`, equivalently `Cache Size / k <= Page Size` (i.e. max `C = k * Page Size`).",
+          "mini_example": "4 KB page ($p = 12$) and 4-way cache => max VIPT cache size without aliasing = `4 * 4 KB = 16 KB`."
+        },
+        {
+          "title": "Write-Through vs Write-Back & Write-Allocate",
+          "trigger_in_question": "MCQ comparing dirty bit, bus traffic, write buffers, or write-miss behavior.",
+          "exact_rule": "Write-Through: updates cache + RAM on every write (NO dirty bit; uses Write Buffer to avoid stalling CPU; usually paired with No-Write-Allocate). Write-Back: updates cache ONLY, sets Dirty Bit = 1, writes to RAM only on eviction (needs Dirty bit; usually paired with Write-Allocate).",
+          "mini_example": "10 consecutive writes to same line: Write-Through sends 10 bus writes; Write-Back sends 0 immediate bus writes (only 1 upon eviction)."
+        },
+        {
+          "title": "Vertical vs Horizontal Microprogramming (+1 Trap!)",
+          "trigger_in_question": "'$k$ mutually exclusive control signals' in a microprogrammed control unit asking control word width or control ROM size.",
+          "exact_rule": "Horizontal: 1 bit per signal (widest, zero decoder delay, max parallelism). Vertical: each mutually exclusive group of size $k$ requires `ceil(log2(k + 1))` bits (the `+1` encodes the NO-OP/inactive state!). Add `ceil(log2(words))` for next-address field if requested.",
+          "mini_example": "Group sizes 7 and 8: `ceil(log2(7+1)) = 3` bits, `ceil(log2(8+1)) = 4` bits (NOT 3!). Total control bits = 7."
+        },
+        {
+          "title": "DRAM Refresh Overhead, Endianness & Daisy-Chain Priority",
+          "trigger_in_question": "DRAM row refresh % busy time, 32-bit hex byte storage at address `1000`, or simultaneous interrupts in daisy chain.",
+          "exact_rule": "DRAM refresh % = `(rows * refresh_time_per_row) / refresh_period * 100%`. Little-Endian stores LSB at lowest address; Big-Endian stores MSB at lowest address. Daisy-chain grants INTA to the requesting device physically closest to CPU (blocks downstream devices).",
+          "mini_example": "Little-Endian `0x1A2B3C4D` at `1000`: `[1000]=4D, [1001]=3C, [1002]=2B, [1003]=1A`. Big-Endian `[1002]=3C`."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Top 5 PYQ Money-Makers (80% of COA Marks)",
+          "points": [
+            "Cache tag bits + directory size + set-associative mapping (almost guaranteed 2 marks).",
+            "Pipeline clock period (`max stage + latch`), speedup, & Load-Use / branch CPI stalls.",
+            "2-level cache AMAT + memory-stall CPI (read local vs global miss rate carefully!).",
+            "TLB + multi-level paging EMAT (`t_tlb + t_m + (1-h)*m*t_m`).",
+            "Expanding opcodes + PC-relative EA + Amdahl's Law / DMA cycle stealing (1-line freebies)."
+          ]
+        },
+        {
+          "heading": "5-Stage MIPS Forwarding & Hazard Card",
+          "points": [
+            "Structural hazard -> duplicate hardware (separate I-Cache & D-Cache).",
+            "Data RAW (true) -> forwarding (ALU->ALU = 0 stalls; LW->ALU = 1 stall). WAR/WAW -> register renaming (out-of-order only).",
+            "Control (branch) -> branch delay slot, prediction, or resolve earlier in ID instead of EX.",
+            "No forwarding in 5-stage (write in WB cycle 5, read in ID cycle 2): back-to-back RAW = 2 stalls; distance-2 RAW = 1 stall (if no split-cycle regfile; 0 if WB writes 1st half & ID reads 2nd half!)."
+          ]
+        },
+        {
+          "heading": "Data Memory Accesses by Addressing Mode (after 1 Fetch)",
+          "points": [
+            "Immediate & Register Direct -> 0 RAM accesses.",
+            "Direct, Register Indirect, Base, Indexed, PC-Relative, Auto-Inc/Dec -> 1 RAM access.",
+            "Memory Indirect (`@(addr)` double pointer) -> 2 RAM accesses (1 for pointer + 1 for operand)."
+          ]
+        },
+        {
+          "heading": "Quick 1-Liners: Amdahl & DMA",
+          "points": [
+            "Amdahl check: 60% time sped up 3x -> `S = 1 / (0.4 + 0.6/3) = 1 / 0.6 = 1.67x`. Max if inf: `1/0.4 = 2.5x`.",
+            "DMA cycle stealing check: 4 MB/s, 4 B word, 100 ns bus cycle -> `10^6 words/s * 100 ns = 0.10 = 10%` CPU stolen.",
+            "Low-ROI (skim only if extra time): detailed microprogram sequencing diagrams, Booth's trace tables (covered in DL), disk arm seek/rotational trivia (covered in OS)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Using Virtual Address bits instead of Physical Address bits for Cache Tag",
+          "reality": "Standard caches (PIPT and VIPT) compare tags against the Physical Address.",
+          "quick_check": "Always grab Physical Address width `A` for `t = A - s - b` unless question says 'virtually tagged'."
+        },
+        {
+          "mistake": "Counting only `m` RAM accesses on a TLB miss",
+          "reality": "Walking an `m`-level page table takes `m` accesses, PLUS `1` final access for the actual data/instruction.",
+          "quick_check": "Miss term is `(m + 1) * t_m`, not `m * t_m`."
+        },
+        {
+          "mistake": "Saying 'operand forwarding eliminates ALL data hazard stalls'",
+          "reality": "Load-Use (`LW` followed immediately by dependent ALU instr) still forces 1 stall cycle because data isn't ready until end of MEM.",
+          "quick_check": "ALU->ALU = 0 stalls; LW->ALU = 1 stall."
+        },
+        {
+          "mistake": "Adding PC-relative offset to the branch instruction's own address",
+          "reality": "PC already points to the NEXT sequential instruction (`PC + L`) when the branch target is computed.",
+          "quick_check": "`Target = (addr + instr_len) + Disp`."
+        },
+        {
+          "mistake": "Using `ceil(log2 k)` in vertical microprogramming",
+          "reality": "You need 1 extra code for the inactive / NO-OP state in each mutually exclusive group.",
+          "quick_check": "Always use `ceil(log2(k + 1))` (watch out for `k = 4, 8, 16`!)."
+        },
+        {
+          "mistake": "Mixing Mbps with MB/s in DMA, or Local vs Global hit rate in L2 AMAT",
+          "reality": "1 Byte = 8 bits! And L2 local hit rate multiplies `(1 - h1)` while global rate already includes it.",
+          "quick_check": "Convert bits->bytes (`/8`) and words (`/W`) FIRST before multiplying by `t_bus`."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Cache Tag Bits & Write-Back Directory Size",
+          "problem": "32-bit physical address, 64 KB 4-way set-associative write-back cache, 64 B blocks, 1 valid + 1 dirty bit. Find Tag bits and Tag Directory size.",
+          "solution_lines": [
+            "Block offset: b = log2(64) = 6 bits.",
+            "Total lines = 64 KB / 64 B = 1024; Sets = 1024 / 4 = 256 => s = log2(256) = 8 bits.",
+            "Tag bits: t = 32 - 8 - 6 = 18 bits.",
+            "Bits/line = 18 (tag) + 1 (valid) + 1 (dirty) = 20 bits.",
+            "Tag RAM = 1024 * 20 = 20,480 bits = 2,560 bytes = 2.5 KB."
+          ]
+        },
+        {
+          "title": "2-Level Hierarchical Cache AMAT",
+          "problem": "L1 hit time = 1 ns (h1 = 90%), L2 hit time = 10 ns (local h2 = 80%), DRAM access = 100 ns. Find AMAT (hierarchical).",
+          "solution_lines": [
+            "L1 miss rate = 1 - 0.90 = 0.10.",
+            "L2 penalty (per L1 miss) = T2 + (1 - h2) * Tm = 10 + 0.20 * 100 = 30 ns.",
+            "AMAT = T1 + (1 - h1) * 30 = 1 + 0.10 * 30 = 4 ns.",
+            "Cross-check via global L2 miss (0.10 * 0.20 = 0.02): 1 + 0.10(10) + 0.02(100) = 4 ns."
+          ]
+        },
+        {
+          "title": "Pipeline Latch Overhead & Bottleneck Split",
+          "problem": "5-stage delays: 4, 6, 12, 8, 5 ns; latch t_r = 1 ns. Find steady-state speedup over non-pipelined, and new clock period if the 12 ns stage splits into two 6 ns stages.",
+          "solution_lines": [
+            "Non-pipelined T_np = 4 + 6 + 12 + 8 + 5 = 35 ns.",
+            "Old tau = max(4,6,12,8,5) + 1 = 13 ns => S_max = 35 / 13 ≈ 2.69x.",
+            "After split: stages = (4, 6, 6, 6, 8, 5) => bottleneck shifts to 8 ns!",
+            "New tau = 8 + 1 = 9 ns => throughput gain = 13/9 ≈ 1.44x (new S_max = 35/9 ≈ 3.89x)."
+          ]
+        },
+        {
+          "title": "TLB + 2-Level Paging EMAT",
+          "problem": "2-level paging (m = 2), TLB hit rate = 90%, TLB search = 10 ns, main memory access = 100 ns. Find EMAT.",
+          "solution_lines": [
+            "TLB Hit (0.90): t_tlb + t_m = 10 + 100 = 110 ns.",
+            "TLB Miss (0.10): t_tlb + (2 + 1) * t_m = 10 + 300 = 310 ns.",
+            "EMAT = 0.90(110) + 0.10(310) = 99 + 31 = 130 ns.",
+            "Shortcut: t_tlb + t_m + (1-h)*m*t_m = 10 + 100 + 0.10(2)(100) = 130 ns."
+          ]
+        }
+      ]
+    }
+  ]
+}

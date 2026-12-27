@@ -1,0 +1,754 @@
+{
+  "subject_id": "programming_data_structures",
+  "subject_name": "Programming & Data Structures",
+  "code": "PDS",
+  "weightage": "10-12 Marks",
+  "volume": 2,
+  "overview": "Data Structures, Programming concepts, and Programming in C — exact filter-vols chapters with official GATE PYQs (1987-2026).",
+  "textbook_sources": [
+    "Kernighan & Ritchie - The C Programming Language (2nd Ed.)",
+    "Cormen et al. - Introduction to Algorithms (3rd Ed.)"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+      "chapter_number": 3,
+      "title": "Programming and DS: Data Structures",
+      "expected_question_count": 238,
+      "question_count": 238,
+      "study_pages": [
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_189.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_190.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_191.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_192.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_193.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_194.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_195.png",
+        "/assets/study_pages/vol2/ch03_programming_and_ds_data_structures/page_196.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "3.1",
+          "title": "AVL Tree",
+          "question_count": 6
+        },
+        {
+          "code": "3.2",
+          "title": "Abstract Data Type",
+          "question_count": 1
+        },
+        {
+          "code": "3.3",
+          "title": "Array",
+          "question_count": 13
+        },
+        {
+          "code": "3.4",
+          "title": "Binary Heap",
+          "question_count": 30
+        },
+        {
+          "code": "3.5",
+          "title": "Binary Search Tree",
+          "question_count": 36
+        },
+        {
+          "code": "3.6",
+          "title": "Binary Tree",
+          "question_count": 53
+        },
+        {
+          "code": "3.7",
+          "title": "Data Structures",
+          "question_count": 4
+        },
+        {
+          "code": "3.8",
+          "title": "Hashing",
+          "question_count": 15
+        },
+        {
+          "code": "3.9",
+          "title": "Infix Prefix",
+          "question_count": 4
+        },
+        {
+          "code": "3.10",
+          "title": "Linked List",
+          "question_count": 24
+        },
+        {
+          "code": "3.11",
+          "title": "Priority Queue",
+          "question_count": 2
+        },
+        {
+          "code": "3.12",
+          "title": "Queue",
+          "question_count": 15
+        },
+        {
+          "code": "3.13",
+          "title": "Stack",
+          "question_count": 19
+        },
+        {
+          "code": "3.14",
+          "title": "Time Complexity",
+          "question_count": 1
+        },
+        {
+          "code": "3.15",
+          "title": "Tree",
+          "question_count": 13
+        },
+        {
+          "code": "3.16",
+          "title": "Tree Traversal",
+          "question_count": 1
+        },
+        {
+          "code": "3.17",
+          "title": "Uniform Hashing",
+          "question_count": 1
+        }
+      ],
+      "core_concepts": "3\nProgramming and DS: Data Structures (238)\nWebpage\nStacks, Queues, Linked lists, Trees, Binary search trees, Binary heaps, Graphs.\nWelcome to the \"Programming and Data Structures: Data Structures\" chapter, a cornerstone of the GATE Computer\nScience syllabus. This subject is fundamental to understanding how data is organized, stored, and manipulated\nefficiently, which is crucial for designing optimal algorithms and software systems. For GATE CS, Data Structures\ntypically carries a significant weightage, often contributing 8-12 marks, sometimes more, through a mix of Multiple\nChoice Questions (MCQs) and Numerical Answer Type (NAT) questions. Questions frequently test your understanding\nof core concepts, time and space complexity analysis of operations, properties of various data structures, and their\napplications in problem-solving. Expect problems involving tracing operations on specific data structures like AVL trees\nor heaps, analyzing the complexity of given code snippets, or determining the output of tree traversals.\nTopic-wise Key Concepts\nAVL Tree\nAn AVL tree is a self-balancing Binary Search Tree (BST) where the difference between the heights of the left and right\nsubtrees for any node is at most 1. This strict balance ensures that the tree remains relatively balanced, preventing\nworst-case scenarios of skewed BSTs.\nBalance Factor: For any node \n, \n. In an AVL tree, \n.\nRotations: When an insertion or deletion causes a node to become unbalanced (balance factor becomes \n),\nrotations are performed to restore balance. There are four types of rotations:\n1. LL Rotation (Left-Left): Occurs when an insertion into the left subtree of the left child causes imbalance. A\nsingle right rotation is performed.\n2. RR Rotation (Right-Right): Occurs when an insertion into the right subtree of the right child causes imbalance.\nA single left rotation is performed.\n3. LR Rotation (Left-Right): Occurs when an insertion into the right subtree of the left child causes imbalance. A\nleft rotation on the child, followed by a right rotation on the parent.\n4. RL Rotation (Right-Left): Occurs when an insertion into the left subtree of the right child causes imbalance. A\nright rotation on the child, followed by a left rotation on the parent.\nHeight of an AVL Tree: For an AVL tree with  nodes, its height  is always \n. Specifically, \n.\nTime Complexity: Insertion, deletion, and search operations all take \n time in the worst case due to the\nbalanced nature.\nCommon Pitfalls: Incorrectly identifying the type of rotation needed, especially for LR and RL cases. Forgetting to\nupdate heights and balance factors after rotations. Tracing rotations correctly requires careful step-by-step analysis.\nProblem-Solving Techniques: Practice tracing insertions/deletions and the subsequent rotations on small example\nAVL trees. Understand the pivot node and the child involved in the imbalance.\nAbstract Data Type (ADT)\nAn Abstract Data Type (ADT) is a mathematical model for data types, defining the data stored and the operations that\ncan be performed on it, without specifying how these operations are implemented. It focuses on \"what\" an operation\ndoes rather than \"how\" it does it.\nKey Properties:\nAbstraction: Hides the internal implementation details from the user.\nEncapsulation: Bundles data and methods that operate on the data into a single unit.\nExamples: Stack, Queue, List, Priority Queue, Map, Set are all ADTs. A data structure (e.g., array, linked list) is a\n\nconcrete implementation of an ADT.\nCommon Pitfalls: Confusing an ADT with a data structure. An ADT is a logical concept, while a data structure is a\nphysical implementation.\nProblem-Solving Techniques: Identify the core operations and their logical behavior when asked to define or\nrecognize an ADT.\nArray\nAn array is a collection of elements of the same data type, stored in contiguous memory locations. Elements are\naccessed using an integer index.\nAddress Calculation (1D Array): For an array \n starting at \n, with elements of size , and lower\nbound \n:\nIf \n, then \n.\nAddress Calculation (2D Array - Row-Major Order): For an array \n (R rows, C columns), starting at \n, with element size , and lower bounds \n:\nIf \n, then \n.\nAddress Calculation (2D Array - Column-Major Order): For an array \n, starting at \n, with\nelement size , and lower bounds \n:\nIf \n, then \n.\nTime Complexity:\nAccessing an element: \nInsertion/Deletion at end: \n (if space available)\nInsertion/Deletion at beginning/middle: \n (requires shifting elements)\nCommon Pitfalls: Off-by-one errors in index calculations, especially with non-zero lower bounds. Confusing row-major\nwith column-major order.\nProblem-Solving Techniques: Carefully apply the address calculation formulas. Understand the memory layout for\nmulti-dimensional arrays.\nBinary Heap\nA binary heap is a complete binary tree that satisfies the heap property: for a min-heap, every parent node's value is\nless than or equal to its children's values; for a max-heap, every parent node's value is greater than or equal to its\nchildren's values. Heaps are typically implemented using an array.\nArray Representation (0-indexed):\nParent of node at index : \nLeft child of node at index : \nRight child of node at index : \nHeap Properties:\nCompleteness: All levels are completely filled except possibly the last level, which is filled from left to right.\nHeap Property: (Min-heap or Max-heap)\nTime Complexity:\nInsert: \n (heapify-up)\nDelete-min/max (extract-root): \n (heapify-down)\nBuild Heap from an array of  elements: \nSearch: \n (Heaps are not designed for efficient search of arbitrary elements)\nCommon Pitfalls: Violating the completeness property. Incorrectly applying heapify-up or heapify-down logic.\nConfusing min-heap and max-heap properties.\n\nProblem-Solving Techniques: Trace heap operations (insert, delete) step-by-step. For building a heap, start from the\nlast non-leaf node and perform heapify-down upwards.\nBinary Search Tree (BST)\nA Binary Search Tree (BST) is a binary tree where for every node, all values in its left subtree are less than the node's\nvalue, and all values in its right subtree are greater than the node's value. Duplicate values are typically not allowed or\nhandled specifically (e.g., placed in the right subtree).\nBST Properties:\nLeft subtree values \n Root value\nRight subtree values \n Root value\nBoth left and right subtrees are also BSTs.\nInorder traversal of a BST yields elements in sorted order.\nTime Complexity (Average Case):\nSearch, Insertion, Deletion: \nTime Complexity (Worst Case - Skewed Tree):\nSearch, Insertion, Deletion: \n (occurs when elements are inserted in sorted or reverse-sorted order, leading\nto a linked list-like structure)\nDeletion Cases:\n1. Node to be deleted is a leaf: Simply remove it.\n2. Node has one child: Replace the node with its child.\n3. Node has two children: Replace the node's value with its inorder predecessor (largest in left subtree) or inorder\nsuccessor (smallest in right subtree), then delete the predecessor/successor node (which will have 0 or 1 child).\nCommon Pitfalls: Forgetting the worst-case \n complexity for skewed trees. Incorrectly handling deletion of nodes\nwith two children. Not understanding that inorder traversal is key to sorted output.\nProblem-Solving Techniques: Practice constructing BSTs and performing deletions. Understand the recursive nature\nof BST operations.\nBinary Tree\nA binary tree is a tree data structure in which each node has at most two children, referred to as the left child and the\nright child.\nKey Properties:\nFull Binary Tree: Every node has either 0 or 2 children.\nComplete Binary Tree: All levels are completely filled except possibly the last level, which is filled from left to\nright.\nPerfect Binary Tree: All internal nodes have two children, and all leaf nodes are at the same level. (A perfect\nbinary tree is always full and complete).\nSkewed Binary Tree: All nodes have only one child (either left or right), resembling a linked list.\nFormulas:\nMaximum number of nodes at level  (root at level 0): \nMaximum number of nodes in a binary tree of height  (max levels \n): \nMinimum height of a binary tree with  nodes: \n or \n (for complete binary tree)\nNumber of leaf nodes  and internal nodes  in a full binary tree: \nCommon Pitfalls: Confusing the definitions of full, complete, and perfect binary trees. Miscalculating height or number\nof nodes.\nProblem-Solving Techniques: Draw examples to visualize properties. Apply formulas carefully based on the definition\nof the tree type.\nData Structures\nData structures are specialized formats for organizing and storing data in a computer so that it can be accessed and\nmodified efficiently. They provide a means to manage large amounts of data effectively for various applications.\nClassification:\nPrimitive vs. Non-Primitive: Primitive (int, char, float), Non-Primitive (Arrays, Linked Lists, Trees, Graphs).\nLinear vs. Non-Linear: Linear (Arrays, Linked Lists, Stacks, Queues), Non-Linear (Trees, Graphs).\n\nStatic vs. Dynamic: Static (fixed size at compile time, e.g., arrays), Dynamic (size can change at runtime, e.g.,\nlinked lists).\nImportance: Choosing the right data structure is critical for optimal algorithm performance (time and space\ncomplexity).\nCommon Pitfalls: Not understanding the trade-offs between different data structures (e.g., array vs. linked list for\ninsertion/deletion).\nProblem-Solving Techniques: Analyze problem requirements (e.g., frequent insertions, fast searches, memory\nconstraints) to select the most appropriate data structure.\nHashing\nHashing is a technique used to map keys to array indices (hash table slots) for efficient data storage and retrieval. A\nhash function \n computes an index for a given key .\nHash Functions:\nDivision Method: \n, where \n is the size of the hash table (often a prime number not close\nto a power of 2).\nMultiplication Method: \n, where \n is a constant \n (e.g., \n).\nMid-Square Method: Square the key, then extract some middle digits.\nFolding Method: Divide the key into parts, then combine them (e.g., add them).\nCollision Resolution Techniques: When two different keys map to the same index.\nChaining: Each hash table slot points to a linked list of all keys that hash to that slot.\nAverage case for search/insert/delete: \n, where  is the load factor.\nWorst case: \n if all keys hash to the same slot.\nOpen Addressing: All elements are stored directly in the hash table. When a collision occurs, probe for an\nalternative empty slot.\nLinear Probing: \n, where \n. Suffers from primary clustering.\nQuadratic Probing: \n. Reduces primary clustering but can suffer\nfrom secondary clustering.\nDouble Hashing: \n. Uses two hash functions to generate probe\nsequences, reducing clustering.\nLoad Factor ( ): \n, where  is the number of elements and \n is the table size.\nFor chaining:  can be greater than 1.\nFor open addressing: \n.\nCommon Pitfalls: Choosing a non-prime table size for division method. Incorrectly applying probing sequences.\nUnderstanding the difference between primary and secondary clustering.\nProblem-Solving Techniques: Trace insertions and searches with given hash functions and collision resolution\nstrategies. Calculate load factor and analyze performance implications.\nInfix, Prefix, Postfix Notations\nThese are different ways to write arithmetic expressions, differing in the position of operators relative to their operands.\nInfix Notation: Operator is between operands (e.g., \n). This is the human-readable form.\nPrefix Notation (Polish Notation): Operator precedes its operands (e.g., \n).\nPostfix Notation (Reverse Polish Notation): Operator follows its operands (e.g., \n).\nProperties: Prefix and Postfix notations do not require parentheses to define operator precedence or associativity,\nmaking them unambiguous for computer evaluation.\nConversion Rules:\nInfix to Postfix/Prefix: Typically uses a stack. Operators are pushed onto the stack based on precedence and\nassociativity. Operands are directly appended to the output.\nEvaluation of Postfix/Prefix: Also uses a stack. For postfix, operands are pushed; when an operator is\nencountered, pop two operands, perform the operation, and push the result. For prefix, scan from right to left.\nCommon Pitfalls: Incorrectly handling operator precedence and associativity during conversions. Mistakes in stack\noperations (push/pop order).\nProblem-Solving Techniques: Practice conversions using the stack-based algorithms. Remember operator\n\nprecedence (e.g., \n) and associativity (most are left-associative, exponentiation is right-associative).\nLinked List\nA linked list is a linear data structure where elements are not stored in contiguous memory locations. Instead, each\nelement (node) contains data and a pointer (or link) to the next node in the sequence.\nTypes of Linked Lists:\nSingly Linked List: Each node points to the next node. Traversal is unidirectional.\nDoubly Linked List: Each node has pointers to both the next and previous nodes. Traversal is bidirectional.\nCircular Linked List: The last node points back to the first node (or head). Can be singly or doubly circular.\nTime Complexity:\nInsertion/Deletion at beginning: \nInsertion/Deletion at end: \n for singly linked list (requires traversal), \n if tail pointer is maintained. \nfor doubly linked list if tail pointer is maintained.\nInsertion/Deletion at specific position: \n (requires traversal to find position)\nSearch: \nAdvantages: Dynamic size, efficient insertions/deletions at specific points (if pointer to previous node is available).\nDisadvantages: More memory overhead (for pointers), no random access (\n for access).\nCommon Pitfalls: Null pointer exceptions when traversing or manipulating the list. Incorrectly updating pointers during\ninsertion/deletion, leading to lost nodes or broken links. Handling edge cases like empty list or single-node list.\nProblem-Solving Techniques: Draw diagrams to visualize pointer changes. Pay close attention to the order of pointer\nupdates. Always check for null pointers.\nPriority Queue\nA Priority Queue is an Abstract Data Type (ADT) that functions like a queue but with an additional concept of \"priority.\"\nElements are retrieved based on their priority, not necessarily their insertion order. The element with the highest (or\nlowest) priority is always dequeued first.\nCore Operations:\nInsert (enqueue): Adds an element with a given priority.\nExtract-Min/Max (dequeue): Removes and returns the element with the highest (or lowest) priority.\nPeek: Returns the highest (or lowest) priority element without removing it.\nImplementations:\nBinary Heap: Most efficient implementation, providing \n for insert and extract-min/max.\nUnsorted Array/Linked List: \n insert, \n extract-min/max.\nSorted Array/Linked List: \n insert, \n extract-min/max.\nCommon Pitfalls: Confusing a priority queue with a regular queue. Not understanding that the underlying data\nstructure (e.g., heap) determines the complexity.\nProblem-Solving Techniques: When a problem requires always processing the \"most important\" item next, a priority\nqueue (implemented with a heap) is often the solution.\nQueue\nA Queue is a linear Abstract Data Type (ADT) that follows the First-In, First-Out (FIFO) principle. Elements are added at\none end (rear/tail) and removed from the other end (front/head).\nCore Operations:\nEnqueue: Adds an element to the rear of the queue.\nDequeue: Removes and returns the element from the front of the queue.\nFront/Peek: Returns the element at the front without removing it.\nIsEmpty, IsFull: Checks the state of the queue.\nImplementations:\nArray-based: Can lead to \"queue full\" even if space is available (linear array). Circular array implementation\nsolves this.\nLinked List-based: More dynamic, no fixed size issues.\nTime Complexity (Array or Linked List): All core operations (enqueue, dequeue, front) are \n.\n\nCommon Pitfalls: Underflow (dequeuing from an empty queue) and Overflow (enqueuing into a full array-based\nqueue). Incorrectly managing front and rear pointers in array implementations, especially circular queues.\nProblem-Solving Techniques: Trace operations carefully. Understand how front and rear pointers move. For circular\nqueues, remember the modulus operator for index calculations: \n.\nStack\nA Stack is a linear Abstract Data Type (ADT) that follows the Last-In, First-Out (LIFO) principle. Elements are added\nand removed only from one end, called the \"top.\"\nCore Operations:\nPush: Adds an element to the top of the stack.\nPop: Removes and returns the element from the top of the stack.\nPeek/Top: Returns the element at the top without removing it.\nIsEmpty, IsFull: Checks the state of the stack.\nImplementations:\nArray-based: Uses a fixed-size array and a top pointer/index.\nLinked List-based: Each node points to the next, with the head of the list being the top of the stack.\nTime Complexity (Array or Linked List): All core operations (push, pop, peek) are \n.\nApplications: Function call stack, expression evaluation (infix to postfix/prefix conversion), undo/redo functionality,\nbacktracking algorithms.\nCommon Pitfalls: Underflow (popping from an empty stack) and Overflow (pushing into a full array-based stack).\nIncorrectly managing the top pointer/index.\nProblem-Solving Techniques: Trace stack operations. Recognize problems that naturally fit the LIFO principle (e.g.,\nreversing a sequence, checking parenthesis balance).\nTime Complexity\nTime complexity measures the amount of time an algorithm takes to run as a function of the input size ( ). It's typically\nexpressed using asymptotic notations to describe the growth rate for large .\nAsymptotic Notations:\nBig-O Notation (\n): Upper bound. \n if there exist positive constants  and \n such that \n for all \n. Describes the worst-case time.\nBig-Omega Notation (\n): Lower bound. \n if there exist positive constants  and \n such that \n for all \n. Describes the best-case time.\nBig-Theta Notation (\n): Tight bound. \n if there exist positive constants \n and \n such that \n for all \n. Describes average-case time or when best",
+      "source_pdf": "filter1_volume2.pdf",
+      "source_page_range": [
+        189,
+        254
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    },
+    {
+      "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+      "chapter_number": 4,
+      "title": "Programming and DS: Programming",
+      "expected_question_count": 1,
+      "question_count": 1,
+      "study_pages": [
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_255.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_256.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_257.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_258.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_259.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_260.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_261.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_262.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_263.png",
+        "/assets/study_pages/vol2/ch04_programming_and_ds_programming/page_264.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "4.1",
+          "title": "Output",
+          "question_count": 1
+        }
+      ],
+      "core_concepts": "4\nProgramming and DS: Programming (1)\nProgramming in C. Recursion.\nWelcome to the \"Programming and DS: Programming\" chapter, specifically focusing on the crucial aspect of Output.\nThis subject is fundamental to understanding how programs execute and interact with the user or external systems. For\nthe GATE Computer Science exam, mastering output prediction is not merely about knowing syntax; it's about deeply\ncomprehending the semantics of programming languages, including data types, operators, control flow, memory\nmanagement, and function calls. Questions related to output prediction are ubiquitous in the GATE CS paper, often\nintegrated into problems involving C/C++/Python code snippets. They typically carry a weightage of 1-2 marks per\nquestion, but their underlying concepts are essential for solving larger programming problems. You can expect Multiple\nChoice Questions (MCQs), Multiple Select Questions (MSQs), and Numerical Answer Type (NAT) questions where you\nmust accurately determine the final output of a given program or code segment.\nTopic-wise Key Concepts\nBasic Output Functions (C/C++/Python)\nThis section covers the primary mechanisms for displaying information to the console, which is critical for verifying\nprogram logic and understanding execution flow.\nDefinition and Core Idea: Output functions are library routines or built-in statements that send data from a program\nto a standard output device, typically the console. They allow programs to communicate results, status, or prompts\nto the user.\nImportant Formulas, Theorems, and Results:\nC - printf(): The standard output function in C.\nint printf(const char *format, ...);\nReturns the number of characters printed, or a negative value on error.\nFormat Specifiers: These tell printf how to interpret and display the corresponding argument.\n%d or %i: Signed decimal integer\n%u: Unsigned decimal integer\n%o: Unsigned octal integer\n%x or %X: Unsigned hexadecimal integer (lowercase/uppercase)\n%f: Decimal floating point (float or double)\n%lf: Used with scanf for double, but %f works for printf for both float and double due to default argument\npromotions.\n%e or %E: Scientific notation (lowercase/uppercase 'e')\n%g or %G: Shorter of %f or %e\n%c: Character\n%s: String (null-terminated character array)\n%p: Pointer address (implementation-defined format)\n%%: Prints a literal % character\n%n: Writes the number of characters written so far into the integer pointed to by the corresponding\nargument.\nFlags (optional):\n-: Left-justify\n+: Always print sign for signed numbers\n  (space): Print space if no sign\n0: Pad with leading zeros\n#: Alternate form (e.g., 0x for hex, leading zero for octal, decimal point for floats)\nWidth (optional): Minimum field width.\nPrecision (optional): For floats, number of digits after decimal; for strings, max number of characters to\nprint.\nC++ - cout: The standard output stream object in C++.\nstd::cout << expression << expression ...;\n\nUses operator overloading for various data types. No format specifiers like printf, but manipulators can be used.\nManipulators:\nstd::endl: Inserts a newline character and flushes the buffer.\nstd::fixed: Uses fixed-point notation for floating-point numbers.\nstd::scientific: Uses scientific notation.\nstd::setprecision(n): Sets the decimal precision (total digits for default, digits after decimal for\nfixed/scientific).\nstd::setw(w): Sets field width for the next item.\nstd::left, std::right: Justification.\nstd::hex, std::oct, std::dec: Base conversion.\nPython - print(): The built-in function for output in Python.\nprint(*objects, sep=' ', end='\\n', file=sys.stdout, flush=False)\n*objects: One or more objects to be printed.\nsep=' ': Separator between objects (default is space).\nend='\\n': String appended after the last object (default is newline).\nfile=sys.stdout: Output stream (default is standard output).\nFormatted String Literals (f-strings) (Python 3.6+):\nf\"text {variable_name:format_specifier} text\"\nExample: f\"Value: {x:.2f}\" for two decimal places.\nEscape Sequences (Common to C/C++/Python strings):\n\\n: Newline\n\\t: Horizontal tab\n\\b: Backspace\n\\r: Carriage return\n\\\\: Backslash\n\\': Single quote\n\\\": Double quote\n\\0: Null character (string terminator in C/C++)\n\\xhh: Hexadecimal value hh\n\\ooo: Octal value ooo\nKey Properties and Identities:\nprintf returns the count of characters printed.\ncout returns a reference to std::cout, allowing chaining.\nprint() in Python always returns None.\nString literals in C/C++ are null-terminated.\nFloating-point precision issues can lead to unexpected output.\nCommon Pitfalls or Tricky Points:\nMismatching format specifiers in C printf: Using %d for a float or %f for an int leads to undefined behavior,\noften printing garbage.\nMissing arguments for printf: If a format specifier is present but no corresponding argument, it can lead to\ncrashes or printing garbage from the stack.\nForgetting std::endl vs. '\\n' in C++: std::endl flushes the buffer, which can be slower. '\\n' just inserts a newline.\nPython print() default behavior: Forgetting sep or end arguments can lead to unintended spacing or newlines.\nPrecision with floating-point numbers: Output might be truncated or rounded differently than expected due to\ninternal representation.\nBuffer flushing: Output might not appear immediately if the buffer is not flushed (e.g., after printf without a\nnewline, or cout without endl).\nStandard Problem-Solving Techniques:\nTrace format specifiers carefully: For C printf, ensure each format specifier matches the type and order of the\narguments.\nUnderstand default output behavior: For C++, know that cout automatically handles types. For Python,\nremember default sep=' ' and end='\\n'.\nDry run with specific values: Substitute variables with their values and mentally execute the output statement.\nPay attention to escape sequences: These can drastically alter the visual layout of the output.\nData Types and Type Casting\nThe way data is stored and interpreted directly influences its output. Type casting allows explicit conversion, which is a\ncommon source of tricky output questions.\nDefinition and Core Idea: Data types define the kind of values a variable can hold and the operations that can be\n\nperformed on them. Type casting is the process of converting a value from one data type to another, either implicitly\n(automatic) or explicitly (programmer-specified).\nImportant Formulas, Theorems, and Results:\nInteger Types (C/C++): char, short, int, long, long long (signed/unsigned variants). Sizes are implementation-\ndependent but typically:\nchar: 1 byte\nshort: 2 bytes\nint: 2 or 4 bytes (commonly 4)\nlong: 4 or 8 bytes (commonly 4 on 32-bit, 8 on 64-bit)\nlong long: 8 bytes\nFloating-Point Types (C/C++): float, double, long double.\nfloat: 4 bytes (single precision)\ndouble: 8 bytes (double precision)\nlong double: 10 or 16 bytes\nImplicit Type Conversion (Promotion): Occurs automatically in expressions to prevent data loss. Smaller\ntypes are promoted to larger types (e.g., int to float, float to double).\nExample: int i = 5; float f = 2.5; float result = i + f; (i is promoted to float).\nExplicit Type Casting (C-style): (type)expression\nExample: int x = (int)3.14; (x becomes 3)\nExplicit Type Casting (C++-style):\nstatic_cast<type>(expression): For safe and predictable conversions (e.g., numeric conversions).\nreinterpret_cast<type>(expression): For low-level, potentially unsafe conversions (e.g., pointer to integer).\nInteger Division: In C/C++/Python 2, division of two integers results in an integer (truncates fractional part).\nExample: int a = 7 / 3; (a becomes 2)\nIn Python 3, / performs float division, // performs integer (floor) division.\nKey Properties and Identities:\nWhen a larger type is cast to a smaller type, data loss can occur (e.g., double to int truncates, int to char can lose\nhigher-order bits).\nUnsigned integers wrap around on overflow/underflow.\nCharacter types are often treated as small integers in arithmetic operations (ASCII values).\nCommon Pitfalls or Tricky Points:\nInteger division vs. floating-point division: 5/2 is 2 in C/C++, but 5.0/2 is 2.5.\nLoss of precision/data: Casting a large int to a float can lose precision if the int value exceeds the float's\nrepresentable range. Casting a negative number to an unsigned type can result in a large positive number.\nCharacter arithmetic: 'A' + 1 results in 'B' (assuming ASCII).\nOrder of operations with casting: (float)a / b vs. (float)(a / b) yield different results if a and b are integers.\nStandard Problem-Solving Techniques:\nIdentify implicit conversions: Trace expressions to see how types are promoted.\nEvaluate explicit casts carefully: Understand the potential for truncation or data loss.\nPay attention to integer division: Always check if operands are integers or floats.\nConsider the range of data types: Especially for questions involving overflow/underflow or conversions\nbetween signed/unsigned types.\nOperators and Expressions\nOperators combine variables and values to form expressions, whose evaluation order is governed by precedence and\nassociativity, directly impacting the final output.\nDefinition and Core Idea: Operators are symbols that perform operations on one or more operands. An expression\nis a combination of operators, operands, and function calls that evaluates to a single value.\nImportant Formulas, Theorems, and Results:\nArithmetic Operators: +, -, *, /, % (modulus).\n% operator only works with integer operands.\nRelational Operators: == (equal to), != (not equal to), <, >, <=, >=.\nReturn 0 (false) or 1 (true) in C/C++. Return True or False in Python.\nLogical Operators:\nC/C++: && (AND), || (OR), ! (NOT).\nShort-circuit evaluation: && evaluates right operand only if left is true. || evaluates right operand only if left\nis false.\nPython: and, or, not.\nBitwise Operators (C/C++): & (AND), | (OR), ^ (XOR), ~ (NOT), << (left shift), >> (right shift).\n\n<<: x << y is equivalent to \n.\n>>: x >> y is equivalent to \n. For signed numbers, right shift behavior (arithmetic vs. logical) can be\nimplementation-defined for negative numbers.\nAssignment Operators: =, +=, -=, *=, /=, %=, &=, |=, ^=, <<=, >>=.\nIncrement/Decrement Operators (C/C++): ++ (increment), -- (decrement).\nPrefix (++x): Increments then uses the new value.\nPostfix (x++): Uses the current value then increments.\nConditional (Ternary) Operator (C/C++): condition ? expression1 : expression2.\nIf condition is true, expression1 is evaluated; otherwise, expression2 is evaluated.\nComma Operator (C/C++): expression1, expression2.\nEvaluates expression1, discards its result, then evaluates expression2 and returns its result.\nOperator Precedence and Associativity: (See Quick Formula Reference for detailed table)\nPrecedence determines which operator is evaluated first in an expression (e.g., * before +).\nAssociativity determines evaluation order for operators of the same precedence (e.g., left-to-right for\narithmetic, right-to-left for assignment).\nKey Properties and Identities:\nIn C/C++, any non-zero value is considered true in a boolean context; zero is false.\nSide effects: Operators like ++, --, and assignment operators modify the value of an operand.\nUndefined behavior: Modifying a variable multiple times within the same expression without an intervening\nsequence point (e.g., i = i++ + ++i;) leads to undefined behavior.\nCommon Pitfalls or Tricky Points:\n= vs. ==: Accidental assignment in a conditional (e.g., if (x = 0) instead of if (x == 0)). The assignment evaluates\nto 0 (false), so the block might not execute.\nOperator precedence errors: Misinterpreting the order of operations can lead to incorrect results (e.g., 1 + 2 * 3\nis 7, not 9).\nSide effects with increment/decrement: Understanding when the value is used and when it's updated (prefix\nvs. postfix) is crucial, especially in complex expressions.\nShort-circuiting: Logical operators && and || can prevent the evaluation of the right-hand operand, which can\nhide side effects or prevent errors (e.g., null pointer dereference).\nBitwise operations on signed numbers: Right shift of negative numbers can be tricky due to sign extension.\nComma operator: Often misunderstood; only the last expression's value is returned.\nStandard Problem-Solving Techniques:\nParenthesize ambiguous expressions: If unsure about precedence, add parentheses.\nTrace side effects: Keep track of variable values *before* and *after* each operation, especially with ++/--.\nEvaluate expressions step-by-step: Apply precedence and associativity rules rigorously.\nUnderstand short-circuiting: Determine if the right-hand side of a logical expression will be evaluated.\nControl Flow Statements\nControl flow statements dictate the order in which instructions are executed, determining which parts of the code\ncontribute to the final output.\nDefinition and Core Idea: Control flow statements manage the sequence of execution of program instructions.\nThey include conditional statements (if-else, switch) for decision-making and loop statements (for, while, do-while)\nfor repetition.\nImportant Formulas, Theorems, and Results:\nif-else (C/C++/Python):\nif (condition) { /* statements */ } else { /* statements */ }\nIn Python, if condition: ... elif condition: ... else: ...\nswitch-case (C/C++):\nswitch (expression) { case constant1: ... break; case constant2: ... break; default: ... }\nexpression must evaluate to an integer type.\nbreak is crucial to exit the switch; otherwise, execution \"falls through\" to the next case.\nfor loop (C/C++/Python):\nC/C++: for (initialization; condition; update) { /* statements */ }\nPython: for item in iterable: /* statements */\nwhile loop (C/C++/Python):\nwhile (condition) { /* statements */ }\ndo-while loop (C/C++):\ndo { /* statements */ } while (condition);\n\nGuarantees at least one execution of the loop body.\nbreak statement: Terminates the innermost loop or switch statement immediately.\ncontinue statement: Skips the rest of the current iteration of the innermost loop and proceeds to the next\niteration.\ngoto statement (C/C++): Unconditional jump to a labeled statement. Generally discouraged but can appear in\nGATE questions.\nKey Properties and Identities:\nConditions in C/C++ are evaluated as true if non-zero, false if zero.\nLoop termination conditions are critical.\nScope of variables declared within loop headers or blocks.\nCommon Pitfalls or Tricky Points:\nDangling else: An else always binds to the nearest preceding unmatched if.\nif (cond1) if (cond2) stmt1; else stmt2; (else binds to if (cond2))\nMissing break in switch: Leads to fall-through, executing subsequent case blocks.\nInfinite loops: Incorrect loop conditions or update statements (e.g., while(1) without a break, or for(;;)).\nOff-by-one errors in loops: Incorrect loop bounds (e.g., <= N vs. < N).\nLoop variables scope: A variable declared in a for loop's initialization part is typically scoped to the loop itself\n(C99, C++, Python).\nSide effects in loop conditions: while (i++ < 10) can be tricky.\nStandard Problem-Solving Techniques:\nDry run loop iterations: Manually trace the values of loop variables and conditions for each iteration.\nIdentify loop termination: Determine exactly when a loop will exit.\nCheck for break and continue: These alter normal loop flow.\nUnderstand switch fall-through: Assume fall-through unless a break is present.\nTrace nested loops carefully: Inner loops complete all iterations for each iteration of the outer loop.\nFunctions\nFunctions encapsulate reusable code, and their call mechanisms (pass by value/reference) and recursion significantly\ninfluence variable states and output.\nDefinition and Core Idea: A function is a block of organized, reusable code that performs a single, related action.\nThey allow modular programming and abstraction.\nImportant Formulas, Theorems, and Results:\nCall by Value (C/C++/Python): Arguments are passed as copies. Changes to parameters inside the function do\nnot affect the original arguments in the caller.\nExample (C):\nvoid func(int x) { x = 10; }\nint main() { int a = 5; func(a); printf(\"%d\", a); // Output: 5 }\nCall by Reference (C/C++ using pointers/references): Arguments are passed by their memory addresses\n(pointers) or aliases (references). Changes to parameters inside the function directly affect the original\narguments.\nExample (C with pointers):\nvoid func(int *x) { *x = 10; }\nint main() { int a = 5; func(&a); printf(\"%d\", a); // Output: 10 }\nExample (C++ with references):\nvoid func(int &x) { x = 10; }\nint main() { int a = 5; func(a); std::cout << a; // Output: 10 }\nRecursion: A function calling itself.\nBase Case: A condition that stops the recursion. Without it, infinite recursion occurs.\nRecursive Step: The function calls itself with a modified input, moving towards the base case.\nFunction Prototypes (C/C++): Declare a function's return type, name, and parameter types before its definition.\nreturn_type function_name(parameter_type1, parameter_type2, ...);\nReturn Value: A function can return a single value using the return statement. If no return is specified for a\nnon-void function, it's undefined behavior in C/C++. Python functions implicitly return None if no return statement\nis reached.\nKey Properties and Identities:\n\nLocal variables within a function have automatic storage duration and are destroyed upon function exit.\nStatic local variables retain their value across function calls.\nGlobal variables are accessible from any function.\nFunction call stack: Each function call creates a new stack frame for its local variables and parameters.\nCommon Pitfalls or Tricky Points:\nForgetting & or * with pointers: Incorrectly passing by value when reference was intended, or dereferencing\nissues.\nMissing base case in recursion: Leads to stack overflow (infinite recursion).\nIncorrect base case logic: Can lead to incorrect results or infinite recursion.\nReturning address of local variable: A local variable's memory is deallocated after the function returns, making\nits address invalid (dangling pointer).\nSide effects in function calls: If a fun",
+      "source_pdf": "filter1_volume2.pdf",
+      "source_page_range": [
+        255,
+        265
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    },
+    {
+      "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+      "chapter_number": 5,
+      "title": "Programming: Programming in C",
+      "expected_question_count": 131,
+      "question_count": 131,
+      "study_pages": [
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_266.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_267.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_268.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_269.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_270.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_271.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_272.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_273.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_274.png",
+        "/assets/study_pages/vol2/ch05_programming_programming_in_c/page_275.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "5.1",
+          "title": "Aliasing",
+          "question_count": 1
+        },
+        {
+          "code": "5.2",
+          "title": "Array",
+          "question_count": 13
+        },
+        {
+          "code": "5.3",
+          "title": "Functions",
+          "question_count": 2
+        },
+        {
+          "code": "5.4",
+          "title": "Goto",
+          "question_count": 2
+        },
+        {
+          "code": "5.5",
+          "title": "Identify Function",
+          "question_count": 6
+        },
+        {
+          "code": "5.6",
+          "title": "Loop Invariants",
+          "question_count": 8
+        },
+        {
+          "code": "5.7",
+          "title": "Output",
+          "question_count": 8
+        },
+        {
+          "code": "5.8",
+          "title": "Parameter Passing",
+          "question_count": 12
+        },
+        {
+          "code": "5.9",
+          "title": "Pointers",
+          "question_count": 15
+        },
+        {
+          "code": "5.10",
+          "title": "Programming Constructs",
+          "question_count": 1
+        },
+        {
+          "code": "5.11",
+          "title": "Programming In C",
+          "question_count": 29
+        },
+        {
+          "code": "5.12",
+          "title": "Programming Paradigms",
+          "question_count": 2
+        },
+        {
+          "code": "5.13",
+          "title": "Recursion",
+          "question_count": 19
+        },
+        {
+          "code": "5.14",
+          "title": "Runtime Environment",
+          "question_count": 1
+        },
+        {
+          "code": "5.15",
+          "title": "Strings",
+          "question_count": 2
+        },
+        {
+          "code": "5.16",
+          "title": "Structure",
+          "question_count": 5
+        },
+        {
+          "code": "5.17",
+          "title": "Switch Case",
+          "question_count": 2
+        },
+        {
+          "code": "5.18",
+          "title": "Type Checking",
+          "question_count": 1
+        },
+        {
+          "code": "5.19",
+          "title": "Union",
+          "question_count": 1
+        },
+        {
+          "code": "5.20",
+          "title": "Variable Binding",
+          "question_count": 1
+        }
+      ],
+      "core_concepts": "5\nProgramming: Programming in C (131)\nWelcome to the \"Programming: Programming in C\" chapter of your GATE Computer Science exam preparation. This\nsection is designed to be a comprehensive, exam-focused reference, providing a quick yet thorough review of all\nessential concepts, formulas, and problem-solving techniques relevant to C programming for the GATE exam.\nMastering C is fundamental not just for direct programming questions but also for understanding underlying principles of\nData Structures, Algorithms, Operating Systems, and Computer Architecture. It forms the bedrock of many advanced\ncomputer science concepts.\nSubject Overview\nThe \"Programming in C\" subject is a cornerstone of the GATE Computer Science syllabus, focusing on the syntax,\nsemantics, and practical application of the C programming language. It is crucial for building a strong foundation in\ncomputer science, as C's low-level memory management capabilities and efficiency make it indispensable for system\nprogramming, embedded systems, and high-performance computing. For GATE CS, this subject typically carries a\nweightage of 5-10 marks, often integrated with questions from Data Structures and Algorithms. Questions usually\ninvolve code snippets for output prediction, error identification, understanding memory allocation, pointer arithmetic,\nfunction calls, recursion, and conceptual questions on data types, control flow, and storage classes. A deep\nunderstanding of C helps in visualizing program execution and memory layout, which is vital for solving complex\nproblems.\nTopic-wise Key Concepts\nProgramming In C\nDefinition and Core Idea: C is a general-purpose, procedural, imperative computer programming language developed\nin the early 1970s by Dennis Ritchie at Bell Labs. It is known for its efficiency, low-level memory access, and portability,\nmaking it a popular choice for system programming and embedded systems.\nKey Properties and Identities:\nMid-level language: Combines features of high-level languages with the ability to manipulate memory directly.\nProcedural: Programs are structured as a sequence of function calls.\nCompiled: Source code is translated into machine code by a compiler.\nStrongly typed (but with implicit conversions): Variables have specific types, but C allows flexible type casting.\nMemory management: Manual memory allocation and deallocation using functions like malloc() and free().\nCommon Pitfalls or Tricky Points:\nUndefined behavior: Operations like accessing out-of-bounds array elements or dereferencing a dangling pointer\ncan lead to unpredictable results.\nMemory leaks: Forgetting to free() dynamically allocated memory.\nBuffer overflows: Writing past the end of an allocated buffer.\nStandard Problem-Solving Techniques or Shortcuts:\nUnderstand the compilation process (preprocessor, compiler, assembler, linker).\nAlways initialize variables to avoid garbage values.\nPay attention to operator precedence and associativity.\nProgramming Constructs\nDefinition and Core Idea: Programming constructs are the fundamental building blocks that control the flow of\nexecution in a program. They include sequential execution, selection (conditional statements), and iteration (loops).\nKey Properties and Identities:\nSequential: Statements execute one after another.\nSelection:\nif-else: Executes a block of code based on a condition.\nif (condition) { // code } else { // code }\nswitch-case: Multi-way branching based on the value of an integer expression.\nIteration (Loops):\nfor loop: Used when the number of iterations is known.\nfor (initialization; condition; increment/decrement) { // code }\n\nwhile loop: Executes as long as a condition is true (entry-controlled).\nwhile (condition) { // code }\ndo-while loop: Executes at least once, then continues as long as a condition is true (exit-controlled).\ndo { // code } while (condition);\nJump Statements: break, continue, goto, return.\nCommon Pitfalls or Tricky Points:\nOff-by-one errors in loops.\nInfinite loops due to incorrect loop conditions or missing increment/decrement.\nForgetting break in switch-case, leading to fall-through.\nUsing = (assignment) instead of == (comparison) in conditions.\nStandard Problem-Solving Techniques or Shortcuts:\nTrace the execution path of the program step-by-step for conditional and loop statements.\nFor loops, identify the initial state, the termination condition, and how variables change in each iteration.\nProgramming Paradigms\nDefinition and Core Idea: A programming paradigm is a fundamental style of computer programming, providing a way\nto classify programming languages based on their features. C primarily adheres to the procedural paradigm.\nKey Properties and Identities:\nProcedural Programming: Focuses on a sequence of instructions (procedures or functions) to perform\ncomputations. Data and functions are separate. C, Fortran, Pascal are examples.\nImperative Programming: Programs explicitly state how the computation should be performed, detailing\nchanges to the program state. C is an imperative language.\nContrast with Object-Oriented (data and methods encapsulated) and Functional (computation as evaluation of\nmathematical functions, avoiding state changes) paradigms.\nCommon Pitfalls or Tricky Points:\nConfusing C's procedural nature with object-oriented concepts like classes and objects, which are not directly\nsupported.\nTrying to apply functional programming principles (like immutability) where C's mutable state is fundamental.\nStandard Problem-Solving Techniques or Shortcuts:\nUnderstand that C programs are executed as a series of instructions that modify program state.\nFocus on function calls, parameter passing, and global/local variable interactions.\nVariable Binding\nDefinition and Core Idea: Variable binding refers to the process of associating attributes (like type, value, and storage\nlocation) with a variable name. This binding can occur at different stages of a program's lifecycle.\nKey Properties and Identities:\nStatic Binding (Compile-time): Attributes are determined before runtime and remain fixed. E.g., type binding\nfor most variables in C.\nDynamic Binding (Run-time): Attributes are determined during program execution. E.g., value binding, or in\nsome languages, type binding (polymorphism).\nStorage Class Binding: Determines the scope and lifetime of a variable.\nauto: Local to a block, created on entry, destroyed on exit (default for local variables).\nstatic: Local to a block/file, created once, persists throughout program execution.\nextern: Global variable, declared in one file, defined in another.\nregister: Suggests storing variable in CPU register for faster access (compiler may ignore).\nScope: Region of code where a variable is accessible (block scope, function scope, file scope, program scope).\nLifetime: Period during which a variable exists in memory.\nCommon Pitfalls or Tricky Points:\nConfusing scope and lifetime: A variable might be alive but out of scope.\nModifying static local variables across multiple function calls.\nShadowing: A local variable having the same name as a global variable.\nStandard Problem-Solving Techniques or Shortcuts:\nDraw scope boxes for functions and blocks to visualize variable accessibility.\nTrack variable values across function calls, especially for static variables.\n\nType Checking\nDefinition and Core Idea: Type checking is the process of verifying and enforcing the type constraints of a\nprogramming language. It ensures that operations are applied to compatible data types, preventing common\nprogramming errors.\nKey Properties and Identities:\nStatic Type Checking (Compile-time): Types are checked before program execution. C is primarily statically\ntyped.\nDynamic Type Checking (Run-time): Types are checked during program execution.\nType Compatibility: Rules for when types can be used together (e.g., implicit conversions).\nType Casting: Explicit conversion of one data type to another using (type)expression.\nImplicit Type Promotion (Integral Promotion): Smaller integer types (char, short) are promoted to int in\nexpressions.\nArithmetic Conversion: In binary operations, operands are converted to a common type (usually the \"larger\" or\n\"wider\" type).\nCommon Pitfalls or Tricky Points:\nUnexpected implicit type conversions, especially between signed and unsigned integers, or between integers\nand floating-point types, leading to loss of precision or incorrect results.\nIncorrect type casting, e.g., casting a pointer to an incompatible type and then dereferencing it.\nInteger division truncates the fractional part (e.g., \n).\nStandard Problem-Solving Techniques or Shortcuts:\nAlways be aware of the data types involved in an expression.\nUse explicit type casting when precision or specific type behavior is required.\nRemember that sizeof operator returns an unsigned integer type (size_t).\nOutput\nDefinition and Core Idea: Output refers to the process of displaying information from a program to the user or writing it\nto a file. In C, standard output functions like printf(), puts(), and putchar() are commonly used.\nKey Properties and Identities:\nprintf(const char *format, ...): Formatted output to standard output.\nFormat specifiers:\n%d or %i: signed decimal integer\n%u: unsigned decimal integer\n%f: decimal floating point (double by default)\n%c: character\n%s: string\n%p: pointer address (hexadecimal)\n%x or %X: hexadecimal integer\n%o: octal integer\n%%: print a literal % character\nModifiers: .precision, width, - (left-align), + (sign), 0 (zero-pad), l (long), ll (long long), h (short).\nputs(const char *str): Writes a string to standard output, followed by a newline.\nputchar(int char_val): Writes a single character to standard output.\nCommon Pitfalls or Tricky Points:\nMismatched format specifiers and argument types can lead to undefined behavior or incorrect output.\nForgetting newline characters \\n in printf() (puts() adds it automatically).\nBuffer flushing issues, especially when mixing buffered and unbuffered I/O.\nStandard Problem-Solving Techniques or Shortcuts:\nCarefully match each format specifier in printf() with its corresponding argument.\nTrace the exact values and types of variables being printed.\nUnderstand the effect of width and precision specifiers on output formatting.\nArray\nDefinition and Core Idea: An array is a collection of elements of the same data type, stored in contiguous memory\nlocations. Elements are accessed using an index, typically starting from zero.\nKey Properties and Identities:\nContiguous memory allocation.\n\nFixed size at compile time (for static arrays).\nZero-indexed: The first element is at index 0.\nArray name decays to a pointer to its first element in most contexts.\nAddress Calculation (1D Array):\nAddress Calculation (2D Array, Row-Major):\nwhere cols is the number of columns in the array.\nCommon Pitfalls or Tricky Points:\nArray out-of-bounds access: Accessing elements beyond the declared size leads to undefined behavior.\nWhen an array is passed to a function, it decays into a pointer, losing its size information.\nsizeof(array_in_function) will return the size of a pointer, not the array.\nMultidimensional arrays are stored in row-major order in C.\nStandard Problem-Solving Techniques or Shortcuts:\nDraw memory diagrams to visualize array elements and their addresses.\nAlways check loop bounds to prevent out-of-bounds access.\nRemember that array indexing A[i] is equivalent to pointer arithmetic *(A + i).\nStrings\nDefinition and Core Idea: In C, a string is a sequence of characters stored in a character array, terminated by a null\ncharacter (\\0). This null terminator marks the end of the string.\nKey Properties and Identities:\nDeclared as char array_name[] or char *pointer_name.\nAlways null-terminated. The size of the array must be at least one greater than the number of characters in the\nstring to accommodate \\0.\nStandard library functions (from <string.h>):\nstrlen(const char *s): Returns the length of the string (excluding \\0).\nstrcpy(char *dest, const char *src): Copies src to dest.\nstrncpy(char *dest, const char *src, size_t n): Copies at most n characters. Does not guarantee null\ntermination if src is longer than n.\nstrcat(char *dest, const char *src): Appends src to dest.\nstrncat(char *dest, const char *src, size_t n): Appends at most n characters.\nstrcmp(const char *s1, const char *s2): Compares s1 and s2 lexicographically. Returns 0 if equal, <0 if s1 <\ns2, >0 if s1 > s2.\nstrncmp(const char *s1, const char *s2, size_t n): Compares at most n characters.\nCommon Pitfalls or Tricky Points:\nBuffer overflow: Using strcpy() or strcat() without ensuring the destination buffer is large enough. Always prefer\nstrncpy() and strncat() with careful handling of null termination.\nForgetting the null terminator \\0, leading to functions like strlen() reading past the allocated memory.\nModifying string literals (e.g., char *s = \"hello\"; s[0] = 'H';) leads to undefined behavior, as string literals are often\nstored in read-only memory.\nStandard Problem-Solving Techniques or Shortcuts:\nAlways allocate sufficient memory for strings, considering the null terminator.\nWhen dealing with string manipulation, mentally trace the contents of the character arrays, including the \\0.\nBe careful with pointer arithmetic on string pointers.\nPointers\nDefinition and Core Idea: A pointer is a variable that stores the memory address of another variable. It allows for\nindirect access to data and is fundamental for dynamic memory management, arrays, and complex data structures in C.\nKey Properties and Identities:\nDeclaration: type *pointer_name;\nAddress-of operator: & (returns the memory address of a variable).\nDereference operator: * (accesses the value at the address stored in a pointer).\nPointer Arithmetic:\nAdding an integer to a pointer: p + n points to the memory location \n bytes away from p.\n\nSubtracting an integer from a pointer: p - n.\nSubtracting two pointers (of the same type): p - q gives the number of elements between them.\nPointers can be compared for equality or order.\nvoid* (Generic Pointer): Can point to any data type but cannot be dereferenced directly or used in arithmetic\nwithout casting.\nNULL Pointer: A pointer that points to no valid memory location.\nCommon Pitfalls or Tricky Points:\nDangling Pointers: Pointers that point to memory that has been deallocated or is no longer valid.\nWild Pointers: Uninitialized pointers that point to arbitrary memory locations.\nDereferencing a NULL pointer or a wild pointer leads to segmentation faults or undefined behavior.\nIncorrect pointer arithmetic (e.g., adding incompatible types, or arithmetic on void* without casting).\nConfusing *p (value at address p) with p (the address itself).\nStandard Problem-Solving Techniques or Shortcuts:\nDraw memory diagrams showing variable names, their addresses, and their values.\nMentally trace pointer assignments and dereferencing operations.\nAlways initialize pointers to NULL if they don't point to valid memory immediately.\nCheck for NULL before dereferencing pointers.\nAliasing\nDefinition and Core Idea: Aliasing occurs when multiple distinct names or pointers refer to the same memory location.\nIn C, this often happens with pointers, array names, or when passing arguments by reference (using pointers).\nKey Properties and Identities:\nIf p1 and p2 are pointers and p1 = p2;, then both p1 and p2 alias the same memory location.\nModifying data through one alias will affect the data accessed through other aliases.\nCan occur with function parameters if pointers are passed.\nCommon Pitfalls or Tricky Points:\nUnexpected side effects: Changes made through one alias might inadvertently affect other parts of the program\nthat use a different alias to the same data.\nDifficult to optimize for compilers due to potential data dependencies.\nCan lead to subtle bugs that are hard to trace.\nStandard Problem-Solving Techniques or Shortcuts:\nDraw memory diagrams to explicitly show when multiple pointers point to the same location.\nBe extra cautious when modifying data through pointers, especially when those pointers might be aliases.\nIn GATE questions, always consider if multiple variables/pointers might be referring to the same underlying\nmemory.\nFunctions\nDefinition and Core Idea: A function is a self-contained block of code that performs a specific task. Functions promote\nmodularity, reusability, and readability in C programs.\nKey Properties and Identities:\nDeclaration (Prototype): Specifies the function's return type, name, and parameter types (e.g., int add(int a, int\nb);).\nDefinition: Contains the actual code of the function.\nCall: Invokes the function's execution.\nReturn Type: The data type of the value the function sends back to the caller. void if no value is returned.\nParameters (Arguments): Values passed to the function.\nLocal Variables: Declared inside a function, have function scope and automatic lifetime.\nGlobal Variables: Declared outside any function, have file scope and static lifetime.\nCommon Pitfalls or Tricky Points:\nScope of local variables: Local variables cease to exist once the function returns. Returning a pointer to a local\nvariable leads to a dangling pointer.\nSide effects: Functions modifying global variables or parameters passed by reference (pointers) can lead to\n\nhard-to-track bugs.\nFunction prototypes are crucial for correct compilation, especially when functions are defined after their calls.\nStandard Problem-Solving Techniques or Shortcuts:\nTrace function calls using a call stack model, keeping track of local variables and parameters for each active\nfunction.\nClearly distinguish between parameters (formal arguments) and arguments (actual arguments).\nUnderstand how return values are passed back to the caller.\nParameter Passing\nDefinition and Core Idea: Parameter passing refers to the mechanism by which arguments (actual parameters) are\npassed from the calling function to the called function (formal parameters).\nKey Properties and Identities:\nCall by Value (C's default): A copy of the actual argument's value is passed to the fo",
+      "source_pdf": "filter1_volume2.pdf",
+      "source_page_range": [
+        266,
+        320
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    }
+  ],
+  "textbook_supplements": [
+    {
+      "title": "C Memory Layout, Pointers & Scoping Semantics",
+      "professors_insight": "In GATE C programming questions, professors test subtle operator precedence traps. For example, `*p++ = *q++` copies one byte and advances both pointers (the classic `strcpy` idiom). If you see `sizeof(arr)` inside a function where `arr` was passed as a parameter, remember arrays decay to pointers! It returns pointer size (4 or 8 bytes), NOT array size.",
+      "core_concepts": "### C Memory Model, Pointer Arithmetic & Scoping\nIn C, variables map directly to specific virtual memory segments:\n1. **Text (Code) Segment**: Read-only binary instructions. String literals (e.g. `\"GATE\"`) reside here; modifying them causes a segmentation fault (`SIGSEGV`).\n2. **Data Segment**: Initialized global and static variables.\n3. **BSS (Block Started by Symbol)**: Uninitialized global and static variables (zero-initialized by OS before `main`).\n4. **Heap**: Dynamically allocated memory via `malloc`/`calloc`; grows upwards toward higher addresses.\n5. **Stack**: Automatic local variables and function activation frames; grows downwards toward lower addresses.\n\n#### Pointer Arithmetic & Array Equivalence\n- If `p` is of type `T*`, the expression `p + i` computes address:\n  $$\\text{Address}(p + i) = \\text{Address}(p) + i \\times \\text{sizeof}(T)$$\n- **Array-Pointer Duality**: `a[i] == *(a + i) == *(i + a) == i[a]`.\n- **2D Array Address Translation**:\n  For an array declared as `T A[R][C]`:\n  $$\\text{Address}(A[i][j]) = \\text{Base Address}(A) + (i \\times C + j) \\times \\text{sizeof}(T)$$\n  In row-major layout, row index $i$ skips $C$ elements per row.\n- **Operator Precedence in C**:\n  Postfix operators (`++`, `--`, `()`, `[]`) have higher precedence than prefix dereference `*`.\n  - `*p++`: Evaluates to `*p`, then increments pointer `p`.\n  - `(*p)++`: Increments the integer value stored at address `p`.\n  - `*++p`: Increments pointer `p` first, then dereferences the new address.",
+      "formal_theorems": [
+        "Array Decay Rule (ISO C99 6.3.2.1): Except when used as operand of sizeof or unary &, an expression of type 'array of T' is converted to pointer to initial element ('T*').",
+        "Sequence Point Invariant: Modifying a scalar object more than once between consecutive sequence points (e.g. i = i++ + 1) produces Undefined Behavior."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: 2D Array Address Mapping in Memory",
+          "problem": "Array int A[4][5] has base address 2000. Each integer takes 4 bytes. Compute address of A[2][3] in row-major and column-major order.",
+          "solution_steps": [
+            "Step 1: Row-major formula: Address = Base + (i * C + j) * sizeof(int).",
+            "  Here Base = 2000, i = 2, j = 3, C = 5 columns, size = 4.",
+            "  Offset elements = 2 * 5 + 3 = 13 elements.",
+            "  Byte offset = 13 * 4 = 52 bytes.",
+            "  Row-major Address = 2000 + 52 = 2052.",
+            "Step 2: Column-major formula: Address = Base + (j * R + i) * sizeof(int).",
+            "  Offset elements = 3 * 4 + 2 = 14 elements.",
+            "  Byte offset = 14 * 4 = 56 bytes.",
+            "  Column-major Address = 2000 + 56 = 2056."
+          ],
+          "shortcut_trick": "Row-major: 2000 + (2*5 + 3)*4 = 2052; Column-major: 2000 + (3*4 + 2)*4 = 2056."
+        },
+        {
+          "title": "Example 2: Pointer Post-Increment Evaluation",
+          "problem": "int arr[] = {10, 20, 30, 40}; int *p = arr; int x = *p++; int y = *p; Find values of x, y, and *p.",
+          "solution_steps": [
+            "Step 1: *p++ has postfix ++ which binds tighter than *.",
+            "Step 2: Postfix ++ yields original value of p for dereference: *p gives 10. Thus x = 10.",
+            "Step 3: After evaluation, p is incremented to point to arr[1] (value 20).",
+            "Step 4: y = *p reads arr[1], so y = 20.",
+            "Step 5: *p is currently 20."
+          ],
+          "shortcut_trick": "x = 10, y = 20, *p = 20."
+        },
+        {
+          "title": "Example 3: Static Variable Accumulation Across Calls",
+          "problem": "int f() { static int count = 0; count += 3; return count; } Called 4 times in a loop. What is printed?",
+          "solution_steps": [
+            "Step 1: static int count = 0 is executed ONCE at program load time in data segment.",
+            "Step 2: Call 1: count = 0 + 3 = 3. Returns 3.",
+            "Step 3: Call 2: count = 3 + 3 = 6. Returns 6.",
+            "Step 4: Call 3: count = 6 + 3 = 9. Returns 9.",
+            "Step 5: Call 4: count = 9 + 3 = 12. Returns 12."
+          ],
+          "shortcut_trick": "Prints 3, 6, 9, 12."
+        },
+        {
+          "title": "Example 4: Pointer Array Dereference",
+          "problem": "char *c[] = {'GATE', 'IIT', 'MADRAS'}; char **cp[] = {c+2, c+1, c}; char ***cpp = cp; What does **++cpp print?",
+          "solution_steps": [
+            "Step 1: cpp points to cp[0] (which contains c+2).",
+            "Step 2: ++cpp advances cpp to point to cp[1] (which contains c+1).",
+            "Step 3: *cpp dereferences cp[1], yielding (c+1).",
+            "Step 4: **cpp dereferences (c+1), yielding c[1], which is the string 'IIT'.",
+            "Step 5: Output is 'IIT'."
+          ],
+          "shortcut_trick": "**++cpp advances to cp[1] and prints 'IIT'."
+        },
+        {
+          "title": "Example 5: Dynamic 2D Array Memory Overhead",
+          "problem": "Allocate an R x C integer matrix using an array of row pointers: int **M = malloc(R * sizeof(int*)); for (i=0; i<R; i++) M[i] = malloc(C * sizeof(int)); On a 64-bit system, compute total memory consumed for R=100, C=100.",
+          "solution_steps": [
+            "Step 1: Pointer size on 64-bit system = 8 bytes. Integer size = 4 bytes.",
+            "Step 2: Row pointer array: R pointers = 100 * 8 = 800 bytes.",
+            "Step 3: Data rows: R rows of C ints = 100 * (100 * 4) = 40,000 bytes.",
+            "Step 4: Total payload memory = 800 + 40,000 = 40,800 bytes.",
+            "Step 5: Requires 101 separate malloc invocations."
+          ],
+          "shortcut_trick": "Payload = 40,800 bytes over 101 malloc calls."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Row-major A[i][j]: Base + (i*C + j)*size",
+        "Column-major A[i][j]: Base + (j*R + i)*size",
+        "a[i] == *(a + i) == i[a]",
+        "*p++ reads then advances pointer",
+        "(*p)++ increments value at pointer"
+      ],
+      "problem_solving_tricks": [
+        "Remember a[i][j] is equivalent to *(*(a + i) + j).",
+        "When tracing pointers to pointers, draw an explicit memory address box diagram with arrows."
+      ],
+      "common_gate_traps": [
+        "Assuming sizeof(array) inside a function returns array byte length (it returns pointer size!).",
+        "Modifying string literals char *s = 'hello'; s[0] = 'H'; causing runtime segmentation fault."
+      ],
+      "edge_cases": [
+        "Array Parameter Decay: In void f(int a[100]), sizeof(a) evaluates to sizeof(int*) (4 or 8 bytes), NOT 400 bytes.",
+        "Constant String Mutation: char *s = 'GATE'; s[0] = 'D'; compiles cleanly but crashes at runtime because string literals are placed in read-only text segment."
+      ]
+    },
+    {
+      "title": "Recursion, Stack Frames & Tail Call Elimination",
+      "professors_insight": "In GATE recursion tracing problems, students often evaluate calls from left to right without respecting the stack unwind order. Draw the call stack or recursion tree explicitly. Pay sharp attention to static or global variables inside recursive functions, because mutations to static variables persist across all active stack frames!",
+      "core_concepts": "### Recursion Mechanics, Activation Records & Complexity\nRecursion is mathematical induction realized as computational execution.\n\n#### 1. Anatomy of an Activation Frame\nWhen a recursive function call occurs:\n1. Actual parameters are pushed to stack.\n2. Return address (instruction following the call) is saved.\n3. Caller's Frame Pointer (Old Base Pointer) is saved.\n4. Stack pointer is decremented to allocate space for local variables.\n5. Base Case: Halts recursive unwinding; without a reachable base case, stack overflow (`SIGSEGV`) ensues.\n\n#### 2. Tail Recursion & Optimization\n- A function is **tail-recursive** if the recursive call is the ABSOLUTE FINAL operation executed in the function body (i.e. no pending computation on the returned value).\n- **Tail Call Elimination (TCE)**: A modern compiler reuses the existing stack frame, converting recursion into an iterative $O(1)$ space loop:\n  ```c\n  // Not tail-recursive (multiplication is pending after call):\n  int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }\n\n  // Tail-recursive (accumulator passes state forward):\n  int fact_tr(int n, int acc) { if (n <= 1) return acc; return fact_tr(n - 1, n * acc); }\n  ```\n\n#### 3. Recursion Trees & Stack Space Complexity\nSpace complexity of recursion is strictly governed by the **Maximum Recursion Depth** in the call stack ($O(h)$ where $h$ is tree height), NOT total recursive calls.",
+      "formal_theorems": [
+        "Recursion Stack Space Invariant: Space complexity of recursion = O(Maximum Depth of Call Stack).",
+        "Tail Call Equivalence: Any tail-recursive function can be transformed into an equivalent while loop with O(1) auxiliary space."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Tracing Recursive Function with Static Variable",
+          "problem": "int fun(int n) { static int x = 0; if (n <= 0) return 1; x++; return fun(n-1) + x; } What does fun(3) return?",
+          "solution_steps": [
+            "Step 1: Trace calls top-down:",
+            "  fun(3): x becomes 1. Calls fun(2).",
+            "  fun(2): x becomes 2. Calls fun(1).",
+            "  fun(1): x becomes 3. Calls fun(0).",
+            "  fun(0): returns 1.",
+            "Step 2: Unwind stack with final static value x = 3:",
+            "  fun(1) returns: fun(0) + x = 1 + 3 = 4.",
+            "  fun(2) returns: fun(1) + x = 4 + 3 = 7.",
+            "  fun(3) returns: fun(2) + x = 7 + 3 = 10.",
+            "Step 3: Result is 10."
+          ],
+          "shortcut_trick": "fun(3) returns 10 (x reaches 3 before any addition occurs!)."
+        },
+        {
+          "title": "Example 2: Output of Tree-Recursive Function",
+          "problem": "void print_tree(int n) { if (n <= 0) return; print_tree(n-1); printf('%d ', n); print_tree(n-1); } For n=3.",
+          "solution_steps": [
+            "Step 1: Inorder-style tree traversal on symmetric recursion.",
+            "Step 2: print_tree(1) prints: 1.",
+            "Step 3: print_tree(2) prints: print_tree(1), 2, print_tree(1) => 1 2 1.",
+            "Step 4: print_tree(3) prints: print_tree(2), 3, print_tree(2) => 1 2 1 3 1 2 1.",
+            "Step 5: Sequence is 1 2 1 3 1 2 1."
+          ],
+          "shortcut_trick": "Output: 1 2 1 3 1 2 1 (Total printed numbers = 2^3 - 1 = 7)."
+        },
+        {
+          "title": "Example 3: Stack Space in Fibonacci Recursion",
+          "problem": "Find the maximum stack frames resident in memory for naive fib(5).",
+          "solution_steps": [
+            "Step 1: fib(n) executes depth-first.",
+            "Step 2: The deepest call chain is fib(5) -> fib(4) -> fib(3) -> fib(2) -> fib(1).",
+            "Step 3: Maximum depth = 5 frames.",
+            "Step 4: Maximum stack space = O(n) = 5 frames."
+          ],
+          "shortcut_trick": "Max stack frames = n = 5 (Space complexity O(n))."
+        },
+        {
+          "title": "Example 4: Tail Recursion Conversion",
+          "problem": "Convert sum(n) = n + sum(n-1) to tail-recursive form.",
+          "solution_steps": [
+            "Step 1: Introduce accumulator parameter acc: sum_tr(n, acc).",
+            "Step 2: Base case: if (n == 0) return acc;",
+            "Step 3: Recursive call: return sum_tr(n - 1, acc + n);",
+            "Step 4: The return value involves no pending addition; compiler optimizes stack to O(1)."
+          ],
+          "shortcut_trick": "Tail-recursive: return sum_tr(n - 1, acc + n)."
+        },
+        {
+          "title": "Example 5: Tower of Hanoi Move Count",
+          "problem": "Calculate moves required to solve Tower of Hanoi with 6 disks.",
+          "solution_steps": [
+            "Step 1: Recurrence: M(n) = 2 M(n-1) + 1.",
+            "Step 2: Closed-form: M(n) = 2^n - 1.",
+            "Step 3: For n = 6: M(6) = 2^6 - 1 = 64 - 1 = 63 moves."
+          ],
+          "shortcut_trick": "2^6 - 1 = 63 moves."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Hanoi moves: 2^n - 1",
+        "Recursion stack space: O(max tree depth)",
+        "Tail recursion: pending operations = 0"
+      ],
+      "problem_solving_tricks": [
+        "When static variables are present in recursive code, evaluate all downward calls FIRST to determine the final static value before unwinding additions.",
+        "Symmetric recursive print calls (f(n-1); print(n); f(n-1)) produce sequences of length 2^n - 1."
+      ],
+      "common_gate_traps": [
+        "Passing n-- instead of n - 1 (causes infinite loop with same parameter value).",
+        "Confusing total function calls (time complexity) with maximum stack depth (space complexity)."
+      ],
+      "edge_cases": [
+        "Base case missing or unreachable: Leads to infinite recursion until stack exhaustion.",
+        "Post-decrement in recursion: f(n--) passes current n, causing infinite loop; must use f(n - 1) or f(--n)."
+      ]
+    },
+    {
+      "title": "Linear Data Structures: Stacks, Queues & Linked Lists",
+      "professors_insight": "In circular queue array problems, test setters frequently ask for the capacity when front and rear indices are given. If front == rear indicates empty, reserving one sentinel cell means an array of size $N$ holds strictly $N - 1$ items. Also, in linked list reversal, you need 3 pointers (prev, curr, next) to prevent losing the unreversed tail.",
+      "core_concepts": "### Linear Structures: Stacks, Queues & Linked Lists\nLinear data structures organize elements sequentially, with specialized insertion and deletion semantics.\n\n#### 1. Stacks (LIFO - Last In First Out)\n- Operations: `push(x)` and `pop()` in $O(1)$ time.\n- **Infix to Postfix Conversion (Shunting-Yard Algorithm)**:\n  - Operands emitted immediately.\n  - Operators pushed to stack; higher/equal precedence operators popped first.\n  - Left-associative operators pop equal precedence; right-associative (`^`) do not.\n- **Parenthesis Matching & Evaluation**: Postfix expressions evaluated using operand stack in $O(n)$ time.\n- Number of valid stack permutation sequences for $n$ elements equals Catalan number $C_n = \\frac{1}{n+1} \\binom{2n}{n}$.\n\n#### 2. Queues (FIFO - First In First Out)\n- Operations: `enqueue(x)` at Rear, `dequeue()` at Front in $O(1)$ time.\n- **Circular Queue (Array of size $N$)**:\n  - `front = (front + 1) % N`\n  - `rear = (rear + 1) % N`\n  - Full Condition (reserving 1 empty slot): `(rear + 1) % N == front`. Capacity is $N - 1$.\n\n#### 3. Linked Lists & Pointer Manipulations\n- Singly Linked List: Insertion/Deletion at head $O(1)$; traversal $O(n)$.\n- **Floyd's Cycle-Finding Algorithm (Tortoise and Hare)**:\n  - Slow pointer moves 1 step; Fast pointer moves 2 steps.\n  - If they meet, a cycle exists.\n  - Reset Slow to head; advance both 1 step at a time. Meeting point is the **exact cycle entry node**!",
+      "formal_theorems": [
+        "Floyd's Cycle Theorem: If slow advances 1 step and fast advances 2 steps in linked list with loop, they meet within loop in O(n) steps.",
+        "Stack Permutation Theorem: A permutation is stack-sortable iff it contains no 231-pattern subsequence."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Infix to Postfix Conversion Trace",
+          "problem": "Convert infix expression A + B * C - D / E ^ F to postfix.",
+          "solution_steps": [
+            "Step 1: Scan A -> Output: A.",
+            "Step 2: Scan + -> Stack: [+].",
+            "Step 3: Scan B -> Output: A B.",
+            "Step 4: Scan * -> Stack: [+, *] (* higher than +).",
+            "Step 5: Scan C -> Output: A B C.",
+            "Step 6: Scan - -> * has higher precedence (pops), + has equal precedence left-associative (pops).",
+            "  Output: A B C * +. Stack: [-].",
+            "Step 7: Scan D -> Output: A B C * + D.",
+            "Step 8: Scan / -> Stack: [-, /].",
+            "Step 9: Scan E -> Output: A B C * + D E.",
+            "Step 10: Scan ^ -> Stack: [-, /, ^] (^ higher than /).",
+            "Step 11: Scan F -> Output: A B C * + D E F.",
+            "Step 12: Pop remaining: ^ then / then -.",
+            "  Final Postfix: A B C * + D E F ^ / -"
+          ],
+          "shortcut_trick": "Postfix: A B C * + D E F ^ / -"
+        },
+        {
+          "title": "Example 2: Circular Queue Element Count",
+          "problem": "A circular queue is implemented in an array of size N = 10. front = 7, rear = 3. How many elements are in the queue?",
+          "solution_steps": [
+            "Step 1: When rear < front, elements wrap around the array.",
+            "Step 2: Formula: Count = (rear - front + N) % N.",
+            "Step 3: Count = (3 - 7 + 10) % 10 = 6 % 10 = 6 elements.",
+            "Step 4: Elements reside at indices: 7, 8, 9, 0, 1, 2."
+          ],
+          "shortcut_trick": "Count = (3 - 7 + 10) % 10 = 6 elements."
+        },
+        {
+          "title": "Example 3: Permutation Test for Stack Sortability",
+          "problem": "Which permutation of {1, 2, 3, 4} CANNOT be obtained using a single stack: (A) 2 4 3 1 (B) 3 2 4 1 (C) 1 4 2 3 (D) 4 3 2 1?",
+          "solution_steps": [
+            "Step 1: Check forbidden pattern: A sequence is impossible with a stack iff it contains a '231' permutation pattern (where larger element is popped before a smaller element that was pushed after it).",
+            "Step 2: Check (C) 1 4 2 3: After popping 1, elements {2, 3, 4} are pushed. To pop 4, 4 must be on top. Then next popped is 2. But 3 is above 2 on stack! 2 cannot be popped before 3.",
+            "Step 3: Therefore, 1 4 2 3 is IMPOSSIBLE."
+          ],
+          "shortcut_trick": "1 4 2 3 is impossible (violates stack LIFO order)."
+        },
+        {
+          "title": "Example 4: Finding Linked List Loop Entry Point",
+          "problem": "Linked list has head-to-loop distance L = 10 nodes, and loop circumference C = 6 nodes. How many steps until slow and fast pointers meet?",
+          "solution_steps": [
+            "Step 1: Slow enters loop at step 10. At that time, fast has taken 20 steps (10 steps inside loop).",
+            "Step 2: Inside loop, relative speed = 2 - 1 = 1 step/round.",
+            "Step 3: Distance fast must catch up = (6 - (10 % 6)) = 6 - 4 = 2 nodes.",
+            "Step 4: They meet after 2 more steps -> Total steps = 10 + 2 = 12 steps.",
+            "Step 5: From meeting point, moving one pointer to head and advancing both by 1 step takes exactly L = 10 steps to reach loop start."
+          ],
+          "shortcut_trick": "Meet at step 12; loop entry found in L = 10 steps."
+        },
+        {
+          "title": "Example 5: Evaluation of Postfix Expression",
+          "problem": "Evaluate postfix expression: 6 2 3 + * 12 4 / -",
+          "solution_steps": [
+            "Step 1: Push 6, push 2, push 3. Stack: [6, 2, 3].",
+            "Step 2: '+': Pop 3, pop 2 -> 2 + 3 = 5. Push 5. Stack: [6, 5].",
+            "Step 3: '*': Pop 5, pop 6 -> 6 * 5 = 30. Push 30. Stack: [30].",
+            "Step 4: Push 12, push 4. Stack: [30, 12, 4].",
+            "Step 5: '/': Pop 4, pop 12 -> 12 / 4 = 3. Push 3. Stack: [30, 3].",
+            "Step 6: '-': Pop 3, pop 30 -> 30 - 3 = 27.",
+            "Step 7: Result = 27."
+          ],
+          "shortcut_trick": "Evaluates to 27."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Circular queue count: (rear - front + N) % N",
+        "Valid stack permutations: C_n = (1/(n+1)) * C(2n, n)",
+        "Circular queue full: (rear + 1) % N == front",
+        "Queue with 2 stacks: Amortized O(1)"
+      ],
+      "problem_solving_tricks": [
+        "In postfix evaluation, top operand is operand 2, next is operand 1: pop op2, pop op1 => op1 <operator> op2.",
+        "Any permutation containing the relative pattern 3...1...2 is impossible with a single stack."
+      ],
+      "common_gate_traps": [
+        "Reversing operand order in subtraction/division during postfix evaluation (e.g. evaluating 12 4 / as 4 / 12 instead of 12 / 4).",
+        "Off-by-one errors in circular queue capacity (capacity is N - 1, not N, if 1 slot is reserved)."
+      ],
+      "edge_cases": [
+        "Circular queue array full condition: (rear + 1) % N == front.",
+        "Deleting node without head pointer: Possible in O(1) by copying data from next node and deleting next node (fails if node is the last node!)."
+      ]
+    },
+    {
+      "title": "Trees, Binary Search Trees & AVL Rotations",
+      "professors_insight": "In GATE tree reconstruction questions, remember that PREORDER + POSTORDER cannot uniquely reconstruct a general binary tree (it only works if the tree is strictly full/binary). Also, in BST deletion: deleting a node with 2 children replaces it with either its Inorder Predecessor (max in left subtree) or Inorder Successor (min in right subtree), both of which are guaranteed to have at most 1 child!",
+      "core_concepts": "### Non-Linear Trees, Binary Search Trees & AVL Balancing\nTrees provide logarithmic hierarchical storage.\n\n#### 1. Binary Tree Structural Invariants\n- In any binary tree where every node has degree 0 or 2 (Strict / Full Binary Tree):\n  $$L = I + 1$$\n  where $L$ is number of leaf nodes, and $I$ is number of internal nodes.\n- In any arbitrary binary tree: $n_0 = n_2 + 1$ (leaves equal nodes with two children plus 1).\n- Maximum nodes at height $h$ (root at height 0): $2^{h+1} - 1$.\n- Minimum height with $n$ nodes: $\\lceil \\log_2(n + 1) \\rceil - 1$.\n\n#### 2. Tree Traversals & Tree Reconstruction\n- **Preorder**: Root, Left, Right.\n- **Inorder**: Left, Root, Right (Inorder of a BST is ALWAYS strictly sorted in ascending order!).\n- **Postorder**: Left, Right, Root.\n- **Uniqueness Theorem**: A binary tree can be uniquely reconstructed if and only if **INORDER** traversal is provided along with either PREORDER or POSTORDER traversal.\n\n#### 3. Binary Search Trees (BST) & AVL Self-Balancing\n- **BST Invariant**: For every node $X$, all keys in $\\text{Left}(X) < \\text{Key}(X) <$ all keys in $\\text{Right}(X)$.\n- **AVL Tree**: A self-balancing BST where the Balance Factor for every node satisfies:\n  $$BF(X) = \\text{Height}(\\text{Left}) - \\text{Height}(\\text{Right}) \\in \\{-1, 0, +1\\}$$\n- **AVL Rotations**:\n  - LL Imbalance -> Single Right Rotation.\n  - RR Imbalance -> Single Left Rotation.\n  - LR Imbalance -> Double Rotation (Left on child, Right on parent).\n  - RL Imbalance -> Double Rotation (Right on child, Left on parent).\n- Minimum nodes $N_h$ in an AVL tree of height $h$:\n  $$N_h = N_{h-1} + N_{h-2} + 1 \\quad (N_0 = 1, N_1 = 2, N_2 = 4, N_3 = 7, N_4 = 12)$$\n  Maximum height for $n$ nodes: $h \\approx 1.44 \\log_2 n$.",
+      "formal_theorems": [
+        "Leaf-Degree Invariant: In any binary tree, n_0 = n_2 + 1.",
+        "AVL Minimum Nodes Recurrence: N_h = N_{h-1} + N_{h-2} + 1 = F_{h+3} - 1 (Fibonacci relation).",
+        "BST Unique Reconstruction Theorem: Preorder alone uniquely reconstructs a BST (since inorder is known by sorting keys!)."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Reconstructing Binary Tree from Traversals",
+          "problem": "Inorder: D B E A F C. Preorder: A B D E C F. Reconstruct tree and find Postorder.",
+          "solution_steps": [
+            "Step 1: Root is first element of Preorder: 'A'.",
+            "Step 2: Inorder partition around A: Left subtree = {D, B, E}; Right subtree = {F, C}.",
+            "Step 3: Left subtree preorder: B D E. Root is B. Left child = D, Right child = E.",
+            "Step 4: Right subtree preorder: C F. Root is C. Inorder has F before C, so F is left child of C.",
+            "Step 5: Postorder: Left, Right, Root -> D E B F C A."
+          ],
+          "shortcut_trick": "Postorder: D E B F C A."
+        },
+        {
+          "title": "Example 2: Minimum Nodes in AVL Tree of Height 4",
+          "problem": "Find minimum nodes in an AVL tree of height h = 4 (root at height 0).",
+          "solution_steps": [
+            "Step 1: Recurrence N_h = N_{h-1} + N_{h-2} + 1.",
+            "Step 2: Base cases: N_0 = 1 (1 node), N_1 = 2 (2 nodes).",
+            "Step 3: N_2 = N_1 + N_0 + 1 = 2 + 1 + 1 = 4.",
+            "Step 4: N_3 = N_2 + N_1 + 1 = 4 + 2 + 1 = 7.",
+            "Step 5: N_4 = N_3 + N_2 + 1 = 7 + 4 + 1 = 12 nodes."
+          ],
+          "shortcut_trick": "Minimum nodes for height 4 = 12 nodes."
+        },
+        {
+          "title": "Example 3: Leaf Node Count from Degree Counts",
+          "problem": "A binary tree has 15 nodes of degree 2, and 8 nodes of degree 1. Find the number of leaf nodes.",
+          "solution_steps": [
+            "Step 1: State tree degree theorem: n_0 = n_2 + 1.",
+            "Step 2: Note that nodes of degree 1 (n_1) DO NOT affect leaf count!",
+            "Step 3: n_0 = 15 + 1 = 16 leaf nodes."
+          ],
+          "shortcut_trick": "Leaves n_0 = n_2 + 1 = 15 + 1 = 16."
+        },
+        {
+          "title": "Example 4: AVL Double Rotation Identification",
+          "problem": "Keys inserted in empty AVL tree: 30, 10, 20. Identify required rotation and resulting root.",
+          "solution_steps": [
+            "Step 1: Insert 30 (root), then 10 (left child of 30).",
+            "Step 2: Insert 20 (right child of 10).",
+            "Step 3: Node 30 has BF = Height(Left) - Height(Right) = 2 - 0 = +2 (Unbalanced!).",
+            "Step 4: Imbalance path: Left child (10), then Right child (20) -> LR Imbalance.",
+            "Step 5: Apply LR double rotation: 20 becomes new root, 10 is left child, 30 is right child."
+          ],
+          "shortcut_trick": "LR rotation: 20 becomes root."
+        },
+        {
+          "title": "Example 5: BST Key Search Comparisons",
+          "problem": "Which sequence of keys CANNOT be examined when searching for key 363 in a BST: (A) 2, 252, 401, 398, 330, 344, 397, 363 (B) 924, 220, 911, 244, 898, 258, 362, 363 (C) 925, 202, 911, 240, 912, 245, 363?",
+          "solution_steps": [
+            "Step 1: Maintain valid search interval [min, max]. Initially (-inf, +inf).",
+            "Step 2: In (C): After 911 (search left, max becomes 911), we see 240 (search right, min becomes 240). Interval is [240, 911].",
+            "Step 3: Next examined key is 912. But 912 > 911! It lies OUTSIDE the valid interval [240, 911].",
+            "Step 4: Therefore, sequence (C) is IMPOSSIBLE in a valid BST."
+          ],
+          "shortcut_trick": "Sequence (C) is impossible (912 violates upper bound 911)."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Leaves in binary tree: n_0 = n_2 + 1",
+        "Full binary tree: L = I + 1",
+        "AVL min nodes: N_h = N_{h-1} + N_{h-2} + 1",
+        "AVL max height: ~1.44 log_2 n"
+      ],
+      "problem_solving_tricks": [
+        "To test if a search sequence is possible in a BST, update the [min, max] allowable range after each key. If any key falls outside the range, the sequence is impossible.",
+        "Inorder traversal of any BST is always in strictly ascending sorted order."
+      ],
+      "common_gate_traps": [
+        "Assuming degree 1 nodes affect the leaf count (n_0 = n_2 + 1 regardless of n_1!).",
+        "Attempting to reconstruct a general binary tree from Preorder + Postorder (Inorder is mandatory!)."
+      ],
+      "edge_cases": [
+        "Degenerate BST (Skewed Tree): Height becomes n - 1, degrading search/insert to O(n).",
+        "BST Deletion of Root with 2 children: Replaced by inorder successor; root pointer must be updated cleanly."
+      ]
+    },
+    {
+      "title": "Binary Heaps & Priority Queues",
+      "professors_insight": "A favorite GATE question asks: What is the worst-case time complexity to find the MINIMUM element in a MAX-HEAP? Since the maximum is at the root, students jump to O(log n). But the minimum can be ANY of the leaf nodes! Leaves occupy indices $\\lfloor n/2 \\rfloor + 1$ to $n$ (approx $n/2$ elements). Finding the minimum among $n/2$ unsorted leaves requires linear search: strictly $\\Theta(n)$ time!",
+      "core_concepts": "### Binary Heaps, Priority Queues & Linear Build Time\nA Binary Heap is a complete binary tree implemented efficiently as a contiguous flat array.\n\n#### 1. Complete Binary Tree Array Indexing\nFor 1-based indexing:\n- Root at index $1$.\n- For node at index $i$:\n  - Left child at $2i$.\n  - Right child at $2i + 1$.\n  - Parent at $\\lfloor i / 2 \\rfloor$.\n- Leaves reside strictly at indices: $\\lfloor n/2 \\rfloor + 1$ to $n$.\n- Zero pointer overhead; height is strictly $\\lfloor \\log_2 n \\rfloor$.\n\n#### 2. Heap Invariant & Operations\n- **Max-Heap Property**: For every node $i$ other than root, $A[\\text{Parent}(i)] \\ge A[i]$.\n- **Min-Heap Property**: $A[\\text{Parent}(i)] \\le A[i]$.\n- `Insert(x)`: Append to end of array, `Heapify-Up` (Percolate Up) in $O(\\log n)$ time.\n- `Extract-Max()`: Replace root with last element, decrement size, `Heapify-Down` in $O(\\log n)$ time.\n\n#### 3. Linear-Time Heap Construction ($O(n)$ Build-Heap)\nBuilding a heap from an unordered array of $n$ elements:\n- Non-leaf nodes are processed in reverse topological order: `for i = floor(n/2) down to 1 do Max-Heapify(i)`.\n- Summation of work: Nodes at height $h$ take $O(h)$ steps. Number of nodes at height $h$ is $\\le \\lceil n / 2^{h+1} \\rceil$:\n  $$\\sum_{h=0}^{\\lfloor \\log n \\rfloor} \\frac{n}{2^{h+1}} O(h) = \\frac{n}{2} \\sum_{h=0}^\\infty \\frac{h}{2^h} = \\frac{n}{2} \\times 2 = O(n)$$\n  Thus, building a heap takes strictly $O(n)$ time, NOT $O(n \\log n)$!",
+      "formal_theorems": [
+        "Build-Heap Linearity Theorem: Sum_{i=floor(n/2) down to 1} O(h_i) = Theta(n).",
+        "Heap Leaves Theorem: In an n-element binary heap, leaf nodes occupy array indices floor(n/2) + 1 through n."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Array Representation of Max-Heap after Insertion",
+          "problem": "Given max-heap: [50, 30, 40, 10, 20, 35]. Insert key 45 and show array representation.",
+          "solution_steps": [
+            "Step 1: Append 45 at end: Index 7 (child of Index 3: 40).",
+            "Step 2: Heapify-up: Compare 45 with parent A[3] = 40. Since 45 > 40, swap.",
+            "  Heap becomes: [50, 30, 45, 10, 20, 35, 40].",
+            "Step 3: Compare 45 with root A[1] = 50. Since 45 < 50, stop.",
+            "Step 4: Final array: [50, 30, 45, 10, 20, 35, 40]."
+          ],
+          "shortcut_trick": "Result: [50, 30, 45, 10, 20, 35, 40]."
+        },
+        {
+          "title": "Example 2: Time Complexity to Find Min Element in Max-Heap",
+          "problem": "What is the worst-case time complexity to find the minimum element in an n-element Max-Heap?",
+          "solution_steps": [
+            "Step 1: In a max-heap, parent is greater than children.",
+            "Step 2: The minimum element MUST be at one of the leaf nodes.",
+            "Step 3: In an n-element heap, leaves occupy indices from floor(n/2) + 1 to n.",
+            "Step 4: Number of leaf nodes = ceil(n/2).",
+            "Step 5: The leaves are completely unsorted among themselves.",
+            "Step 6: Finding the minimum among ceil(n/2) elements requires scanning all of them: Theta(n) time."
+          ],
+          "shortcut_trick": "Theta(n) time (must scan all leaf nodes)."
+        },
+        {
+          "title": "Example 3: Extract-Max Operation Trace",
+          "problem": "Perform Extract-Max on heap: [50, 30, 45, 10, 20, 35, 40].",
+          "solution_steps": [
+            "Step 1: Max element is root (50). Replace root with last element (40).",
+            "  Array: [40, 30, 45, 10, 20, 35]. Heap size = 6.",
+            "Step 2: Heapify-down from root (40): Children are left A[2]=30, right A[3]=45. Largest child is 45.",
+            "Step 3: Since 45 > 40, swap 40 with 45. Array: [45, 30, 40, 10, 20, 35].",
+            "Step 4: Check node at index 3 (40): Left child A[6]=35. Since 40 > 35, heap property satisfied.",
+            "Step 5: Result: [45, 30, 40, 10, 20, 35]."
+          ],
+          "shortcut_trick": "Result: [45, 30, 40, 10, 20, 35]."
+        },
+        {
+          "title": "Example 4: Counting Comparisons in Build-Heap",
+          "problem": "Show that Build-Heap on array of size 7 takes at most 11 comparisons.",
+          "solution_steps": [
+            "Step 1: Nodes at height 1 are indices 3, 2, 1.",
+            "Step 2: Index 3 has 2 children (2 comparisons to find max child + 1 comparison with parent = at most 2 swaps/comps).",
+            "Step 3: Summing across all levels: Total comparisons bounded by 2n = 14.",
+            "Step 4: Build-Heap is strictly O(n)."
+          ],
+          "shortcut_trick": "Build-Heap takes strictly O(n) comparisons."
+        },
+        {
+          "title": "Example 5: Finding k-th Largest Element using Heap",
+          "problem": "Find optimal time complexity to find k-th largest element in stream of n numbers.",
+          "solution_steps": [
+            "Step 1: Maintain a MIN-HEAP of size k.",
+            "Step 2: For each incoming number: If number > min-heap root, replace root and heapify.",
+            "Step 3: Cost per element = O(log k).",
+            "Step 4: Total time for n elements = O(n log k). Space = O(k)."
+          ],
+          "shortcut_trick": "O(n log k) time using min-heap of size k."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Parent(i) = floor(i / 2)",
+        "Left(i) = 2i, Right(i) = 2i + 1",
+        "Leaves: floor(n/2) + 1 to n",
+        "Build-Heap: O(n) time",
+        "Insert / Extract: O(log n)"
+      ],
+      "problem_solving_tricks": [
+        "To find the k-th largest element, use a MIN-heap of size k. To find k-th smallest, use a MAX-heap of size k.",
+        "Finding minimum in max-heap is O(n), NOT O(log n)!"
+      ],
+      "common_gate_traps": [
+        "Believing Build-Heap takes O(n log n) time (it takes strictly linear O(n) time!).",
+        "Confusing 0-based indexing (Left = 2i + 1) with 1-based indexing (Left = 2i)."
+      ],
+      "edge_cases": [
+        "Search in Heap: Binary heaps are not search trees; finding arbitrary key takes O(n) time.",
+        "Single Element Heap: Trivially satisfies max-heap and min-heap properties."
+      ]
+    }
+  ]
+}

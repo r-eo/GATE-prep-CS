@@ -1,0 +1,54 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Local cloned upstream repositories (runtime assets live in public/assets/vendor/)
+/vendor/
+
+# Logs, caches & temporary scratch files
+*.log
+scratch/
+
+# Local AI workspace skills / tooling
+.agents/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large / copyrighted PDF archives & source papers (kept locally only)
+GateBooks/
+text-books/
+filter-vols/
+CS/
+2014/
+2015/
+2016/
+2018/
+2019/
+2020/
+2021/
+2023/
+2024/
+CS_GATE2027_Syllabus.pdf
+
+# Extracted PNG assets (~227 MB, derived from local filter-vols PDFs)
+public/assets/q_images/
+public/assets/study_pages/
+
+# Local legacy data backups
+server/data/legacy_backup/

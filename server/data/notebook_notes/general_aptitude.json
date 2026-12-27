@@ -1,0 +1,934 @@
+{
+  "subject_id": "general_aptitude",
+  "subject_name": "General Aptitude",
+  "code": "GA",
+  "tier": "tier1",
+  "priority_label": "Tier 1 — Top Priority",
+  "weightage": "15 Marks",
+  "chapters": [
+    {
+      "chapter_id": "general_aptitude_ch08_general_aptitude_analytical_aptitude",
+      "title": "General Aptitude: Analytical Aptitude",
+      "one_line_hook": "Pure free marks (15-mark GA block!) if you decode premises strictly literally (zero real-world assumptions!) and sketch arrows/circles instead of holding clues in your head.",
+      "must_know_order": [
+        "1. Syllogisms: translate 'All / No / Some / Some not / Only A are B' into Venn sets; test counter-diagrams!",
+        "2. Check 'Either-Or' complementary pairs only when both individual conclusions are doubtful.",
+        "3. Direction Sense: track $(x, y)$ vector displacements; compute $\\sqrt{\\Delta x^2 + \\Delta y^2}$ + sunrise/sunset shadows.",
+        "4. Seating (linear & circular): anchor most-constrained clue first; verify facing IN vs OUT!",
+        "5. Blood Relations: parse backwards from 'my' / end of sentence; mark gen levels & $+$/$-$ genders.",
+        "6. Series, Coding-Decoding, Age Ratios & Odd-One-Out: check differences, ratios, squares/cubes, and prime/letter positions (A=1..Z=26)."
+      ],
+      "formulas": [
+        {
+          "name": "Categorical Syllogism Set Translations",
+          "latex": "$$\\text{A: } A \\subseteq B, \\quad \\text{E: } A \\cap B = \\emptyset, \\quad \\text{I: } A \\cap B \\neq \\emptyset, \\quad \\text{O: } A \\setminus B \\neq \\emptyset$$",
+          "variables": [
+            { "symbol": "$A, B$", "meaning": "Subject and predicate category sets", "constraint": "Non-empty sets in standard syllogisms" },
+            { "symbol": "$\\text{A, E, I, O}$", "meaning": "All, No, Some, Some-not propositions", "constraint": "Contradictory pairs: (A, O) and (E, I)" }
+          ],
+          "twists": [
+            { "label": "'Only A are B' reversal", "derived_latex": "$$\\text{Only } A \\text{ are } B \\iff B \\subseteq A \\;(\\text{All } B \\text{ are } A)$$", "when_used": "Also handles 'Only a few A are B' = $(A \\cap B \\neq \\emptyset) \\land (A \\setminus B \\neq \\emptyset)$ (both Some AND Some not!)." },
+            { "label": "Valid immediate conversions", "derived_latex": "$$E(A,B) \\iff E(B,A), \\quad I(A,B) \\iff I(B,A), \\quad A(A,B) \\implies I(B,A)$$", "when_used": "'All A are B' gives 'Some B are A', NEVER 'All B are A'. 'Some A are not B' has NO valid converse!" },
+            { "label": "Possibility vs Definite", "derived_latex": "$$\\text{Definite: true in ALL diagrams; } \\quad \\text{Possibility: true in } \\ge 1 \\text{ diagram}$$", "when_used": "To kill a definite conclusion, draw 1 counter-diagram; to accept a possibility, draw 1 valid diagram." }
+          ],
+          "partial_uses": [
+            "For 'Either I or II' check 3 gates fast: (1) both doubtful, (2) same terms ($A, B$), (3) I+E, I+O, or A+O pair (never A+E!).",
+            "Two negative premises (E/O + E/O) NEVER yield a definite conclusion; two particular premises (I/O + I/O) NEVER yield a definite conclusion."
+          ]
+        },
+        {
+          "name": "Direction Sense Vector Displacement",
+          "latex": "$$d = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}, \\qquad \\Delta x = E - W, \\quad \\Delta y = N - S$$",
+          "variables": [
+            { "symbol": "$E, W, N, S$", "meaning": "Cumulative distances moved East, West, North, South", "constraint": "Non-negative lengths in same unit" },
+            { "symbol": "$d$", "meaning": "Shortest straight-line distance from start to end", "constraint": "$d \\ge 0$ ($d=0$ iff back at origin)" },
+            { "symbol": "$\\Delta x, \\Delta y$", "meaning": "Net horizontal and vertical coordinates", "constraint": "Signs encode quadrant (NE, NW, SE, SW)" }
+          ],
+          "twists": [
+            { "label": "Turn tracking (clockwise degree sum)", "derived_latex": "$$\\theta_{\\text{net}} = \\theta_{\\text{CW}} - \\theta_{\\text{ACW}} \\pmod{360^\\circ}$$", "when_used": "When asked ONLY final facing direction after 6 turns — cancel opposite Left/Right pairs first!" },
+            { "label": "Shadow rule (Sun vs Shadow)", "derived_latex": "$$\\text{Morning (Sun E)} \\to \\text{Shadow W}; \\quad \\text{Evening (Sun W)} \\to \\text{Shadow E}$$", "when_used": "At 12 noon shadow is minimal/zero; if A's shadow falls to B's left in morning, B faces North!" }
+          ],
+          "partial_uses": [
+            "Opposite turns cancel: `Right = +90°`, `Left = -90°`; if net turns sum to $\\pm 180^\\circ$, you simply face the opposite direction.",
+            "Memorize Pythagorean triples `(3,4,5), (5,12,13), (8,15,17), (7,24,25)` to avoid taking square roots."
+          ]
+        },
+        {
+          "name": "Circular Seating Symmetry & Facing Sign",
+          "latex": "$$\\text{Facing IN: Left} = \\text{CW},\\; \\text{Right} = \\text{ACW}; \\qquad \\text{Facing OUT: Left} = \\text{ACW},\\; \\text{Right} = \\text{CW}$$",
+          "variables": [
+            { "symbol": "$n$", "meaning": "Number of evenly spaced seats around circle", "constraint": "Opposite seat exists iff $n$ is EVEN (shift $= n/2$)" },
+            { "symbol": "$\\text{CW/ACW}$", "meaning": "Clockwise / anti-clockwise traversal direction", "constraint": "Reverses immediately if a person faces outward!" }
+          ],
+          "twists": [
+            { "label": "Clock-index modular trick", "derived_latex": "$$\\text{Pos}(k\\text{-th right facing IN}) = (p - k) \\bmod n$$", "when_used": "Number seats $0..n-1$ clockwise; eliminates guessing visually when people mix IN and OUT." },
+            { "label": "Opposite person shortcut", "derived_latex": "$$\\text{Opposite}(p) = (p + n/2) \\bmod n \\quad (n \\text{ even})$$", "when_used": "Works identically whether people face IN or OUT (facing doesn't change who sits across!)." }
+          ],
+          "partial_uses": [
+            "Watch phrasing: 'A is 2nd to the right of B' means $1$ empty/other person sits between them; 'between A and B' does NOT fix which side unless specified.",
+            "In a circle of $n$ people, fixing the *first* person breaks rotation symmetry — always seat them at 6 o'clock (bottom) for easiest left/right sightline!"
+          ]
+        },
+        {
+          "name": "Age-Problem Linear Shift Equation",
+          "latex": "$$\\frac{A + t}{B + t} = \\frac{p}{q} \\quad (\\text{constant age gap } A - B = D)$$",
+          "variables": [
+            { "symbol": "$A, B$", "meaning": "Present ages of the two individuals", "constraint": "$A, B > 0$" },
+            { "symbol": "$t$", "meaning": "Years shifted ($+$ future, $-$ past)", "constraint": "$B + t > 0$" },
+            { "symbol": "$p : q$", "meaning": "Ratio of ages after shift $t$", "constraint": "$p, q > 0$" },
+            { "symbol": "$D$", "meaning": "Age difference $A - B$ (invariant across ALL time!)", "constraint": "Never changes with $t$" }
+          ],
+          "twists": [
+            { "label": "Ratio-difference equalization (no algebra!)", "derived_latex": "$$1\\text{ unit} = \\frac{t}{\\text{new part} - \\text{old part}}$$", "when_used": "Scale both ratios so $(p_2 - q_2) = (p_1 - q_1)$ (same gap!); then jump in parts equals $t$ years instantly!" }
+          ],
+          "partial_uses": [
+            "Average age of $k$ people increases by $t$ after $t$ years (total age increases by $k \\cdot t$, NOT $t$!)."
+          ]
+        },
+        {
+          "name": "Alphabet Position & Mirror-Pair Coding",
+          "latex": "$$\\text{Pos}(A)=1,\\; \\dots,\\; \\text{Pos}(Z)=26; \\qquad \\text{Opposite}(L) = 27 - \\text{Pos}(L)$$",
+          "variables": [
+            { "symbol": "$L$", "meaning": "Uppercase English letter", "constraint": "$\\text{Pos}(L) \\in \\{1,\\dots,26\\}$" },
+            { "symbol": "$27$", "meaning": "Sum of every reverse-alphabet pair (A–Z, B–Y, ..., M–N)", "constraint": "Self-inverse mapping" }
+          ],
+          "twists": [
+            { "label": "EJOTY anchor grid", "derived_latex": "$$E=5,\\; J=10,\\; O=15,\\; T=20,\\; Y=25$$", "when_used": "Instant lookup of any letter position in $<1$ sec without counting from A." },
+            { "label": "Caesar shift modulo 26", "derived_latex": "$$c = ((p - 1 + s) \\bmod 26) + 1$$", "when_used": "Checking wrap-around shifts like `Y + 4 -> C` (25+4=29 -> 3=C)." }
+          ],
+          "partial_uses": [
+            "Check shifts on first AND last letter first — kills 2–3 options in seconds without decoding the middle."
+          ]
+        },
+        {
+          "name": "Number / Letter Series Finite-Difference Law",
+          "latex": "$$\\Delta_k(n) = a_{n+1} - a_n, \\qquad \\text{degree-}d \\text{ poly} \\iff \\Delta^{(d)} = \\text{const}$$",
+          "variables": [
+            { "symbol": "$a_n$", "meaning": "$n$-th term in the sequence", "constraint": "Usually 5–7 given terms" },
+            { "symbol": "$\\Delta^{(d)}$", "meaning": "$d$-th forward difference row", "constraint": "Constant row extends linearly to next term" }
+          ],
+          "twists": [
+            { "label": "Interleaved alternating series", "derived_latex": "$$\\text{Split } (a_1, a_3, a_5, \\dots) \\text{ and } (a_2, a_4, a_6, \\dots)$$", "when_used": "Whenever terms jump up-down-up-down instead of moving monotonically." },
+            { "label": "Near-square / near-cube pattern", "derived_latex": "$$n^2 \\pm 1,\\; n^2 \\pm n,\\; n^3 \\pm n,\\; p_n \\text{ (primes)}$$", "when_used": "Fast growth too slow for geometric ratio — check `0, 3, 8, 15, 24` ($n^2-1$) or `0, 6, 24, 60` ($n^3-n$)." }
+          ],
+          "partial_uses": [
+            "Take 1st differences immediately; if ratios look roughly constant ($\\times 2, \\times 2.5, \\times 3$), test $a_n = r_n a_{n-1} + c$."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Syllogism 'Some Not' & 'Only a Few' Trap",
+          "trigger_in_question": "\"Some A are not B\", \"Only a few A are B\", \"No A is B\"",
+          "exact_rule": "'Some A are not B' ($A \\setminus B \\neq \\emptyset$) has NO valid conversion (does NOT imply 'Some B are not A'!) and does NOT imply 'Some A are B'! By contrast, 'Only a few A are B' asserts BOTH 'Some A are B' AND 'Some A are not B'.",
+          "mini_example": "Given 'Some dogs are not cats' + 'All dogs are pets': 'Some pets are not cats' FOLLOWS (the non-cat dogs are pets!). 'Some cats are not dogs' does NOT follow (cats could be a subset of dogs!)."
+        },
+        {
+          "title": "Blood Relations Backwards Decode",
+          "trigger_in_question": "\"Pointing to a photo...\", \"only son of my grandfather's only daughter\"",
+          "exact_rule": "Replace 'my' with the speaker's name and evaluate nested 'of' phrases strictly RIGHT-to-LEFT. 'Only daughter of my mother' = speaker (if female) or speaker's sister (if male). Never guess gender from a name — deduce only from pronouns/words (brother, wife, father)!",
+          "mini_example": "Man says: 'She is the wife of the only son of my father.' Right-to-left: 'my father' -> 'only son' (the man himself!) -> 'wife' = his wife."
+        },
+        {
+          "title": "Sunrise / Sunset Shadow Facing",
+          "trigger_in_question": "\"one morning after sunrise...\", \"shadow fell exactly to the right of...\"",
+          "exact_rule": "Morning: Sun in East -> Shadow falls WEST. Facing North: West is LEFT; Facing South: West is RIGHT. Evening: Sun in West -> Shadow falls EAST (Facing North: East is RIGHT; Facing South: East is LEFT).",
+          "mini_example": "At sunrise, Ravi's shadow falls exactly to Sita's right. Shadows point West, so West is Sita's right -> Sita faces SOUTH!"
+        },
+        {
+          "title": "Statement-Conclusion 'Strictly Follows' Filter",
+          "trigger_in_question": "\"Which of the following statements can be logically inferred / MUST be true?\"",
+          "exact_rule": "Read ONLY the premise — ignore outside knowledge! Reject options adding new extreme words ('all', 'never', 'only', 'always'), causal jumps (correlation $\\neq$ causation), or unmentioned subsets.",
+          "mini_example": "Premise: 'Some software engineers ride bikes.' Inference 'Most engineers are fitness buffs' -> REJECT. 'At least one bike rider is a software engineer' -> ACCEPT."
+        },
+        {
+          "title": "Statement Substitution & Code-Word Elimination",
+          "trigger_in_question": "\"In a certain code language, 'pit dar na' means 'you are good'...\"",
+          "exact_rule": "Intersect sentences sharing EXACTLY one English word — the unique shared code word matches it! Do NOT assume positional alignment unless explicitly stated.",
+          "mini_example": "'pit dar na' = 'you are good', 'dar tok pa' = 'good and bad'. Common word = 'good' $\\implies$ 'dar' = 'good' (even though positions differ!)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Syllogism Quick Sanity Grid",
+          "points": [
+            "'All A are B' $\\not\\implies$ 'All B are A' | 'Some A are B' $\\not\\implies$ 'Some A are not B'.",
+            "'Only A are B' = 'All B are A' (flip the order!).",
+            "Contradictory pairs (always 1 true, 1 false): (All, Some not) and (No, Some).",
+            "'Can/May/Is a possibility' = valid if EVEN 1 Venn diagram fits!"
+          ]
+        },
+        {
+          "heading": "Analogy & Odd-One-Out Pattern Checklist",
+          "points": [
+            "Check: Part:Whole, Tool:User, Cause:Effect, Degree (warm:hot), Study-of (-logy), Antonym/Synonym.",
+            "Number odd-one-out: Prime vs Composite, Perfect square/cube, Digit-sum, Divisibility by 3/7/9/11.",
+            "Letter odd-one-out: Vowel count, Mirror-symmetry letters, Gap pattern (+2, +3)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Assuming 'Some A are B' means 'Some A are not B'",
+          "reality": "In formal logic, 'Some' means 'at least one (possibly ALL!)'. A $\\subseteq$ B satisfies 'Some A are B'!",
+          "quick_check": "Always draw the 'A completely inside B' diagram too when testing conclusions."
+        },
+        {
+          "mistake": "Using clockwise = left when a person in a circle faces OUTWARD",
+          "reality": "Left = CW only when facing the center; facing away from center flips it to Left = ACW.",
+          "quick_check": "Imagine literally sitting in that chair looking at the center (or wall) and lift your right hand."
+        },
+        {
+          "mistake": "Assuming 'A's brother is B' makes A male",
+          "reality": "A could be B's sister OR brother! Only the noun after the apostrophe ('brother') has known gender.",
+          "quick_check": "Leave gender blank (`?`) unless directly specified — 'cannot be determined' beats guessing!"
+        },
+        {
+          "mistake": "Treating 'Only A are B' as 'All A are B'",
+          "reality": "'Only graduates can apply' = 'All applicants are graduates' ($B \\subseteq A$), NOT 'All graduates apply'!",
+          "quick_check": "Ask: 'Can an applicant be non-graduate?' No -> Applicants $\\subseteq$ Graduates."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Syllogism with 'Some Not' + 'All'",
+          "problem": "Premises: 1) No pen is pencil. 2) All pencils are erasers. Conclusions: I. No pen is eraser. II. Some erasers are not pens.",
+          "solution_lines": [
+            "Pen $\\cap$ Pencil $= \\emptyset$, and Pencil $\\subseteq$ Eraser.",
+            "Conclusion I: Pen CAN overlap (Eraser $\\setminus$ Pencil) $\\implies$ I does NOT follow.",
+            "Conclusion II: Every pencil is an eraser AND is NOT a pen $\\implies$ II DEFINITELY follows!",
+            "Answer: Only II follows."
+          ]
+        },
+        {
+          "title": "Direction Sense + Final Distance",
+          "problem": "Start facing North. Walk 6 km, turn right walk 8 km, turn right walk 12 km. Distance & direction from start?",
+          "solution_lines": [
+            "North 6: $(0, +6)$. Turn right (East) 8: $(+8, +6)$. Turn right (South) 12: $(+8, -6)$.",
+            "Distance = $\\sqrt{8^2 + (-6)^2} = \\sqrt{100} = 10$ km.",
+            "Quadrant $(+, -)$ $\\implies$ 10 km South-East."
+          ]
+        },
+        {
+          "title": "Age Ratio Gap Shortcut",
+          "problem": "A:B is 3:5 now. After 10 years A:B becomes 5:7. Find A's present age.",
+          "solution_lines": [
+            "Gap now = $5 - 3 = 2$ parts; gap later = $7 - 5 = 2$ parts (already equal!).",
+            "Shift = $5 - 3 = 2$ parts $= 10$ years $\\implies 1$ part $= 5$ years.",
+            "A's present age = $3 \\times 5 = 15$ years."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "general_aptitude_ch09_general_aptitude_quantitative_aptitude",
+      "title": "General Aptitude: Quantitative Aptitude",
+      "one_line_hook": "Highest-volume GA chapter (197 PYQs!) — speed comes from multiplier math, LCM work units, alligation crosses, harmonic-mean speeds, and $|30H - 5.5M|$ instead of brute equations.",
+      "must_know_order": [
+        "1. Percentages, Multipliers & Profit/Loss/Discount/Faulty weights.",
+        "2. Ratios, Alligation cross, & Repeated Mixture Replacement.",
+        "3. Work-Time (LCM units, negative pipes) & Speed-Time-Distance (relative, harmonic mean, boats, trains).",
+        "4. Number System, Remainders (cyclicity, mod 9/11, FLT), Factors & AP/GP.",
+        "5. Algebra: Quadratics (Vieta), Logs, Absolute Value ($|x-a|$), Functions & AM-GM Maxima/Minima.",
+        "6. Probability, Conditional/Bayes, P&C, & 2/3-set Venn diagrams.",
+        "7. Clocks, Compound Interest, Mensuration/Geometry, & DI (Pie/Bar/Line/Table/Radar/Contour)."
+      ],
+      "formulas": [
+        {
+          "name": "Successive Percentage Change & Constant-Expenditure Shift",
+          "latex": "$$M_{\\text{net}} = \\prod_{i} \\left(1 + \\frac{r_i}{100}\\right), \\qquad r_{\\text{net}}(a, b) = a + b + \\frac{ab}{100}$$",
+          "variables": [
+            { "symbol": "$r_i, a, b$", "meaning": "Percentage changes ($+$ increase, $-$ decrease/discount)", "constraint": "In percent; sign matters!" },
+            { "symbol": "$M_{\\text{net}}$", "meaning": "Net multiplicative factor applied to base value", "constraint": "Net change% $= (M_{\\text{net}} - 1) \\times 100$" }
+          ],
+          "twists": [
+            { "label": "Constant expenditure consumption drop", "derived_latex": "$$\\text{Drop\\%} = \\frac{R}{100 + R} \\times 100, \\qquad \\text{Rise\\% (after drop)} = \\frac{R}{100 - R} \\times 100$$", "when_used": "Price rises by $R\\%$, keep budget constant (e.g., $+25\\% = \\frac{5}{4} \\implies$ consume $\\frac{4}{5} = -20\\%$)." },
+            { "label": "Equal $+x\\%$ and $-x\\%$ trap", "derived_latex": "$$r_{\\text{net}}(+x, -x) = -\\frac{x^2}{100}\\%$$", "when_used": "ALWAYS a net loss! Selling two items at same SP, one at $+20\\%$ and one at $-20\\%$: overall loss $= 4\\%$." },
+            { "label": "Faulty weight gain%", "derived_latex": "$$\\text{Gain\\%} = \\frac{W_{\\text{claimed}} - W_{\\text{actual}}}{W_{\\text{actual}}} \\times 100$$", "when_used": "Always divide by the **actual weight delivered** (CP of what left the shop!), never the claimed 1000g." }
+          ],
+          "partial_uses": [
+            "Convert % to fractions instantly: `12.5%=1/8`, `16.67%=1/6`, `14.28%=1/7`, `37.5%=3/8` — multiply fractions instead of decimals!",
+            "Compare MP, CP, SP in 1 line: $\\text{CP}(1 + p) = \\text{SP} = \\text{MP}(1 - d) \\implies \\frac{\\text{MP}}{\\text{CP}} = \\frac{100 + P\\%}{100 - D\\%}$."
+          ]
+        },
+        {
+          "name": "Alligation Cross & Repeated Replacement",
+          "latex": "$$\\frac{Q_{\\text{cheap}}}{Q_{\\text{dear}}} = \\frac{P_{\\text{dear}} - P_{\\text{mean}}}{P_{\\text{mean}} - P_{\\text{cheap}}}, \\qquad V_{\\text{pure}}^{(k)} = V_0 \\left(1 - \\frac{x}{V_0}\\right)^k$$",
+          "variables": [
+            { "symbol": "$Q_{\\text{cheap}}, Q_{\\text{dear}}$", "meaning": "Quantities mixed (in same unit as rate denominator!)", "constraint": "Non-negative; $P_{\\text{cheap}} \\le P_{\\text{mean}} \\le P_{\\text{dear}}$" },
+            { "symbol": "$V_0$", "meaning": "Total initial volume of pure liquid (constant container volume)", "constraint": "$V_0 > 0$" },
+            { "symbol": "$x$", "meaning": "Volume withdrawn and replaced with water/diluent each step", "constraint": "$0 < x \\le V_0$" },
+            { "symbol": "$k$", "meaning": "Number of identical draw-and-replace operations", "constraint": "$k \\in \\mathbb{Z}_{\\ge 0}$" }
+          ],
+          "twists": [
+            { "label": "Unequal replacement volumes", "derived_latex": "$$V_{\\text{pure}} = V_0 \\prod_{i=1}^{k} \\left(1 - \\frac{x_i}{V_0}\\right)$$", "when_used": "Draw 10 L first, replace, then draw 20 L, replace — multiply individual retention fractions!" },
+            { "label": "Weighted average speed / profit / class marks", "derived_latex": "$$\\frac{t_1}{t_2} = \\frac{s_2 - s_{\\text{avg}}}{s_{\\text{avg}} - s_1}, \\qquad \\frac{n_1}{n_2} = \\frac{\\mu_2 - \\mu}{\\mu - \\mu_1}$$", "when_used": "Speed alligation gives **TIME** ratio (never distance ratio!); cost/kg alligation gives **kg** ratio." }
+          ],
+          "partial_uses": [
+            "Pure water has cost $0$ (or $0\\%$ milk) — drop $P_{\\text{cheap}} = 0$ straight into the cross!",
+            "If final mixture gives ratio `milk : water = 16 : 9` after 2 ops, fraction left $= \\frac{16}{25} = \\left(1-\\frac{x}{V_0}\\right)^2 \\implies \\frac{x}{V_0} = 1 - \\frac{4}{5} = \\frac{1}{5}$."
+          ]
+        },
+        {
+          "name": "Speed-Time-Distance, Relative Speed & Work-Time",
+          "latex": "$$S_{\\text{rel}} = \\begin{cases} S_1 + S_2 & \\text{opposite} \\\\ |S_1 - S_2| & \\text{same dir} \\end{cases}, \\qquad S_{\\text{avg, eq-dist}} = \\frac{2 S_1 S_2}{S_1 + S_2}, \\qquad T_{AB} = \\frac{T_A T_B}{T_A + T_B}$$",
+          "variables": [
+            { "symbol": "$S_1, S_2$", "meaning": "Speeds in identical units ($\\text{km/h} \\times \\frac{5}{18} = \\text{m/s}$)", "constraint": "$S_1, S_2 > 0$" },
+            { "symbol": "$T_A, T_B$", "meaning": "Solo completion times of A and B (use negative rate for drains!)", "constraint": "Net rate $= \\sum \\frac{1}{T_{\\text{in}}} - \\sum \\frac{1}{T_{\\text{out}}}$" }
+          ],
+          "twists": [
+            { "label": "Boats & Streams", "derived_latex": "$$u = \\frac{S_{\\text{down}} + S_{\\text{up}}}{2}, \\qquad v = \\frac{S_{\\text{down}} - S_{\\text{up}}}{2}$$", "when_used": "Round-trip time for distance $d$: $\\frac{d}{u+v} + \\frac{d}{u-v} = \\frac{2du}{u^2 - v^2}$ (still water $u >$ stream $v$)." },
+            { "label": "Circular track meeting points (speeds $S_1, S_2$)", "derived_latex": "$$T_{\\text{first meet}} = \\frac{L}{S_{\\text{rel}}}, \\quad T_{\\text{at start}} = \\operatorname{LCM}\\!\\left(\\frac{L}{S_1}, \\frac{L}{S_2}\\right), \\quad \\#\\text{pts} = \\frac{|S_1 \\pm S_2|}{\\gcd(S_1, S_2)}$$", "when_used": "Use $+$ for opposite directions, $-$ for same direction (ratio reduced to lowest terms $p:q$ gives $p+q$ or $|p-q|$ points!)." },
+            { "label": "MDH work proportionality", "derived_latex": "$$\\frac{M_1 D_1 H_1}{W_1} = \\frac{M_2 D_2 H_2}{W_2}$$", "when_used": "Men $\\times$ Days $\\times$ Hours divided by Work done stays constant." }
+          ],
+          "partial_uses": [
+            "Trains crossing: pole/man distance $= L_1$; platform/bridge/train distance $= L_1 + L_2$ (always sum lengths even in same direction!).",
+            "Alternate-hour fill/drain pipe trap: hold back the final positive fill stroke before dividing by the 2-hour net gain!"
+          ]
+        },
+        {
+          "name": "Clock Angle & Hand-Alignment Formula",
+          "latex": "$$\\theta = \\lvert 30H - 5.5M \\rvert, \\qquad \\theta_{\\text{reflex}} = 360^\\circ - \\theta$$",
+          "variables": [
+            { "symbol": "$H$", "meaning": "Hour mark on 12-hour dial ($12 \\equiv 0$)", "constraint": "$H \\in \\{0, 1, \\dots, 11\\}$" },
+            { "symbol": "$M$", "meaning": "Minutes past the hour", "constraint": "$0 \\le M < 60$" },
+            { "symbol": "$\\theta$", "meaning": "Angle between hour and minute hands (take $\\min(\\theta, 360-\\theta)$ for acute/smaller angle)", "constraint": "$0^\\circ \\le \\theta \\le 180^\\circ$" }
+          ],
+          "twists": [
+            { "label": "Finding exact time $M$ for angle $\\phi$", "derived_latex": "$$M = \\frac{2}{11}(30H \\pm \\phi)$$", "when_used": "Coincide ($\\phi=0^\\circ$), opposite ($\\phi=180^\\circ$), right angle ($\\phi=90^\\circ$) — reject any $M \\notin [0, 60)$." },
+            { "label": "24-hour alignment counts", "derived_latex": "$$0^\\circ: 22/\\text{day}, \\quad 180^\\circ: 22/\\text{day}, \\quad 90^\\circ: 44/\\text{day}, \\quad \\text{straight line}: 44/\\text{day}$$", "when_used": "Hour & minute hands overlap every $65\\frac{5}{11}$ min (11 times in 12 h, NOT 12 — 11:00–1:00 overlaps once at 12:00!)." }
+          ],
+          "partial_uses": [
+            "Relative hand speed = $6^\\circ - 0.5^\\circ = 5.5^\\circ$/min; fault clock losing/gaining time compares against $65\\frac{5}{11}$ min!"
+          ]
+        },
+        {
+          "name": "Compound Interest & CI–SI Difference",
+          "latex": "$$A = P\\left(1 + \\frac{r}{100n}\\right)^{nt}, \\qquad \\text{CI}_2 - \\text{SI}_2 = P\\left(\\frac{r}{100}\\right)^2, \\qquad \\text{CI}_3 - \\text{SI}_3 = P\\left(\\frac{r}{100}\\right)^2\\left(3 + \\frac{r}{100}\\right)$$",
+          "variables": [
+            { "symbol": "$P$", "meaning": "Principal amount", "constraint": "$P > 0$" },
+            { "symbol": "$r$", "meaning": "Annual nominal interest rate in %", "constraint": "$r > 0$" },
+            { "symbol": "$n$", "meaning": "Compounding frequency per year ($1$=yearly, $2$=half-yearly, $4$=quarterly)", "constraint": "$n \\in \\mathbb{Z}_{\\ge 1}$" },
+            { "symbol": "$t$", "meaning": "Time in years", "constraint": "$t > 0$" }
+          ],
+          "twists": [
+            { "label": "Rule of doubling / compounding multiplier", "derived_latex": "$$\\text{Doubles in } T \\text{ yrs} \\implies 2^k \\text{ times in } kT \\text{ yrs}$$", "when_used": "At CI, equal time intervals produce equal *multipliers*; at SI, equal time intervals produce equal *additive amounts*!" }
+          ],
+          "partial_uses": [
+            "For 2-year CI, just apply successive % formula: $r_{\\text{eff}} = 2r + \\frac{r^2}{100}$ — SI is $2r$, so difference is literally $\\frac{r^2}{100}\\%$ of $P$!"
+          ]
+        },
+        {
+          "name": "Logarithms, AM–GM Inequality & Quadratics",
+          "latex": "$$\\log_b x = \\frac{\\ln x}{\\ln b}, \\qquad \\frac{x_1 + \\dots + x_n}{n} \\ge (x_1 \\cdots x_n)^{1/n} \\ge \\frac{n}{\\sum 1/x_i}$$",
+          "variables": [
+            { "symbol": "$x, b$", "meaning": "Log argument and base", "constraint": "$x > 0,\\; b > 0,\\; b \\neq 1$" },
+            { "symbol": "$x_i$", "meaning": "Positive real numbers in AM–GM–HM", "constraint": "$x_i > 0$; equality iff all $x_i$ equal!" }
+          ],
+          "twists": [
+            { "label": "Quadratic extrema & Vieta ($ax^2+bx+c=0$)", "derived_latex": "$$x^* = -\\frac{b}{2a}, \\quad \\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}, \\quad \\Delta = b^2 - 4ac$$", "when_used": "Min/max of parabola without differentiating; discriminant $\\Delta > 0$ (2 real), $=0$ (1 repeated), $<0$ (complex)." },
+            { "label": "Log change-of-base cancellation", "derived_latex": "$$\\log_a b \\cdot \\log_b c = \\log_a c, \\qquad a^{\\log_b c} = c^{\\log_b a}, \\qquad \\log_{a^k}(x^m) = \\frac{m}{k}\\log_a x$$", "when_used": "Telescoping log products and exponential log-swaps in 2 seconds." }
+          ],
+          "partial_uses": [
+            "Minimize $ax + \\frac{b}{x}$ ($x>0$): AM–GM gives $2\\sqrt{ab}$ immediately at $ax = b/x$ — zero calculus!",
+            "Check domain $x > 0$ and base $b \\neq 1$ after solving log equations; reject extraneous negative roots."
+          ]
+        },
+        {
+          "name": "Factors, AP/GP Sums & 3-Set Venn",
+          "latex": "$$\\tau(n) = \\prod (e_i + 1), \\qquad S_n^{\\text{GP}} = a\\frac{1 - r^n}{1 - r}, \\qquad |A\\cup B\\cup C| = \\sum|A| - \\sum|A\\cap B| + |A\\cap B\\cap C|$$",
+          "variables": [
+            { "symbol": "$n = \\prod p_i^{e_i}$", "meaning": "Prime factorization of integer $n$", "constraint": "Odd $\\tau(n) \\iff n$ is a perfect square!" },
+            { "symbol": "$a, r$", "meaning": "First term and common ratio of GP", "constraint": "Infinite sum $\\frac{a}{1-r}$ needs $|r| < 1$" }
+          ],
+          "twists": [
+            { "label": "Sum of all divisors & AP sum", "derived_latex": "$$\\sigma(n) = \\prod \\frac{p_i^{e_i+1}-1}{p_i - 1}, \\qquad S_n^{\\text{AP}} = \\frac{n}{2}(2a + (n-1)d) = n \\times \\text{middle}$$", "when_used": "Sum of consecutive terms = count $\\times$ average!" },
+            { "label": "Trailing zeros in $n!$", "derived_latex": "$$v_5(n!) = \\left\\lfloor\\frac{n}{5}\\right\\rfloor + \\left\\lfloor\\frac{n}{25}\\right\\rfloor + \\left\\lfloor\\frac{n}{125}\\right\\rfloor + \\dots$$", "when_used": "Legendre's formula for highest power of prime $p$ dividing $n!$ (for composite $6$, take $\\min(v_2, v_3) = v_3$)." },
+            { "label": "Venn 'Exactly 1 / Exactly 2' partition", "derived_latex": "$$E_1 = \\sum|A| - 2\\sum|A\\cap B| + 3|A\\cap B\\cap C|, \\quad E_2 = \\sum|A\\cap B| - 3|A\\cap B\\cap C|$$", "when_used": "Avoid double-counting when questions distinguish 'pairwise overlaps' from 'exactly two'!" }
+          ],
+          "partial_uses": [
+            "Number of pairs with $\\text{product} = n$ is $\\lceil \\tau(n)/2 \\rceil$; sum of factors of $n$ is even unless $n = k^2$ or $2k^2$.",
+            "In 3-set Venn word problems, ALWAYS fill the center ($A\\cap B\\cap C$) FIRST and peel outward."
+          ]
+        },
+        {
+          "name": "Mensuration, Geometry & Conditional Bayes Probability",
+          "latex": "$$P(B_i \\mid A) = \\frac{P(A \\mid B_i)P(B_i)}{\\sum_j P(A \\mid B_j)P(B_j)}, \\qquad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h, \\quad V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3$$",
+          "variables": [
+            { "symbol": "$B_i$", "meaning": "Mutually exclusive exhaustive partition events", "constraint": "$\\sum P(B_i) = 1$" },
+            { "symbol": "$A$", "meaning": "Observed evidence event", "constraint": "$P(A) > 0$" },
+            { "symbol": "$r, h$", "meaning": "Radius and perpendicular height (slant $l = \\sqrt{r^2+h^2}$)", "constraint": "$r, h > 0$" }
+          ],
+          "twists": [
+            { "label": "Scaling law (similar 2D / 3D shapes)", "derived_latex": "$$\\text{Length}\\times k \\implies \\text{Area}\\times k^2,\\; \\text{Volume}\\times k^3$$", "when_used": "If every edge increases by $10\\%$ ($k=1.1$), surface area $+21\\%$, volume $+33.1\\%$ — no full formula needed!" },
+            { "label": "Triangle area & polygon angles", "derived_latex": "$$\\text{Area}_{\\text{eq}} = \\frac{\\sqrt{3}}{4}a^2, \\quad \\text{Int angle}_{n\\text{-gon}} = 180 - \\frac{360}{n}$$", "when_used": "Regular polygon exterior angle is always $360^\\circ/n$ (fastest way to find $n$!)." },
+            { "label": "Coordinate line / circle distance", "derived_latex": "$$d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}, \\quad \\text{Circle: }(x-h)^2+(y-k)^2=r^2$$", "when_used": "Shortest distance from point to line / tangent check ($d = r$)." }
+          ],
+          "partial_uses": [
+            "Bayes tree shortcut: multiply branch weights on a fictional total of `1000` cases — turns decimals into whole integers!",
+            "Cone, cylinder, sphere of same radius $r$ and height $2r$: volume ratio $= 1 : 3 : 2$ (hemisphere = $1$, cone = $1$, cyl = $3$ for $h=r$!)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Relative Speed: Opposite vs Same Direction",
+          "trigger_in_question": "\"two trains/cars moving toward each other\", \"overtakes\", \"chasing\"",
+          "exact_rule": "Opposite directions: add speeds ($S_1 + S_2$). Same direction: subtract speeds ($|S_1 - S_2|$). Multiply $\\text{km/h} \\times \\frac{5}{18}$ for $\\text{m/s}$. Always sum lengths ($L_1 + L_2$) for crossing distance.",
+          "mini_example": "120 m train at 54 km/h (15 m/s) overtakes 180 m train at 36 km/h (10 m/s): $t = \\frac{120+180}{15-10} = \\frac{300}{5} = 60$ s."
+        },
+        {
+          "title": "Successive % Change Multiplier Trick",
+          "trigger_in_question": "\"first increased by a%, then decreased by b%\", \"two successive discounts\"",
+          "exact_rule": "Convert to multipliers: $+20\\% = 1.2$, $-25\\% = 0.75$. Multiply straight across: $1.2 \\times 0.75 = 0.90 \\implies -10\\%$. Never add $a + b$ linearly!",
+          "mini_example": "Discounts of 20% and 10%: $0.8 \\times 0.9 = 0.72 \\implies 28\\%$ single equivalent discount (NOT 30%!)."
+        },
+        {
+          "title": "Alligation Ratio Cross (Price, Concentration, Speed)",
+          "trigger_in_question": "\"in what ratio must X and Y be mixed to get Z?\"",
+          "exact_rule": "Put cheap $C$ left, dear $D$ right, mean $M$ center. Cross-subtract: $\\text{Qty}(C) : \\text{Qty}(D) = (D - M) : (M - C)$. Ratio unit always matches denominator of rate (Rs/kg -> kg; km/h -> hours!).",
+          "mini_example": "30% acid and 70% acid mixed to get 40% acid: $(70-40):(40-30) = 30:10 = 3:1$ (more of the closer one, 30%!)."
+        },
+        {
+          "title": "Units-Digit Cyclicity & Divisibility Mod 9 / 11",
+          "trigger_in_question": "\"last digit of $7^{2027}$\", \"value of digit $x$ if $54x32$ divisible by 11\"",
+          "exact_rule": "Units cyclicity: `0,1,5,6` -> period 1; `4,9` -> period 2 (odd/even); `2,3,7,8` -> period 4 (replace exponent $e$ by $e \\bmod 4$, using **4** when remainder is 0!). Mod 9: digit sum. Mod 11: alternating sum $\\equiv 0 \\pmod{11}$.",
+          "mini_example": "Units digit of $7^{40}$: $40 \\equiv 0 \\pmod 4 \\implies$ use $7^4 = 2401 \\implies 1$ (NOT $7^0$!)."
+        },
+        {
+          "title": "Piecewise Absolute Value $|x - a| + |x - b|$ Minimization",
+          "trigger_in_question": "\"minimum value of $|x - 1| + |x - 4| + |x - 9|$\"",
+          "exact_rule": "Sum of absolute distances $\\sum_{i=1}^{n} |x - a_i|$ is ALWAYS minimized at the **median** of sorted $\\{a_i\\}$! For odd $n$, unique minimum at $a_{(n+1)/2}$; for even $n$, constant minimum across the entire middle interval $[a_{n/2}, a_{n/2+1}]$.",
+          "mini_example": "$|x-1|+|x-4|+|x-9|$ minimized at median $x = 4$: $|3| + 0 + |5| = 8$."
+        },
+        {
+          "title": "DI Charts: Pie Degrees, Radar & Contour Plots",
+          "trigger_in_question": "\"pie chart sector angle\", \"percentage growth on bar/line graph\", \"contour map\"",
+          "exact_rule": "Pie: $1\\% = 3.6^\\circ$ ($10\\% = 36^\\circ$, $25\\% = 90^\\circ$). Always check **percentage points** vs **% change** (`20% -> 30%` is $+10$ pp, **NOT** $+10\\%$, it is $+50\\%$!). Contour plot: tightly packed contours = **steepest slope/gradient**; concentric loops = peak or pit.",
+          "mini_example": "Sector angle $108^\\circ = 108/3.6 = 30\\%$ of total."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Unit & Fraction Speed Table",
+          "points": [
+            "`1 km/h = 5/18 m/s` | `18 km/h = 5 m/s` | `36 = 10` | `54 = 15` | `72 = 20` | `90 = 25` | `108 = 30`.",
+            "`1/3 = 33.33%`, `1/6 = 16.67%`, `1/7 = 14.28%`, `1/8 = 12.5%`, `1/9 = 11.11%`, `1/11 = 9.09%`, `1/12 = 8.33%`.",
+            "`sqrt(2) ≈ 1.414`, `sqrt(3) ≈ 1.732`, `pi ≈ 3.1416`, `e ≈ 2.718`."
+          ]
+        },
+        {
+          "heading": "Probability Quick Hits",
+          "points": [
+            "At least one success = $1 - P(\\text{none})$ | Independent $\\iff P(A\\cap B) = P(A)P(B)$ (NOT mutually exclusive!).",
+            "2 dice sums (36): sum 2..12 frequencies = `1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1` (peaks at 7).",
+            "Leap year has 366 days = 52 weeks + 2 days $\\implies P(53\\text{ Sundays}) = 2/7$ (non-leap: $1/7$)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Averaging two speeds as $(S_1 + S_2)/2$ for equal distances",
+          "reality": "Equal distances use **Harmonic Mean** $\\frac{2S_1S_2}{S_1+S_2}$ (always smaller than AM!); equal *times* use AM.",
+          "quick_check": "60 km/h out, 40 km/h back: answer must be pulled toward 40 (48, NOT 50!)."
+        },
+        {
+          "mistake": "Confusing 'percentage points' with 'relative percentage increase'",
+          "reality": "Market share rising from 20% to 25% is $+5$ percentage points, which is a **+25% relative increase** ($5/20$).",
+          "quick_check": "Divide difference by the *old* base value whenever '%' appears without 'points'."
+        },
+        {
+          "mistake": "Computing average speed on alligation as a distance ratio",
+          "reality": "Since speed = dist/time, alligating speeds weights by **time**, never distance!",
+          "quick_check": "Always check the denominator unit of the quantity you place at the corners."
+        },
+        {
+          "mistake": "Writing 'remainder = 0' or '$x^0 = 1$' in units-digit cyclicity",
+          "reality": "For $2^{4k}, 4^{2k}, 8^{4k}$, units digit is **6**; for $3^{4k}, 7^{4k}, 9^{2k}$, units digit is **1** (never $0$ or $1$ blindly!).",
+          "quick_check": "When `exp mod 4 == 0`, substitute `exp = 4` (for period-2 digits `4,9`, substitute `2`)."
+        },
+        {
+          "mistake": "Using 1000g denominator on faulty-balance profit%",
+          "reality": "Shopkeeper's actual cost is the weight handed over (e.g., 800g), so profit% $= 200/800 = 25\\%$, NOT 20%!",
+          "quick_check": "Compute SP/CP = Claimed/Actual."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Clock Angle & Exact Overlap",
+          "problem": "Find the smaller angle at 3:40 PM, and exact time between 3 and 4 when hands overlap.",
+          "solution_lines": [
+            "Angle: $|30(3) - 5.5(40)| = |90 - 220| = 130^\\circ$ (already $\\le 180^\\circ$!).",
+            "Overlap ($\\phi=0$): $M = \\frac{2}{11}(30 \\times 3) = \\frac{180}{11} = 16\\frac{4}{11}$ min past 3."
+          ]
+        },
+        {
+          "title": "Repeated Mixture Replacement",
+          "problem": "40 L pure milk. 4 L removed & replaced with water, done 3 times. Final milk left?",
+          "solution_lines": [
+            "Retention per step: $1 - \\frac{4}{40} = \\frac{9}{10} = 0.9$.",
+            "After 3 ops: $40 \\times (0.9)^3 = 40 \\times 0.729 = 29.16$ L."
+          ]
+        },
+        {
+          "title": "Work-Time Alternate Hours (No-Overshoot!)",
+          "problem": "A fills tank in 4 hr, B drains in 6 hr. Started with A, alternating 1 hr each. Time to fill?",
+          "solution_lines": [
+            "Capacity = LCM(4, 6) = 12 units. A $= +3$/hr, B $= -2$/hr. 2-hr cycle = $+1$ net unit.",
+            "Hold back A's last fill (+3): fill up to $12 - 3 = 9$ units using 9 full cycles = 18 hrs.",
+            "Hour 19 (A turns on): $9 + 3 = 12$ units -> FULL! Total = **19 hours** (NOT 24!)."
+          ]
+        },
+        {
+          "title": "AM–GM Zero-Calculus Extrema",
+          "problem": "Find minimum value of $f(x) = 4x + \\frac{9}{x}$ for $x > 0$, and where it occurs.",
+          "solution_lines": [
+            "AM–GM: $\\frac{4x + 9/x}{2} \\ge \\sqrt{4x \\cdot \\frac{9}{x}} = \\sqrt{36} = 6 \\implies f(x) \\ge 12$.",
+            "Equality at $4x = 9/x \\implies x^2 = 9/4 \\implies x = 1.5$."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "general_aptitude_ch10_general_aptitude_spatial_aptitude",
+      "title": "General Aptitude: Spatial Aptitude",
+      "one_line_hook": "Spatial questions (19 PYQs, rising every year since 2021!) punish eyeball guessing — solve them mechanically with opposite-face pairs, crease-reflection symmetry, coordinates, and $n-2$ cube counts.",
+      "must_know_order": [
+        "1. Paper Folding & Cutting: count layers ($2^k$) and unfold backwards mirroring across every crease.",
+        "2. Cube Nets: extract 3 opposite-face pairs immediately; kill adjacent-opposite options, then check CW cyclic order!",
+        "3. Painted Cube / Cuboid: memorize 3/2/1/0-face formulas ($8,\\; 12(n-2),\\; 6(n-2)^2,\\; (n-2)^3$).",
+        "4. Mirror vs Water Image: horizontal vs vertical flip + invariant alphabet letters + mirror-clock $11:60 - T$.",
+        "5. 2D Rotation vs Reflection (chirality!): rotate by coordinates $(x,y) \\mapsto (-y,x)$ — never flip out of the plane!",
+        "6. 2D/3D Assembly, Isometric/Orthographic views & Euler $V - E + F = 2$ face counting."
+      ],
+      "formulas": [
+        {
+          "name": "Paper Folding Layer & Hole Multiplication",
+          "latex": "$$L = 2^k, \\qquad H_{\\text{interior}} = p \\cdot 2^k$$",
+          "variables": [
+            { "symbol": "$k$", "meaning": "Number of full half-folds stacked on top of each other", "constraint": "$k \\in \\mathbb{Z}_{\\ge 0}$" },
+            { "symbol": "$L$", "meaning": "Number of stacked paper layers", "constraint": "Only holds if fold overlaps completely (corner/diagonal fold varies by region!)" },
+            { "symbol": "$p$", "meaning": "Number of strictly interior punch holes (not touching any fold crease!)", "constraint": "$p \\in \\mathbb{Z}_{\\ge 0}$" }
+          ],
+          "twists": [
+            { "label": "Punch ON a crease vs ON an open edge", "derived_latex": "$$H_{\\text{crease}} = 2^{k-1} \\text{ merged slots}; \\quad \\text{half-cut on crease} \\to \\text{full hole}$$", "when_used": "A semicircle cut on a single fold crease opens into 1 full circle (not 2 semicircles); a quarter-cut on the folded center corner opens into 1 central diamond/circle!" },
+            { "label": "Reverse unfolding rule", "derived_latex": "$$\\text{Unfold } k \\to k-1 \\to \\dots \\to 1 \\text{ (reflect across last crease first!)}$$", "when_used": "Always undo folds in LIFO order — asymmetric cuts (triangles/arrows) flip pointing direction at each reflection." }
+          ],
+          "partial_uses": [
+            "Check hole count FIRST to eliminate 2 wrong options, then check *orientation* of just ONE corner cut across the final fold crease!",
+            "Total symmetry axes of unfolded sheet equal at least the number of perpendicular folds (diagonal fold creates $45^\\circ$ symmetry)."
+          ]
+        },
+        {
+          "name": "Painted Cube & Cuboid Dissection",
+          "latex": "$$N_3 = 8, \\quad N_2 = 12(n - 2), \\quad N_1 = 6(n - 2)^2, \\quad N_0 = (n - 2)^3$$",
+          "variables": [
+            { "symbol": "$n$", "meaning": "Edge divisions along each side of an $n \\times n \\times n$ cube", "constraint": "$n \\ge 2$ (total small cubes $= n^3$; sum $= N_3+N_2+N_1+N_0 = n^3$)" },
+            { "symbol": "$N_r$", "meaning": "Count of unit cubes with **exactly** $r$ painted faces", "constraint": "$r \\in \\{0, 1, 2, 3\\}$" }
+          ],
+          "twists": [
+            { "label": "General cuboid $a \\times b \\times c$ ($a,b,c \\ge 2$)", "derived_latex": "$$N_3 = 8, \\; N_2 = 4\\sum(a-2), \\; N_1 = 2\\sum(a-2)(b-2), \\; N_0 = (a-2)(b-2)(c-2)$$", "when_used": "Unequal cuts along length, breadth, height (note: $c$ cuts along an axis produce $c + 1$ pieces!)." },
+            { "label": "At LEAST $r$ faces painted", "derived_latex": "$$N_{\\ge 2} = N_2 + N_3, \\qquad N_{\\ge 1} = n^3 - N_0$$", "when_used": "Wording trap: 'at least 2' adds the 8 corners; 'only 2' excludes them!" },
+            { "label": "Slice of thickness 1 ($a = 1, b, c \\ge 2$)", "derived_latex": "$$N_4 = 4, \\quad N_3 = 2(b-2) + 2(c-2), \\quad N_2 = (b-2)(c-2), \\quad N_0 = N_1 = 0$$", "when_used": "A thin flat slab painted on all 6 faces exposes 4 faces on every corner!" }
+          ],
+          "partial_uses": [
+            "Minimum straight cuts to make $M$ pieces: factor $M = a \\cdot b \\cdot c$ as balanced as possible; cuts $= (a-1)+(b-1)+(c-1)$!",
+            "Total cuts check for $n^3$ unit cubes: always $3(n-1)$ straight cuts (e.g., 64 cubes $\\implies 3(3) = 9$ cuts)."
+          ]
+        },
+        {
+          "name": "2D Rotation & Reflection Coordinate Transforms",
+          "latex": "$$R_{90^\\circ\\,\\text{ACW}}(x, y) = (-y, x), \\quad R_{90^\\circ\\,\\text{CW}}(x, y) = (y, -x), \\quad R_{180^\\circ}(x, y) = (-x, -y)$$",
+          "variables": [
+            { "symbol": "$(x, y)$", "meaning": "Relative vector from rotation pivot to a key marker (tip/dot)", "constraint": "Standard axes: $+x$ right, $+y$ up" },
+            { "symbol": "$\\det(T)$", "meaning": "Orientation determinant ($+1$ pure rotation, $-1$ reflection)", "constraint": "A reflection can NEVER match any pure rotation!" }
+          ],
+          "twists": [
+            { "label": "Mirror (vertical axis) & Water (horizontal axis)", "derived_latex": "$$\\text{Mirror: } (x, y) \\mapsto (-x, y), \\qquad \\text{Water: } (x, y) \\mapsto (x, -y)$$", "when_used": "Double flip: Mirror of Water = $180^\\circ$ rotation $(-x, -y)$!" },
+            { "label": "Mirror Clock Time", "derived_latex": "$$T_{\\text{mirror}} = 11{:}60 - T \\quad (\\text{treat } 12 \\text{ as } 00)$$", "when_used": "Mirror of `3:25` is `8:35`; mirror of `12:20` is `11:60 - 00:20 = 11:40`!" }
+          ],
+          "partial_uses": [
+            "Track just ONE asymmetric feature (like an arrow head or corner dot) + chirality (clockwise traversal of 3 distinct landmarks) to nail rotation MCQs in 5 seconds.",
+            "Diagonal mirror across line $y = x$: $(x, y) \\mapsto (y, x)$; across $y = -x$: $(x, y) \\mapsto (-y, -x)$."
+          ]
+        },
+        {
+          "name": "Cube Net Opposite-Face & Orientation Invariant",
+          "latex": "$$\\text{Straight strip } [F_1, F_2, F_3, F_4] \\implies (F_1 \\parallel F_3),\\; (F_2 \\parallel F_4),\\; (F_5 \\parallel F_6)$$",
+          "variables": [
+            { "symbol": "$F_i$", "meaning": "6 square faces of an unfolded 2D net", "constraint": "Every cube has 3 disjoint opposite pairs; 11 distinct valid cube nets exist" },
+            { "symbol": "$\\parallel$", "meaning": "Opposite (parallel) in folded 3D cube — share **0 edges & 0 vertices**", "constraint": "Never simultaneously adjacent on any valid 3D view!" }
+          ],
+          "twists": [
+            { "label": "Z-rule for staggered nets (no strip of 3)", "derived_latex": "$$\\text{Corners of a 4-square Z-shape (end to end) are ALWAYS opposite}$$", "when_used": "Staircase nets (e.g., 2–2–2 steps): connect diagonal endpoints separated by 1 bend in a Z!" },
+            { "label": "Two-dice common-face CW rule", "derived_latex": "$$\\text{From shared face } X,\\; \\text{read CW order in both views} \\implies \\text{aligned pairs are opposite!}$$", "when_used": "Standard die check: opposite faces sum to **7** (`1-6, 2-5, 3-4`)." }
+          ],
+          "partial_uses": [
+            "First pass: eliminate every option showing two opposite faces touching. Second pass (when 2 options survive!): read the **CW cyclic order** around their shared corner — opposite of CW is flipped/impossible!"
+          ]
+        },
+        {
+          "name": "2D Assembly Area & 3D Voxel / Euler Verification",
+          "latex": "$$\\sum A_{\\text{pieces}} = A_{\\text{target}}, \\qquad V - E + F = 2 \\;(\\text{convex polyhedron})$$",
+          "variables": [
+            { "symbol": "$A_{\\text{pieces}}$", "meaning": "Unit-grid areas of cutout tiles (count squares & half-triangles)", "constraint": "Exact conservation before testing rotations" },
+            { "symbol": "$V, E, F$", "meaning": "Vertices, edges, faces of convex 3D solid (cube: $8,12,6$; octahedron: $6,12,8$)", "constraint": "Zero-hole genus-0 solids only" }
+          ],
+          "twists": [
+            { "label": "Checkerboard parity tiling test", "derived_latex": "$$\\#\\text{Black} = \\#\\text{White} \\;(\\text{for domino } 1\\times 2 \\text{ tiling})$$", "when_used": "Mutilated chessboard (2 opposite corners removed) leaves 32 vs 30 — IMPOSSIBLE to tile with $1\\times 2$ dominoes!" },
+            { "label": "Hidden surface area of stacked unit cubes", "derived_latex": "$$SA = 6N - 2\\,C_{\\text{shared faces}}$$", "when_used": "Each touching pair of unit cubes hides $2$ unit faces — subtract $2$ per internal face contact." }
+          ],
+          "partial_uses": [
+            "In 2D piece assembly, count exact count of *acute/right/obtuse* corners and *checkerboard color imbalance* — rules out impossible fits without trying rotations!",
+            "Total unit cubes in 3D stack = sum of column heights written onto the 2D **top view** grid."
+          ]
+        },
+        {
+          "name": "Dice / Rolling-Cube Opposite-Face Cycle",
+          "latex": "$$\\text{Roll 1 step East/North: } (\\text{Top}, \\text{Front}, \\text{Right}) \\text{ cycles by } 90^\\circ$$",
+          "variables": [
+            { "symbol": "$(\\text{Top}, \\text{Front}, \\text{Right})$", "meaning": "Three visible orthogonal faces (hidden opposites $= 7 - \\text{face}$ on standard die)", "constraint": "One axis stays invariant per roll!" }
+          ],
+          "twists": [
+            { "label": "Fixed-axis rolling rule", "derived_latex": "$$\\text{Roll Right: } L \\to T \\to R \\to B \\to L \\;(\\text{Front/Back unchanged!})$$", "when_used": "Multi-step grid rolling puzzles: apply the 4-cycle step-by-step instead of visualizing in 3D." }
+          ],
+          "partial_uses": [
+            "2 consecutive rolls in the same direction swaps Top $\\leftrightarrow$ Bottom (`Top` becomes `7 - Top` on a standard die!)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Cube Painting: 0/1/2/3 Faces & Partially Painted Walls",
+          "trigger_in_question": "\"cube painted red on 2 opposite faces, blue on...\", \"cut into n^3 smaller cubes\"",
+          "exact_rule": "Standard all-6-painted: 3-face=8, 2-face=$12(n-2)$, 1-face=$6(n-2)^2$, 0-face=$(n-2)^3$. If only 1 face is UNPAINTED, count 3/2/1/0 by **classifying the 8 corners, 12 edges, 6 faces** individually — never blind-plug $n-2$!",
+          "mini_example": "4x4x4 cube painted on all sides ($n=4$): 3-face=8, 2-face=$12(2)=24$, 1-face=$6(4)=24$, 0-face=$2^3=8$. Check: $8+24+24+8 = 64$!"
+        },
+        {
+          "title": "2D Net Elimination + Shared-Corner Chirality",
+          "trigger_in_question": "\"which 3D cube can/cannot be formed from the unfolded net?\"",
+          "exact_rule": "Step 1: Get 3 opposite pairs; eliminate options with adjacent opposites. Step 2: When 2+ options survive, trace 3 mutually adjacent faces **clockwise around their shared vertex** on the net (sliding faces around $90^\\circ$ corners keeps orientation!) and match against the 3D view.",
+          "mini_example": "If around corner $V$, net reads `(A -> B -> C)` CW, then 3D view showing `(A -> C -> B)` CW is a mirror reflection — IMPOSSIBLE!"
+        },
+        {
+          "title": "Diagonal Fold + Asymmetric Triangle Cuts",
+          "trigger_in_question": "\"square sheet folded diagonally twice, triangle punched near edge\"",
+          "exact_rule": "A triangle pointing **toward** the fold crease mirrors into a diamond / hourglass across the crease. Track distance from crease: near-crease cuts stay close; corner cuts land near the outer edge or exact center depending on which corner was folded.",
+          "mini_example": "Fold square bottom-right to top-left (diagonal). Punch dot near bottom-left corner: does NOT move onto top-right! Check which half of the sheet actually overlaps!"
+        },
+        {
+          "title": "Mirror vs Water Invariant Letters",
+          "trigger_in_question": "\"mirror image of word/clock\", \"water reflection of pattern\"",
+          "exact_rule": "Mirror invariant (vertical symmetry): `A, H, I, M, O, T, U, V, W, X, Y` (`11` caps!). Water invariant (horizontal symmetry): `B, C, D, E, H, I, K, O, X` (`9` caps!). Note: read mirror image **RIGHT-to-LEFT** (last letter becomes first!); read water image **LEFT-to-RIGHT** (letter order unchanged!).",
+          "mini_example": "Mirror of `GATE` reverses order to flipped `E-T-A-G`; water of `CODE` keeps order `C-O-D-E` (all 4 letters are water-invariant!)."
+        },
+        {
+          "title": "Chiral Shapes (Rotation Allowed vs Flip Forbidden)",
+          "trigger_in_question": "\"pieces can be rotated in the plane but NOT flipped over\"",
+          "exact_rule": "An asymmetric piece (L, J, S, Z, F, P, R, left vs right glove) CANNOT turn into its mirror image via any 2D (or 3D rigid!) rotation. Count orientations clockwise around the shape's perimeter to separate S from Z instantly.",
+          "mini_example": "An 'L' rotated $180^\\circ$ becomes upside-down L — NEVER a 'J' unless flipped out of the page!"
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Spatial Quick-Check Protocol (Zero Eyeball Errors)",
+          "points": [
+            "Mirror flips `L <-> R` (reverses word order) | Water flips `T <-> B` (keeps word order!).",
+            "Orthographic views: Front = `(width, height)`, Top = `(width, depth)`, Side = `(depth, height)` — heights MUST align between Front & Side!",
+            "Hidden-line check: dashed line = occluded edge behind a front face."
+          ]
+        },
+        {
+          "heading": "Platonic Solids (Euler Cheat Row)",
+          "points": [
+            "Tetrahedron ($V=4,E=6,F=4$) | Cube ($8,12,6$) | Octahedron ($6,12,8$, dual of cube!).",
+            "Dodecahedron ($20,30,12$) | Icosahedron ($12,30,20$, dual of dodecahedron!)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Confusing 'number of cuts' with 'number of pieces along an edge'",
+          "reality": "$c$ straight cuts along one axis give **$c + 1$** slices! E.g., 3 cuts each on X, Y, Z gives $4\\times 4\\times 4 = 64$ cubes, NOT 27.",
+          "quick_check": "Always compute $n = c + 1$ before plugging into $N_2, N_1, N_0$."
+        },
+        {
+          "mistake": "Allowing a 2D piece to flip out of the plane during 'rotation'",
+          "reality": "Pure rotation preserves chirality (L stays L, S stays S); reflection reverses it.",
+          "quick_check": "Trace a sharp bend from short arm to long arm — if CW switches to ACW, it was flipped!"
+        },
+        {
+          "mistake": "Reversing letter order in a WATER image",
+          "reality": "Water sits BELOW the word, so letter 1 stays at position 1 (upside-down); only a side MIRROR reverses left-to-right order.",
+          "quick_check": "Draw the reflection line! Vertical line = reverse order; horizontal line = keep order."
+        },
+        {
+          "mistake": "Forgetting that a single punch on a fold crease creates fewer than $2^k$ holes",
+          "reality": "Cuts touching a crease merge into a larger symmetric hole across both sides of the crease.",
+          "quick_check": "Count strictly interior holes ($\\times 2^k$) separately from edge/crease notches."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Mirror Clock + Water Word Combo",
+          "problem": "Find (a) mirror time of `12:45` and (b) water image of `HIDE`.",
+          "solution_lines": [
+            "(a) Treat `12:45` as `00:45`. Mirror = `11:60 - 00:45 = 11:15`.",
+            "(b) Water keeps order and flips vertically. `H, I, D, E` are ALL horizontally symmetric!",
+            "Water image of `HIDE` is literally `HIDE`."
+          ]
+        },
+        {
+          "title": "Cuboid Dissection from Cuts",
+          "problem": "A painted cuboid receives 2 cuts along L, 3 along B, 4 along H. Count cubes with 0 and 2 painted faces.",
+          "solution_lines": [
+            "Pieces: $a = 2+1 = 3$, $b = 3+1 = 4$, $c = 4+1 = 5$ (total $= 60$ cubes).",
+            "0-face (inner): $(3-2)(4-2)(5-2) = 1 \\cdot 2 \\cdot 3 = 6$.",
+            "2-face (edges): $4[(3-2)+(4-2)+(5-2)] = 4(1+2+3) = 24$."
+          ]
+        },
+        {
+          "title": "Paper Folding Layers & Corner Cut",
+          "problem": "Square folded vertically in half, then horizontally in half. A circular hole is punched near center + small triangle snipped off the completely folded corner. What appears when unfolded?",
+          "solution_lines": [
+            "2 folds $\\implies L = 4$ layers. Interior circle $\\implies 4$ symmetric circular holes.",
+            "Completely folded corner lies at the exact **center** of the unfolded square.",
+            "Snip of 4 corners merges into **1 central diamond/square hole** (total: 4 circles + 1 central diamond!)."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "general_aptitude_ch11_general_aptitude_verbal_aptitude",
+      "title": "General Aptitude: Verbal Aptitude",
+      "one_line_hook": "Verbal gives ~7–9 of GA's 15 marks — stop picking what 'sounds nice' and apply crisp syntax checks (S-V, modifier, parallelism, tense, inversion) + strict passage scoping.",
+      "must_know_order": [
+        "1. Subject-Verb Agreement: strip parentheticals ('along with', 'as well as'), watch proximity ('neither...nor').",
+        "2. Tense Sequence & Conditionals (Types 0, 1, 2, 3 + Inversion 'Had I...' / 'Were she...').",
+        "3. Modifiers (dangling/misplaced) & Parallelism (lists + correlative pairs).",
+        "4. Articles (`a/an/the`, sound rule!) & Fixed Prepositions + Comparative Forms (`fewer/less`, `elder/older`).",
+        "5. Vocabulary: Most Appropriate Word (47 PYQs!) & Word Pairs (14 PYQs!) — check tone + connotation + part of speech!",
+        "6. Passage Reading (23 PYQs!) & Para-Jumbles / Narrative Sequencing (pronoun-antecedent links!).",
+        "7. Critical Reasoning & Statement Sufficiency (separate 'must be true' from 'plausible assumption')."
+      ],
+      "formulas": [
+        {
+          "name": "Subject-Verb Agreement Rule-Card",
+          "latex": "$$S_1 \\text{ (along with / as well as } S_2\\text{)} \\to V(S_1), \\qquad \\text{Neither } S_1 \\text{ nor } S_2 \\to V(S_2)$$",
+          "variables": [
+            { "symbol": "$S_1, S_2$", "meaning": "First subject and second (adjacent) subject", "constraint": "Singular $\\to$ `is/was/has/V+s`; Plural $\\to$ `are/were/have/V`" },
+            { "symbol": "$V(S)$", "meaning": "Verb number matching the controlling subject", "constraint": "Ignores prepositional phrases between $S$ and $V$!" }
+          ],
+          "twists": [
+            { "label": "Indefinite pronouns & 'Each / Every'", "derived_latex": "$$\\text{Each / Every / Neither / Either / Everyone / None (of)} \\to V_{\\text{sing}}$$", "when_used": "'Neither of the two answers **is** correct.' (Note: 'Both...and' is always plural!)" },
+            { "label": "'A number of' vs 'The number of'", "derived_latex": "$$\\text{A number of } X_{\\text{pl}} \\to V_{\\text{pl}}, \\qquad \\text{The number of } X_{\\text{pl}} \\to V_{\\text{sing}}$$", "when_used": "Classic GATE 1-mark trap: 'The number of applicants **is** rising' vs 'A number of applicants **are** absent'." },
+            { "label": "Collective nouns & units", "derived_latex": "$$\\text{Group acting as 1} \\to V_{\\text{sing}}; \\quad \\text{Quantity/Sum/Distance} \\to V_{\\text{sing}}$$", "when_used": "'Five kilometers **is** a long walk.' 'The committee **is** unanimous' vs '**were** divided'." }
+          ],
+          "partial_uses": [
+            "Mentally bracket & DELETE everything between commas (`as well as`, `together with`, `including`, `in addition to`) — read $S_1 + V$ side by side!"
+          ]
+        },
+        {
+          "name": "Conditional Templates & Inversion Rule-Card",
+          "latex": "$$\\text{Type 2: If } V_2\\text{/were},\\; \\text{would } V_1 \\qquad \\text{Type 3: If had } V_3,\\; \\text{would have } V_3$$",
+          "variables": [
+            { "symbol": "$V_1, V_2, V_3$", "meaning": "Base verb, simple past, past participle", "constraint": "NEVER put `would` inside the `if`-clause!" },
+            { "symbol": "$\\text{were}$", "meaning": "Subjunctive form for unreal present (even with `I/he/she/it`!)", "constraint": "'If I **were** you' (not 'was')" }
+          ],
+          "twists": [
+            { "label": "Type 0 & Type 1 (Real conditionals)", "derived_latex": "$$\\text{T0 (fact): } V_1 \\to V_1; \\qquad \\text{T1 (likely): If } V_1 \\to \\text{will } V_1$$", "when_used": "'If you heat ice, it melts.' 'If it rains, I will stay home' (NEVER 'If it will rain')." },
+            { "label": "Conditional Inversion (drop 'if'!)", "derived_latex": "$$\\text{Had } S\\, V_3,\\; \\dots \\quad \\text{Were } S\\text{ (to } V_1\\text{)},\\; \\dots \\quad \\text{Should } S\\, V_1,\\; \\dots$$", "when_used": "Formal GATE style: '**Had I known** the formula, I would have solved it' (= If I had known!)." },
+            { "label": "Wish / As if / As though", "derived_latex": "$$\\text{Present unreal: wish } + V_2\\text{/were}; \\qquad \\text{Past regret: wish } + \\text{had } V_3$$", "when_used": "'She talks as if she **were** the boss' (not 'is' or 'was')." }
+          ],
+          "partial_uses": [
+            "Spot error in 2 seconds: pair check — `had V3` needs `would have V3`; `V2` needs `would V1`. Any mismatch (`had V3` + `would V1`, or `would have` inside `if`) is an instant error!"
+          ]
+        },
+        {
+          "name": "Tense Sequencing & Duration Markers Rule-Card",
+          "latex": "$$\\text{Past}_1 \\text{ (earlier)} = \\text{had } V_3 \\;\\longrightarrow\\; \\text{Past}_2 \\text{ (later)} = V_2$$",
+          "variables": [
+            { "symbol": "$\\text{Past}_1, \\text{Past}_2$", "meaning": "Two sequential completed actions in the past", "constraint": "Don't use `had V3` for a *single* isolated past event!" },
+            { "symbol": "$\\text{Since / For}$", "meaning": "`Since` = start point (`since 2020`); `For` = duration (`for 5 years`)", "constraint": "Triggers perfect or perfect continuous (`has been V-ing`)" }
+          ],
+          "twists": [
+            { "label": "Specific past time kills Present Perfect", "derived_latex": "$$\\text{yesterday / in 2019 / ago} \\implies V_2 \\;(\\text{NOT have/has } V_3!)$$", "when_used": "'I **saw** him yesterday' (NEVER 'I have seen him yesterday')." },
+            { "label": "'By the time' future/past pairing", "derived_latex": "$$\\text{By } t_{\\text{fut}} \\implies \\text{will have } V_3; \\qquad \\text{By the time } + V_2 \\implies \\text{had } V_3$$", "when_used": "'By the time we arrived, the train **had left**.' 'By 2027, she **will have graduated**.'" }
+          ],
+          "partial_uses": [
+            "Check `It is high time / It is time + S + V_2` (subjunctive past!): 'It is high time we **left**' (NOT 'leave')."
+          ]
+        },
+        {
+          "name": "Modifier Attachment & Parallelism Rule-Card",
+          "latex": "$$[\\text{Intro Modifier Phrase}],\\; \\underbrace{S}_{\\text{doer!}} + V \\qquad \\text{and} \\qquad X_1 \\parallel X_2 \\parallel X_3$$",
+          "variables": [
+            { "symbol": "$S$", "meaning": "Grammatical subject immediately following the introductory comma", "constraint": "Must be capable of logically performing the modifier's action!" },
+            { "symbol": "$X_i$", "meaning": "Items joined by `and/or/but` or correlatives (`not only...but also`, `either...or`, `both...and`)", "constraint": "Identical grammatical form (all gerunds / all infinitives / all clauses)" }
+          ],
+          "twists": [
+            { "label": "Correlative positioning rule", "derived_latex": "$$\\text{not only } [\\text{prep/verb/noun}] \\dots \\text{but also } [\\text{SAME type}]$$", "when_used": "'She not only **reads** books but also **writes** them' (NOT 'not only reads books but also she writes'!)." },
+            { "label": "Apples-to-apples comparisons", "derived_latex": "$$\\text{Population of } A > \\underline{\\text{that of}} B \\;(\\text{pl: } \\underline{\\text{those of}} B)$$", "when_used": "Never compare 'climate of Shimla' directly to 'Delhi' — insert `that of` / `those of`!" }
+          ],
+          "partial_uses": [
+            "Also check `fewer` (countable: fewer errors) vs `less` (uncountable: less water), `between` (2) vs `among` (3+), and no double comparatives (`more better`)."
+          ]
+        },
+        {
+          "name": "Critical Reasoning Argument Equation",
+          "latex": "$$\\text{Premise (fact)} + \\text{Assumption (hidden bridge)} \\;\\implies\\; \\text{Conclusion (claim)}$$",
+          "variables": [
+            { "symbol": "$\\text{Premise}$", "meaning": "Explicitly given evidence/data in the passage", "constraint": "Accept as true even if unusual" },
+            { "symbol": "$\\text{Assumption}$", "meaning": "Unstated necessary condition keeping the conclusion alive", "constraint": "Fails if negated!" },
+            { "symbol": "$\\text{Weakener/Strengthener}$", "meaning": "New fact attacking or reinforcing that hidden bridge", "constraint": "Attack causality, sample bias, or alternatives" }
+          ],
+          "twists": [
+            { "label": "Negation Test for Assumptions", "derived_latex": "$$\\text{Negate candidate } A \\implies \\text{Conclusion collapses} \\iff A \\text{ is necessary!}$$", "when_used": "Separates true *necessary assumptions* from merely nice-to-have statements." },
+            { "label": "Correlation $\\neq$ Causation (Post Hoc)", "derived_latex": "$$X \\text{ before } Y \\not\\implies X \\text{ caused } Y \\quad (\\text{check confounder } Z \\text{ or reverse } Y\\to X)$$", "when_used": "Weakener answers almost always offer an alternate cause or reversed causality." }
+          ],
+          "partial_uses": [
+            "Extreme-word detector: reject options with `always, never, only, all, completely, prove` unless the passage itself uses that exact strength!"
+          ]
+        },
+        {
+          "name": "Word-Pair Analogy & Cloze Contrast Matrix",
+          "latex": "$$A : B :: C : D \\qquad \\text{and} \\qquad \\text{Connector } (\\text{although/yet/since}) \\implies \\text{Sign } (- / +)$$",
+          "variables": [
+            { "symbol": "$A : B$", "meaning": "Stem pair defining exact relation + part-of-speech + direction order", "constraint": "Maintain direction! (`Cause:Effect` $\\neq$ `Effect:Cause`)" },
+            { "symbol": "$\\text{Connector}$", "meaning": "Logic pivot (`but/although/despite` = flip; `because/therefore/and` = match)", "constraint": "Fixes blank's polarity (`+` vs `-`) before reading options" }
+          ],
+          "twists": [
+            { "label": "Double-blank elimination", "derived_latex": "$$\\text{Blank 1 polarity} \\times \\text{Blank 2 polarity} \\implies \\text{kill 2-3 options pre-meaning!}$$", "when_used": "In 'Most Appropriate Word' (47 PYQs!), test the *second* blank first when blank 1 has synonyms." },
+            { "label": "Bridge sentence test", "derived_latex": "$$\\text{Exact phrase: } '\\text{A is someone who does B}' \\text{ applied verbatim to C:D}$$", "when_used": "Separates degree pairs (`simmer:boil` = mild:intense) from mere synonyms (`big:large`)." }
+          ],
+          "partial_uses": [
+            "Check grammatical slot first (`adv` vs `adj` vs `noun` vs `verb`, and following preposition e.g. `abstain from`, `comply with`, `adept at`)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Dangling & Misplaced Modifiers",
+          "trigger_in_question": "\"identify the grammatically correct sentence\", \"Having/Walking/After ..., [noun]\"",
+          "exact_rule": "The noun IMMEDIATELY after the comma must be the entity executing the participial action (`Walking`, `Having finished`, `Exhausted by`). Non-human subjects (`the TV`, `the report`, `it`) almost always expose a dangling modifier!",
+          "mini_example": "WRONG: 'Running to catch the bus, my wallet fell out.' (Wallets can't run!) RIGHT: 'Running to catch the bus, **I** dropped my wallet.'"
+        },
+        {
+          "title": "Conditional Inversion & Subjunctive 'Were'",
+          "trigger_in_question": "\"Had I...\", \"Were she...\", \"Should you...\", \"demanded that he [be/is]\"",
+          "exact_rule": "Inversion omits `if` by moving `Had / Were / Should` before the subject. Mandative subjunctive (`suggest / demand / insist / essential + that`) ALWAYS uses the **base verb** (`be`, `submit`, NOT `is`, `submits`!).",
+          "mini_example": "'The dean insisted that every student **be** (not is!) present.' 'Had they left earlier, they would have caught the train.'"
+        },
+        {
+          "title": "'One of the [pl] who' vs 'The ONLY one of the [pl] who'",
+          "trigger_in_question": "\"He is one of the students who [has/have]...\"",
+          "exact_rule": "`one of the [plural] who` -> antecedent is `[plural]`, so use **PLURAL verb**! Add `only`: `the only one of the [plural] who` -> antecedent is `only one`, so use **SINGULAR verb**!",
+          "mini_example": "'She is one of those engineers who **work** (plural) night shifts.' 'She is the **only** one of those engineers who **works** (singular) night shifts.'"
+        },
+        {
+          "title": "Article Sound Rule & Fixed Prepositions",
+          "trigger_in_question": "fill-in-the-blanks with `a / an / the`, or `in / on / at / with / from / of`",
+          "exact_rule": "Use `an` before **vowel SOUND** (not letter!): `an MBA`, `an honest man`, `an hour`, `a university` (`/j/`), `a European`, `a one-way road` (`/w/`). Key fixed pairs: `superior/inferior/prefer/senior **to**` (NEVER `than`!), `abstain from`, `comply with`, `refrain from`, `accede to`, `adept at`, `insist on`.",
+          "mini_example": "'He is senior **to** me by two years' (not 'than'!). 'She received **an** FIR and **a** unanimous verdict.'"
+        },
+        {
+          "title": "Para-Jumble / Narrative Sequencing Anchors",
+          "trigger_in_question": "\"arrange sentences P, Q, R, S into a coherent paragraph\"",
+          "exact_rule": "1) Find the **standalone opener** (no dangling `This/He/However/Therefore`). 2) Glue **mandatory pairs** via pronoun->noun, `Full Name -> Surname`, `Acronym expansion -> Acronym`, `Cause -> Effect`, or chronological dates. 3) Eliminate MCQ orders violating even 1 mandatory pair!",
+          "mini_example": "Sentence introducing 'Dr. A.P.J. Abdul Kalam' MUST precede one saying 'Kalam' or 'He'; 'However, this trend...' MUST follow the sentence stating the trend."
+        },
+        {
+          "title": "Statement Sufficiency (Verbal / Data Logic)",
+          "trigger_in_question": "\"Is Statement I alone / II alone / both / neither sufficient to answer?\"",
+          "exact_rule": "Check Statement I **in total isolation** first, then wipe your memory and check Statement II **in total isolation**! A YES/NO question is sufficient even if the answer is **definitely NO** — insufficient only when BOTH Yes and No remain possible!",
+          "mini_example": "Q: 'Is $x > 0$?' Statement: '$x^2 = 9$' -> NOT sufficient ($x=\\pm 3$). Statement: '$x = -5$' -> **SUFFICIENT** (answer is definitely NO!)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Top GATE Confusable Word Pairs",
+          "points": [
+            "`affect` (verb: influence) vs `effect` (noun: result; verb: bring about!).",
+            "`complement` (completes/enhances) vs `compliment` (praise).",
+            "`principal` (chief/capital) vs `principle` (rule/law) | `discrete` (separate) vs `discreet` (careful/tactful).",
+            "`disinterested` (impartial/unbiased) vs `uninterested` (bored) | `allusion` (reference) vs `illusion` (mirage).",
+            "`emigrate` (exit country) vs `immigrate` (enter country) | `stationary` (still) vs `stationery` (pens/paper)."
+          ]
+        },
+        {
+          "heading": "High-Value Syntax Quick Fixes",
+          "points": [
+            "`Scarcely/Hardly ... when` (NOT `than`!) | `No sooner ... than` (NOT `when`!).",
+            "`Between X and Y` (NOT `to`!) | `From X to Y` | `Different from` (NOT `than`).",
+            "`Despite` / `In spite of` (NEVER `despite of`!) | `Comprises` (NO `of`! = `consists of`).",
+            "Avoid redundancy: `return back`, `repeat again`, `revert back`, `free gift`, `cope up with` (`cope with`!)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Using 'despite of', 'comprises of', or 'prefer X than Y'",
+          "reality": "Correct idioms: `despite` (or `in spite of`), `comprises` (or `consists of`), `prefer X **to** Y`.",
+          "quick_check": "Never pair `of` with `despite`/`comprise`, never pair `than` with `prefer/senior/junior/superior/inferior`."
+        },
+        {
+          "mistake": "Matching the verb to the nearest noun in 'The quality of the apples are...'",
+          "reality": "Subject is `quality` (singular), NOT `apples` (`of the apples` is a prepositional modifier!) -> '**is**'.",
+          "quick_check": "Cross out every `of / with / in / by` phrase before checking the verb."
+        },
+        {
+          "mistake": "Choosing an answer that is 'true in the real world' in Passage Reading",
+          "reality": "GATE tests ONLY what the passage warrants — real-world truths outside the text are classic wrong distractors!",
+          "quick_check": "Put your finger on the exact line in the passage that proves your choice."
+        },
+        {
+          "mistake": "Using 'a' before silent-H / vowel-sound abbreviations (`a hour`, `a honest`, `a MBA`)",
+          "reality": "Sound governs `a/an`, NOT spelling -> `an hour`, `an honest`, `an MBA`, `a European`, `a university`.",
+          "quick_check": "Say the next word out loud: starts with `/a,e,i,o,u/` sound -> `an`."
+        },
+        {
+          "mistake": "Calling a Data/Statement Sufficiency item insufficient because the answer is 'No'",
+          "reality": "A definite 'No' answers the yes/no question 100% unambiguously — it IS sufficient!",
+          "quick_check": "Ask: 'Is the answer uniquely forced (either always Yes or always No)?'"
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Error Spotting: Triple Trap",
+          "problem": "Fix: 'Neither the coach nor the players, along with the manager, was ready to cope up with the pressure despite of training.'",
+          "solution_lines": [
+            "`Neither ... nor` agrees with closer `the players` (ignore `along with the manager`) -> `was` becomes **`were`**.",
+            "`cope up with` -> **`cope with`**; `despite of` -> **`despite`**.",
+            "Fixed: 'Neither the coach nor the players, along with the manager, **were** ready to **cope with** the pressure **despite** training.'"
+          ]
+        },
+        {
+          "title": "Conditional Inversion + Dangling Modifier",
+          "problem": "Fix: 'Having skipped breakfast, the exam felt hard; had I ate earlier, I would do better.'",
+          "solution_lines": [
+            "Dangling modifier: `the exam` cannot skip breakfast -> 'Having skipped breakfast, **I found** the exam hard.'",
+            "Type-3 inversion: `had I **eaten** ($V_3$) earlier, I **would have done** (`would have V_3`) better.'"
+          ]
+        },
+        {
+          "title": "Double-Blank Polarity Cloze",
+          "problem": "'Although the CEO's tone was ______, the auditors remained ______ about the missing funds.' Pick: (A) reassuring, skeptical (B) hostile, confident (C) vague, indifferent (D) apologetic, grateful.",
+          "solution_lines": [
+            "`Although` signals **contrast** (`+` vs `-` polarity!).",
+            "Missing funds makes auditors worried/doubting (`-`) -> blank 2 = `skeptical`; blank 1 must contrast (`+`) -> `reassuring`.",
+            "Answer: **(A) reassuring, skeptical**."
+          ]
+        },
+        {
+          "title": "Passage Assumption Negation Test",
+          "problem": "'City traffic dropped 20% after metro fares were cut; therefore, cutting fares reduces traffic.' Test candidate assumption: 'No major road closures or remote-work mandates began at the same time.'",
+          "solution_lines": [
+            "Negate it: 'Suppose a massive remote-work mandate began at the exact same time.'",
+            "Now the 20% drop could be caused by remote work, collapsing the causal claim!",
+            "Therefore it IS a **necessary unstated assumption**."
+          ]
+        }
+      ]
+    }
+  ]
+}

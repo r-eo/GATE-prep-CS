@@ -1,0 +1,824 @@
+{
+  "subject_id": "engineering_mathematics",
+  "subject_name": "Engineering Mathematics",
+  "code": "EM",
+  "tier": "tier2",
+  "priority_label": "Tier 2 — Core",
+  "weightage": "5-7 Marks",
+  "chapters": [
+    {
+      "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+      "title": "Engineering Mathematics: Calculus",
+      "one_line_hook": "GATE Calculus is 4 reusable weapons: $1^\\infty$ limits, MVT/Rolle, 2nd-derivative/endpoint extrema, and King's/Leibniz integral tricks.",
+      "must_know_order": [
+        "1. Standard Limits, L'Hôpital & $1^\\infty$ Exponential Rule",
+        "2. Continuity, Differentiability & Corner/Jump Tests",
+        "3. Rolle's Theorem & Lagrange's MVT",
+        "4. Taylor / Maclaurin Expansions (faster than repeated L'Hôpital!)",
+        "5. Local/Global Extrema & Higher-Order Derivative Test",
+        "6. Definite Integrals: Symmetry, King's Rule & Riemann Sums",
+        "7. Leibniz Rule (Differentiating Under Integral Sign)"
+      ],
+      "formulas": [
+        {
+          "name": "L'Hôpital's Rule & $1^\\infty$ Indeterminate Limit",
+          "latex": "$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\;\\;\\left(\\frac{0}{0},\\frac{\\infty}{\\infty}\\right), \\qquad \\lim_{x\\to a} f(x)^{g(x)} = e^{\\lim_{x\\to a} g(x)(f(x)-1)} \\;\\;(1^\\infty)$$",
+          "variables": [
+            {"symbol": "$f(x), g(x)$", "meaning": "Differentiable functions near $a$", "constraint": "Check indeterminate form FIRST!"},
+            {"symbol": "$a$", "meaning": "Limit point (finite or $\\pm\\infty$)", "constraint": "For $1^\\infty$: $f\\to 1,\\, g\\to \\pm\\infty$"}
+          ],
+          "twists": [
+            {
+              "label": "Standard Exponential Limit",
+              "derived_latex": "$$\\lim_{n\\to\\infty}\\left(1 + \\frac{\\alpha}{n}\\right)^{\\beta n} = e^{\\alpha\\beta}$$",
+              "when_used": "Instant 1-second evaluation for sequence limits."
+            },
+            {
+              "label": "Core Trig & Log Limits",
+              "derived_latex": "$$\\lim_{x\\to 0}\\frac{\\sin ax}{bx}=\\frac{a}{b}, \\quad \\lim_{x\\to 0}\\frac{1-\\cos ax}{x^2}=\\frac{a^2}{2}, \\quad \\lim_{x\\to 0}\\frac{a^x-1}{x}=\\ln a$$",
+              "when_used": "Cancel factors before reaching for L'Hôpital."
+            }
+          ],
+          "partial_uses": [
+            "For $0^0$ or $\\infty^0$, write $L = e^{\\lim g(x)\\ln f(x)}$ and convert $g\\ln f$ to $0/0$ or $\\infty/\\infty$.",
+            "Always confirm $0/0$ or $\\infty/\\infty$ before EACH derivative step of L'Hôpital!"
+          ]
+        },
+        {
+          "name": "Continuity & Differentiability at $x = a$",
+          "latex": "$$\\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = f(a), \\qquad Lf'(a) = Rf'(a) \\text{ (finite)}$$",
+          "variables": [
+            {"symbol": "$a$", "meaning": "Candidate break/piecewise boundary point", "constraint": "Check endpoints one-sidedly"},
+            {"symbol": "$Lf'(a), Rf'(a)$", "meaning": "Left & right derivatives $\\lim_{h\\to 0^\\mp} \\frac{f(a+h)-f(a)}{h}$", "constraint": "Must both exist and be finite"}
+          ],
+          "twists": [
+            {
+              "label": "Power-Modulus Rule ($|x|^p$)",
+              "derived_latex": "$$f(x) = |x-a|^p: \\text{ cont. for } p>0,\\; \\text{diff. at } a \\iff p>1$$",
+              "when_used": "Instant check for $|x|$ (not diff at 0) vs $x|x|$ (diff at 0, $f'(0)=0$, $f''(0)$ DNE)."
+            }
+          ],
+          "partial_uses": [
+            "Differentiable $\\implies$ Continuous (converse FALSE: $|x|$ at $0$).",
+            "Product $g(x)\\cdot|x-a|$ is differentiable at $a$ $\\iff g(a)=0$ (when $g$ is continuous at $a$)."
+          ]
+        },
+        {
+          "name": "Rolle's & Lagrange's Mean Value Theorem (LMVT)",
+          "latex": "$$\\exists\\, c \\in (a,b): \\quad f'(c) = \\frac{f(b) - f(a)}{b - a} \\qquad \\Big(\\text{Rolle: } f(a)=f(b) \\implies f'(c)=0\\Big)$$",
+          "variables": [
+            {"symbol": "$[a,b]$", "meaning": "Closed interval where $f$ is continuous", "constraint": "$a < b$"},
+            {"symbol": "$(a,b)$", "meaning": "Open interval where $f$ is differentiable", "constraint": "No cusp/vertical tangent inside"},
+            {"symbol": "$c$", "meaning": "Strictly interior witness point", "constraint": "$a < c < b$ (NOT endpoint!)"}
+          ],
+          "twists": [
+            {
+              "label": "Cauchy's Mean Value Theorem",
+              "derived_latex": "$$\\frac{f'(c)}{g'(c)} = \\frac{f(b) - f(a)}{g(b) - g(a)} \\qquad (g'(x) \\ne 0 \\text{ on } (a,b))$$",
+              "when_used": "Proves L'Hôpital and handles parametric curve slopes."
+            },
+            {
+              "label": "Lipschitz / Difference Bound",
+              "derived_latex": "$$m \\le f'(x) \\le M \\implies m(b-a) \\le f(b) - f(a) \\le M(b-a)$$",
+              "when_used": "Bound $f(5)$ given $f(2)$ and $f'(x) \\in [m, M]$."
+            }
+          ],
+          "partial_uses": [
+            "Rolle counts roots: between any 2 real roots of $f$, $f'$ has $\\ge 1$ real root (useful for polynomial root bounds!).",
+            "If $f'(x) = 0$ on an interval, $f$ is constant; if $f'(x) > 0$, $f$ is strictly increasing."
+          ]
+        },
+        {
+          "name": "Maclaurin / Taylor Series Expansion",
+          "latex": "$$f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n$$",
+          "variables": [
+            {"symbol": "$a$", "meaning": "Expansion center ($a=0$ for Maclaurin)", "constraint": "Smooth near $a$"},
+            {"symbol": "$f^{(n)}(a)$", "meaning": "$n$-th derivative evaluated at $a$", "constraint": "$0! = 1$"}
+          ],
+          "twists": [
+            {
+              "label": "4 Core Series to Memorize",
+              "derived_latex": "$$e^x = 1+x+\\tfrac{x^2}{2!}+\\tfrac{x^3}{3!}\\cdots,\\; \\sin x = x-\\tfrac{x^3}{3!}\\cdots,\\; \\cos x = 1-\\tfrac{x^2}{2!}+\\tfrac{x^4}{4!}\\cdots,\\; \\ln(1+x)=x-\\tfrac{x^2}{2}+\\tfrac{x^3}{3}\\cdots$$",
+              "when_used": "Replaces 3–4 painful L'Hôpital rounds in 5 seconds!"
+            },
+            {
+              "label": "Linearization Error ($O(h^2)$)",
+              "derived_latex": "$$f(a+h) \\approx f(a) + h f'(a) + \\frac{h^2}{2} f''(a)$$",
+              "when_used": "Quick NAT approximations for $\\sqrt{1+x}$, $e^{0.1}$, $\\sin(0.1)$."
+            }
+          ],
+          "partial_uses": [
+            "In $\\lim_{x\\to 0}\\frac{\\sin x - x}{x^3}$, expand to first non-canceling term: $\\frac{-x^3/6}{x^3} = -1/6$ instantly!",
+            "Compare lowest powers of $x$ in numerator & denominator to read off limits immediately."
+          ]
+        },
+        {
+          "name": "Local Extrema & Higher-Order / Hessian Test",
+          "latex": "$$f'(c)=0: \\quad f''(c)>0 \\Rightarrow \\text{min},\\; f''(c)<0 \\Rightarrow \\text{max}; \\qquad D = f_{xx}f_{yy} - f_{xy}^2$$",
+          "variables": [
+            {"symbol": "$c$", "meaning": "Stationary / critical point", "constraint": "$f'(c)=0$ or $f'(c)$ DNE"},
+            {"symbol": "$D$", "meaning": "2D Hessian determinant at $(x_0, y_0)$", "constraint": "Need $f_x = f_y = 0$"}
+          ],
+          "twists": [
+            {
+              "label": "When $f''(c) = 0$ (First Non-Zero $f^{(n)}(c)$)",
+              "derived_latex": "$$n \\text{ odd} \\Rightarrow \\text{inflection (neither)}; \\qquad n \\text{ even}: f^{(n)}(c)>0 \\Rightarrow \\text{min},\\; <0 \\Rightarrow \\text{max}$$",
+              "when_used": "For $x^3$ at $0$ ($n=3$ odd $\\to$ inflection); $x^4$ at $0$ ($n=4$ even, $24>0 \\to$ min)."
+            },
+            {
+              "label": "2D Classification via $D$",
+              "derived_latex": "$$D>0 \\& f_{xx}>0 \\Rightarrow \\text{min};\\; D>0 \\& f_{xx}<0 \\Rightarrow \\text{max};\\; D<0 \\Rightarrow \\text{saddle};\\; D=0 \\Rightarrow \\text{inconclusive}$$",
+              "when_used": "2-variable optimization questions in GATE."
+            }
+          ],
+          "partial_uses": [
+            "Concavity flip ($f''$ changes sign) is necessary for an inflection point — $f''(c)=0$ alone is NOT enough ($x^4$!)."
+          ]
+        },
+        {
+          "name": "Leibniz Rule (Differentiation of Variable-Limit Integral)",
+          "latex": "$$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt = f(v(x))\\,v'(x) - f(u(x))\\,u'(x)$$",
+          "variables": [
+            {"symbol": "$u(x), v(x)$", "meaning": "Differentiable lower and upper limits", "constraint": "Don't forget chain rule $u', v'$!"},
+            {"symbol": "$f(t)$", "meaning": "Continuous integrand", "constraint": "If $f$ also depends on $x$, add $\\int_u^v \\frac{\\partial f}{\\partial x}dt$"}
+          ],
+          "twists": [
+            {
+              "label": "Inside L'Hôpital Limits",
+              "derived_latex": "$$\\lim_{x\\to 0} \\frac{\\int_0^{x^2} f(t)\\,dt}{x^2} = \\lim_{x\\to 0} \\frac{f(x^2)\\cdot 2x}{2x} = f(0)$$",
+              "when_used": "Classic 2-mark GATE shortcut combining Leibniz + L'Hôpital!"
+            }
+          ],
+          "partial_uses": [
+            "When evaluating extrema of $F(x) = \\int_a^x g(t)\\,dt$, $F'(x)=g(x)=0$ solves critical points without integrating!"
+          ]
+        },
+        {
+          "name": "Definite Integral Symmetry (King's Property & Even/Odd)",
+          "latex": "$$\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx, \\qquad \\int_{-a}^a f(x)\\,dx = \\begin{cases} 0 & f \\text{ odd} \\\\ 2\\int_0^a f(x)\\,dx & f \\text{ even} \\end{cases}$$",
+          "variables": [
+            {"symbol": "$a, b$", "meaning": "Finite integration bounds", "constraint": "$a < b$"},
+            {"symbol": "$f(x)$", "meaning": "Integrable function on $[a,b]$", "constraint": "Check poles inside $(a,b)$!"}
+          ],
+          "twists": [
+            {
+              "label": "Classic Ratio Integral Trick",
+              "derived_latex": "$$I = \\int_a^b \\frac{g(x)}{g(x)+g(a+b-x)}\\,dx \\implies 2I = \\int_a^b 1\\,dx \\implies I = \\frac{b-a}{2}$$",
+              "when_used": "Works for $\\frac{\\sin^k x}{\\sin^k x + \\cos^k x}$ on $[0, \\pi/2] \\Rightarrow \\pi/4$ for ANY $k$!"
+            },
+            {
+              "label": "Periodic Integral",
+              "derived_latex": "$$\\int_0^{nT} f(x)\\,dx = n \\int_0^T f(x)\\,dx \\qquad (f(x+T)=f(x))$$",
+              "when_used": "Handles $|\\sin x|$, $x - \\lfloor x \\rfloor$, etc."
+            }
+          ],
+          "partial_uses": [
+            "Always check symmetry FIRST on $[-a, a]$: $\\int_{-\\pi/2}^{\\pi/2} x^3 \\cos x\\,dx = 0$ in 1 second!",
+            "Gamma / Wallis quick fact: $\\int_0^\\infty x^n e^{-x} dx = n!$ (for integer $n \\ge 0$)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Riemann Sum to Definite Integral Conversion",
+          "trigger_in_question": "$\\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{r=1}^{kn} f(r/n)$",
+          "exact_rule": "Substitute $\\frac{r}{n} \\to x$, $\\frac{1}{n} \\to dx$, lower $= \\lim \\frac{r_{\\min}}{n}$, upper $= \\lim \\frac{r_{\\max}}{n}$. Sum becomes $\\int_{\\text{low}}^{\\text{up}} f(x)\\,dx$.",
+          "mini_example": "$\\lim_{n\\to\\infty}\\sum_{r=1}^n \\frac{n}{n^2+r^2} = \\lim \\frac{1}{n}\\sum \\frac{1}{1+(r/n)^2} = \\int_0^1 \\frac{dx}{1+x^2} = [\\arctan x]_0^1 = \\frac{\\pi}{4}$."
+        },
+        {
+          "title": "Global Extrema on Closed Interval $[a, b]$",
+          "trigger_in_question": "Absolute/global maximum or minimum on closed bounded interval",
+          "exact_rule": "Evaluate $f$ at ALL 3 sets: (1) interior $f'(x)=0$, (2) interior points where $f'(x)$ DNE (cusps!), (3) BOTH endpoints $a$ and $b$. Take largest/smallest value — never rely solely on $f''$!",
+          "mini_example": "$f(x) = x^3$ on $[-1, 2]$: $f'(0)=0$ gives $0$, but endpoints give $-1$ (global min) and $8$ (global max)!"
+        },
+        {
+          "title": "Improper Integral $p$-Test (Tail vs Pole)",
+          "trigger_in_question": "$\\int_1^\\infty \\frac{dx}{x^p}$ or $\\int_0^1 \\frac{dx}{x^p}$ convergence/divergence",
+          "exact_rule": "At $\\infty$: $\\int_1^\\infty x^{-p}\\,dx$ converges $\\iff p > 1$ (value $\\frac{1}{p-1}$). At $0$: $\\int_0^1 x^{-p}\\,dx$ converges $\\iff p < 1$ (value $\\frac{1}{1-p}$). At $p=1$ (log), BOTH diverge! Also watch hidden pole inside $[a,b]$ like $\\int_{-1}^1 \\frac{dx}{x^2}$ (DIVERGES, NOT $-2$!).",
+          "mini_example": "$\\int_0^1 \\frac{dx}{\\sqrt{x}}$ has $p = 1/2 < 1 \\implies$ converges to $\\frac{1}{1-1/2} = 2$."
+        },
+        {
+          "title": "Polynomial Root Counting (Rolle + Descartes + IVT)",
+          "trigger_in_question": "Max/exact number of real roots of $P(x)=0$ or $P(x)$ strictly monotonic",
+          "exact_rule": "If $f$ has $k$ distinct real roots, $f'$ has $\\ge k-1$ roots (Rolle). Contrapositive: if $f'$ has $r$ real roots, $f$ has AT MOST $r+1$ real roots! IVT: continuous $f$ with $f(a)f(b)<0$ guarantees $\\ge 1$ root in $(a,b)$. Odd-degree real polynomial always has $\\ge 1$ real root.",
+          "mini_example": "$f(x) = x^3 + x + 1 \\implies f'(x) = 3x^2 + 1 > 0$ (0 roots) $\\implies f$ has at most 1 (hence exactly 1) real root."
+        },
+        {
+          "title": "Piecewise Function Trap (`x|x|`, `⌊x⌋`, `|x-a|+|x-b|`)",
+          "trigger_in_question": "Count points of non-differentiability or integrate floor/modulus",
+          "exact_rule": "Break strictly at zeros of each $|\\cdot|$ and integer steps of $\\lfloor x \\rfloor$. Remember $\\lfloor x \\rfloor$ is right-continuous, discontinuous at every integer. Sum of moduli $|x-a_1|+\\dots+|x-a_n|$ achieves global minimum at the MEDIAN of $\\{a_1,\\dots,a_n\\}$!",
+          "mini_example": "$\\min_x (|x-1|+|x-4|+|x-10|)$ hits at median $x = 4$, min value $= 3 + 0 + 6 = 9$."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Must-Verify Before Any Calculus Shortcut",
+          "points": [
+            "Check indeterminate form BEFORE L'Hôpital (applying to $1/2$ gives wrong answer!)",
+            "Check hidden poles inside integral bounds ($\\int_{-1}^1 x^{-2}dx$ diverges!)",
+            "For $|f(x)|$ roots: non-diff where $f(x)=0$ AND $f'(x)\\ne 0$ (if $f'(x)=0$ too, it's smooth!)"
+          ]
+        },
+        {
+          "heading": "Quick Summation Identities",
+          "points": [
+            "$\\sum_{k=1}^n k = \\frac{n(n+1)}{2},\\quad \\sum k^2 = \\frac{n(n+1)(2n+1)}{6},\\quad \\sum k^3 = \\left(\\frac{n(n+1)}{2}\\right)^2$",
+            "Infinite GP ($|r|<1$): $\\sum_{k=0}^\\infty ar^k = \\frac{a}{1-r},\\quad \\sum_{k=1}^\\infty k r^{k-1} = \\frac{1}{(1-r)^2}$"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Applying L'Hôpital to $\\lim_{x\\to 0} \\frac{\\cos x}{x^2+1}$ or repeating after form resolves",
+          "reality": "Only $0/0$ and $\\infty/\\infty$ qualify; plug in immediately once non-indeterminate.",
+          "quick_check": "Write the current form in brackets before differentiating."
+        },
+        {
+          "mistake": "Assuming $f''(c) = 0$ guarantees an inflection point",
+          "reality": "$f(x) = x^4$ has $f''(0)=0$ yet $0$ is a strict global minimum!",
+          "quick_check": "Check sign flip of $f''$ around $c$ (or parity of first non-zero $f^{(n)}(c)$)."
+        },
+        {
+          "mistake": "Applying FTC blindly across a discontinuity inside $[a, b]$",
+          "reality": "$\\int_{-1}^1 x^{-2} dx$ is NOT $[-1/x]_{-1}^1 = -2$; the integrand blows up to $+\\infty$ at $x=0$!",
+          "quick_check": "Always scan denominator zeros in $[a, b]$."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "$1^\\infty$ Limit Shortcut",
+          "problem": "Evaluate $\\lim_{x\\to 0} (\\cos x)^{1/x^2}$.",
+          "solution_lines": [
+            "Form is $1^\\infty$. Use $e^{\\lim g(f-1)} = e^{\\lim (\\cos x - 1)/x^2}$.",
+            "Since $\\frac{1-\\cos x}{x^2} \\to \\frac{1}{2}$, exponent $\\to -\\frac{1}{2}$. Ans: $e^{-1/2}$."
+          ]
+        },
+        {
+          "title": "King's Rule Ratio",
+          "problem": "Evaluate $I = \\int_0^{\\pi/2} \\frac{\\sqrt{\\sin x}}{\\sqrt{\\sin x} + \\sqrt{\\cos x}}\\,dx$.",
+          "solution_lines": [
+            "Since $\\sin(\\pi/2 - x) = \\cos x$, matches $I = \\frac{b-a}{2}$.",
+            "Ans: $\\frac{\\pi/2 - 0}{2} = \\frac{\\pi}{4}$."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+      "title": "Engineering Mathematics: Linear Algebra",
+      "one_line_hook": "Skip expanding $3\\times 3$ determinants: Trace, Determinant, Rank-Nullity, and $uv^T$ crack 85% of GATE Linear Algebra in 20 seconds.",
+      "must_know_order": [
+        "1. Determinant Properties & Adjoint Powers",
+        "2. Rank, Nullity & Rank Inequalities",
+        "3. Consistency of $Ax = b$ (Rouché-Capelli)",
+        "4. Eigenvalues: Trace, Det & Spectral Mapping $f(A)$",
+        "5. Cayley-Hamilton ($A^{-1}$ & $A^k$ reduction)",
+        "6. Diagonalizability (AM vs GM) & Special Matrices",
+        "7. Orthogonality, Gram-Schmidt & Subspaces",
+        "8. LU Decomposition & SVD"
+      ],
+      "formulas": [
+        {
+          "name": "Determinant & Adjoint Identities ($n\\times n$)",
+          "latex": "$$\\det(AB)=\\det(A)\\det(B), \\quad \\det(kA)=k^n\\det(A), \\quad \\det(\\text{adj }A)=(\\det A)^{n-1}$$",
+          "variables": [
+            {"symbol": "$A, B$", "meaning": "Square matrices of order $n \\times n$", "constraint": "Same size $n$"},
+            {"symbol": "$k$", "meaning": "Scalar multiplier", "constraint": "Pulled out of EVERY row ($k^n$)"},
+            {"symbol": "$\\text{adj } A$", "meaning": "Transpose of cofactor matrix", "constraint": "$A(\\text{adj } A) = \\det(A) I$"}
+          ],
+          "twists": [
+            {
+              "label": "Nested Adjoint & Inverse",
+              "derived_latex": "$$\\det\\big(\\text{adj}(\\text{adj } A)\\big) = (\\det A)^{(n-1)^2}, \\qquad \\det(A^{-1}) = \\frac{1}{\\det A}$$",
+              "when_used": "Direct NAT formula for repeated adjoints."
+            },
+            {
+              "label": "Rank of $\\text{adj } A$",
+              "derived_latex": "$$\\rho(\\text{adj }A) = \\begin{cases} n & \\rho(A)=n \\\\ 1 & \\rho(A)=n-1 \\\\ 0 & \\rho(A)\\le n-2 \\end{cases}$$",
+              "when_used": "Frequent 1-mark conceptual MCQ."
+            }
+          ],
+          "partial_uses": [
+            "Swap 2 rows: negate det; multiply 1 row by $c$: scale det by $c$; add $c\\cdot R_i$ to $R_j$: det unchanged.",
+            "$\\det(A + B) \\ne \\det(A) + \\det(B)$ in general!"
+          ]
+        },
+        {
+          "name": "Rank-Nullity Theorem & Rank Inequalities",
+          "latex": "$$\\rho(A) + \\eta(A) = n, \\qquad \\rho(AB) \\le \\min\\big(\\rho(A),\\, \\rho(B)\\big)$$",
+          "variables": [
+            {"symbol": "$A$", "meaning": "Matrix of size $m \\times n$", "constraint": "$m$ rows, $n$ columns"},
+            {"symbol": "$\\rho(A)$", "meaning": "Rank (pivot count = row/col rank)", "constraint": "$0 \\le \\rho(A) \\le \\min(m,n)$"},
+            {"symbol": "$\\eta(A)$", "meaning": "Nullity = $\\dim(\\ker A)$ (free vars)", "constraint": "Always uses COLUMN count $n$!"}
+          ],
+          "twists": [
+            {
+              "label": "Sylvester's Lower Bound ($A_{m\\times n}, B_{n\\times p}$)",
+              "derived_latex": "$$\\rho(A) + \\rho(B) - n \\le \\rho(AB) \\le \\min\\big(\\rho(A),\\, \\rho(B)\\big)$$",
+              "when_used": "Range of possible ranks of matrix product $AB$."
+            },
+            {
+              "label": "Gram Matrix Rank Invariant",
+              "derived_latex": "$$\\rho(A^T A) = \\rho(A A^T) = \\rho(A) = \\rho(A^T)$$",
+              "when_used": "Real matrices only! (Can fail over $\\mathbb{C}$ without conjugate transpose $A^H$)."
+            }
+          ],
+          "partial_uses": [
+            "If $AB = O$ ($n$ inner dim), then $\\rho(A) + \\rho(B) \\le n$ immediately from Sylvester's inequality!",
+            "Watch trap: for $m\\times n$ matrix, nullity $= n - \\rho(A)$, NEVER $m - \\rho(A)$."
+          ]
+        },
+        {
+          "name": "Consistency of Linear System $Ax = b$ (Rouché-Capelli)",
+          "latex": "$$\\text{Consistent} \\iff \\rho(A) = \\rho([A \\mid b]); \\qquad \\text{DoF} = n - \\rho(A)$$",
+          "variables": [
+            {"symbol": "$A$", "meaning": "Coefficient matrix ($m$ eqs, $n$ unknowns)", "constraint": "Count columns $n$"},
+            {"symbol": "$[A \\mid b]$", "meaning": "Augmented matrix", "constraint": "$\\rho([A|b]) \\in \\{\\rho(A),\\, \\rho(A)+1\\}$"},
+            {"symbol": "$\\text{DoF}$", "meaning": "Number of linearly independent free parameters", "constraint": "0 = unique; $>0$ = infinite"}
+          ],
+          "twists": [
+            {
+              "label": "All 3 Cases (Non-Homogeneous)",
+              "derived_latex": "$$\\rho(A)<\\rho([A|b])\\Rightarrow\\text{none};\\quad \\rho(A)=\\rho([A|b])=n\\Rightarrow\\text{unique};\\quad <n\\Rightarrow\\infty$$",
+              "when_used": "Always row-reduce $[A|b]$; check bottom row `[0 ... 0 | c]`."
+            },
+            {
+              "label": "Homogeneous ($Ax = 0$)",
+              "derived_latex": "$$\\text{Always consistent; non-trivial sol} \\iff \\rho(A) < n \\;\\;(\\text{if } m=n:\\; \\det A = 0)$$",
+              "when_used": "Number of linearly independent solutions $= n - \\rho(A)$."
+            }
+          ],
+          "partial_uses": [
+            "If $m < n$ (fewer equations than unknowns), $Ax=0$ ALWAYS has non-trivial solutions; $Ax=b$ can never have a unique solution!"
+          ]
+        },
+        {
+          "name": "Eigenvalues: Trace, Determinant & Spectral Mapping",
+          "latex": "$$\\sum_{i=1}^n \\lambda_i = \\operatorname{Tr}(A), \\qquad \\prod_{i=1}^n \\lambda_i = \\det(A), \\qquad A v = \\lambda v \\Rightarrow f(A)v = f(\\lambda)v$$",
+          "variables": [
+            {"symbol": "$\\lambda_i$", "meaning": "Eigenvalues of $n\\times n$ matrix $A$ (with AM)", "constraint": "Over $\\mathbb{C}$; sum/prod exact"},
+            {"symbol": "$\\operatorname{Tr}(A)$", "meaning": "Sum of main diagonal entries", "constraint": "$\\operatorname{Tr}(AB)=\\operatorname{Tr}(BA)$"},
+            {"symbol": "$f(\\cdot)$", "meaning": "Any polynomial (or $A^{-1}$ if $\\lambda_i \\ne 0$)", "constraint": "Same eigenvectors $v$!"}
+          ],
+          "twists": [
+            {
+              "label": "Power & Shift Rules",
+              "derived_latex": "$$\\lambda(A^k) = \\lambda^k, \\quad \\lambda(A^{-1}) = 1/\\lambda, \\quad \\lambda(A + cI) = \\lambda + c, \\quad \\lambda(\\text{adj }A) = \\det(A)/\\lambda$$",
+              "when_used": "Instant eigenvalues of $A^2 - 2A + I$ or $\\text{adj}(A)$."
+            },
+            {
+              "label": "Constant Row-Sum Shortcut",
+              "derived_latex": "$$\\sum_j A_{ij} = s \\;\\;\\forall i \\implies \\lambda = s \\text{ with eigenvector } [1,1,\\dots,1]^T$$",
+              "when_used": "Stochastic/Markov matrices ($s=1$) or symmetric magic-sum matrices!"
+            }
+          ],
+          "partial_uses": [
+            "Determinant $= 0 \\iff 0$ is an eigenvalue of $A$.",
+            "Eigenvalues of upper/lower triangular or diagonal matrix are simply its diagonal entries."
+          ]
+        },
+        {
+          "name": "Cayley-Hamilton Theorem ($2\\times 2$ Shortcut & Reduction)",
+          "latex": "$$p(\\lambda) = \\det(A - \\lambda I) = 0 \\implies p(A) = O$$",
+          "variables": [
+            {"symbol": "$p(\\lambda)$", "meaning": "Degree-$n$ characteristic polynomial", "constraint": "Square $n\\times n$ matrix $A$"},
+            {"symbol": "$O$", "meaning": "Zero matrix of size $n\\times n$", "constraint": "NOT scalar $0$"}
+          ],
+          "twists": [
+            {
+              "label": "$2\\times 2$ Inverse Formula",
+              "derived_latex": "$$A^2 - \\operatorname{Tr}(A)\\,A + \\det(A)\\,I = O \\implies A^{-1} = \\frac{\\operatorname{Tr}(A)\\,I - A}{\\det(A)}$$",
+              "when_used": "Zero cofactors needed for $2\\times 2$ inverse or $A^3, A^4$ reduction."
+            },
+            {
+              "label": "High Power Polynomial Remainder",
+              "derived_latex": "$$A^k = q(A)p(A) + r(A) = r(A) \\qquad (\\deg r < n)$$",
+              "when_used": "Divide $\\lambda^k$ by $p(\\lambda)$ — evaluate remainder $r(\\lambda)$ on eigenvalues to find coeffs!"
+            }
+          ],
+          "partial_uses": [
+            "For $n\\times n$ matrix, EVERY power $A^k$ is a linear combination of $\\{I, A, A^2, \\dots, A^{n-1}\\}$."
+          ]
+        },
+        {
+          "name": "Diagonalizability: Algebraic vs Geometric Multiplicity",
+          "latex": "$$\\operatorname{GM}(\\lambda) = n - \\rho(A - \\lambda I), \\qquad 1 \\le \\operatorname{GM}(\\lambda) \\le \\operatorname{AM}(\\lambda)$$",
+          "variables": [
+            {"symbol": "$\\operatorname{AM}(\\lambda)$", "meaning": "Multiplicity of root $\\lambda$ in $p(\\lambda)=0$", "constraint": "$\\sum \\operatorname{AM} = n$"},
+            {"symbol": "$\\operatorname{GM}(\\lambda)$", "meaning": "Number of LI eigenvectors for $\\lambda$", "constraint": "Equals $\\eta(A - \\lambda I)$"}
+          ],
+          "twists": [
+            {
+              "label": "Diagonalizability Criterion",
+              "derived_latex": "$$A = P D P^{-1} \\iff \\sum \\operatorname{GM}(\\lambda) = n \\iff \\operatorname{GM}(\\lambda) = \\operatorname{AM}(\\lambda)\\;\\forall\\lambda$$",
+              "when_used": "Distinct eigenvalues $\\implies$ ALWAYS diagonalizable (sufficient, NOT necessary!)."
+            },
+            {
+              "label": "Diagonalized Matrix Power",
+              "derived_latex": "$$A^k = P D^k P^{-1}, \\qquad D^k = \\operatorname{diag}(\\lambda_1^k, \\dots, \\lambda_n^k)$$",
+              "when_used": "Fast way to compute $A^{100}$."
+            }
+          ],
+          "partial_uses": [
+            "All real symmetric matrices are ALWAYS orthogonally diagonalizable ($P^{-1} = P^T$) even with repeated eigenvalues!",
+            "Non-zero nilpotent matrices ($A^k=O, A\\ne O$) are NEVER diagonalizable."
+          ]
+        },
+        {
+          "name": "Orthogonality, Orthogonal Matrix & Projection",
+          "latex": "$$Q^T Q = Q Q^T = I, \\qquad \\operatorname{proj}_u(v) = \\frac{u^T v}{u^T u}\\, u$$",
+          "variables": [
+            {"symbol": "$Q$", "meaning": "Real orthogonal matrix (orthonormal cols & rows)", "constraint": "$Q^{-1} = Q^T$"},
+            {"symbol": "$u, v$", "meaning": "Vectors in $\\mathbb{R}^n$", "constraint": "$u \\ne 0$; orthogonal if $u^T v = 0$"}
+          ],
+          "twists": [
+            {
+              "label": "Orthogonal Matrix Invariants",
+              "derived_latex": "$$\\det(Q) = \\pm 1, \\qquad |\\lambda_i| = 1, \\qquad \\|Qx\\|_2 = \\|x\\|_2$$",
+              "when_used": "Preserves lengths and angles; rows and columns are unit & mutually orthogonal."
+            },
+            {
+              "label": "Gram-Schmidt Step",
+              "derived_latex": "$$w_k = v_k - \\sum_{j=1}^{k-1} \\frac{w_j^T v_k}{w_j^T w_j}\\, w_j, \\qquad q_k = \\frac{w_k}{\\|w_k\\|_2}$$",
+              "when_used": "Subtract projections onto all earlier orthogonal vectors."
+            }
+          ],
+          "partial_uses": [
+            "For any non-zero orthonormal vectors $\\{q_1,\\dots,q_k\\}$, they are automatically linearly independent!"
+          ]
+        },
+        {
+          "name": "LU Decomposition & Singular Value Decomposition (SVD)",
+          "latex": "$$A = L U, \\qquad A = U_s \\Sigma V_s^T \\;\\;\\text{with } \\sigma_i = \\sqrt{\\lambda_i(A^T A)}$$",
+          "variables": [
+            {"symbol": "$L, U$", "meaning": "Lower & upper triangular factors ($m=n$)", "constraint": "Doolittle: $\\operatorname{diag}(L)=1$; Crout: $\\operatorname{diag}(U)=1$"},
+            {"symbol": "$U_s, V_s$", "meaning": "Orthogonal matrices ($m\\times m$, $n\\times n$)", "constraint": "Cols: eigenvecs of $AA^T$, $A^TA$"},
+            {"symbol": "$\\sigma_i$", "meaning": "Non-negative singular values on $\\Sigma$ diag", "constraint": "$\\sigma_1 \\ge \\dots \\ge \\sigma_r > 0$"}
+          ],
+          "twists": [
+            {
+              "label": "Rank & Norm from SVD",
+              "derived_latex": "$$\\rho(A) = \\#(\\sigma_i > 0), \\qquad \\|A\\|_2 = \\sigma_1, \\qquad \\|A\\|_F = \\sqrt{\\sum \\sigma_i^2}$$",
+              "when_used": "Best rank-$k$ approximation truncates $\\sum_{i=1}^k \\sigma_i u_i v_i^T$."
+            }
+          ],
+          "partial_uses": [
+            "LU without pivoting exists iff all leading principal minors of $A$ are non-zero (for invertible $A$).",
+            "Note: singular values $\\sigma_i$ are ALWAYS real and $\\ge 0$, even for non-square $A$!"
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Rank-1 Outer Product Matrix $uv^T$ Instant Tricks",
+          "trigger_in_question": "Matrix $A = u v^T$, matrix of all 1s $J_n$, or $A = c\\cdot uv^T + dI$",
+          "exact_rule": "For $A = uv^T$ ($u,v\\in\\mathbb{R}^n$ non-zero): $\\rho(A)=1$, $\\operatorname{Tr}(A) = v^T u$, eigenvalues are $\\{v^T u,\\, 0, \\dots, 0\\}$ ($0$ has AM $n-1$; GM $= n-1$!). Powers: $A^k = (v^T u)^{k-1} A$. For $J_n + cI$: eigenvalues are $\\{n+c,\\, c, \\dots, c\\}$.",
+          "mini_example": "$4\\times 4$ matrix of all $1$s ($J_4$): eigenvalues $= \\{4, 0, 0, 0\\}$. For $J_4 + 2I$: $\\{6, 2, 2, 2\\}$, $\\det = 6\\cdot 2^3 = 48$!"
+        },
+        {
+          "title": "Special Matrix Eigenvalue & Property Cheat Table",
+          "trigger_in_question": "Symmetric, Skew-symmetric, Idempotent, Nilpotent, Involutory, Hermitian, Unitary",
+          "exact_rule": "Real Symmetric ($A^T=A$): real $\\lambda$, orthogonal eigenvecs. Skew-Sym ($A^T=-A$): $0$ or purely imaginary $\\lambda$, odd-$n$ has $\\det=0$! Hermitian ($A^H=A$): real $\\lambda$. Unitary/Orthogonal: $|\\lambda|=1$. Idempotent ($A^2=A$): $\\lambda\\in\\{0,1\\}$, $\\rho(A)=\\operatorname{Tr}(A)$. Involutory ($A^2=I$): $\\lambda\\in\\{-1,1\\}$. Nilpotent ($A^k=O$): all $\\lambda=0$, $\\operatorname{Tr}=\\det=0$.",
+          "mini_example": "Any $3\\times 3$ real skew-symmetric matrix has $\\det(A) = (-1)^3 \\det(A) \\implies \\det(A)=0$."
+        },
+        {
+          "title": "Non-Zero Eigenvalues of $AB$ vs $BA$ (Even Rectangular!)",
+          "trigger_in_question": "$A$ is $m\\times n$, $B$ is $n\\times m$, compare eigenvalues of $AB$ and $BA$",
+          "exact_rule": "$AB$ ($m\\times m$) and $BA$ ($n\\times n$) share the EXACT SAME non-zero eigenvalues (with same multiplicities)! The larger matrix simply has $|m-n|$ extra zero eigenvalues. Also $\\operatorname{Tr}(AB) = \\operatorname{Tr}(BA)$.",
+          "mini_example": "$u$ ($3\\times 1$), $v^T$ ($1\\times 3$): $v^T u$ is $1\\times 1$ (value $s$) $\\implies$ $uv^T$ ($3\\times 3$) has eigenvalues $\\{s, 0, 0\\}$."
+        },
+        {
+          "title": "Positive Definite Matrices (Sylvester's Criterion)",
+          "trigger_in_question": "Symmetric matrix $A$ is positive definite / $x^T A x > 0$ for all $x \\ne 0$",
+          "exact_rule": "Real symmetric $A$ is Positive Definite (PD) $\\iff$ ALL eigenvalues $> 0$ $\\iff$ ALL leading principal minors $\\Delta_1, \\Delta_2, \\dots, \\Delta_n > 0$ (Sylvester). Positive Semi-Definite (PSD) $\\iff$ all $\\lambda_i \\ge 0$ (check ALL principal minors $\\ge 0$, not just leading!).",
+          "mini_example": "$A = [[2,1],[1,2]]$: $\\Delta_1 = 2 > 0$, $\\Delta_2 = 4-1 = 3 > 0 \\implies$ PD (eigenvalues $3, 1 > 0$)."
+        },
+        {
+          "title": "Subspace & Linear Independence Fast Checks",
+          "trigger_in_question": "Which subset is a subspace? Are vectors LI/LD? Basis/dimension?",
+          "exact_rule": "Subspace $W \\subseteq V$ needs 3 checks: (1) $0 \\in W$ (kills $x+y=1$ instantly!), (2) closed under $+$, (3) closed under scalar mult (kills $xy=0$ and $x\\ge 0$!). Vectors in columns of $A$ are LI $\\iff \\rho(A) = \\#$vectors. More than $n$ vectors in $\\mathbb{R}^n$ are ALWAYS LD.",
+          "mini_example": "$\\{(x,y) : x^2+y^2 \\le 1\\}$ has $0$ inside, fails scalar mult ($2\\cdot(1,0)$ leaves disk) $\\implies$ NOT a subspace."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Linear Algebra True/False Lightning Round",
+          "points": [
+            "Same eigenvalues $\\not\\Rightarrow$ same eigenvectors; Same matrix $A$ has $\\lambda(A^T) = \\lambda(A)$ (eigenvectors can differ!)",
+            "Eigenvectors of DISTINCT eigenvalues are always linearly independent",
+            "Elementary row operations preserve rank & nullspace — they CHANGE eigenvalues and column space!",
+            "Real skew-symmetric matrix diagonal entries are ALWAYS $0$"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Pulling scalar $k$ out of $\\det(kA)$ as $k\\det(A)$",
+          "reality": "Scalar multiplies ALL $n$ rows, so $\\det(kA) = k^n \\det(A)$!",
+          "quick_check": "Always raise $k$ to the matrix dimension $n$."
+        },
+        {
+          "mistake": "Checking only leading principal minors for Positive SEMI-definiteness",
+          "reality": "$\\operatorname{diag}(0, -1)$ has leading minors $0, 0 \\ge 0$ yet is NOT PSD!",
+          "quick_check": "For PSD, check ALL eigenvalues $\\ge 0$ (or ALL principal minors $\\ge 0$)."
+        },
+        {
+          "mistake": "Reading eigenvalues off the diagonal after row-reducing $A$ to echelon form",
+          "reality": "Row ops change the spectrum (e.g., swapping rows flips signs, adding rows shifts $\\lambda$).",
+          "quick_check": "Only similarity transforms ($P^{-1}AP$) preserve eigenvalues — never Gaussian elimination!"
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Trace & Det Eigenvalue Trick",
+          "problem": "$3\\times 3$ matrix has $\\operatorname{Tr}=9$, $\\det=24$, one eigenvalue is $2$. Find the other two.",
+          "solution_lines": [
+            "$\\lambda_2 + \\lambda_3 = 9 - 2 = 7$, $\\quad \\lambda_2\\lambda_3 = 24/2 = 12$.",
+            "Quadratic $t^2 - 7t + 12 = 0 \\implies \\lambda_2, \\lambda_3 = 3, 4$."
+          ]
+        },
+        {
+          "title": "Cayley-Hamilton $A^4$ Shortcut",
+          "problem": "$A = [[1,2],[0,2]]$. Find $A^4$ and $\\det(A^2 - 2A + I)$.",
+          "solution_lines": [
+            "Upper triangular $\\Rightarrow \\lambda = 1, 2$. Char eq: $A^2 = 3A - 2I \\Rightarrow A^3 = 7A-6I \\Rightarrow A^4 = 15A-14I = [[1,30],[0,16]]$.",
+            "Eigenvalues of $A^2-2A+I = (A-I)^2$: $(1-1)^2=0, (2-1)^2=1 \\implies \\det = 0\\cdot 1 = 0$."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+      "title": "Engineering Mathematics: Probability",
+      "one_line_hook": "Every GATE Probability question is one of: a Bayes tree, an expectation sum (no independence needed!), or picking the exact named distribution.",
+      "must_know_order": [
+        "1. Conditional Probability, Total Probability & Bayes' Theorem",
+        "2. Independence (Pairwise vs Mutual) & Inclusion-Exclusion",
+        "3. Expectation, Variance, Covariance & Linearity",
+        "4. Discrete: Bernoulli, Binomial, Geometric, Poisson",
+        "5. Continuous: Uniform, Exponential (Memoryless!), Normal, $\\chi^2$",
+        "6. Markov / Chebyshev Inequalities & Bayesian Networks"
+      ],
+      "formulas": [
+        {
+          "name": "Conditional Probability, Total Probability & Bayes' Theorem",
+          "latex": "$$P(B_i \\mid A) = \\frac{P(A \\mid B_i)\\,P(B_i)}{\\sum_{j=1}^k P(A \\mid B_j)\\,P(B_j)}$$",
+          "variables": [
+            {"symbol": "$B_1,\\dots,B_k$", "meaning": "Mutually exclusive, exhaustive partition of $\\Omega$", "constraint": "$\\sum P(B_j)=1$"},
+            {"symbol": "$A$", "meaning": "Observed evidence event", "constraint": "$P(A) > 0$"},
+            {"symbol": "$P(B_i \\mid A)$", "meaning": "Posterior probability of cause $B_i$", "constraint": "Sum over $i$ equals $1$"}
+          ],
+          "twists": [
+            {
+              "label": "Chain Rule of Probability",
+              "derived_latex": "$$P(A\\cap B\\cap C) = P(A)\\,P(B\\mid A)\\,P(C\\mid A\\cap B)$$",
+              "when_used": "Sampling WITHOUT replacement across consecutive draws."
+            }
+          ],
+          "partial_uses": [
+            "Denominator IS the Law of Total Probability $P(A)$ — keep it unrounded to cancel common factors!",
+            "Base-rate check: even a 99% accurate test on a 0.1% rare disease gives low posterior $P(D\\mid +)$."
+          ]
+        },
+        {
+          "name": "Inclusion-Exclusion & Independence",
+          "latex": "$$P(A\\cup B) = P(A)+P(B)-P(A\\cap B), \\qquad A\\perp B \\iff P(A\\cap B)=P(A)P(B)$$",
+          "variables": [
+            {"symbol": "$A, B$", "meaning": "Events in sample space $\\Omega$", "constraint": "$0 \\le P(\\cdot) \\le 1$"}
+          ],
+          "twists": [
+            {
+              "label": "Complement Trick (At Least One)",
+              "derived_latex": "$$P\\!\\left(\\bigcup_{i=1}^n A_i\\right) = 1 - \\prod_{i=1}^n \\big(1 - P(A_i)\\big) \\quad (\\text{for mutually indep. } A_i)$$",
+              "when_used": "Always do `1 - P(none)` for 'at least one succeeds/fails'."
+            },
+            {
+              "label": "3-Event Inclusion-Exclusion",
+              "derived_latex": "$$P(A\\cup B\\cup C) = \\sum P(A) - \\sum P(A\\cap B) + P(A\\cap B\\cap C)$$",
+              "when_used": "Exact overlap/Venn probability problems."
+            }
+          ],
+          "partial_uses": [
+            "If $A \\perp B$, then $(A, \\bar B), (\\bar A, B), (\\bar A, \\bar B)$ are ALL independent too!",
+            "Mutually exclusive with positive probs $\\implies$ NEVER independent ($P(A\\cap B)=0 \\ne P(A)P(B)$)."
+          ]
+        },
+        {
+          "name": "Expectation, Variance & Linear Combinations",
+          "latex": "$$E[aX+bY] = aE[X]+bE[Y], \\qquad \\operatorname{Var}(X) = E[X^2] - (E[X])^2$$",
+          "variables": [
+            {"symbol": "$X, Y$", "meaning": "Random variables (finite moments)", "constraint": "Linearity of $E$ needs NO independence!"},
+            {"symbol": "$a, b$", "meaning": "Real constants", "constraint": "Shift constant $c$: $\\operatorname{Var}(X+c)=\\operatorname{Var}(X)$"}
+          ],
+          "twists": [
+            {
+              "label": "Variance of Sum / Difference",
+              "derived_latex": "$$\\operatorname{Var}(aX \\pm bY) = a^2\\operatorname{Var}(X) + b^2\\operatorname{Var}(Y) \\pm 2ab\\operatorname{Cov}(X,Y)$$",
+              "when_used": "If $X \\perp Y$ ($\\operatorname{Cov}=0$): minus STILL gives $+b^2\\operatorname{Var}(Y)$!"
+            },
+            {
+              "label": "Covariance & Correlation",
+              "derived_latex": "$$\\operatorname{Cov}(X,Y) = E[XY] - E[X]E[Y], \\qquad \\rho_{XY} = \\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y} \\in [-1,1]$$",
+              "when_used": "$X \\perp Y \\Rightarrow \\operatorname{Cov}=0$ (converse FALSE in general!)."
+            }
+          ],
+          "partial_uses": [
+            "Indicator trick: write $X = \\sum I_k$ (e.g., fixed points in permutation: $E[\\sum I_k] = n \\cdot \\frac{1}{n} = 1$!).",
+            "Always remember $\\operatorname{Var}(X) \\ge 0 \\implies E[X^2] \\ge (E[X])^2$."
+          ]
+        },
+        {
+          "name": "Bernoulli & Binomial Distribution $\\text{Bin}(n, p)$",
+          "latex": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}, \\qquad \\mu = np, \\qquad \\sigma^2 = np(1-p)$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Number of independent Bernoulli trials", "constraint": "$k \\in \\{0, 1, \\dots, n\\}$"},
+            {"symbol": "$p$", "meaning": "Success probability per trial", "constraint": "$0 \\le p \\le 1$; $q = 1-p$"}
+          ],
+          "twists": [
+            {
+              "label": "Bernoulli ($n=1$) & Geometric (First Success)",
+              "derived_latex": "$$\\text{Geom}(p):\\; P(X=k)=(1-p)^{k-1}p,\\; E[X]=\\frac{1}{p},\\; \\operatorname{Var}(X)=\\frac{1-p}{p^2}$$",
+              "when_used": "Expected coin flips until first Head ($p=1/2$) is $2$!"
+            },
+            {
+              "label": "Binomial Mode & Additivity",
+              "derived_latex": "$$\\text{mode} = \\lfloor (n+1)p \\rfloor; \\qquad \\text{Bin}(n_1,p) + \\text{Bin}(n_2,p) \\sim \\text{Bin}(n_1+n_2,p)$$",
+              "when_used": "Additivity requires identical $p$ and independence."
+            }
+          ],
+          "partial_uses": [
+            "Check Variance vs Mean test: in Binomial, $\\sigma^2 < \\mu$ strictly (for $p > 0$)."
+          ]
+        },
+        {
+          "name": "Poisson Distribution $\\text{Poisson}(\\lambda)$",
+          "latex": "$$P(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}, \\qquad \\mu = \\lambda, \\qquad \\sigma^2 = \\lambda$$",
+          "variables": [
+            {"symbol": "$\\lambda$", "meaning": "Average event rate over the target interval", "constraint": "$\\lambda > 0$; scales linearly w/ interval!"},
+            {"symbol": "$k$", "meaning": "Observed event count", "constraint": "$k \\in \\{0, 1, 2, \\dots\\}$"}
+          ],
+          "twists": [
+            {
+              "label": "Sum of Independent Poissons",
+              "derived_latex": "$$X \\sim \\text{Pois}(\\lambda_1),\\, Y \\sim \\text{Pois}(\\lambda_2) \\implies X + Y \\sim \\text{Pois}(\\lambda_1 + \\lambda_2)$$",
+              "when_used": "Combine arrivals from two independent streams."
+            },
+            {
+              "label": "Poisson Approximation to Binomial",
+              "derived_latex": "$$n \\text{ large},\\; p \\text{ small},\\; \\lambda = np \\implies \\text{Bin}(n,p) \\approx \\text{Pois}(\\lambda)$$",
+              "when_used": "When $n \\ge 20$ and $p \\le 0.05$."
+            }
+          ],
+          "partial_uses": [
+            "Signature check: $\\mu = \\sigma^2 = \\lambda$! If $\\text{Var} = 3$ and $\\text{Mean} = 3$, it's Poisson $\\to P(X=0)=e^{-3}$ immediately.",
+            "Remember to scale $\\lambda$ if the question shifts from 1 hour to 30 min ($\\lambda' = \\lambda/2$)."
+          ]
+        },
+        {
+          "name": "Uniform $U(a,b)$ & Exponential $\\text{Exp}(\\lambda)$",
+          "latex": "$$\\text{Exp}(\\lambda):\\; f(x) = \\lambda e^{-\\lambda x}\\; (x\\ge 0), \\qquad P(X > s+t \\mid X > s) = P(X > t) = e^{-\\lambda t}$$",
+          "variables": [
+            {"symbol": "$\\lambda$", "meaning": "Rate parameter (NOT mean!)", "constraint": "$\\mu = 1/\\lambda,\\; \\sigma^2 = 1/\\lambda^2$"},
+            {"symbol": "$a, b$", "meaning": "Endpoints of $U(a,b)$", "constraint": "$f(x) = \\frac{1}{b-a}$ on $[a,b]$"}
+          ],
+          "twists": [
+            {
+              "label": "Uniform Moments",
+              "derived_latex": "$$U(a,b):\\; \\mu = \\frac{a+b}{2}, \\qquad \\sigma^2 = \\frac{(b-a)^2}{12}$$",
+              "when_used": "Watch denominator $12$ (NOT $6$ or $4$!)."
+            },
+            {
+              "label": "Minimum of Independent Exponentials",
+              "derived_latex": "$$\\min(X_1, \\dots, X_n) \\sim \\text{Exp}(\\lambda_1 + \\dots + \\lambda_n)$$",
+              "when_used": "Series system lifetime (first component to fail kills system)."
+            }
+          ],
+          "partial_uses": [
+            "Exponential is the ONLY continuous memoryless distribution; Geometric is the ONLY discrete one!",
+            "If question states 'mean lifetime $= 5$ hr', set $\\lambda = 1/5$ (NOT $\\lambda = 5$!)."
+          ]
+        },
+        {
+          "name": "Normal Distribution $N(\\mu, \\sigma^2)$ & Z-Score",
+          "latex": "$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}, \\qquad Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$",
+          "variables": [
+            {"symbol": "$\\mu$", "meaning": "Mean = Median = Mode (symmetric center)", "constraint": "$\\mu \\in \\mathbb{R}$"},
+            {"symbol": "$\\sigma^2$", "meaning": "Variance ($\\sigma$ = standard deviation)", "constraint": "$\\sigma > 0$; watch $N(\\mu,\\sigma^2)$ notation!"}
+          ],
+          "twists": [
+            {
+              "label": "68–95–99.7 Empirical Rule",
+              "derived_latex": "$$P(|X-\\mu|\\le \\sigma)\\approx 0.6827,\\quad |X-\\mu|\\le 2\\sigma\\approx 0.9545,\\quad |X-\\mu|\\le 3\\sigma\\approx 0.9973$$",
+              "when_used": "Estimate tail probs like $P(X > \\mu + 2\\sigma) \\approx 2.28\\%$ without Z-table."
+            },
+            {
+              "label": "Linear Sum of Independent Normals",
+              "derived_latex": "$$aX + bY \\sim N\\big(a\\mu_X + b\\mu_Y,\\; a^2\\sigma_X^2 + b^2\\sigma_Y^2\\big)$$",
+              "when_used": "Used for sample mean $\\bar X \\sim N(\\mu, \\sigma^2/n)$."
+            }
+          ],
+          "partial_uses": [
+            "Symmetric tail: $P(Z > z) = 1 - \\Phi(z) = \\Phi(-z)$, and $P(X = \\mu) = 0$ (continuous!)."
+          ]
+        },
+        {
+          "name": "Markov, Chebyshev & Chi-Square ($\\chi^2_k$)",
+          "latex": "$$P(X \\ge a) \\le \\frac{E[X]}{a} \\; (X\\ge 0), \\qquad P(|X-\\mu| \\ge k\\sigma) \\le \\frac{1}{k^2}$$",
+          "variables": [
+            {"symbol": "$a$", "meaning": "Positive threshold in Markov inequality", "constraint": "Requires $X \\ge 0$"},
+            {"symbol": "$k$", "meaning": "Std-dev multiplier (or $\\chi^2_k$ degrees of freedom)", "constraint": "$k > 0$"},
+            {"symbol": "$\\chi^2_k$", "meaning": "Sum of $k$ squared independent $N(0,1)$ RVs", "constraint": "$\\sum_{i=1}^k Z_i^2$"}
+          ],
+          "twists": [
+            {
+              "label": "Chi-Square Mean, Variance & Additivity",
+              "derived_latex": "$$E[\\chi^2_k] = k, \\qquad \\operatorname{Var}(\\chi^2_k) = 2k, \\qquad \\chi^2_{k_1} + \\chi^2_{k_2} \\sim \\chi^2_{k_1+k_2}$$",
+              "when_used": "In `curriculum_map`: Chi Square Distribution & Square Invariant!"
+            }
+          ],
+          "partial_uses": [
+            "For any $Z \\sim N(0,1)$, $E[Z^2] = 1$ and $E[Z^4] = 3 \\implies \\operatorname{Var}(Z^2) = 3 - 1 = 2$ (derives $\\chi^2_k$ moments in 2s!)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Pairwise Independent Does NOT Imply Mutually Independent",
+          "trigger_in_question": "3 events $A, B, C$ satisfy $P(A\\cap B)=P(A)P(B)$, etc. — are they mutually independent?",
+          "exact_rule": "Mutual independence of 3 events requires ALL 4 equations: 3 pairwise AND $P(A\\cap B\\cap C)=P(A)P(B)P(C)$! Pairwise alone is NOT enough.",
+          "mini_example": "2 fair coins: $A$=1st H, $B$=2nd H, $C$=same face. Each pair has prob $1/4 = (1/2)^2$, yet $P(A\\cap B\\cap C)=1/4 \\ne 1/8$!"
+        },
+        {
+          "title": "Continuous PDF Validity, $P(X=c)=0$ & CDF Jumps",
+          "trigger_in_question": "Find normalizing constant $k$ for PDF $f(x)$; read CDF step plot",
+          "exact_rule": "PDF requires: $f(x) \\ge 0$ AND $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$. Note $f(x)$ CAN exceed $1$ (e.g., $U(0, 0.5)$ has $f(x)=2$)! Always $P(X=c)=0$ for continuous RV, so $<$ and $\\le$ give same prob. For discrete/mixed CDF $F(x)$: $P(X=c) = F(c) - F(c^-)$ (jump height!).",
+          "mini_example": "PDF $f(x) = kx$ on $[0, 2]$: $\\int_0^2 kx\\,dx = 2k = 1 \\implies k = 1/2$. Note $f(2)=1$; on $[0, 1]$, $f(1)=2 > 1$ is totally valid!"
+        },
+        {
+          "title": "Bayesian Network Joint Factorization & Parameter Count",
+          "trigger_in_question": "DAG of Boolean/discrete variables: joint probability formula & independent parameters",
+          "exact_rule": "Joint factorizes as $P(X_1,\\dots,X_n) = \\prod_{i=1}^n P(X_i \\mid \\text{Pa}(X_i))$. Independent binary parameters in node $X_i$'s CPT $= 2^{|\\text{Pa}(X_i)|}$ (for $m$-valued variables: $(m-1) \\cdot m^{|\\text{Pa}|}$). Compare against full joint: $2^n - 1$.",
+          "mini_example": "Binary DAG $A\\to C \\leftarrow B$: params $= 1(A) + 1(B) + 2^2(C) = 6$ (vs $2^3 - 1 = 7$ full joint)."
+        },
+        {
+          "title": "Poisson-Exponential Duality & Order Statistics",
+          "trigger_in_question": "Arrivals follow Poisson($\\lambda$); inter-arrival wait time or $\\max/\\min$ of $n$ Uniforms",
+          "exact_rule": "If arrivals occur as Poisson($\\lambda$/hr), inter-arrival time $T \\sim \\text{Exp}(\\lambda)$ with mean $1/\\lambda$. For $n$ i.i.d. $U(0,1)$: $E[\\min] = \\frac{1}{n+1}$, $E[\\max] = \\frac{n}{n+1}$, and $E[X_{(k)}] = \\frac{k}{n+1}$.",
+          "mini_example": "Customers arrive at $\\lambda = 4$/hr $\\implies$ prob no customer in next 30 min $= P(T>0.5) = e^{-4(0.5)} = e^{-2}$."
+        },
+        {
+          "title": "Sample Mean, Variance & Zero-Correlation vs Independence",
+          "trigger_in_question": "$\\operatorname{Var}(X-Y)$, $Y=X^2$ with symmetric $X$, unbiased sample variance",
+          "exact_rule": "For independent $X, Y$: $\\operatorname{Var}(X-Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$ (variances ADD!). If $X\\sim U(-1,1)$ and $Y=X^2$: $\\operatorname{Cov}(X,Y) = E[X^3]-E[X]E[X^2]=0$, yet $X, Y$ are strictly dependent! (Exception: jointly Gaussian $\\implies \\rho=0 \\iff$ independent.) Unbiased sample variance divides by $n-1$.",
+          "mini_example": "$X, Y$ i.i.d. $N(0, 4)$: $X - Y \\sim N(0, 8)$ (variance $= 4 + 4 = 8$, NOT $0$!)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "4-Line Distribution Cheat Matrix",
+          "points": [
+            "$\\text{Bin}(n,p)$: $\\mu=np$, $\\sigma^2=np(1-p)$ | $\\text{Geom}(p)$: $\\mu=1/p$, $\\sigma^2=(1-p)/p^2$",
+            "$\\text{Pois}(\\lambda)$: $\\mu=\\lambda$, $\\sigma^2=\\lambda$ | $\\text{Exp}(\\lambda)$: $\\mu=1/\\lambda$, $\\sigma^2=1/\\lambda^2$",
+            "$U(a,b)$: $\\mu=(a+b)/2$, $\\sigma^2=(b-a)^2/12$ | $N(\\mu,\\sigma^2)$: $\\mu,\\; \\sigma^2$",
+            "$\\chi^2_k = \\sum_{i=1}^k Z_i^2$: $\\mu=k$, $\\sigma^2=2k$ | $t$-test/F-test rare in GATE CS"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Subtracting variances in $\\operatorname{Var}(X - Y)$ for independent $X, Y$",
+          "reality": "$(-1)^2 = +1$, so $\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$!",
+          "quick_check": "Uncertainty can never cancel out when taking a difference of independent RVs."
+        },
+        {
+          "mistake": "Confusing rate $\\lambda$ with mean $\\mu$ in Exponential distribution",
+          "reality": "$\\text{Exp}(\\lambda)$ has mean $1/\\lambda$, NOT $\\lambda$!",
+          "quick_check": "If mean = $m$, immediately write $f(x) = \\frac{1}{m}e^{-x/m}$."
+        },
+        {
+          "mistake": "Claiming PDF values cannot exceed $1$, or $\\operatorname{Cov}(X,Y)=0 \\Rightarrow$ independent",
+          "reality": "PDF is a DENSITY (integral $=1$, height can be $\\infty$!); $Y=X^2$ on $[-1,1]$ has $\\operatorname{Cov}=0$ yet is dependent.",
+          "quick_check": "PDF $\\ge 0$ with area $= 1$ is the ONLY constraint."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Bayes Rare Disease Base Rate",
+          "problem": "$P(D)=0.001$, $P(+\\mid D)=0.99$, $P(+\\mid \\bar D)=0.02$. Find $P(D\\mid +)$.",
+          "solution_lines": [
+            "$P(+) = 0.99(0.001) + 0.02(0.999) = 0.00099 + 0.01998 = 0.02097$.",
+            "$P(D\\mid +) = 0.00099 / 0.02097 \\approx 0.0472$ (only $4.72\\%$!)."
+          ]
+        },
+        {
+          "title": "Scaled Poisson Interval",
+          "problem": "Cable flaws occur at $\\lambda = 2$/km. Find $P(\\le 1 \\text{ flaw in } 2\\text{ km})$.",
+          "solution_lines": [
+            "Scale rate: $\\lambda' = 2 \\times 2 = 4$.",
+            "$P(X\\le 1) = e^{-4}(1 + 4) = 5e^{-4} \\approx 0.0916$."
+          ]
+        }
+      ]
+    }
+  ]
+}

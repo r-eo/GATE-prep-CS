@@ -1,0 +1,737 @@
+{
+  "subject_id": "algorithms",
+  "subject_name": "Algorithms",
+  "code": "ALGO",
+  "weightage": "8-10 Marks",
+  "volume": 2,
+  "overview": "Asymptotics, Recurrences, Sorting, Greedy, Dynamic Programming, and Graph Algorithms — official GATE PYQs (1987-2026).",
+  "textbook_sources": [
+    "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (3rd Ed.)"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "algorithms_ch01_algorithms",
+      "chapter_number": 1,
+      "title": "Algorithms",
+      "expected_question_count": 358,
+      "question_count": 358,
+      "study_pages": [
+        "/assets/study_pages/vol2/ch01_algorithms/page_007.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_008.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_009.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_010.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_011.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_012.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_013.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_014.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_015.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_016.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_017.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_018.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_019.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_020.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_021.png",
+        "/assets/study_pages/vol2/ch01_algorithms/page_022.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "1.1",
+          "title": "Algorithm Design",
+          "question_count": 8
+        },
+        {
+          "code": "1.2",
+          "title": "Algorithm Design Techniques",
+          "question_count": 9
+        },
+        {
+          "code": "1.3",
+          "title": "Asymptotic Notations",
+          "question_count": 22
+        },
+        {
+          "code": "1.4",
+          "title": "Bellman Ford",
+          "question_count": 2
+        },
+        {
+          "code": "1.5",
+          "title": "Binary Heap",
+          "question_count": 1
+        },
+        {
+          "code": "1.6",
+          "title": "Binary Search",
+          "question_count": 4
+        },
+        {
+          "code": "1.7",
+          "title": "Binary Search Tree",
+          "question_count": 3
+        },
+        {
+          "code": "1.8",
+          "title": "Binary Tree",
+          "question_count": 1
+        },
+        {
+          "code": "1.9",
+          "title": "Breadth First Search",
+          "question_count": 3
+        },
+        {
+          "code": "1.10",
+          "title": "Bubble Sort",
+          "question_count": 1
+        },
+        {
+          "code": "1.11",
+          "title": "Computer Science",
+          "question_count": 1
+        },
+        {
+          "code": "1.12",
+          "title": "Depth First Search",
+          "question_count": 2
+        },
+        {
+          "code": "1.13",
+          "title": "Dijkstras Algorithm",
+          "question_count": 5
+        },
+        {
+          "code": "1.14",
+          "title": "Directed Acyclic Graph",
+          "question_count": 2
+        },
+        {
+          "code": "1.15",
+          "title": "Double Hashing",
+          "question_count": 2
+        },
+        {
+          "code": "1.16",
+          "title": "Dynamic Programming",
+          "question_count": 10
+        },
+        {
+          "code": "1.17",
+          "title": "Graph Algorithms",
+          "question_count": 11
+        },
+        {
+          "code": "1.18",
+          "title": "Graph Search",
+          "question_count": 23
+        },
+        {
+          "code": "1.19",
+          "title": "Greedy Algorithms",
+          "question_count": 5
+        },
+        {
+          "code": "1.20",
+          "title": "Hashing",
+          "question_count": 6
+        },
+        {
+          "code": "1.21",
+          "title": "Heap Sort",
+          "question_count": 2
+        },
+        {
+          "code": "1.22",
+          "title": "Huffman Code",
+          "question_count": 6
+        },
+        {
+          "code": "1.23",
+          "title": "Identify Function",
+          "question_count": 38
+        },
+        {
+          "code": "1.24",
+          "title": "Insertion Sort",
+          "question_count": 2
+        },
+        {
+          "code": "1.25",
+          "title": "Inversion",
+          "question_count": 2
+        },
+        {
+          "code": "1.26",
+          "title": "Linear Probing",
+          "question_count": 2
+        },
+        {
+          "code": "1.27",
+          "title": "Matrix Chain Ordering",
+          "question_count": 3
+        },
+        {
+          "code": "1.28",
+          "title": "Maximum Minimum",
+          "question_count": 1
+        },
+        {
+          "code": "1.29",
+          "title": "Merge Sort",
+          "question_count": 4
+        },
+        {
+          "code": "1.30",
+          "title": "Merging",
+          "question_count": 2
+        },
+        {
+          "code": "1.31",
+          "title": "Minimum Spanning Tree",
+          "question_count": 35
+        },
+        {
+          "code": "1.32",
+          "title": "Number of Swap",
+          "question_count": 1
+        },
+        {
+          "code": "1.33",
+          "title": "Prims Algorithm",
+          "question_count": 2
+        },
+        {
+          "code": "1.34",
+          "title": "Quick Sort",
+          "question_count": 15
+        },
+        {
+          "code": "1.35",
+          "title": "Recurrence Relation",
+          "question_count": 36
+        },
+        {
+          "code": "1.36",
+          "title": "Recursion",
+          "question_count": 5
+        },
+        {
+          "code": "1.37",
+          "title": "Searching",
+          "question_count": 8
+        },
+        {
+          "code": "1.38",
+          "title": "Selection Sort",
+          "question_count": 2
+        },
+        {
+          "code": "1.39",
+          "title": "Shortest Path",
+          "question_count": 8
+        },
+        {
+          "code": "1.40",
+          "title": "Sorting",
+          "question_count": 22
+        },
+        {
+          "code": "1.41",
+          "title": "Space Complexity",
+          "question_count": 1
+        },
+        {
+          "code": "1.42",
+          "title": "Strongly Connected Components",
+          "question_count": 3
+        },
+        {
+          "code": "1.43",
+          "title": "Time Complexity",
+          "question_count": 31
+        },
+        {
+          "code": "1.44",
+          "title": "Topological Sort",
+          "question_count": 4
+        },
+        {
+          "code": "1.45",
+          "title": "Tree Traversal",
+          "question_count": 1
+        },
+        {
+          "code": "1.46",
+          "title": "Uniform Hashing",
+          "question_count": 1
+        }
+      ],
+      "core_concepts": "1\nAlgorithms (358)\nSearching, Sorting, Hashing, Asymptotic worst case time and Space complexity, Algorithm design\ntechniques: Greedy, Dynamic programming, and Divide‐and‐conquer, Graph search, Minimum spanning\ntrees, Shortest paths.\nWelcome to the \"Algorithms\" chapter, a cornerstone of Computer Science and a high-scoring section in the GATE\nexamination. This subject delves into the systematic procedures and computational methods used to solve problems,\nfocusing on their efficiency and correctness. Mastering algorithms is crucial not only for theoretical understanding but\nalso for practical application in software development and system design. In GATE CS, algorithms typically carry a\nsignificant weightage, often ranging from 10 to 15 marks, with questions spanning theoretical concepts, time and space\ncomplexity analysis, problem-solving, and application of various design techniques. Expect a mix of Multiple Choice\nQuestions (MCQ), Multiple Select Questions (MSQ), and Numerical Answer Type (NAT) questions, requiring a deep\nunderstanding of underlying principles and the ability to analyze and compare different algorithmic approaches.\nTopic-wise Key Concepts\nAlgorithm Design\nDefinition: Algorithm design is the process of creating a well-defined computational procedure to solve a specific\nproblem. It involves understanding the problem, choosing appropriate data structures, and devising a step-by-step\nmethod that is correct, efficient, and terminates.\nProperties/Identities:\nCorrectness: An algorithm must produce the correct output for all valid inputs.\nEfficiency: Measured by time and space complexity.\nFiniteness: Must terminate after a finite number of steps.\nDefiniteness: Each step must be precisely defined.\nInput/Output: Must take zero or more inputs and produce one or more outputs.\nPitfalls/Tricks:\nOverlooking edge cases or constraints that might break the algorithm's logic.\nDesigning an algorithm that is correct but too inefficient for practical use or given constraints.\nTechniques/Shortcuts:\nStart with a brute-force solution, then optimize.\nBreak down complex problems into smaller, manageable subproblems.\nConsider different data structures and their impact on performance.\nAlgorithm Design Techniques\nDefinition: These are general strategies or paradigms used to develop algorithms for a wide range of problems. Key\ntechniques include Divide and Conquer, Greedy Algorithms, Dynamic Programming, Backtracking, and Branch and\nBound.\nProperties/Identities:\nDivide and Conquer: Divide problem into subproblems, solve recursively, combine solutions.\nGreedy Algorithms: Make locally optimal choices at each step, hoping to find a global optimum.\nDynamic Programming: Solves problems with overlapping subproblems and optimal substructure by storing\nresults of subproblems.\nPitfalls/Tricks:\nMistaking a problem for one solvable by a greedy approach when it requires dynamic programming.\nIncorrectly identifying optimal substructure or overlapping subproblems.\nTechniques/Shortcuts:\nFor DP, identify the state, recurrence relation, and base cases.\nFor Greedy, prove the greedy choice property and optimal substructure.\nAsymptotic Notations\n\nDefinition: Mathematical notations used to describe the limiting behavior of a function when the argument tends\ntowards a particular value or infinity, primarily used to classify algorithms by their running time or space requirements as\ninput size grows.\nFormulas/Theorems:\nBig-O Notation (Upper Bound): \n if there exist positive constants  and \n such that \n for all \n.\nOmega Notation (Lower Bound): \n if there exist positive constants  and \n such that \n for all \n.\nTheta Notation (Tight Bound): \n if there exist positive constants \n and \n such that \n for all \n.\nLittle-o Notation (Strict Upper Bound): \n if \n.\nLittle-omega Notation (Strict Lower Bound): \n if \n.\nProperties/Identities:\nReflexivity: \n, \n, \n.\nTransitivity: If \n and \n, then \n. (Applies to all notations).\nSymmetry: \n iff \n.\nTranspose Symmetry: \n iff \n. Similarly for  and .\nSum Rule: If \n and \n, then \n. (Take the maximum order\nterm).\nProduct Rule: If \n and \n, then \n.\nPitfalls/Tricks:\nConfusing Big-O with Theta: Big-O is an upper bound, Theta is a tight bound.\nIgnoring constants and lower-order terms: Asymptotic notation focuses on growth rate.\nAssuming \n means exactly \n operations; it means \"at most proportional to \n\".\nTechniques/Shortcuts:\nFor polynomials, the highest degree term dominates. E.g., \n.\nLogarithms grow slower than any polynomial: \n for any \n.\nExponentials grow faster than any polynomial: \n for any \n.\nBellman Ford\nDefinition: A single-source shortest path algorithm that can handle graphs with negative edge weights. It works by\nrepeatedly relaxing all edges in the graph, detecting negative cycles if they exist.\nFormulas/Theorems:\nRelaxation Step: For an edge \n with weight \n, if \n, then \n.\nNumber of Iterations: \n iterations are sufficient to find shortest paths in a graph with \n vertices,\nassuming no negative cycles reachable from the source.\nNegative Cycle Detection: After \n iterations, if any edge can still be relaxed in the \n-th iteration, a\nnegative cycle exists.\nProperties/Identities:\nWorks on directed and undirected graphs (undirected edges treated as two directed edges).\nCan detect negative cycles.\nTime Complexity: \n.\nSpace Complexity: \n for distance array, \n for predecessor array.\nPitfalls/Tricks:\nIncorrectly assuming it's faster than Dijkstra's for non-negative weights (Dijkstra's is \n or \n).\nForgetting to initialize distances (source to 0, others to infinity).\nTechniques/Shortcuts:\nVisualize the relaxation process step-by-step.\nFor negative cycle detection, run one extra iteration after \n iterations.\nBinary Heap\nDefinition: A complete binary tree that satisfies the heap property: for a min-heap, every node's value is less than or\nequal to its children's values; for a max-heap, every node's value is greater than or equal to its children's values.\n\nTypically implemented using an array.\nFormulas/Theorems:\nParent of node : \n (for 0-indexed array).\nLeft child of node : \n (for 0-indexed array).\nRight child of node : \n (for 0-indexed array).\nHeight of a heap with \n nodes: \n.\nProperties/Identities:\nMin-Heap: Root is the minimum element.\nMax-Heap: Root is the maximum element.\nComplete Binary Tree: All levels are completely filled except possibly the last level, which is filled from left to\nright.\nOperations Time Complexity:\nInsert: \nDelete-Min/Max: \nBuild-Heap (from an array of \n elements): \nPitfalls/Tricks:\nConfusing min-heap with max-heap properties.\nIncorrectly calculating parent/child indices, especially for 1-indexed vs. 0-indexed arrays.\nTechniques/Shortcuts:\nWhen building a heap, start from the last non-leaf node and call `heapify` upwards.\nHeap sort uses a max-heap.\nBinary Search\nDefinition: An efficient algorithm for finding an item from a sorted list of items. It repeatedly divides the search interval\nin half, eliminating half of the remaining elements at each step.\nFormulas/Theorems:\nRecurrence Relation: \n.\nTime Complexity: \n.\nSpace Complexity: \n (iterative) or \n (recursive due to call stack).\nProperties/Identities:\nRequires the input array/list to be sorted.\nCan be used to find the first/last occurrence of an element, or the ceiling/floor.\nPitfalls/Tricks:\nForgetting to handle edge cases like empty arrays or target not found.\nOff-by-one errors in index calculations (e.g., `mid = (low + high) / 2`). Use `mid = low + (high - low) / 2` to prevent\noverflow.\nTechniques/Shortcuts:\nAlways ensure the search space is correctly updated (`low = mid + 1` or `high = mid - 1`).\nFor finding first/last occurrence, adjust the update logic to keep searching in the relevant half even after finding a\nmatch.\nBinary Search Tree (BST)\nDefinition: A binary tree where for each node, all values in its left subtree are less than the node's value, and all values\nin its right subtree are greater than the node's value. No duplicate values are typically allowed.\nProperties/Identities:\nInorder Traversal: Produces elements in sorted order.\nAverage Time Complexity:\nSearch, Insert, Delete: \nWorst-Case Time Complexity (skewed tree):\nSearch, Insert, Delete: \nSpace Complexity: \n for storing nodes.\nPitfalls/Tricks:\nForgetting to handle the case of deleting a node with two children (replace with inorder successor/predecessor).\nAssuming \n performance always; a skewed BST degrades to \n.\nTechniques/Shortcuts:\nTo find minimum, traverse left until null. To find maximum, traverse right until null.\n\nFor deletion, the inorder successor is the smallest node in the right subtree.\nBinary Tree\nDefinition: A tree data structure where each node has at most two children, referred to as the left child and the right\nchild. It's a fundamental non-linear data structure.\nFormulas/Theorems:\nMaximum nodes at level  (root at level 0): \n.\nMaximum nodes in a binary tree of height : \n.\nMinimum height of a binary tree with \n nodes: \n.\nProperties/Identities:\nFull Binary Tree: Every node has either 0 or 2 children.\nComplete Binary Tree: All levels are completely filled except possibly the last level, which is filled from left to\nright.\nPerfect Binary Tree: All internal nodes have two children and all leaves are at the same level. (A perfect binary\ntree is always full and complete).\nSkewed Binary Tree: All nodes have only one child (either left or right).\nPitfalls/Tricks:\nConfusing different types of binary trees (full, complete, perfect).\nIncorrectly calculating height or number of nodes for specific tree types.\nTechniques/Shortcuts:\nUnderstand the relationship between height and number of nodes for different tree types.\nPractice drawing trees from traversals.\nBreadth First Search (BFS)\nDefinition: A graph traversal algorithm that explores all the neighbor nodes at the present depth before moving on to\nnodes at the next depth level. It uses a queue data structure.\nProperties/Identities:\nFinds the shortest path in terms of number of edges (unweighted graphs).\nGuaranteed to visit all reachable vertices.\nTime Complexity: \n for adjacency list, \n for adjacency matrix.\nSpace Complexity: \n for queue and visited array.\nPitfalls/Tricks:\nForgetting to mark nodes as visited to prevent cycles and redundant processing.\nUsing BFS for weighted shortest paths (Dijkstra's is needed).\nTechniques/Shortcuts:\nThink of BFS as \"level-by-level\" exploration.\nUseful for finding connected components, shortest path in unweighted graphs, and checking bipartiteness.\nBubble Sort\nDefinition: A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements and swaps\nthem if they are in the wrong order. The pass through the list is repeated until no swaps are needed, which indicates\nthat the list is sorted.\nFormulas/Theorems:\nWorst-case Time Complexity: \n (e.g., reverse sorted array).\nAverage-case Time Complexity: \n.\nBest-case Time Complexity: \n (already sorted array, with optimization to stop if no swaps).\nSpace Complexity: \n (in-place).\nNumber of Swaps (Worst Case): \n.\nNumber of Comparisons (Worst Case): \n.\nProperties/Identities:\nStable sorting algorithm.\nAdaptive (can detect if an array is sorted and stop early).\nPitfalls/Tricks:\nOften used as a baseline for comparison due to its simplicity and inefficiency.\nNot suitable for large datasets.\n\nTechniques/Shortcuts:\nUnderstand its passes: after  passes, the last  elements are in their correct sorted positions.\nComputer Science\nDefinition: The study of computation and information, including theoretical foundations, algorithmic design, and\npractical implementation. Algorithms are a core theoretical and practical component.\nProperties/Identities:\nAlgorithms are fundamental to all areas of Computer Science.\nDepth First Search (DFS)\nDefinition: A graph traversal algorithm that explores as far as possible along each branch before backtracking. It uses\na stack (explicit or implicit via recursion).\nProperties/Identities:\nCan be used to find paths between two nodes, detect cycles, find connected components, and perform\ntopological sorting.\nTime Complexity: \n for adjacency list, \n for adjacency matrix.\nSpace Complexity: \n for recursion stack or explicit stack, and visited array.\nPitfalls/Tricks:\nCan lead to very deep recursion for long paths, potentially causing stack overflow.\nDoes not guarantee shortest paths in unweighted graphs (BFS does).\nTechniques/Shortcuts:\nThink of DFS as \"going deep\" before \"going wide\".\nUseful for cycle detection, topological sort, and finding strongly connected components.\nDijkstra's Algorithm\nDefinition: A single-source shortest path algorithm for graphs with non-negative edge weights. It uses a greedy\napproach and a priority queue to efficiently find the shortest paths from a source vertex to all other vertices.\nFormulas/Theorems:\nRelaxation Step: Same as Bellman-Ford.\nTime Complexity:\nWith min-priority queue (binary heap): \n or \n if using Fibonacci heap.\nWith adjacency matrix (no priority queue, simple array scan): \n.\nSpace Complexity: \n for graph, \n for distances/predecessors.\nProperties/Identities:\nDoes not work correctly with negative edge weights.\nGreedy algorithm.\nGuaranteed to find the shortest path.\nPitfalls/Tricks:\nApplying it to graphs with negative edge weights (use Bellman-Ford instead).\nForgetting to update distances in the priority queue (decrease-key operation).\nTechniques/Shortcuts:\nAlways pick the unvisited vertex with the smallest known distance.\nVisualize the \"settling\" of vertices.\nDirected Acyclic Graph (DAG)\nDefinition: A directed graph that contains no directed cycles. This property makes them useful for representing\nprocesses with dependencies, like task scheduling.\nProperties/Identities:\nCan always be topologically sorted.\nNo path can revisit a vertex.\nEvery finite DAG has at least one source (in-degree 0) and at least one sink (out-degree 0).\nPitfalls/Tricks:\nConfusing DAGs with general directed graphs that might have cycles.\nTrying to apply algorithms that assume cycles (e.g., finding strongly connected components) without\n\nmodification.\nTechniques/Shortcuts:\nTopological sort is a key algorithm for DAGs.\nDynamic programming problems on graphs often involve DAGs.\nDouble Hashing\nDefinition: A collision resolution technique in hashing that uses two hash functions. When a collision occurs with the\nfirst hash function, the second hash function is used to determine the step size for probing the hash table.\nFormulas/Theorems:\nPrimary Hash Function: \n.\nSecondary Hash Function: \n. \n must never return 0. Often \n for a prime \n.\nProbe Sequence: \n, where \n is table size and  is probe number (0,\n1, 2, ...).\nProperties/Identities:\nMinimizes clustering compared to linear probing.\nProvides better distribution of keys.\nRequires \n to be relatively prime to \n to ensure all slots are probed.\nPitfalls/Tricks:\nChoosing a secondary hash function that can return 0 or is not relatively prime to the table size, leading to\nincomplete probing.\nIncorrectly implementing the modulo operation for negative results.\nTechniques/Shortcuts:\nEnsure \n is a prime number and \n is a prime smaller than \n for \n.\nDynamic Programming\nDefinition: An algorithmic technique for solving complex problems by breaking them down into simpler subproblems.\nIt's applicable when subproblems overlap and the problem exhibits optimal substructure. Solutions to subproblems are\nstored to avoid recomputation (memoization or tabulation).\nProperties/Identities:\nOptimal Substructure: An optimal solution to the problem contains optimal solutions to its subproblems.\nOverlapping Subproblems: The same subproblems are encountered multiple times.\nMemoization (Top-down): Store results of subproblems as they are computed.\nTabulation (Bottom-up): Solve subproblems in a specific order, typically filling a table.\nPitfalls/Tricks:\nIncorrectly identifying the state of the DP problem.\nFormulating an incorrect recurrence relation.\nForgetting base cases or handling them improperly.\nTechniques/Shortcuts:\nDefine the state: What information is needed to solve a subproblem?\nFormulate the recurrence relation: How can a subproblem be solved using solutions to smaller subproblems?\nIdentify base cases.\nChoose between memoization (recursive with caching) and tabulation (iterative).\nGraph Algorithms\nDefinition: A category of algorithms designed to solve problems on graphs, which are mathematical structures used to\nmodel pairwise relations between objects. This includes traversal, shortest path, minimum spanning tree, and\nconnectivity problems.\nProperties/Identities:\nCommon representations: Adjacency matrix, adjacency list.\nKey problems: Shortest Path, MST, Graph Traversal, Connectivity.\nPitfalls/Tricks:\nNot considering graph type (directed/undirected, weighted/unweighted, cyclic/acyclic) when choosing an\nalgorithm.\nMemory limitations for dense graphs with adjacency matrices.\nTechniques/Shortcuts:\n\nAlways consider the graph representation that best suits the problem and its constraints.\nPractice drawing graphs and tracing algorithms.\nGraph Search\nDefinition: Algorithms for systematically visiting all vertices and edges in a graph. The two primary methods are\nBreadth-First Search (BFS) and Depth-First Search (DFS).\nProperties/Identities:\nBFS: Level-by-level, uses queue, finds shortest path in unweighted graphs.\nDFS: Explores deeply, uses stack/recursion, useful for cycle detection, topological sort, SCC.\nPitfalls/Tricks:\nForgetting to use a 'visited' array/set to prevent infinite loops in cyclic graphs.\nChoosing the wrong search algorithm for the problem (e.g., DFS for unweighted shortest path).\nTechniques/Shortcuts:\nBFS is good for finding \"closest\" elements.\nDFS is good for exploring \"all paths\" or \"connectivity\".\nGreedy Algorithms\nDefinition: An algorithmic paradigm that makes the locally optimal choice at each stage with the hope of finding a\nglobal optimum. It doesn't always guarantee the globally optimal solution but works for specific problems.\nProperties/Identities:\nGreedy Choice Property: A globally optimal solution can be reach",
+      "source_pdf": "filter1_volume2.pdf",
+      "source_page_range": [
+        7,
+        116
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    }
+  ],
+  "textbook_supplements": [
+    {
+      "title": "Asymptotic Analysis & Recurrence Relations",
+      "professors_insight": "Master Theorem FAILS if the gap between $f(n)$ and $n^{\\log_b a}$ is not polynomial. For example, in $T(n) = 2T(n/2) + n / \\log n$, $n^{\\log_2 2} = n$. The difference between $n$ and $n/\\log n$ is logarithmic, NOT polynomial ($n^\\epsilon$). Case 1 does NOT apply! You must solve this via recursion tree: $T(n) = \\Theta(n \\log \\log n)$.",
+      "core_concepts": "### Asymptotic Notation & Mathematical Recurrences\nAsymptotic analysis characterizes algorithm growth rates independent of machine architecture or hardware constants.\n\n#### 1. Formal Definitions of Asymptotic Notations\nFor non-negative functions $f(n), g(n)$:\n- **Big-O (Asymptotic Upper Bound)**:\n  $$f(n) = O(g(n)) \\iff \\exists c > 0, n_0 > 0 \\text{ s.t. } 0 \\le f(n) \\le c \\cdot g(n), \\; \\forall n \\ge n_0$$\n- **Big-$\\Omega$ (Asymptotic Lower Bound)**:\n  $$f(n) = \\Omega(g(n)) \\iff \\exists c > 0, n_0 > 0 \\text{ s.t. } 0 \\le c \\cdot g(n) \\le f(n), \\; \\forall n \\ge n_0$$\n- **Big-$\\Theta$ (Asymptotically Tight Bound)**:\n  $$f(n) = \\Theta(g(n)) \\iff f(n) = O(g(n)) \\land f(n) = \\Omega(g(n))$$\n- **Little-$o$ (Strict Upper Bound)**: $\\lim_{n \\to \\infty} \\frac{f(n)}{g(n)} = 0$.\n- **Little-$\\omega$ (Strict Lower Bound)**: $\\lim_{n \\to \\infty} \\frac{f(n)}{g(n)} = \\infty$.\n\n#### 2. Master Theorem for Divide-and-Conquer Recurrences\nFor recurrences of the form $T(n) = a T(n/b) + f(n)$ where $a \\ge 1, b > 1$:\nCompare $f(n)$ with the watershed function $n^{\\log_b a}$:\n- **Case 1**: $f(n) = O(n^{\\log_b a - \\epsilon})$ for $\\epsilon > 0 \\implies T(n) = \\Theta(n^{\\log_b a})$.\n- **Case 2**: $f(n) = \\Theta(n^{\\log_b a} \\log^k n)$ for $k \\ge 0 \\implies T(n) = \\Theta(n^{\\log_b a} \\log^{k+1} n)$.\n- **Case 3**: $f(n) = \\Omega(n^{\\log_b a + \\epsilon})$ for $\\epsilon > 0$, AND regularity condition holds ($a f(n/b) \\le c f(n)$ for $c < 1$) $\\implies T(n) = \\Theta(f(n))$.\n- **Akra-Bazzi Intuition**: Extends Master theorem to non-uniform splits like $T(n) = T(n/3) + T(2n/3) + O(n) \\implies \\Theta(n \\log n)$.",
+      "formal_theorems": [
+        "Master Theorem (CLRS Theorem 4.1): Formal 3-case asymptotic classification for divide-and-conquer recurrences.",
+        "Akra-Bazzi Theorem: For T(x) = sum a_i T(b_i x) + g(x), T(x) = Theta(x^p (1 + int_1^x g(u)/u^{p+1} du)) where sum a_i b_i^p = 1."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Master Theorem Case 2 with Logarithmic Factor",
+          "problem": "Solve the recurrence T(n) = 4 T(n/2) + n^2 log n.",
+          "solution_steps": [
+            "Step 1: Identify parameters: a = 4, b = 2, f(n) = n^2 log n.",
+            "Step 2: Compute watershed function: n^{log_b a} = n^{log_2 4} = n^2.",
+            "Step 3: Compare f(n) with n^{log_b a}: f(n) = n^2 log^1 n.",
+            "Step 4: Matches Case 2 with k = 1.",
+            "Step 5: T(n) = Theta(n^{log_b a} * log^{k+1} n) = Theta(n^2 log^2 n)."
+          ],
+          "shortcut_trick": "T(n) = Theta(n^2 log^2 n)."
+        },
+        {
+          "title": "Example 2: Master Theorem Inapplicable (Change of Variables)",
+          "problem": "Solve T(n) = T(sqrt(n)) + 1.",
+          "solution_steps": [
+            "Step 1: Substitute m = log2(n), so n = 2^m. Then sqrt(n) = 2^{m/2}.",
+            "Step 2: Define S(m) = T(2^m). Recurrence becomes: S(m) = S(m/2) + 1.",
+            "Step 3: Master theorem on S(m): a = 1, b = 2, f(m) = 1. m^{log_2 1} = m^0 = 1.",
+            "  Matches Case 2 (k = 0): S(m) = Theta(log m).",
+            "Step 4: Substitute back m = log2(n): T(n) = Theta(log(log n))."
+          ],
+          "shortcut_trick": "T(n) = Theta(log log n)."
+        },
+        {
+          "title": "Example 3: Sorting Function Growth Rates",
+          "problem": "Order functions from slowest to fastest: f1 = 2^n, f2 = n^{log n}, f3 = n!, f4 = (log n)^n.",
+          "solution_steps": [
+            "Step 1: f2 = n^{log n} = 2^{(log n)^2} (super-polynomial, sub-exponential).",
+            "Step 2: f1 = 2^n (exponential).",
+            "Step 3: f4 = (log n)^n = 2^{n log log n} (super-exponential).",
+            "Step 4: f3 = n! approx (n/e)^n = 2^{n log n} (super-exponential, faster than (log n)^n).",
+            "Step 5: Correct ordering: f2 < f1 < f4 < f3."
+          ],
+          "shortcut_trick": "f2 < f1 < f4 < f3."
+        },
+        {
+          "title": "Example 4: Recursion Tree for Non-Uniform Split",
+          "problem": "Solve T(n) = T(n/4) + T(3n/4) + cn.",
+          "solution_steps": [
+            "Step 1: Root work = cn.",
+            "Step 2: Level 1: c(n/4) + c(3n/4) = cn.",
+            "Step 3: Level 2: c(n/16) + 2c(3n/16) + c(9n/16) = cn.",
+            "Step 4: Every level sums to cn.",
+            "Step 5: Depth of tree is bounded by longest path log_{4/3} n = Theta(log n).",
+            "Step 6: Total work = cn * Theta(log n) = Theta(n log n)."
+          ],
+          "shortcut_trick": "T(n) = Theta(n log n)."
+        },
+        {
+          "title": "Example 5: Rigorous Big-O Constant Identification",
+          "problem": "Prove 3n^2 + 5n + 2 = O(n^2) by finding explicit constants c and n0.",
+          "solution_steps": [
+            "Step 1: For all n >= 1: 5n <= 5n^2 and 2 <= 2n^2.",
+            "Step 2: 3n^2 + 5n + 2 <= 3n^2 + 5n^2 + 2n^2 = 10 n^2.",
+            "Step 3: Thus, choose c = 10, n0 = 1.",
+            "Step 4: 0 <= 3n^2 + 5n + 2 <= 10 n^2 for all n >= 1.",
+            "Step 5: Q.E.D. By definition, 3n^2 + 5n + 2 = O(n^2)."
+          ],
+          "shortcut_trick": "c = 10, n0 = 1."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Master Case 1: T(n) = Theta(n^{log_b a})",
+        "Master Case 2: T(n) = Theta(n^{log_b a} * log^{k+1} n)",
+        "Master Case 3: T(n) = Theta(f(n))",
+        "T(n) = T(sqrt(n)) + 1 => Theta(log log n)"
+      ],
+      "problem_solving_tricks": [
+        "Take logarithms when comparing complex growth rates: f < g iff log f < log g.",
+        "Use change of variables m = log n to solve recurrences with square roots T(sqrt(n))."
+      ],
+      "common_gate_traps": [
+        "Applying Master Theorem Case 1 when the difference is non-polynomial (e.g. n / log n).",
+        "Assuming 2^{2n} = O(2^n). (It is NOT: 2^{2n} = 4^n, which grows infinitely faster than 2^n!)."
+      ],
+      "edge_cases": [
+        "Logarithmic gaps in Master Theorem: T(n) = 2T(n/2) + n log n is Case 2 (k=1) => Theta(n log^2 n). But T(n) = 2T(n/2) + n / log n cannot use Case 1!",
+        "Transitivity: f = O(g) and g = O(h) implies f = O(h)."
+      ]
+    },
+    {
+      "title": "Divide & Conquer: Sorting & Inversion Counting",
+      "professors_insight": "In GATE, professors often ask about the number of comparisons in Quick Sort when the array is ALREADY sorted. If the pivot is chosen as the first or last element, sorted input produces the WORST-CASE behavior ($O(n^2)$ time with $\\frac{n(n-1)}{2}$ comparisons!). However, if the pivot is chosen as the median or randomized, sorted input runs in $O(n \\log n)$.",
+      "core_concepts": "### Divide and Conquer: Merge Sort, Quick Sort & Medians\nDivide and conquer partitions a problem into smaller disjoint subproblems, solves them recursively, and combines results.\n\n#### 1. Merge Sort & Inversion Counting\n- $T(n) = 2T(n/2) + \\Theta(n) \\implies \\Theta(n \\log n)$ in ALL cases (best, worst, average).\n- Auxiliary space $= \\Theta(n)$ (requires merge buffer).\n- **Inversion Count**: An inversion is a pair $(i, j)$ such that $i < j$ and $A[i] > A[j]$.\n  - Maximum inversions in array of size $n$: $\\binom{n}{2} = \\frac{n(n-1)}{2}$ (reversed array).\n  - Computed in $O(n \\log n)$ time by augmenting Merge Sort: when merging left array $L$ and right array $R$, if $R[j] < L[i]$, exactly $(\\text{mid} - i + 1)$ inversions are counted!\n\n#### 2. Quick Sort & Partitioning Dynamics\n- **Lomuto vs Hoare Partition**: Hoare partition takes fewer swaps ($O(n/6)$ on average) than Lomuto.\n- **Complexity**:\n  - Best / Average Case: $T(n) = 2T(n/2) + O(n) \\implies \\Theta(n \\log n)$.\n  - Worst Case: Partition is unbalanced ($0$ and $n-1$ elements): $T(n) = T(n-1) + O(n) \\implies \\Theta(n^2)$.\n- **Randomized Quick Sort**: Chooses pivot uniformly at random; expected running time is strictly $O(n \\log n)$ for ANY input.\n\n#### 3. Comparison-Based Sorting Lower Bound\n- Any comparison-based sorting algorithm can be modeled as a binary decision tree.\n- A permutation of $n$ distinct keys has $n!$ possible sorted orders (leaves $L \\ge n!$).\n- A binary tree of height $h$ has at most $2^h$ leaves:\n  $$2^h \\ge n! \\implies h \\ge \\log_2(n!) = \\Omega(n \\log n) \\quad (\\text{via Stirling's approx } n! \\approx (n/e)^n)$$\n  Hence, NO comparison-based sort can beat $\\Omega(n \\log n)$ in the worst case.",
+      "formal_theorems": [
+        "Comparison Sorting Lower Bound Theorem: Any comparison-based sorting algorithm requires Omega(n log n) comparisons in the worst case.",
+        "Quick Sort Average Case Invariant: Expected comparisons E[C] = 2n ln n approx 1.386 n log_2 n."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Inversion Count in Permutation",
+          "problem": "Compute the number of inversions in array A = [4, 1, 3, 2].",
+          "solution_steps": [
+            "Step 1: Check pairs (i, j) with i < j and A[i] > A[j]:",
+            "  Pair (4, 1): 4 > 1 (Inversion 1).",
+            "  Pair (4, 3): 4 > 3 (Inversion 2).",
+            "  Pair (4, 2): 4 > 2 (Inversion 3).",
+            "  Pair (3, 2): 3 > 2 (Inversion 4).",
+            "Step 2: Pairs (1, 3), (1, 2) are in order.",
+            "Step 3: Total inversions = 4."
+          ],
+          "shortcut_trick": "Total inversions = 4."
+        },
+        {
+          "title": "Example 2: Decision Tree Height for n = 4 Elements",
+          "problem": "Find minimum comparisons required in the worst case to sort 4 elements.",
+          "solution_steps": [
+            "Step 1: Number of permutations L = 4! = 24.",
+            "Step 2: Binary decision tree of height h has 2^h >= 24.",
+            "Step 3: 2^4 = 16 < 24. 2^5 = 32 >= 24.",
+            "Step 4: Minimum comparisons h = ceil(log2(24)) = 5 comparisons."
+          ],
+          "shortcut_trick": "ceil(log2(24)) = 5 comparisons."
+        },
+        {
+          "title": "Example 3: Quick Sort Comparisons on Sorted Array",
+          "problem": "How many comparisons does standard Quick Sort (pivot = last element) perform on an already sorted array of size n = 5?",
+          "solution_steps": [
+            "Step 1: Last element is chosen as pivot. Since array is sorted, it is the maximum.",
+            "Step 2: Partition compares pivot with remaining n-1 elements (4 comparisons). Unbalanced partition: [4 elements] and [0 elements].",
+            "Step 3: Recurrence: C(n) = C(n-1) + (n - 1).",
+            "Step 4: For n = 5: C(5) = 4 + 3 + 2 + 1 = 10 comparisons.",
+            "Step 5: General formula = n(n - 1) / 2 = 5(4)/2 = 10."
+          ],
+          "shortcut_trick": "10 comparisons (n(n-1)/2)."
+        },
+        {
+          "title": "Example 4: Counting Sort Auxiliary Space",
+          "problem": "Sort n elements with values in range [0, k]. What is time and auxiliary space complexity?",
+          "solution_steps": [
+            "Step 1: Frequency array of size k + 1 takes O(k) space.",
+            "Step 2: Output array of size n takes O(n) space.",
+            "Step 3: Total auxiliary space = O(n + k).",
+            "Step 4: Running time = O(n + k). Optimal when k = O(n)."
+          ],
+          "shortcut_trick": "Time: O(n + k), Space: O(n + k)."
+        },
+        {
+          "title": "Example 5: Median-of-Medians Group Size Choice",
+          "problem": "Why does the Median-of-Medians algorithm use groups of 5 rather than groups of 3?",
+          "solution_steps": [
+            "Step 1: With groups of 3, recurrence is T(n) <= T(n/3) + T(2n/3) + O(n).",
+            "Step 2: In groups of 3: 1/3 + 2/3 = 1. Recurrence evaluates to O(n log n), losing linearity!",
+            "Step 3: With groups of 5: T(n) <= T(n/5) + T(7n/10) + O(n).",
+            "Step 4: Since 1/5 + 7/10 = 9/10 < 1, the sum converges geometrically to O(n)."
+          ],
+          "shortcut_trick": "Groups of 5 ensures sum of fractions 1/5 + 7/10 = 0.9 < 1, yielding O(n)."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Max inversions: n(n - 1) / 2",
+        "Decision tree height: ceil(log_2(n!)) = Omega(n log n)",
+        "Merge sort: Theta(n log n) in all cases",
+        "Quick sort worst case: Theta(n^2)"
+      ],
+      "problem_solving_tricks": [
+        "Number of inversions equals the number of adjacent swaps needed to sort an array via Bubble Sort.",
+        "To make Quick Sort resistant to sorted inputs, choose pivot as median-of-three or randomize pivot choice."
+      ],
+      "common_gate_traps": [
+        "Assuming Quick Sort is faster on sorted arrays (without randomized pivot, it runs in worst-case O(n^2)!).",
+        "Claiming non-comparison sorts violate the Omega(n log n) lower bound (they operate outside the comparison model!)."
+      ],
+      "edge_cases": [
+        "All elements identical in Quick Sort: Naive Lomuto partition degrades to O(n^2); 3-way partition (Dutch National Flag) handles identical elements in O(n).",
+        "Merge Sort Stability: Merge Sort is stable iff when L[i] == R[j], left element L[i] is chosen first."
+      ]
+    },
+    {
+      "title": "Greedy Algorithms: Huffman, Knapsack & Matroids",
+      "professors_insight": "In Huffman coding questions, GATE test setters frequently ask for the number of internal nodes in the tree, or the length of the longest codeword. A Huffman tree is a STRICT binary tree: every internal node has exactly 2 children! For $n$ characters (leaves), there are strictly $n - 1$ internal nodes, and total tree nodes $= 2n - 1$.",
+      "core_concepts": "### Greedy Strategy & Proof of Optimality\nA greedy algorithm builds a solution piece-by-piece, always choosing the locally optimal choice at each step.\n\n#### 1. Conditions for Greedy Optimality\nA greedy algorithm yields a globally optimal solution if and only if the problem exhibits:\n1. **Greedy Choice Property**: A globally optimal solution can be arrived at by making locally optimal (greedy) choices without retracting.\n2. **Optimal Substructure**: An optimal solution to the problem contains within it optimal solutions to subproblems.\n- Proof Technique: **Exchange Argument** (show that substituting any alternative choice with the greedy choice does not degrade solution quality).\n\n#### 2. Classic Greedy Algorithms\n- **Activity Selection (Interval Scheduling)**:\n  - Sort activities by **Finish Time** $f_i$ ascending. Greedily pick earliest finishing compatible activity.\n  - Optimal in $O(n \\log n)$ time.\n- **Fractional Knapsack**:\n  - Sort items by value-to-weight ratio $v_i / w_i$ descending. Fill knapsack greedily.\n  - Optimal in $O(n \\log n)$ time. (Note: 0/1 Knapsack fails greedy!).\n- **Huffman Coding (Optimal Prefix-Free Codes)**:\n  - Full binary tree where characters reside at leaves.\n  - Repeatedly merge two lowest frequency subtrees using min-heap in $O(n \\log n)$ time.\n  - Average bits per character: $L_{\\text{avg}} = \\sum p_i l_i \\ge H(X)$ (Shannon's Entropy).",
+      "formal_theorems": [
+        "Huffman Optimality Theorem: Huffman algorithm produces a prefix-free code with minimal expected codeword length sum p_i l_i.",
+        "Matroid Greedy Theorem: A greedy algorithm guarantees global optimality for any optimization problem over a weighted matroid (E, I)."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Huffman Coding Tree Construction",
+          "problem": "Characters with frequencies: a: 0.40, b: 0.20, c: 0.15, d: 0.15, e: 0.10. Build Huffman tree and find average bits per character.",
+          "solution_steps": [
+            "Step 1: Merge lowest two: e(0.10) + c(0.15) = N1(0.25) or e(0.10) + d(0.15) = N1(0.25).",
+            "  Merge e(0.10) + d(0.15) -> N1(0.25). Frequencies: {a:0.40, b:0.20, c:0.15, N1:0.25}.",
+            "Step 2: Merge lowest two: c(0.15) + b(0.20) -> N2(0.35). Frequencies: {a:0.40, N1:0.25, N2:0.35}.",
+            "Step 3: Merge lowest two: N1(0.25) + N2(0.35) -> N3(0.60). Frequencies: {a:0.40, N3:0.60}.",
+            "Step 4: Merge remaining: a(0.40) + N3(0.60) -> Root(1.00).",
+            "Step 5: Codeword lengths: a: 1 bit, b: 3 bits, c: 3 bits, d: 3 bits, e: 3 bits.",
+            "Step 6: Average bits = sum p_i * l_i = (0.40 * 1) + (0.20 * 3) + (0.15 * 3) + (0.15 * 3) + (0.10 * 3) = 0.40 + 0.60 + 0.45 + 0.45 + 0.30 = 2.20 bits/char."
+          ],
+          "shortcut_trick": "Average length = 2.20 bits per character."
+        },
+        {
+          "title": "Example 2: Fractional Knapsack Optimization",
+          "problem": "Knapsack capacity W = 50 kg. Items (Value, Weight): I1(60, 10), I2(100, 20), I3(120, 30). Compute maximum profit.",
+          "solution_steps": [
+            "Step 1: Compute value densities v_i / w_i:",
+            "  I1: 60 / 10 = 6 Rs/kg.",
+            "  I2: 100 / 20 = 5 Rs/kg.",
+            "  I3: 120 / 30 = 4 Rs/kg.",
+            "Step 2: Pick item 1: take all 10 kg (profit = 60). Remaining capacity = 50 - 10 = 40 kg.",
+            "Step 3: Pick item 2: take all 20 kg (profit = 100). Remaining capacity = 40 - 20 = 20 kg.",
+            "Step 4: Pick item 3: take fraction (20 / 30) of item 3: profit = (20/30) * 120 = 80.",
+            "Step 5: Total profit = 60 + 100 + 80 = 240."
+          ],
+          "shortcut_trick": "Max profit = 240."
+        },
+        {
+          "title": "Example 3: Activity Selection Max Compatible Set",
+          "problem": "Activities with (Start, Finish): A1(1, 4), A2(3, 5), A3(0, 6), A4(5, 7), A5(3, 9), A6(5, 9), A7(6, 10), A8(8, 11), A9(8, 12), A10(2, 14), A11(12, 16). Find max activities.",
+          "solution_steps": [
+            "Step 1: Sorted by finish time: A1(4), A2(5), A3(6), A4(7), A5(9), A6(9), A7(10), A8(11), A9(12), A10(14), A11(16).",
+            "Step 2: Pick A1 (finish 4).",
+            "Step 3: Compatible after 4 is A4 (start 5, finish 7).",
+            "Step 4: Compatible after 7 is A8 (start 8, finish 11).",
+            "Step 5: Compatible after 11 is A11 (start 12, finish 16).",
+            "Step 6: Maximum compatible activities = {A1, A4, A8, A11} = 4 activities."
+          ],
+          "shortcut_trick": "Maximum 4 activities can be scheduled."
+        },
+        {
+          "title": "Example 4: Internal Nodes in Huffman Tree",
+          "problem": "A text file contains 16 distinct characters. How many internal nodes are in the corresponding Huffman tree?",
+          "solution_steps": [
+            "Step 1: Huffman tree is a strict full binary tree.",
+            "Step 2: Distinct characters are the leaves: L = 16.",
+            "Step 3: Full binary tree theorem: Internal nodes I = L - 1.",
+            "Step 4: I = 16 - 1 = 15 internal nodes."
+          ],
+          "shortcut_trick": "Exactly 15 internal nodes."
+        },
+        {
+          "title": "Example 5: Counterexample to Greedy 0/1 Knapsack",
+          "problem": "Provide an instance where greedy by value density fails for 0/1 Knapsack.",
+          "solution_steps": [
+            "Step 1: Knapsack capacity W = 50. Items: I1(value 60, weight 10, density 6), I2(value 100, weight 30, density 3.33), I3(value 120, weight 30, density 4).",
+            "Step 2: Greedy picks I1 (weight 10, profit 60). Remaining capacity = 40. Then picks I3 (weight 30, profit 120). Total = 180 (weight 40).",
+            "Step 3: But taking I2 + I3 gives weight 30 + 30 = 60 (exceeds W).",
+            "Step 4: Better combination: I2 + I3 if W was 60. For W = 50, consider I1(60, 20, d=3), I2(100, 50, d=2). Greedy picks I1 (profit 60), but optimal is I2 (profit 100). Greedy fails!"
+          ],
+          "shortcut_trick": "Greedy by density fails for 0/1 knapsack."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Huffman internal nodes: n - 1",
+        "Total Huffman tree nodes: 2n - 1",
+        "Average codeword length: sum p_i * l_i",
+        "Fractional knapsack: Greedy by v_i / w_i"
+      ],
+      "problem_solving_tricks": [
+        "In Huffman coding, the sum of frequencies of all internal nodes equals the weighted path length (average length * total frequency)!",
+        "Activity Selection must ALWAYS sort by FINISH time, never start time."
+      ],
+      "common_gate_traps": [
+        "Applying greedy strategy to 0/1 Knapsack (must use Dynamic Programming!).",
+        "Assuming different Huffman tie-breaks yield different average bit lengths (average length is always IDENTICAL!)."
+      ],
+      "edge_cases": [
+        "Tie-breaking in Huffman: Different tie-breaking produces different tree shapes, but ALL valid Huffman trees have IDENTICAL total weighted path length!",
+        "Activity Selection sorting trap: Sorting by start time or duration fails to find optimal schedule; must sort by FINISH TIME."
+      ]
+    },
+    {
+      "title": "Dynamic Programming: Knapsack, LCS & Matrix Chains",
+      "professors_insight": "A classic theoretical question in GATE: Why is 0/1 Knapsack classified as NP-Complete if the DP table takes $O(n W)$ time? Because $W$ is an integer numeric value. An algorithm whose complexity is polynomial in the numeric value of an input (rather than its bit representation length) is called Pseudo-Polynomial. If $W = 2^{64}$, $O(n W)$ requires billions of years to run!",
+      "core_concepts": "### Dynamic Programming: Principle of Optimality\nDynamic Programming solves problems with **Overlapping Subproblems** and **Optimal Substructure** by memoizing or tabulating intermediate subproblem solutions.\n\n#### 1. 0/1 Knapsack Problem\n- Recurrence for item $i$ and remaining capacity $w$:\n  $$DP[i][w] = \\begin{cases} DP[i-1][w] & \\text{if } w_i > w \\\\ \\max(DP[i-1][w], \\; v_i + DP[i-1][w - w_i]) & \\text{if } w_i \\le w \\end{cases}$$\n- **Time Complexity**: $\\Theta(n W)$.\n- **Pseudo-Polynomial Time**: The input size of $W$ is $\\log_2 W$ bits. Since $2^{\\log W} = W$, the algorithm is polynomial in the magnitude of $W$, but **exponential** in input bit length. 0/1 Knapsack is NP-Complete!\n\n#### 2. Longest Common Subsequence (LCS)\n- Recurrence for strings $X[1..m]$ and $Y[1..n]$:\n  $$LCS[i][j] = \\begin{cases} 0 & \\text{if } i=0 \\lor j=0 \\\\ LCS[i-1][j-1] + 1 & \\text{if } X[i] == Y[j] \\\\ \\max(LCS[i-1][j], \\; LCS[i][j-1]) & \\text{if } X[i] \\ne Y[j] \\end{cases}$$\n- Time: $\\Theta(m n)$; Space: $\\Theta(m n)$ (optimizable to $O(\\min(m, n))$ space).\n\n#### 3. Matrix Chain Multiplication (MCM)\n- Optimal parenthesization of $A_1 A_2 \\dots A_n$ where $A_i$ has dimension $d_{i-1} \\times d_i$:\n  $$m[i, j] = \\begin{cases} 0 & \\text{if } i = j \\\\ \\min_{i \\le k < j} \\left\\{ m[i, k] + m[k+1, j] + d_{i-1} d_k d_j \\right\\} & \\text{if } i < j \\end{cases}$$\n- Evaluated diagonally by chain length. Time: $\\Theta(n^3)$; Space: $\\Theta(n^2)$.",
+      "formal_theorems": [
+        "Bellman's Principle of Optimality: An optimal policy has the property that whatever the initial state and decision are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decision.",
+        "LCS Substructure Theorem: If X_m = Y_n, then LCS(X_m, Y_n) = LCS(X_{m-1}, Y_{n-1}) + X_m."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Matrix Chain Multiplication Cost",
+          "problem": "Find minimum scalar multiplications to multiply matrices A1(10x20), A2(20x30), A3(30x40).",
+          "solution_steps": [
+            "Step 1: Dimensions d = [10, 20, 30, 40]. n = 3 matrices.",
+            "Step 2: Two possible parenthesizations: (A1 A2) A3 and A1 (A2 A3).",
+            "Step 3: Option 1: (A1 A2) A3.",
+            "  Cost(A1 A2) = 10 * 20 * 30 = 6,000. Result is 10x30.",
+            "  Multiply with A3: 10 * 30 * 40 = 12,000.",
+            "  Total Option 1 = 6,000 + 12,000 = 18,000 multiplications.",
+            "Step 4: Option 2: A1 (A2 A3).",
+            "  Cost(A2 A3) = 20 * 30 * 40 = 24,000. Result is 20x40.",
+            "  Multiply A1 with result: 10 * 20 * 40 = 8,000.",
+            "  Total Option 2 = 24,000 + 8,000 = 32,000 multiplications.",
+            "Step 5: Minimum multiplications = 18,000."
+          ],
+          "shortcut_trick": "Minimum multiplications = 18,000."
+        },
+        {
+          "title": "Example 2: Longest Common Subsequence Length",
+          "problem": "Compute LCS length for X = 'ABCBDAB' and Y = 'BDCABA'.",
+          "solution_steps": [
+            "Step 1: Common subsequences include 'BCBA', 'BDAB', 'BCAB'.",
+            "Step 2: Length of 'BCBA' = 4, 'BDAB' = 4.",
+            "Step 3: Can length be 5? Matching characters require at least 5 shared letters in sequence, which does not exist.",
+            "Step 4: Maximum LCS length = 4."
+          ],
+          "shortcut_trick": "LCS length = 4 (e.g. 'BCBA', 'BDAB')."
+        },
+        {
+          "title": "Example 3: 0/1 Knapsack DP Table Lookup",
+          "problem": "Capacity W = 4. Items: (Value, Weight): (1, 1), (4, 3), (5, 4), (7, 5). Compute max value.",
+          "solution_steps": [
+            "Step 1: Item 1 (v=1, w=1): For cap 1..4, DP[1][w] = 1.",
+            "Step 2: Item 2 (v=4, w=3): At w=3: max(1, 4 + DP[1][0]) = 4. At w=4: max(1, 4 + DP[1][1]) = 4 + 1 = 5.",
+            "Step 3: Item 3 (v=5, w=4): At w=4: max(5, 5 + DP[2][0]) = 5.",
+            "Step 4: Item 4 (w=5 > 4): Cannot fit.",
+            "Step 5: Maximum value = 5 (using items 1 and 2)."
+          ],
+          "shortcut_trick": "Max value = 5."
+        },
+        {
+          "title": "Example 4: Subset Sum as 0/1 Knapsack",
+          "problem": "Show how Subset Sum reduces to 0/1 Knapsack.",
+          "solution_steps": [
+            "Step 1: Subset Sum: Given set S and target sum T, does a subset sum to T?",
+            "Step 2: Set each item's weight w_i = S[i] and value v_i = S[i].",
+            "Step 3: Set knapsack capacity W = T.",
+            "Step 4: If max value obtained equals T, answer is YES; otherwise NO."
+          ],
+          "shortcut_trick": "Subset Sum is a special case of 0/1 Knapsack where v_i = w_i."
+        },
+        {
+          "title": "Example 5: Coin Change Minimum Coins Recurrence",
+          "problem": "Denominations {1, 4, 6}. Find minimum coins for amount 8.",
+          "solution_steps": [
+            "Step 1: Greedy picks 6 + 1 + 1 = 3 coins.",
+            "Step 2: DP evaluation: dp[8] = 1 + min(dp[8-1], dp[8-4], dp[8-6]) = 1 + min(dp[7], dp[4], dp[2]).",
+            "Step 3: dp[4] = 1 (single 4-cent coin).",
+            "Step 4: dp[8] = dp[4] + dp[4] = 2 coins (two 4-cent coins!).",
+            "Step 5: Optimal = 2 coins (Greedy failed with 3 coins!)."
+          ],
+          "shortcut_trick": "Optimal = 2 coins (4 + 4), disproving greedy."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "0/1 Knapsack: DP[i][w] = max(DP[i-1][w], v_i + DP[i-1][w-w_i])",
+        "MCM: m[i, j] = min_k(m[i,k] + m[k+1,j] + d_{i-1} d_k d_j)",
+        "LCS: if equal 1 + diag, else max(up, left)",
+        "0/1 Knapsack is Pseudo-Polynomial O(nW)"
+      ],
+      "problem_solving_tricks": [
+        "MCM parenthesizations count equals Catalan number C_{n-1}.",
+        "For Coin Change, greedy fails for arbitrary denominations; always use DP."
+      ],
+      "common_gate_traps": [
+        "Calling 0/1 Knapsack polynomial time (it is pseudo-polynomial, NP-Complete!).",
+        "Forgetting the middle dimension d_k in Matrix Chain Multiplication cost d_{i-1} * d_k * d_j."
+      ],
+      "edge_cases": [
+        "Negative capacity or weights: 0/1 Knapsack requires positive integer capacities.",
+        "Negative cycles in Floyd-Warshall: Detected if diagonal entry D[i][i] < 0."
+      ]
+    },
+    {
+      "title": "Graph Algorithms: Shortest Paths, MST & Max Flow",
+      "professors_insight": "In GATE, professors frequently ask: Does adding a constant $c > 0$ to every edge weight preserve shortest paths in Dijkstra? NO! A path with 5 edges gets $5c$ added to its weight, while an alternative path with 2 edges gets only $2c$ added. The shortest path can completely change! However, adding a constant DOES preserve the Minimum Spanning Tree (MST), because every spanning tree has strictly $|V| - 1$ edges.",
+      "core_concepts": "### Advanced Graph Algorithms: Shortest Paths, MST & Flow\nGraph algorithms analyze path existence, cost optimization, and network connectivity.\n\n#### 1. Breadth-First Search (BFS) & Depth-First Search (DFS)\n- **BFS**: Uses a Queue. Computes shortest path in unweighted graphs in $O(V + E)$ time.\n- **DFS**: Uses a Stack / recursion. Classifies edges into:\n  - **Tree Edge**: Discovers a new unvisited vertex.\n  - **Back Edge**: Connects to an ancestor. **A directed graph contains a cycle if and only if DFS discovers a BACK EDGE!**\n  - **Forward Edge**: Connects to a descendant.\n  - **Cross Edge**: Connects to a vertex in a different subtree.\n- **Topological Sort**: Linear ordering of DAG vertices. Computed by ordering vertices in **reverse order of DFS finishing times** in $O(V + E)$ time.\n\n#### 2. Minimum Spanning Trees (MST)\n- **Cut Property**: For any cut $(S, V \\setminus S)$, the minimum-weight crossing edge belongs to ALL minimum spanning trees.\n- **Cycle Property**: For any cycle, the strictly maximum-weight edge does NOT belong to any minimum spanning tree.\n- **Kruskal's Algorithm**: Greedily adds lightest edge that does not form a cycle using Disjoint Set Union (DSU) with union-by-rank and path compression. Time: $O(E \\log E) = O(E \\log V)$.\n- **Prim's Algorithm**: Grows a single tree from a source vertex using a min-heap. Time: $O(E \\log V)$ (or $O(V \\log V + E)$ with Fibonacci Heap).\n\n#### 3. Single-Source Shortest Paths (SSSP)\n- **Dijkstra's Algorithm**: Greedy choice of minimum distance unvisited vertex using min-heap.\n  - Time: $O((V + E) \\log V)$.\n  - **FATAL LIMITATION**: Fails on graphs with negative edge weights!\n- **Bellman-Ford Algorithm**: Handles arbitrary negative edge weights and detects negative cycles in $O(V E)$ time.",
+      "formal_theorems": [
+        "Cut Property of MSTs: The lightest edge crossing any cut (S, V \\ S) belongs to every MST.",
+        "Cycle Property of MSTs: The heaviest edge in any simple cycle can be safely eliminated from MST consideration.",
+        "DAG Cycle Theorem: A directed graph has a topological sort if and only if it contains zero back edges during DFS."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Kruskal's Algorithm MST Weight",
+          "problem": "Edges: (A,B,1), (A,C,4), (B,C,2), (B,D,5), (C,D,1). Find weight of MST.",
+          "solution_steps": [
+            "Step 1: Sort edges by weight: (A,B,1), (C,D,1), (B,C,2), (A,C,4), (B,D,5).",
+            "Step 2: Pick (A,B,1): No cycle. MST = {(A,B)}.",
+            "Step 3: Pick (C,D,1): No cycle. MST = {(A,B), (C,D)}.",
+            "Step 4: Pick (B,C,2): Connects components. No cycle. MST = {(A,B), (C,D), (B,C)}.",
+            "Step 5: Number of edges = 3 = V - 1 (for 4 vertices). Algorithm terminates.",
+            "Step 6: Total MST weight = 1 + 1 + 2 = 4."
+          ],
+          "shortcut_trick": "MST weight = 4."
+        },
+        {
+          "title": "Example 2: Adding Constant to Edge Weights",
+          "problem": "Graph G has shortest path P between s and t with 3 edges (weight 10). Another path Q has 1 edge (weight 12). If 2 is added to every edge, which path is shorter?",
+          "solution_steps": [
+            "Step 1: Original: P = 10, Q = 12. P is shorter.",
+            "Step 2: Add 2 to each edge: P has 3 edges -> New weight = 10 + 3(2) = 16.",
+            "Step 3: Q has 1 edge -> New weight = 12 + 1(2) = 14.",
+            "Step 4: Now Q is shorter than P (14 < 16)!",
+            "Step 5: Adding a constant alters shortest paths."
+          ],
+          "shortcut_trick": "Q becomes shorter (14 < 16). Shortest paths do NOT preserve under addition."
+        },
+        {
+          "title": "Example 3: Topological Sorting Count in Disjoint DAG",
+          "problem": "DAG has 4 vertices {A, B, C, D}. Edges: A -> B, C -> D. Find number of valid topological sorts.",
+          "solution_steps": [
+            "Step 1: A must precede B; C must precede D.",
+            "Step 2: Total permutations of 4 elements = 4! = 24.",
+            "Step 3: Probability A precedes B is 1/2.",
+            "Step 4: Probability C precedes D is independent: 1/2.",
+            "Step 5: Valid topological sorts = 24 * (1/2) * (1/2) = 6."
+          ],
+          "shortcut_trick": "Exactly 6 valid topological sorts."
+        },
+        {
+          "title": "Example 4: Dijkstra Failure with Negative Edge",
+          "problem": "Graph has edges (S, A, 5), (S, B, 2), (B, A, -4). Show Dijkstra failure.",
+          "solution_steps": [
+            "Step 1: Dijkstra starts at S: dist(S)=0, dist(A)=5, dist(B)=2.",
+            "Step 2: Min unvisited is B (dist 2). Mark B as visited. Relax neighbors: dist(A) = min(5, 2 + (-4)) = -2.",
+            "Step 3: Min unvisited is A (dist -2). Mark A as visited.",
+            "Step 4: If an edge from A back to an earlier vertex existed, Dijkstra would not re-examine it.",
+            "Step 5: Dijkstra cannot handle negative edges."
+          ],
+          "shortcut_trick": "Dijkstra fails because visited vertices are never updated."
+        },
+        {
+          "title": "Example 5: Max-Flow Min-Cut Verification",
+          "problem": "A network has source s, sink t. Cut (S, T) has forward edges with capacities 10, 5, and backward edge with capacity 8. What is the cut capacity?",
+          "solution_steps": [
+            "Step 1: Cut capacity sums ONLY forward edges from S to T.",
+            "Step 2: Forward capacities = 10 + 5 = 15.",
+            "Step 3: Backward edges (from T to S) contribute ZERO to cut capacity.",
+            "Step 4: Cut capacity = 15."
+          ],
+          "shortcut_trick": "Cut capacity = 15 (backward edges ignored)."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Kruskal time: O(E log V)",
+        "Prim with min-heap: O(E log V)",
+        "Dijkstra: O((V + E) log V)",
+        "Bellman-Ford: O(V * E)",
+        "Floyd-Warshall: Theta(V^3)"
+      ],
+      "problem_solving_tricks": [
+        "Distinct edge weights guarantee a unique Minimum Spanning Tree.",
+        "Adding a constant weight to every edge preserves the MST, but DOES NOT preserve shortest paths."
+      ],
+      "common_gate_traps": [
+        "Using Dijkstra when negative edge weights exist (must use Bellman-Ford!).",
+        "Including backward edges when calculating cut capacity in Max-Flow problems."
+      ],
+      "edge_cases": [
+        "Unique MST Condition: If all edge weights in a connected graph are distinct, the Minimum Spanning Tree is strictly UNIQUE.",
+        "Adding constant to edges: Alters shortest paths; does NOT alter MST."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Copyright (c) 2026 r-eo
+All Rights Reserved.
+
+PROPRIETARY LICENSE — NO UNAUTHORIZED COPYING OR COMMERCIAL USE
+
+This software, source code, scripts, structure, design, documentation, and
+original content in this repository (collectively, the "Work") are the
+proprietary and copyrighted property of r-eo.
+
+Except for viewing this repository as permitted by GitHub's Terms of Service,
+no permission is granted to any person or entity to:
+
+1. Copy, clone for redistribution, reproduce, mirror, republish, upload,
+   distribute, or share the Work or any substantial portion of it.
+2. Modify, adapt, translate, or create derivative works based upon the Work.
+3. Use the Work, in whole or in part, for any commercial or monetized purpose,
+   including selling, licensing, hosting as a service, or bundling into a
+   product, course, or platform.
+
+Any copying, distribution, modification, or commercial use requires prior
+explicit written permission from the copyright holder (r-eo).
+
+DISCLAIMER
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OF THE WORK.
+
+Note: Third-party open-source runtime assets bundled under
+`public/assets/vendor/` (KaTeX and DOMPurify) remain governed solely by their
+own upstream licenses; see `THIRD_PARTY_NOTICES.md`.

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "discrete_mathematics",
+    "name": "Discrete Mathematics",
+    "code": "DM",
+    "weightage": "8-10 Marks",
+    "volume": 1,
+    "overview": "Combinatory, Graph Theory, Mathematical Logic, and Set Theory & Algebra — exact filter-vols chapters with official GATE PYQs (1987-2026).",
+    "chapter_count": 4,
+    "question_count": 390,
+    "type_counts": {
+      "MCQ": 243,
+      "SUBJ": 76,
+      "NAT": 50,
+      "MSQ": 21
+    }
+  },
+  {
+    "id": "engineering_mathematics",
+    "name": "Engineering Mathematics",
+    "code": "EM",
+    "weightage": "5-7 Marks",
+    "volume": 1,
+    "overview": "Calculus, Linear Algebra, and Probability — exact filter-vols chapters with official GATE PYQs (1987-2026).",
+    "chapter_count": 3,
+    "question_count": 306,
+    "type_counts": {
+      "SUBJ": 17,
+      "MCQ": 179,
+      "NAT": 82,
+      "MSQ": 28
+    }
+  },
+  {
+    "id": "general_aptitude",
+    "name": "General Aptitude",
+    "code": "GA",
+    "weightage": "15 Marks",
+    "volume": 1,
+    "overview": "Analytical, Quantitative, Spatial, and Verbal Aptitude — exact filter-vols chapters with official GATE PYQs.",
+    "chapter_count": 4,
+    "question_count": 429,
+    "type_counts": {
+      "MCQ": 414,
+      "MSQ": 2,
+      "NAT": 12,
+      "SUBJ": 1
+    }
+  },
+  {
+    "id": "algorithms",
+    "name": "Algorithms",
+    "code": "ALGO",
+    "weightage": "8-10 Marks",
+    "volume": 2,
+    "overview": "Asymptotics, Recurrences, Sorting, Greedy, Dynamic Programming, and Graph Algorithms — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 358,
+    "type_counts": {
+      "SUBJ": 42,
+      "MCQ": 246,
+      "NAT": 53,
+      "MSQ": 17
+    }
+  },
+  {
+    "id": "compiler_design",
+    "name": "Compiler Design",
+    "code": "CD",
+    "weightage": "4-6 Marks",
+    "volume": 2,
+    "overview": "Lexical Analysis, Parsing, Syntax-Directed Translation, Intermediate Code, and Optimization — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 242,
+    "type_counts": {
+      "MCQ": 159,
+      "MSQ": 12,
+      "SUBJ": 50,
+      "NAT": 21
+    }
+  },
+  {
+    "id": "programming_data_structures",
+    "name": "Programming & Data Structures",
+    "code": "PDS",
+    "weightage": "10-12 Marks",
+    "volume": 2,
+    "overview": "Data Structures, Programming concepts, and Programming in C — exact filter-vols chapters with official GATE PYQs (1987-2026).",
+    "chapter_count": 3,
+    "question_count": 370,
+    "type_counts": {
+      "SUBJ": 49,
+      "MCQ": 251,
+      "NAT": 60,
+      "MSQ": 10
+    }
+  },
+  {
+    "id": "theory_of_computation",
+    "name": "Theory of Computation",
+    "code": "TOC",
+    "weightage": "7-9 Marks",
+    "volume": 2,
+    "overview": "Finite Automata, Regular & Context-Free Languages, PDAs, Turing Machines, and Decidability — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 293,
+    "type_counts": {
+      "MSQ": 28,
+      "MCQ": 210,
+      "SUBJ": 38,
+      "NAT": 17
+    }
+  },
+  {
+    "id": "computer_organization",
+    "name": "Computer Organization & Architecture",
+    "code": "COA",
+    "weightage": "8-10 Marks",
+    "volume": 3,
+    "overview": "Addressing Modes, ALU, Control Unit, Cache & Memory Hierarchy, Virtual Memory, I/O, and Pipelining — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 251,
+    "type_counts": {
+      "MCQ": 151,
+      "SUBJ": 27,
+      "MSQ": 10,
+      "NAT": 63
+    }
+  },
+  {
+    "id": "computer_networks",
+    "name": "Computer Networks",
+    "code": "CN",
+    "weightage": "8-10 Marks",
+    "volume": 3,
+    "overview": "Data Link, MAC/CSMA-CD, IPv4/CIDR, Routing, TCP Congestion Control, and Application Layer — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 226,
+    "type_counts": {
+      "MCQ": 168,
+      "NAT": 41,
+      "MSQ": 14,
+      "SUBJ": 3
+    }
+  },
+  {
+    "id": "databases",
+    "name": "Databases",
+    "code": "DBMS",
+    "weightage": "6-8 Marks",
+    "volume": 3,
+    "overview": "ER Model, Relational Algebra, SQL, Normalization (3NF/BCNF), B+ Trees, Transactions, and Recovery — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 302,
+    "type_counts": {
+      "MCQ": 198,
+      "SUBJ": 49,
+      "NAT": 35,
+      "MSQ": 20
+    }
+  },
+  {
+    "id": "digital_logic",
+    "name": "Digital Logic",
+    "code": "DL",
+    "weightage": "5-7 Marks",
+    "volume": 3,
+    "overview": "Boolean Algebra, K-Maps, Combinational & Sequential Circuits, Number Representation & Arithmetic — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 313,
+    "type_counts": {
+      "SUBJ": 50,
+      "MCQ": 209,
+      "NAT": 33,
+      "MSQ": 21
+    }
+  },
+  {
+    "id": "operating_systems",
+    "name": "Operating Systems",
+    "code": "OS",
+    "weightage": "8-10 Marks",
+    "volume": 3,
+    "overview": "Scheduling, Synchronization, Deadlocks, Virtual Memory, Paging, File Systems, and Disks — official GATE PYQs (1987-2026).",
+    "chapter_count": 1,
+    "question_count": 343,
+    "type_counts": {
+      "MCQ": 216,
+      "MSQ": 20,
+      "NAT": 59,
+      "SUBJ": 48
+    }
+  }
+]

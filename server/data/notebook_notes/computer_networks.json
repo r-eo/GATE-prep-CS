@@ -1,0 +1,608 @@
+{
+  "subject_id": "computer_networks",
+  "subject_name": "Computer Networks",
+  "code": "CN",
+  "tier": "tier1",
+  "priority_label": "Tier 1 — Top Priority",
+  "weightage": "8-10 Marks",
+  "chapters": [
+    {
+      "chapter_id": "computer_networks_ch02_computer_networks",
+      "title": "Computer Networks",
+      "one_line_hook": "Every CN numerical reduces to units (bits vs Bytes, 10^6 vs 2^20!) plus 5 core laws: 1/(1+2a), L>=2Bd/v, floor((MTU-H)/8)*8, /n masks, and cwnd/2.",
+      "must_know_order": [
+        "1. Units & Delays (Tt = L/B, Tp = d/v, BDP, Store-and-Forward pipelining, traffic intensity)",
+        "2. Data Link Flow Control (Stop-and-Wait, Go-Back-N 2^k-1, Selective Repeat 2^(k-1), loss efficiency)",
+        "3. Framing & Error Control (bit/byte stuffing, Hamming distance & SEC, CRC mod-2 division)",
+        "4. MAC & LAN (Pure/Slotted ALOHA, CSMA/CD L>=2Bd/v, backoff, Ethernet 64-1518B, Hub/Switch/Router/STP)",
+        "5. IPv4, CIDR & Fragmentation (subnet/supernet, LPM, IHL*4, offset/8, NAT/RFC 1918, ARP/ICMP)",
+        "6. Routing (RIP Bellman-Ford/Count-to-Infinity, OSPF Dijkstra/Areas, BGP Path-Vector/AS-Path)",
+        "7. Transport (UDP 8B, TCP 20B/3-way/4-way TIME_WAIT, Seq Wrap-around, Flow min(cwnd,rwnd), Tahoe vs Reno)",
+        "8. QoS & Application Layer (Token/Leaky Bucket, HTTP RTTs, DNS iterative/recursive, SMTP/POP3/IMAP, Sockets)"
+      ],
+      "formulas": [
+        {
+          "name": "Transmission, Propagation Delay & Bandwidth-Delay Product",
+          "latex": "$$T_t = \\frac{L}{B}, \\qquad T_p = \\frac{d}{v}, \\qquad \\text{BDP} = B \\cdot T_p, \\qquad a = \\frac{T_p}{T_t}$$",
+          "variables": [
+            {"symbol": "$L$", "meaning": "Packet/frame length in BITS", "constraint": "Always multiply Bytes by 8!"},
+            {"symbol": "$B$", "meaning": "Link bandwidth / bit rate in bps", "constraint": "Network: 1 kbps = 10^3, 1 Mbps = 10^6, 1 Gbps = 10^9 bps"},
+            {"symbol": "$d, v$", "meaning": "Link distance (m) and signal speed (m/s)", "constraint": "Default v = 2 x 10^8 m/s in fiber/copper; 3 x 10^8 in vacuum/air"},
+            {"symbol": "$a$", "meaning": "Normalized propagation ratio Tp / Tt", "constraint": "Dimensionless — both Tp and Tt in same unit!"}
+          ],
+          "twists": [
+            {
+              "label": "Total One-Way Latency & Traffic Intensity",
+              "derived_latex": "$$T_{\\text{total}} = d_{\\text{proc}} + d_{\\text{queue}} + T_t + T_p, \\qquad I = \\frac{\\lambda L}{B} < 1$$",
+              "when_used": "Queuing delay explodes to infinity as traffic intensity I -> 1"
+            },
+            {
+              "label": "Round-Trip Pipe Volume (Optimal Window Bits)",
+              "derived_latex": "$$\\text{RTT} = 2 T_p \\implies W_{\\text{opt}}(\\text{bits}) = B \\cdot (T_t + 2T_p) = L(1 + 2a)$$",
+              "when_used": "Bits/frames in flight needed for 100% link utilization"
+            }
+          ],
+          "partial_uses": [
+            "Doubling packet size L doubles T_t and leaves T_p completely unchanged!",
+            "Doubling bandwidth B halves T_t and leaves T_p unchanged!",
+            "Infinite bandwidth gives T_t = 0, but delivery still takes at least T_p = d/v (speed of light limit)."
+          ]
+        },
+        {
+          "name": "Pipelined Store-and-Forward Packet Switching Delay",
+          "latex": "$$T_{\\text{pipe}} = (k + P - 1) \\cdot T_t + k \\cdot T_p + (k - 1) \\cdot d_{\\text{proc}}$$",
+          "variables": [
+            {"symbol": "$k$", "meaning": "Number of links (hops) from source to destination", "constraint": "k = (#routers) + 1"},
+            {"symbol": "$P$", "meaning": "Number of packets message is split into", "constraint": "P = ceil(M / (packet_size - header_size))"}
+          ],
+          "twists": [
+            {
+              "label": "Heterogeneous Link Speeds (Bottleneck Hop!)",
+              "derived_latex": "$$T_{\\text{pipe}} = \\sum_{i=1}^{k} T_{t,i} + (P - 1) \\cdot \\max_i(T_{t,i}) + \\sum_{i=1}^{k} T_{p,i}$$",
+              "when_used": "One slow link (e.g., 1 Mbps among 10 Mbps links) dominates pacing of remaining (P-1) packets!"
+            },
+            {
+              "label": "Optimal Packet Payload Size (Minimizing Total Delay)",
+              "derived_latex": "$$x_{\\text{opt}} = \\sqrt{\\frac{M \\cdot h}{k - 1}} \\quad (\\text{where } P \\approx M/x,\\; L = x + h)$$",
+              "when_used": "Classic GATE calculus twist: minimize (k + M/x - 1)(x + h)/B over payload size x!"
+            }
+          ],
+          "partial_uses": [
+            "1 packet over k identical links: k * T_t + k * T_p.",
+            "Cut-through switching starts forwarding after 6-byte dest MAC (skips full store-and-forward wait!).",
+            "Message overhead = P * header_size bytes."
+          ]
+        },
+        {
+          "name": "Stop-and-Wait Efficiency & Throughput",
+          "latex": "$$\\eta_{\\text{SW}} = \\frac{T_t}{T_t + 2T_p + T_{\\text{ack}} + T_{\\text{proc}}} \\approx \\frac{1}{1 + 2a}, \\qquad S = \\eta \\cdot B$$",
+          "variables": [
+            {"symbol": "$a$", "meaning": "Tp / Tt ratio", "constraint": "Neglect T_ack and T_proc unless explicitly given"},
+            {"symbol": "$S$", "meaning": "Effective throughput (goodput) in bps", "constraint": "Always <= B; if payload < frame, multiply by (L_data / L_total)"}
+          ],
+          "twists": [
+            {
+              "label": "Unreliable Link (Frame/ACK Loss Prob p)",
+              "derived_latex": "$$E[\\text{tx}] = \\frac{1}{1 - p} \\implies \\eta_{\\text{SW, loss}} = \\frac{1 - p}{1 + 2a}$$",
+              "when_used": "Wait: if timeout T_out > RTT is explicitly given, denominator uses T_t + p*T_out/(1-p)!"
+            },
+            {
+              "label": "Goodput Excluding Frame Header",
+              "derived_latex": "$$S_{\\text{payload}} = \\eta \\cdot B \\cdot \\frac{L_{\\text{payload}}}{L_{\\text{payload}} + L_{\\text{header}}}$$",
+              "when_used": "Question asks 'effective DATA rate' (not raw link utilization)"
+            }
+          ],
+          "partial_uses": [
+            "Stop-and-Wait needs W_S = 1, W_R = 1 => 2 sequence numbers (1 bit: 0, 1).",
+            "For efficiency 50%, need 2a = 1 => T_t = 2 T_p (a = 0.5).",
+            "Piggybacked full-size ACK sets T_ack = T_t => eta = 1 / (2 + 2a)."
+          ]
+        },
+        {
+          "name": "Sliding Window ARQ: Go-Back-N vs Selective Repeat",
+          "latex": "$$\\eta = \\min\\left(1,\\; \\frac{W_S}{1 + 2a}\\right) \\qquad W_S^{\\text{GBN}} = 2^k - 1 \\; (W_R = 1) \\qquad W_S^{\\text{SR}} = W_R^{\\text{SR}} = 2^{k-1}$$",
+          "variables": [
+            {"symbol": "$k$", "meaning": "Sequence number field width in bits", "constraint": "Total distinct sequence numbers = 2^k"},
+            {"symbol": "$W_S, W_R$", "meaning": "Sender and receiver window sizes (frames)", "constraint": "Invariant: W_S + W_R <= 2^k (prevents old/new duplicate wrap!)"}
+          ],
+          "twists": [
+            {
+              "label": "Min Sequence Bits for 100% Utilization",
+              "derived_latex": "$$k_{\\text{GBN}} = \\lceil \\log_2(2 + 2a) \\rceil, \\qquad k_{\\text{SR}} = \\lceil \\log_2(2 \\cdot \\lceil 1 + 2a \\rceil) \\rceil = \\lceil \\log_2(1 + 2a) \\rceil + 1$$",
+              "when_used": "Set W_S >= ceil(1 + 2a); watch when 1 + 2a is a power of 2 (e.g. 1+2a = 16 -> GBN needs k=5, SR needs k=5!)"
+            },
+            {
+              "label": "Efficiency Under Frame Loss Prob p (Full Window)",
+              "derived_latex": "$$\\eta_{\\text{GBN, loss}} = \\frac{1 - p}{1 + 2a\\,p}, \\qquad \\eta_{\\text{SR, loss}} = 1 - p$$",
+              "when_used": "1 lost frame in GBN discards ~2a subsequent frames; SR resends ONLY that 1 frame!"
+            },
+            {
+              "label": "Total Frames Sent in GBN when Every k-th Frame Drops",
+              "derived_latex": "$$\\text{Trace window } W_S \\text{ explicitly per drop (NOT } 1/(1-p)\\text{)!}$$",
+              "when_used": "Deterministic periodic loss GATE PYQ (e.g. every 5th frame transmitted is lost)"
+            }
+          ],
+          "partial_uses": [
+            "GBN uses CUMULATIVE ACKs (ACK j confirms up to j-1, expects j); receiver discards out-of-order frames.",
+            "SR uses SELECTIVE/INDIVIDUAL ACKs and buffers out-of-order frames (needs W_R buffers + per-frame timers).",
+            "Maximum sender window NEVER beats 100% — clamp eta at 1.0!"
+          ]
+        },
+        {
+          "name": "Hamming Code & Error Detection/Correction Distance",
+          "latex": "$$2^r \\ge m + r + 1 \\; (\\text{SEC}) \\qquad d_{\\min} \\ge s + 1 \\; (\\text{detect } s), \\qquad d_{\\min} \\ge 2t + 1 \\; (\\text{correct } t)$$",
+          "variables": [
+            {"symbol": "$m$", "meaning": "Number of data (message) bits", "constraint": "m >= 1"},
+            {"symbol": "$r$", "meaning": "Number of redundant parity bits", "constraint": "Parity placed at powers of 2: 1, 2, 4, 8, ..."},
+            {"symbol": "$d_{\\min}$", "meaning": "Minimum Hamming distance between any two valid codewords", "constraint": "d_min = min pairwise XOR popcount"}
+          ],
+          "twists": [
+            {
+              "label": "Simultaneous Detect s AND Correct t (s > t)",
+              "derived_latex": "$$d_{\\min} \\ge s + t + 1$$",
+              "when_used": "E.g., correct 1-bit & detect 2-bit (SEC-DED) needs d_min = 4 (add 1 overall parity bit!)"
+            },
+            {
+              "label": "Syndrome Value (1-Based Error Position)",
+              "derived_latex": "$$\\text{syndrome } (p_4\\,p_2\\,p_1)_2 = \\text{exact bit index flipped (} 0 \\Rightarrow \\text{no error)}$$",
+              "when_used": "Even parity at power-of-2 positions: p_k checks bits whose binary index has bit k set"
+            }
+          ],
+          "partial_uses": [
+            "Code rate / efficiency = m / (m + r).",
+            "For m = 4 -> r = 3 (7,4 Hamming code, d_min = 3); m = 11 -> r = 4 (15,11).",
+            "Single parity bit has d_min = 2 (detects any ODD number of errors, corrects 0)."
+          ]
+        },
+        {
+          "name": "CRC Polynomial Division & Burst Detection",
+          "latex": "$$T(x) = x^r D(x) \\oplus R(x), \\qquad R(x) = \\bigl(x^r D(x)\\bigr) \\bmod_2 G(x)$$",
+          "variables": [
+            {"symbol": "$D(x)$", "meaning": "Data polynomial (bit stream)", "constraint": "Append r zeros before mod-2 XOR division"},
+            {"symbol": "$G(x)$", "meaning": "Generator polynomial of degree r (r + 1 bits)", "constraint": "Both MSB (x^r) and LSB (1) must be 1 for standard CRC"}
+          ],
+          "twists": [
+            {
+              "label": "Burst Error Detection Probability (Length b)",
+              "derived_latex": "$$P(\\text{undetected}) = \\begin{cases} 0 & b \\le r \\\\ 2^{-(r-1)} & b = r + 1 \\\\ 2^{-r} & b > r + 1 \\end{cases}$$",
+              "when_used": "GATE classic: CRC-r catches 100% bursts <= r, fraction 1 - 2^-(r-1) of length r+1"
+            }
+          ],
+          "partial_uses": [
+            "All single-bit errors caught iff G(x) has >= 2 terms (and x^r, x^0 nonzero).",
+            "All ODD number of errors caught iff (x + 1) divides G(x) (i.e., G(x) has an EVEN number of 1s!).",
+            "Error E(x) goes undetected iff G(x) divides E(x) in GF(2) (XOR arithmetic, no carries/borrows!)."
+          ]
+        },
+        {
+          "name": "ALOHA Throughput & Optimal Station Probability",
+          "latex": "$$S_{\\text{Pure}} = G e^{-2G} \\;\\Bigl(\\max = \\frac{1}{2e} \\approx 18.4\\%\\Bigr), \\qquad S_{\\text{Slotted}} = G e^{-G} \\;\\Bigl(\\max = \\frac{1}{e} \\approx 36.8\\%\\Bigr)$$",
+          "variables": [
+            {"symbol": "$G$", "meaning": "Mean offered load (frames attempted per frame-time T_t)", "constraint": "Pure max at G = 0.5; Slotted max at G = 1.0"}
+          ],
+          "twists": [
+            {
+              "label": "Finite N Stations in Slotted ALOHA (Prob p Each)",
+              "derived_latex": "$$S(N, p) = N p (1 - p)^{N - 1}, \\qquad p^* = \\frac{1}{N} \\implies S_{\\max} = \\left(1 - \\frac{1}{N}\\right)^{N - 1} \\xrightarrow{N\\to\\infty} \\frac{1}{e}$$",
+              "when_used": "GATE probability twist! Also: expected slots till success = 1 / S(N, p)"
+            },
+            {
+              "label": "Probability of k Contenders Attempting",
+              "derived_latex": "$$P(k) = \\frac{G^k e^{-G}}{k!} \\quad (\\text{Pure vulnerable } = 2T_t,\\; \\text{Slotted } = T_t)$$",
+              "when_used": "Zero others in vulnerable window => success"
+            }
+          ],
+          "partial_uses": [
+            "Pure ALOHA has NO time sync -> 2x vulnerable period -> half the max throughput of Slotted.",
+            "Slotted ALOHA for N=2 stations, p=0.5: S = 2(0.5)(0.5) = 0.5 (50% > 36.8%!).",
+            "Overloading G >> 1 collapses ALOHA throughput exponentially toward 0!"
+          ]
+        },
+        {
+          "name": "CSMA/CD Minimum Frame Size & Efficiency",
+          "latex": "$$T_t \\ge 2 T_p \\implies L_{\\min} = 2 B \\cdot \\frac{d}{v} \\qquad \\eta_{\\text{CSMA/CD}} \\approx \\frac{1}{1 + 6.44a}$$",
+          "variables": [
+            {"symbol": "$L_{\\min}$", "meaning": "Minimum frame length in bits to detect collision before finish", "constraint": "Divide by 8 for Bytes; include repeater delay in T_p if given!"},
+            {"symbol": "$2 T_p$", "meaning": "One slot time (worst-case round-trip collision feedback)", "constraint": "Standard 10 Mbps Ethernet: 51.2 us -> 512 bits = 64 Bytes"}
+          ],
+          "twists": [
+            {
+              "label": "10x/100x Bandwidth Upgrade Tradeoff",
+              "derived_latex": "$$B \\to 10B \\implies L_{\\min} \\to 10 L_{\\min} \\;\\;\\mathbf{OR}\\;\\; d_{\\max} \\to \\frac{d_{\\max}}{10}$$",
+              "when_used": "Why Gigabit Ethernet added Carrier Extension (512B min slot) & abandoned hub/half-duplex!"
+            },
+            {
+              "label": "Binary Exponential Backoff (After k-th Collision)",
+              "derived_latex": "$$r \\in \\{0, 1, \\dots, 2^{\\min(k,\\,10)} - 1\\}, \\quad \\text{wait} = r \\cdot (2T_p), \\quad \\text{abort at } k = 16$$",
+              "when_used": "2-station clash probability on retry after k collisions = 1 / 2^k!"
+            },
+            {
+              "label": "Exact Derivation of 6.44a (Contention Slots)",
+              "derived_latex": "$$T_{\\text{total}} = T_t + T_p + e(2T_p) = T_t(1 + (2e+1)a) \\approx T_t(1 + 6.44a)$$",
+              "when_used": "When textbook/GATE uses 1/(1 + 6.44a) (approx 2e + 1 = 6.436)"
+            }
+          ],
+          "partial_uses": [
+            "After detecting collision, sender transmits a 32-bit (4-byte) jamming signal.",
+            "CSMA/CD is impossible on Wi-Fi (half-duplex antenna deafens receiver -> uses CSMA/CA + RTS/CTS!).",
+            "Expected contention probability with n active stations (optimal p = 1/n): A = (1 - 1/n)^(n-1) -> 1/e, mean slots = 1/A = e."
+          ]
+        },
+        {
+          "name": "CIDR Subnetting, Supernetting & Usable Hosts",
+          "latex": "$$\\text{Host bits } h = 32 - n, \\qquad \\text{Total IPs} = 2^{32-n}, \\qquad \\text{Usable Hosts} = 2^{32-n} - 2$$",
+          "variables": [
+            {"symbol": "$/n$", "meaning": "CIDR prefix length (contiguous leading 1s in subnet mask)", "constraint": "0 <= n <= 32"},
+            {"symbol": "$-2$", "meaning": "Excludes Network ID (all 0s) and Directed Broadcast (all 1s)", "constraint": "Exceptions: /31 (2 P2P hosts, RFC 3021), /32 (single host route)"}
+          ],
+          "twists": [
+            {
+              "label": "Block Size & First/Last Address Trick",
+              "derived_latex": "$$\\text{Block size in active octet} = 2^{8 - (n \\bmod 8)}, \\quad \\text{NetID} = \\text{IP} \\;\\&\\; \\text{Mask}$$",
+              "when_used": "Fast mental CIDR: /26 -> step 64 (0, 64, 128, 192); /27 -> step 32; /28 -> step 16!"
+            },
+            {
+              "label": "3 Supernetting (Aggregation) Rules",
+              "derived_latex": "$$1.\\text{ Contiguous} \\quad 2.\\text{ Count } = 2^k \\text{ equal blocks} \\quad 3.\\text{ First IP } \\equiv 0 \\pmod{\\text{total IPs}}$$",
+              "when_used": "E.g., 192.168.1.0/24 + 192.168.2.0/24 CANNOT combine into /23 (1st octet val 1 not divisible by 2!)"
+            }
+          ],
+          "partial_uses": [
+            "Longest Prefix Match (LPM): if multiple routing entries match (D & Mask == Prefix), pick LARGEST `/n`!",
+            "Limited broadcast 255.255.255.255 stays inside local LAN (never routed); 0.0.0.0 = default/this-host.",
+            "VLSM: allocate LARGEST subnet requirement first (ceil(log2(hosts+2)) host bits) to keep blocks aligned!"
+          ]
+        },
+        {
+          "name": "IPv4 Fragmentation Payload, Count & Offset",
+          "latex": "$$P_{\\max} = \\left\\lfloor \\frac{\\text{MTU} - H}{8} \\right\\rfloor \\times 8, \\qquad \\#\\text{frags} = \\left\\lceil \\frac{P}{P_{\\max}} \\right\\rceil, \\qquad \\text{Offset}_i = \\frac{\\text{prior payload bytes}}{8}$$",
+          "variables": [
+            {"symbol": "$\\text{MTU}$", "meaning": "Maximum Transmission Unit of outgoing link (bytes)", "constraint": "Includes IP header H + IP payload"},
+            {"symbol": "$H$", "meaning": "IPv4 header size = IHL x 4 bytes", "constraint": "20 bytes default; up to 60 bytes with IP options!"},
+            {"symbol": "$P$", "meaning": "Total IPv4 payload bytes = TotalLength - H", "constraint": "NOT TotalLength itself — subtract H first!"}
+          ],
+          "twists": [
+            {
+              "label": "Re-Fragmentation at Second Smaller MTU",
+              "derived_latex": "$$\\text{NewOffset} = \\text{OldOffset} + \\frac{\\text{local prior bytes}}{8}, \\quad \\text{MF} = 1 \\text{ for all except last of } (\\text{old MF} = 0)$$",
+              "when_used": "If fragment 1 (old MF=1) gets split into 1a & 1b, BOTH 1a AND 1b have MF = 1!"
+            },
+            {
+              "label": "Header Overhead Ratio After Fragmenting",
+              "derived_latex": "$$\\text{Total Wire Bytes} = P + (\\#\\text{frags}) \\cdot H$$",
+              "when_used": "Every fragment duplicates the full IP header H (and options if copied flag = 1)!"
+            }
+          ],
+          "partial_uses": [
+            "Non-last fragment payload MUST be a multiple of 8 bytes; last fragment may be any size <= MTU - H.",
+            "IHL = 4 bits, units of 4 BYTES (5..15 => 20..60B). Fragment Offset = 13 bits, units of 8 BYTES (0..65528B)!",
+            "If DF = 1 and TotalLength > MTU: router drops packet & sends ICMP Type 3 Code 4 (Path MTU Discovery)."
+          ]
+        },
+        {
+          "name": "Distance Vector Routing (Bellman-Ford Equation)",
+          "latex": "$$D_x(y) = \\min_{v \\in N(x)} \\bigl\\{ c(x, v) + D_v(y) \\bigr\\}$$",
+          "variables": [
+            {"symbol": "$D_x(y)$", "meaning": "Router x's estimated shortest cost to destination y", "constraint": "Updated only from directly connected neighbors v"},
+            {"symbol": "$c(x, v)$", "meaning": "Direct link cost to neighbor v", "constraint": "RIP uses hop count (infinity = 16)"}
+          ],
+          "twists": [
+            {
+              "label": "Split Horizon vs Poison Reverse",
+              "derived_latex": "$$\\text{If } x \\text{ reaches } y \\text{ via } v:\\; \\text{Split omits } y,\\; \\text{Poison sends } D_x(y) = \\infty \\text{ to } v$$",
+              "when_used": "Eliminates 2-node count-to-infinity loops ONLY (3+ node loops can STILL count to infinity!)"
+            }
+          ],
+          "partial_uses": [
+            "Convergence takes at most (graph diameter) synchronous rounds for good news; up to infinity for bad news!",
+            "RIP: DV, UDP port 520, max valid hops = 15 (16 = unreachable).",
+            "OSPF: Link State (Dijkstra, O((V+E)logV)), IP proto 89, areas linked via Area 0 (ABR)."
+          ]
+        },
+        {
+          "name": "TCP Congestion Control (Slow Start, AIMD, Tahoe vs Reno)",
+          "latex": "$$W_{\\text{eff}} = \\min(cwnd,\\; rwnd) \\qquad \\text{SS: } cwnd \\leftarrow 2 \\cdot cwnd \\quad \\text{CA: } cwnd \\leftarrow cwnd + 1\\text{ MSS}$$",
+          "variables": [
+            {"symbol": "$cwnd$", "meaning": "Congestion window (in MSS or bytes)", "constraint": "SS while cwnd < ssthresh; CA once cwnd >= ssthresh"},
+            {"symbol": "$rwnd$", "meaning": "Receiver-advertised free buffer window", "constraint": "Flow control ceiling — cannot be exceeded!"},
+            {"symbol": "$ssthresh$", "meaning": "Slow-start threshold", "constraint": "Set to floor(cwnd / 2) on ANY loss event"}
+          ],
+          "twists": [
+            {
+              "label": "Loss Event: Timeout vs 3 Duplicate ACKs",
+              "derived_latex": "$$\\begin{aligned} \\text{Timeout (Both):} &\\; ssthresh = cwnd/2,\\; cwnd = 1\\text{ MSS (SS)} \\\\ \\text{3 Dup ACK (Tahoe):} &\\; ssthresh = cwnd/2,\\; cwnd = 1\\text{ MSS (SS)} \\\\ \\text{3 Dup ACK (Reno):} &\\; ssthresh = cwnd/2,\\; cwnd = ssthresh\\;(\\text{or } +3\\text{ in FR}) \\end{aligned}$$",
+              "when_used": "Check whether problem counts Fast Recovery inflation (+3) or asks cwnd right after exiting FR (= ssthresh)!"
+            },
+            {
+              "label": "Sawtooth Avg Throughput & Mathis Loss Formula",
+              "derived_latex": "$$T_{\\text{avg}} = \\frac{3}{4} \\cdot \\frac{W_{\\max} \\cdot \\text{MSS}}{\\text{RTT}}, \\qquad T_{\\max} \\le \\frac{1.22 \\cdot \\text{MSS}}{\\text{RTT} \\cdot \\sqrt{p}}$$",
+              "when_used": "Steady-state Reno oscillating between W_max/2 and W_max (loss rate p)"
+            }
+          ],
+          "partial_uses": [
+            "During SS, each arriving ACK increases cwnd by +1 MSS => doubles cwnd per RTT.",
+            "During CA, each arriving ACK increases cwnd by +(MSS^2 / cwnd) => +1 MSS per RTT.",
+            "If cwnd = 6 and ssthresh = 8 in SS: next RTT reaches 8 (clamped at ssthresh, NOT 12!), then CA begins."
+          ]
+        },
+        {
+          "name": "TCP Sequence Number Wrap-Around Time",
+          "latex": "$$T_{\\text{wrap}} = \\frac{2^{32}\\text{ bytes}}{R_{\\text{Bps}}} = \\frac{2^{32} \\times 8\\text{ bits}}{R_{\\text{bps}}}$$",
+          "variables": [
+            {"symbol": "$2^{32}$", "meaning": "32-bit TCP sequence space in BYTES (~4.295 x 10^9 B)", "constraint": "TCP numbers every BYTE, NOT every segment!"},
+            {"symbol": "$R_{\\text{bps}}$", "meaning": "Data transmission rate in bits/second", "constraint": "Note: 1 Gbps = 10^9 bps = 1.25 x 10^8 B/s"}
+          ],
+          "twists": [
+            {
+              "label": "Header-Overhead & MSS Adjustment",
+              "derived_latex": "$$T_{\\text{wrap}} = \\frac{2^{32}}{R_{\\text{Bps}} \\cdot \\frac{\\text{MSS}}{\\text{MSS} + H_{\\text{TCP+IP}}}}$$",
+              "when_used": "Only when question says link rate R includes TCP/IP headers (reduces payload rate slightly)"
+            }
+          ],
+          "partial_uses": [
+            "At 1 Gbps: T_wrap = 34.36 s (< 120 s MSL -> PAWS timestamps option needed!).",
+            "At 10 Gbps: T_wrap = 3.44 s. At 155 Mbps: T_wrap ≈ 221.7 s.",
+            "SYN and FIN each consume 1 phantom sequence number (pure ACK consumes 0!)."
+          ]
+        },
+        {
+          "name": "Token Bucket Burst Time & Leaky Bucket",
+          "latex": "$$S_{\\text{burst}} = \\frac{C}{M - \\rho}, \\qquad \\text{Max Burst Data} = M \\cdot S_{\\text{burst}} = \\frac{C \\cdot M}{M - \\rho} \\quad (M > \\rho)$$",
+          "variables": [
+            {"symbol": "$C$", "meaning": "Token bucket capacity (maximum burst tokens)", "constraint": "Bits or Bytes (match units of M and rho!)"},
+            {"symbol": "$\\rho$", "meaning": "Constant token arrival (refill) rate", "constraint": "Long-term sustainable average rate"},
+            {"symbol": "$M$", "meaning": "Maximum output line rate (peak burst rate)", "constraint": "Must have M > rho for bucket to ever empty!"}
+          ],
+          "twists": [
+            {
+              "label": "Leaky Bucket vs Token Bucket",
+              "derived_latex": "$$\\text{Leaky: output } \\equiv \\rho \\text{ (strictly smooth)} \\qquad \\text{Token: burst up to } M \\text{, avg } \\le \\rho$$",
+              "when_used": "Leaky bucket never bursts (discards on overflow); Token bucket saves idle tokens to allow bursts"
+            },
+            {
+              "label": "Two-Stage / Second Burst Check",
+              "derived_latex": "$$\\text{Tokens after } t \\text{ idle} = \\min(C,\\; \\text{leftover} + \\rho t)$$",
+              "when_used": "Burst of duration t sends at most min(C + rho*t, M*t)"
+            }
+          ],
+          "partial_uses": [
+            "If M <= rho: bucket never empties => infinite burst duration at rate M!",
+            "Over ANY window of length t, max data out <= C + rho * t (even if M = inf).",
+            "Watch units: C in MB (often 10^6 B in CN, sometimes 2^20 B) -> check MB vs Mb (x8!)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Persistent vs Non-Persistent HTTP RTT Count",
+          "trigger_in_question": "Web page HTML + N embedded objects over RTT (with or without parallel connections)",
+          "exact_rule": "Non-persistent HTTP/1.0 (serial): 1 base (2 RTT) + N objects × 2 RTT = 2(N + 1) RTT (+ transmission times). Non-persistent with k parallel connections: 2 RTT + ceil(N/k) × 2 RTT. Persistent non-pipelined HTTP/1.1: 2 RTT (base) + N × 1 RTT = (N + 2) RTT. Persistent pipelined: 2 RTT (base) + 1 RTT (all N in batch) = 3 RTT! (Add 1 extra RTT if question says first 2 RTT only fetches TCP handshake without HTML.)",
+          "mini_example": "HTML + 5 images: NP serial = 12 RTT; NP k=3 = 2 + 2*2 = 6 RTT; Persistent non-pipe = 7 RTT; Pipe = 3 RTT."
+        },
+        {
+          "title": "DNS Iterative vs Recursive Lookup Delay & Records",
+          "trigger_in_question": "Un-cached DNS lookup across Local -> Root -> TLD -> Auth (+ HTTP fetch)",
+          "exact_rule": "Each query+reply round-trip counts as 1 RTT: Total DNS = RTT_client↔local + RTT_local↔root + RTT_local↔tld + RTT_local↔auth (then add 2×RTT_http for TCP handshake + GET!). Records: A (name->IPv4), AAAA (IPv6), CNAME (alias->canonical), NS (auth server), MX (mail server + priority), PTR (reverse IP->name). UDP port 53 (TCP 53 for zone transfers / >512B).",
+          "mini_example": "Local cached? Total = RTT_c↔l + 2×RTT_http (skips root/TLD/auth!)."
+        },
+        {
+          "title": "Count-to-Infinity & Split Horizon 3-Node Failure",
+          "trigger_in_question": "Does Split Horizon / Poison Reverse fully solve Count-to-Infinity?",
+          "exact_rule": "NO! Split Horizon (and Poison Reverse) stops ONLY **2-node loops** (A <-> B). In a 3-node cycle (A-B-C-A) where link to destination D breaks, B poisons C, NOT A — so A advertises stale route via B+C back to B, and all three count up slowly to infinity (16 in RIP)!",
+          "mini_example": "Link A—D breaks: B tells A 'inf', C tells B 'cost 2 via A' -> loop A->C->B->A persists!"
+        },
+        {
+          "title": "TCP 3-Way Handshake, 4-Way Termination & SYN/FIN Seq Consumption",
+          "trigger_in_question": "Exact seq/ack numbers during connect, data transfer, or close + TIME_WAIT",
+          "exact_rule": "SYN=1 consumes 1 seq no (so SYN-ACK sets ack = x+1); FIN=1 consumes 1 seq no (ACK sets ack = z+1). Pure ACK with 0 payload consumes 0 seq no! Active closer enters TIME_WAIT for 2 × MSL (typically 120s) to handle lost final ACK & drain stray duplicate segments from old connection.",
+          "mini_example": "Client SYN seq=100 -> Server SYN+ACK seq=300, ack=101 -> Client ACK seq=101, ack=301 (next data byte IS 101!)."
+        },
+        {
+          "title": "Longest Prefix Match Tiebreak & Default Route",
+          "trigger_in_question": "Multiple CIDR table entries match the destination IP address",
+          "exact_rule": "Convert only the differing octet to binary! Check `(D & Mask_n) == Prefix` for EVERY row. Pick the matching row with the LARGEST `/n` (most specific subnet). Default route `0.0.0.0/0` always matches with length 0 (wins only if nothing else matches!).",
+          "mini_example": "IP 128.96.39.140 matches both .0/24 and .128/25 -> `/25` beats `/24`!"
+        },
+        {
+          "title": "Bit Stuffing (HDLC Flag 01111110) & Byte Stuffing",
+          "trigger_in_question": "Input bitstream containing runs of 5 or 6 consecutive 1s",
+          "exact_rule": "Sender inserts `0` after EVERY five consecutive `1`s in payload (so `11111` -> `111110`, `111111` -> `1111101`, `1111111111` -> `111110111110` — note stuffed 0 resets the count!). Receiver after seeing five `1`s checks next bit: `0` -> strip it; `10` -> end flag; `11` -> error!",
+          "mini_example": "Data `01111110` (8b) -> stuffed `011111010` (9b) wrapped by flags `01111110`."
+        },
+        {
+          "title": "Hub vs Repeater vs Bridge/Switch vs Router Domains",
+          "trigger_in_question": "Count collision domains and broadcast domains in a given LAN topology",
+          "exact_rule": "Hub / Repeater (L1): 1 collision domain, 1 broadcast domain (floods all ports). Bridge / Switch (L2): 1 collision domain PER port, 1 broadcast domain total (learns src MAC; floods unknown/broadcast). Router (L3): 1 collision domain PER port, 1 broadcast domain PER port! Note: bridges run Spanning Tree Protocol (STP) to break L2 loops (blocks redundant links).",
+          "mini_example": "2 switches (4 PCs each) joined by 1 link, no router: 9 collision domains (8 PC + 1 link), 1 broadcast domain!"
+        },
+        {
+          "title": "ARP, ICMP & NAT / Private RFC 1918 Ranges",
+          "trigger_in_question": "Broadcast vs unicast in ARP, ICMP error types, private IP ranges, or how src/dst IP & MAC change across hops",
+          "exact_rule": "ARP request = L2 BROADCAST (`FF:FF:FF:FF:FF:FF`), ARP reply = UNICAST (operates across local subnet only; gateway MAC used for remote IP!). Across routers: Src/Dst IP stay end-to-end (unless NAT!), while Src/Dst MAC change at EVERY hop! Private ranges: `10.0.0.0/8`, `172.16.0.0/12` (172.16..172.31), `192.168.0.0/16`.",
+          "mini_example": "NAPT (PAT) maps multiple internal (private IP, port) pairs to one public IP using distinct source ports!"
+        },
+        {
+          "title": "TCP Header Fields, UDP 8B Header & Checksum",
+          "trigger_in_question": "Header overhead, flags, ports, options, or UDP/TCP pseudo-header checksum",
+          "exact_rule": "UDP header = 8 bytes fixed (SrcPort 2B, DstPort 2B, Len 2B, Checksum 2B). TCP base header = 20 bytes (up to 60B; Data Offset is 4 bits in **4-byte units**, same as IPv4 IHL!). Both use 1's-complement sum over pseudo-header (SrcIP, DstIP, Proto, Len). Well-known ports: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, BGP 179, HTTPS 443, RIP 520.",
+          "mini_example": "Minimum IPv4+TCP+data frame: 20 + 20 = 40B headers (needs 6B padding to hit 46B min Ethernet payload!)."
+        },
+        {
+          "title": "Ethernet IEEE 802.3 Frame Size (64B–1518B) & Switching",
+          "trigger_in_question": "Payload padding, overhead, MTU 1500B, or circuit vs packet vs virtual-circuit switching",
+          "exact_rule": "Ethernet frame = DstMAC(6) + SrcMAC(6) + Type/Len(2) + Payload(46..1500) + FCS/CRC(4) = **64..1518 bytes** (excluding 7B Preamble + 1B SFD). Short payloads < 46B are zero-padded! Circuit switching reserves dedicated path (no queuing delay, wastes idle bw); Datagram packet switching routes independently; VC switching keeps fixed label path per flow.",
+          "mini_example": "20B payload + 14B hdr + 4B CRC = 38B < 64B => padded with 26 zero bytes!"
+        },
+        {
+          "title": "SMTP / POP3 / IMAP & Socket API Sequence",
+          "trigger_in_question": "Push vs pull email protocols, MIME, or TCP server/client syscall ordering",
+          "exact_rule": "SMTP (TCP 25, push, 7-bit ASCII; binary needs MIME/Base64). POP3 (TCP 110, pull, download-and-delete). IMAP (TCP 143, pull, keeps server folders synced). TCP Server sockets: `socket() -> bind() -> listen() -> accept() -> read/write() -> close()` (`accept()` returns a NEW connected fd!). Client: `socket() -> connect() -> write/read() -> close()`. UDP server skips `listen()`/`accept()` (`recvfrom()`/`sendto()`).",
+          "mini_example": "Web server listening on port 80 handles 100 clients via 1 listening socket + 100 connected sockets (all server port 80!)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Unit Traps — Check Before Calculating ANY Number!",
+          "points": [
+            "1 Byte = 8 bits | Bandwidth: Mbps = 10^6 bps, Gbps = 10^9 bps | File/MTU: check 1000 vs 1024 carefully.",
+            "1 km = 10^3 m | 1 ms = 10^-3 s | 1 us = 10^-6 s | 1 ns = 10^-9 s.",
+            "Signal speed: copper/fiber = 2 × 10^8 m/s (= 200 m/us = 5 us/km!) | wireless/vacuum = 3 × 10^8 m/s.",
+            "Shortcut: 1000 km fiber -> Tp = 5 ms! 1500 B on 100 Mbps -> Tt = 0.12 ms!"
+          ]
+        },
+        {
+          "heading": "OSI 7 Layers — Devices, PDUs & Protocols",
+          "points": [
+            "L1 Physical (Bits): Hub, Repeater, Modem | Manchester/NRZ encoding.",
+            "L2 Data Link (Frames): Switch, Bridge, NIC | MAC, CRC, CSMA/CD, ARP, PPP, HDLC.",
+            "L3 Network (Packets): Router | IPv4/IPv6, CIDR, ICMP, OSPF (IP 89); BGP (TCP 179) & RIP (UDP 520) sit on L4.",
+            "L4 Transport (Segments/Datagrams): TCP, UDP | ports, flow, congestion, multiplexing.",
+            "L5 Session | L6 Presentation (TLS/compression/ASN.1) | L7 Application (HTTP, DNS, SMTP, FTP, DHCP)."
+          ]
+        },
+        {
+          "heading": "Routing Protocol Comparison Strip",
+          "points": [
+            "RIP: Intra-AS | Distance Vector (Bellman-Ford) | Hop count (max 15, inf=16) | UDP 520 | Count-to-infinity YES.",
+            "OSPF: Intra-AS | Link State (Dijkstra) | Cost (1/BW) | IP proto 89 | Areas (Area 0 backbone) | Count-to-inf NO.",
+            "BGP: Inter-AS | Path Vector | Policy / AS-Path | TCP 179 | Loop-free (check own AS in AS-Path)."
+          ]
+        },
+        {
+          "heading": "IPv4 Classful Ranges (Legacy Fallback Knowledge)",
+          "points": [
+            "Class A: 0xxx -> 0–127 (default /8; 127.0.0.0/8 loopback; 10.0.0.0/8 private).",
+            "Class B: 10xx -> 128–191 (default /16; 172.16.0.0/12 private).",
+            "Class C: 110x -> 192–223 (default /24; 192.168.0.0/16 private).",
+            "Class D: 1110 -> 224–239 (multicast) | Class E: 1111 -> 240–255 (reserved)."
+          ]
+        },
+        {
+          "heading": "IPv4 Header Key Bit Widths & Scaling Units",
+          "points": [
+            "IHL: 4 bits × **4 bytes** (5..15 -> 20..60B) | Total Length: 16 bits × 1B (max 65,535B).",
+            "Identification: 16 bits | Flags: 3 bits (0, DF, MF) | Fragment Offset: 13 bits × **8 bytes**!",
+            "TTL: 8 bits (decremented at every router; TTL=0 -> ICMP Time Exceeded; traceroute trick!).",
+            "Header Checksum covers ONLY IP header (recomputed at EVERY router because TTL changes!)."
+          ]
+        },
+        {
+          "heading": "TCP Flags & Silly Window / Nagle",
+          "points": [
+            "Flags: SYN, ACK, FIN, RST (hard reset), PSH (flush buffer), URG (urgent ptr).",
+            "Silly Window Syndrome: tiny 1B reads/writes waste 40B headers -> Clark (receiver) + Nagle (sender).",
+            "Slow-start restart happens on idle; SYN flood mitigated by SYN Cookies (stateless handshake).",
+            "TCP is byte-stream (no message boundaries); UDP preserves datagram boundaries."
+          ]
+        },
+        {
+          "heading": "Quick Subnet Mask Table (/24 to /30)",
+          "points": [
+            "/24: .0 (256, 254 usable) | /25: .128 (128, 126) | /26: .192 (64, 62) | /27: .224 (32, 30).",
+            "/28: .240 (16, 14) | /29: .248 (8, 6) | /30: .252 (4, 2) | /31: .254 (2 P2P) | /32: .255 (1)."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Forgetting to multiply packet size in Bytes by 8 before dividing by bps",
+          "reality": "L/B requires bits / (bits/sec). Forgetting ×8 leaves T_t 8× too small!",
+          "quick_check": "Always write units next to every number: (1500×8 b) / (10^6 b/s)."
+        },
+        {
+          "mistake": "Dividing Fragment Offset by 4 (or IHL by 8)",
+          "reality": "IHL is in **4-byte** units; Fragment Offset is in **8-byte** units!",
+          "quick_check": "13 bits × 8 = 65536 (covers 16-bit Total Length); 4 bits × 4 = 60B max header."
+        },
+        {
+          "mistake": "Forgetting to subtract IP header (20B) when splitting by MTU",
+          "reality": "Max fragment payload = floor((MTU − H) / 8) × 8, NOT floor(MTU / 8) × 8!",
+          "quick_check": "Sum payload + H for every fragment and verify <= MTU."
+        },
+        {
+          "mistake": "Using 2^k - 1 for Selective Repeat window",
+          "reality": "GBN max window = 2^k - 1; SR max window = 2^(k-1) (half the seq space!).",
+          "quick_check": "Invariant W_S + W_R <= 2^k: SR has W_S = W_R so each <= 2^(k-1)."
+        },
+        {
+          "mistake": "Dropping factor of 2 in CSMA/CD minimum frame size",
+          "reality": "L_min = **2** × T_p × B — signal travels to far end AND collision jam travels back!",
+          "quick_check": "Remember: CSMA/CD slot time = RTT = 2 T_p."
+        },
+        {
+          "mistake": "Resetting cwnd = 1 MSS on 3 duplicate ACKs in TCP Reno",
+          "reality": "Tahoe sets cwnd = 1; **Reno** sets ssthresh = cwnd/2 and cwnd = ssthresh (+3 in Fast Recovery)!",
+          "quick_check": "Only TIMEOUT drops Reno back to 1 MSS."
+        },
+        {
+          "mistake": "Assuming OSPF runs over TCP or UDP",
+          "reality": "OSPF runs DIRECTLY over IP (protocol 89). RIP uses UDP 520; BGP uses TCP 179.",
+          "quick_check": "BGP needs TCP across wide Internet; OSPF handles its own flooding reliability over IP."
+        },
+        {
+          "mistake": "Counting Router interfaces as 1 broadcast domain",
+          "reality": "Routers isolate BOTH collision AND broadcast domains (each port = separate broadcast domain!).",
+          "quick_check": "Only switches/bridges merge ports into a single broadcast domain."
+        },
+        {
+          "mistake": "Saying Split Horizon fixes ALL Count-to-Infinity loops",
+          "reality": "Fixes ONLY 2-node loops. 3+ node cycles can still count to infinity!",
+          "quick_check": "Try a triangle A-B-C hanging off D when A-D fails."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Selective Repeat vs GBN Seq Bits",
+          "problem": "Link: 1 Mbps, T_p = 25 ms, frame size = 1000 bytes. Find min seq bits k for 100% util in GBN and SR.",
+          "solution_lines": [
+            "T_t = 8000 / 10^6 = 8 ms. a = 25 / 8 = 3.125. Optimal W_S = ceil(1 + 2a) = ceil(7.25) = 8.",
+            "GBN: 2^k - 1 >= 8 => 2^k >= 9 => k = 4 bits.",
+            "SR: 2^(k-1) >= 8 => k - 1 >= 3 => k = 4 bits (exact power of 2 boundary — neat!)."
+          ]
+        },
+        {
+          "title": "IPv4 Fragmentation + Re-Fragmentation",
+          "problem": "2000B IPv4 datagram (20B hdr, 1980B payload) hits MTU=1000B, then fragment 1 hits MTU=600B. Find offsets & MF of 1a, 1b.",
+          "solution_lines": [
+            "Stage 1 (MTU 1000): max payload = floor(980/8)*8 = 976B. Frag 1: 976B, offset=0, MF=1. Frag 2: 976B, offset=122, MF=1. Frag 3: 28B, offset=244, MF=0.",
+            "Stage 2 (Frag 1 @ MTU 600): max payload = floor(580/8)*8 = 576B.",
+            "1a: 576B, offset=0, MF=1. 1b: 400B, offset=576/8=72, MF=1 (inherits old MF=1!)."
+          ]
+        },
+        {
+          "title": "TCP Reno cwnd Evolution Trace",
+          "problem": "TCP Reno (MSS=1 KB): cwnd reaches 18 KB when 3 duplicate ACKs arrive; followed by 2 clean RTTs, then a timeout. Find ssthresh and cwnd after each event.",
+          "solution_lines": [
+            "At 18 KB, 3 dup ACKs: ssthresh = 18/2 = 9 KB, cwnd = 9 KB (ignoring +3 FR inflation; 12 KB during FR).",
+            "Next 2 clean RTTs (CA, linear +1): cwnd = 10 KB, then 11 KB.",
+            "Timeout at 11 KB: ssthresh = floor(11/2) = 5 KB, cwnd = 1 KB (restarts Slow Start!)."
+          ]
+        },
+        {
+          "title": "CSMA/CD Min Frame Size (100 Mbps)",
+          "problem": "100 Mbps LAN, cable 2.5 km, v = 2.5 × 10^8 m/s. Find L_min in Bytes.",
+          "solution_lines": [
+            "T_p = 2500 / (2.5 × 10^8) = 10 us. Slot time 2 T_p = 20 us = 2 × 10^-5 s.",
+            "L_min = 2 T_p × B = 2 × 10^-5 × 10^8 = 2000 bits = 250 Bytes."
+          ]
+        },
+        {
+          "title": "Token Bucket Max Burst Time",
+          "problem": "Capacity C = 1 MB (10^6 B), fill rate rho = 2 MB/s, max output M = 10 MB/s. Find max burst duration and bytes sent during burst.",
+          "solution_lines": [
+            "S = C / (M - rho) = 1 / (10 - 2) = 1/8 = 0.125 s.",
+            "Total bytes sent during burst = M × S = 10 × 0.125 = 1.25 MB."
+          ]
+        },
+        {
+          "title": "TCP Sequence Wrap-Around @ 100 Mbps",
+          "problem": "Minimum time for 32-bit TCP seq numbers to wrap around on a 100 Mbps link (neglect headers)?",
+          "solution_lines": [
+            "2^32 bytes = 4,294,967,296 B = 34,359,738,368 bits.",
+            "T_wrap = 34,359,738,368 / 10^8 ≈ 343.6 seconds (≈ 5.73 minutes)."
+          ]
+        }
+      ]
+    }
+  ]
+}

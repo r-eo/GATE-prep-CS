@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10-Test Full-Length Mocks | GATE CS 2027</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body data-page="mocks">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">GATE 2027</span>
+        <span class="brand-text">
+          <span class="brand-title">CS Exam Prep</span>
+          <span class="brand-subtitle">10-Test Full-Length Mock Series</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Dashboard</a></li>
+          <li><a href="notes.html" class="nav-link">Notes</a></li>
+          <li><a href="pyqs.html" class="nav-link">Chapter PYQs</a></li>
+          <li><a href="workout.html" class="nav-link">Practice Drills</a></li>
+          <li><a href="mocks.html" class="nav-link active" aria-current="page">10-Test Mocks</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- 1. Lobby View -->
+    <section id="mockLobbyView" class="container">
+      <div class="panel mock-lobby-summary">
+        <div>
+          <h1 class="page-title">10-Test Full-Length Mock Series</h1>
+          <p class="page-subtitle">Official GATE format: 65 questions, 100 marks, 180 minutes. General Aptitude (15M) + CS &amp; Mathematics (85M).</p>
+        </div>
+        <div class="mock-kpi-row" id="mockLobbyKpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Completed</span>
+            <span class="kpi-value kpi-green" id="mockCompletedCount">0 / 10</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Best Score</span>
+            <span class="kpi-value kpi-blue" id="mockBestOverall">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg Best</span>
+            <span class="kpi-value" id="mockAvgBest">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mockActiveBanner" class="panel" hidden></div>
+
+      <div id="mockCardsGrid" class="mock-grid">
+        <div class="panel state-box">Loading mock test series...</div>
+      </div>
+    </section>
+
+    <!-- 2. Live Exam View (TCS iON-style distraction-free layout) -->
+    <section id="mockLiveView" hidden aria-label="Live mock exam">
+      <div class="exam-topbar">
+        <div class="exam-topbar-inner">
+          <div class="exam-title-block">
+            <span class="brand-badge">LIVE MOCK</span>
+            <span id="examTitle" class="exam-title">GATE CS Mock</span>
+          </div>
+          <div class="exam-controls">
+            <span id="examTimer" class="exam-timer" aria-live="polite">180:00</span>
+            <button type="button" id="examPauseBtn" class="btn btn-secondary btn-sm">Pause</button>
+            <button type="button" id="examSubmitTopBtn" class="btn btn-success btn-sm">Submit Exam</button>
+            <button type="button" id="examExitBtn" class="btn btn-outline btn-sm">Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examWarningBanner" class="exam-warning-banner" hidden>
+        Less than 15 minutes remaining. Review marked questions — the exam will auto-submit at 00:00.
+      </div>
+      <div id="examPausedBanner" class="exam-paused-banner" hidden>
+        Exam timer is paused. Click Resume when ready to continue.
+      </div>
+
+      <div class="exam-shell">
+        <div id="examSectionTabs" class="exam-section-tabs" role="tablist" aria-label="Exam sections"></div>
+
+        <div class="exam-grid">
+          <div class="exam-question-pane">
+            <div class="exam-q-header">
+              <div id="examQHeaderLeft" class="q-card-badges"></div>
+              <div id="examQHeaderRight" class="q-card-badges"></div>
+            </div>
+
+            <div id="examQBody" class="exam-q-body"></div>
+
+            <div class="exam-action-bar">
+              <div class="exam-action-group">
+                <button type="button" id="examPrevBtn" class="btn btn-secondary btn-sm">← Previous</button>
+                <button type="button" id="examClearBtn" class="btn btn-outline btn-sm">Clear Response</button>
+              </div>
+              <div class="exam-action-group">
+                <button type="button" id="examMarkNextBtn" class="btn btn-violet btn-sm">Mark for Review &amp; Next</button>
+                <button type="button" id="examSaveNextBtn" class="btn btn-primary btn-sm">Save &amp; Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="exam-palette-card" aria-label="Question palette">
+            <div id="examPaletteLegend" class="palette-legend"></div>
+            <div id="examPaletteTitle" class="palette-section-title">Section Palette</div>
+            <div class="palette-grid-wrap">
+              <div id="examPaletteGrid" class="palette-grid"></div>
+            </div>
+            <div class="palette-footer">
+              <button type="button" id="examSubmitPaletteBtn" class="btn btn-success btn-sm">Submit Exam</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Score Report & Review View -->
+    <section id="mockReportView" class="container" hidden aria-label="Mock score report"></section>
+
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay" id="mockSubmitOverlay" role="dialog" aria-modal="true" aria-labelledby="mockSubmitTitle" aria-hidden="true">
+    <div class="modal-window modal-window-sm">
+      <div class="modal-header">
+        <h3 id="mockSubmitTitle" class="modal-title">Submit Mock Exam?</h3>
+        <button type="button" id="mockSubmitCancelX" class="btn btn-outline btn-sm" aria-label="Cancel submit">✕</button>
+      </div>
+      <div class="modal-body" id="mockSubmitSummary"></div>
+      <div class="modal-footer">
+        <button type="button" id="mockSubmitCancelBtn" class="btn btn-secondary btn-sm">Return to Exam</button>
+        <button type="button" id="mockSubmitConfirmBtn" class="btn btn-success btn-sm">Confirm &amp; Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Zoomed image viewer" aria-hidden="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption" class="lightbox-caption">Image Preview</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightboxZoomOut" title="Zoom out">−</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomFit" title="Fit to screen">Fit</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomIn" title="Zoom in">+</button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="Zoomed exam question" class="lightbox-img">
+    </div>
+  </div>
+
+  <!-- AI Mentor Modal (available during Review view) -->
+  <div class="modal-overlay" id="aiModalOverlay" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="aiModalTitle" class="modal-title">Grounded Gemini AI Mentor</h3>
+        <button type="button" id="aiModalClose" class="btn btn-outline btn-sm" aria-label="Close AI mentor">✕</button>
+      </div>
+      <div class="modal-body" id="aiModalBody"></div>
+      <div class="modal-footer">
+        <input type="text" id="aiQueryInput" class="form-input ai-input" placeholder="Ask a doubt or request a step-by-step derivation..." />
+        <button type="button" id="aiSendBtn" class="btn btn-primary btn-sm">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      GATE CS 2027 Mock Series &middot; Offline KaTeX &middot; Attempt history stored locally in your browser
+    </div>
+  </footer>
+
+  <script src="assets/vendor/dompurify/purify.min.js"></script>
+  <script src="assets/js/shared.js?v=6.0"></script>
+  <script src="assets/js/calculator.js?v=5.0"></script>
+  <script src="assets/js/mocks.js?v=5.0"></script>
+</body>
+</html>

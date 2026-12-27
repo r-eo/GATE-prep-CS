@@ -1,0 +1,434 @@
+{
+  "subject_id": "algorithms",
+  "subject_name": "Algorithms",
+  "code": "ALGO",
+  "tier": "tier2",
+  "priority_label": "Tier 2 — Core",
+  "weightage": "8-10 Marks",
+  "chapters": [
+    {
+      "chapter_id": "algorithms_ch01_algorithms",
+      "title": "Algorithms",
+      "one_line_hook": "Every GATE Algorithms question reduces to picking the tightest recurrence bound, invariant, or greedy-vs-DP cut.",
+      "must_know_order": [
+        "1. Asymptotic Hierarchy & Growth Comparison (take log!)",
+        "2. Master Theorem (+ log-log gap) & Recursion Tree",
+        "3. Sorting Bounds, Inversions & Partition Mechanics",
+        "4. Binary Heaps (Build-Heap O(n), Extract/Insert O(log n))",
+        "5. Hashing: Chaining vs Linear Probing vs Double Hashing",
+        "6. Greedy: Huffman/Kraft, Activity Selection, Fractional Knapsack",
+        "7. DP: 0/1 Knapsack, MCM, LCS & Coin Change",
+        "8. Graphs: BFS/DFS Edges, Topo Sort, SCC, MST & Shortest Paths"
+      ],
+      "formulas": [
+        {
+          "name": "Master Theorem (Divide & Conquer)",
+          "latex": "$$T(n) = aT(n/b) + f(n) \\implies \\text{compare } f(n) \\text{ vs } n^{\\log_b a}$$",
+          "variables": [
+            {"symbol": "$a$", "meaning": "Number of recursive subproblems per call", "constraint": "$a \\ge 1$ (constant)"},
+            {"symbol": "$b$", "meaning": "Subproblem size shrink factor", "constraint": "$b > 1$ (constant)"},
+            {"symbol": "$f(n)$", "meaning": "Non-recursive split + combine work", "constraint": "Asymptotically positive"},
+            {"symbol": "$n^{\\log_b a}$", "meaning": "Watershed (leaf-work) function", "constraint": "Compare polynomially ($n^\\epsilon$)"}
+          ],
+          "twists": [
+            {
+              "label": "Case 1 (Leaves win) & Case 3 (Root wins)",
+              "derived_latex": "$$f(n) = O(n^{\\log_b a - \\epsilon}) \\Rightarrow \\Theta(n^{\\log_b a}); \\quad f(n) = \\Omega(n^{\\log_b a + \\epsilon}) \\&\\, af(n/b)\\le cf(n) \\Rightarrow \\Theta(f(n))$$",
+              "when_used": "Polynomial gap $\\epsilon > 0$; Case 3 needs regularity ($c < 1$)."
+            },
+            {
+              "label": "Case 2 & Extended Case 2 (Log factor)",
+              "derived_latex": "$$f(n) = \\Theta(n^{\\log_b a} \\log^k n) \\implies \\begin{cases} \\Theta(n^{\\log_b a} \\log^{k+1} n) & k > -1 \\\\ \\Theta(n^{\\log_b a} \\log\\log n) & k = -1 \\\\ \\Theta(n^{\\log_b a}) & k < -1 \\end{cases}$$",
+              "when_used": "Log-only gap like $2T(n/2) + n/\\log n$ ($k = -1 \\implies \\Theta(n \\log\\log n)$)."
+            },
+            {
+              "label": "Change of Variable (Root / Log Recurrence)",
+              "derived_latex": "$$T(n) = aT(n^{1/b}) + f(n) \\xrightarrow{m = \\log n} S(m) = aS(m/b) + f(2^m)$$",
+              "when_used": "For $T(\\sqrt{n}) + 1 \\implies S(m) = S(m/2) + 1 \\implies \\Theta(\\log\\log n)$."
+            }
+          ],
+          "partial_uses": [
+            "Compute $n^{\\log_b a}$ first in 5 seconds; it is ALWAYS a lower bound on $T(n)$.",
+            "If $a$ grows with $n$ (e.g., $T(n) = nT(n/2)+n$) or $b=1$ (subtract-and-conquer), Master Theorem does NOT apply."
+          ]
+        },
+        {
+          "name": "Akra-Bazzi Theorem & Unequal Split Recurrence",
+          "latex": "$$T(n) = \\sum_{i=1}^k a_i T(b_i n) + g(n) = \\Theta\\!\\left(n^p \\left(1 + \\int_1^n \\frac{g(u)}{u^{p+1}}\\,du\\right)\\right)$$",
+          "variables": [
+            {"symbol": "$a_i$", "meaning": "Multiplicity of $i$-th subproblem branch", "constraint": "$a_i > 0$"},
+            {"symbol": "$b_i$", "meaning": "Fraction of input size in $i$-th branch", "constraint": "$0 < b_i < 1$"},
+            {"symbol": "$p$", "meaning": "Unique real exponent solving $\\sum_{i=1}^k a_i b_i^p = 1$", "constraint": "Computed before integral"},
+            {"symbol": "$g(n)$", "meaning": "Non-recursive combine work", "constraint": "Polynomial growth condition"}
+          ],
+          "twists": [
+            {
+              "label": "Linear Split Sum = 1 ($\\alpha + \\beta = 1$)",
+              "derived_latex": "$$T(n) = T(\\alpha n) + T((1-\\alpha)n) + cn \\implies p = 1 \\implies \\Theta(n \\log n)$$",
+              "when_used": "Splits like $(n/3, 2n/3)$ or $(n/4, 3n/4)$ with $O(n)$ combine."
+            },
+            {
+              "label": "Sub-linear Split Sum < 1 (Median-of-Medians)",
+              "derived_latex": "$$T(n) = T(n/5) + T(7n/10) + cn \\implies p < 1 \\implies \\Theta(n)$$",
+              "when_used": "Whenever $\\sum a_i b_i < 1$ with $g(n) = \\Theta(n)$, linear root dominates."
+            }
+          ],
+          "partial_uses": [
+            "Check $\\sum a_i b_i$ against $1$: $<1 \\Rightarrow \\Theta(n)$, $=1 \\Rightarrow \\Theta(n\\log n)$, $>1 \\Rightarrow \\Theta(n^p)$ when $g(n) = \\Theta(n)$.",
+            "Tree bounds: shortest leaf depth $= \\log_{1/\\min b_i} n$, longest $= \\log_{1/\\max b_i} n$."
+          ]
+        },
+        {
+          "name": "Comparison Sort Lower Bound & Inversion Count",
+          "latex": "$$h \\ge \\lceil \\log_2(n!) \\rceil = \\Omega(n \\log n), \\qquad I_{\\max} = \\binom{n}{2} = \\frac{n(n-1)}{2}$$",
+          "variables": [
+            {"symbol": "$h$", "meaning": "Worst-case comparisons (decision tree height)", "constraint": "$2^h \\ge$ # outcomes"},
+            {"symbol": "$n$", "meaning": "Number of distinct keys to sort", "constraint": "$n \\ge 1$"},
+            {"symbol": "$I_{\\max}$", "meaning": "Max inversions: pairs $(i,j)$ with $i<j,\\, A[i]>A[j]$", "constraint": "Achieved on reverse-sorted array"}
+          ],
+          "twists": [
+            {
+              "label": "Average Inversions & Insertion/Bubble Sort",
+              "derived_latex": "$$E[I] = \\frac{n(n-1)}{4}, \\qquad T_{\\text{insertion}}(n) = \\Theta(n + I)$$",
+              "when_used": "Nearly sorted array ($I = O(n)$) sorts in $O(n)$ via Insertion Sort."
+            },
+            {
+              "label": "Tournament Tree (2nd Largest/Smallest)",
+              "derived_latex": "$$C_{\\text{min+max}} = \\lceil 3n/2 \\rceil - 2, \\qquad C_{\\text{2nd min}} = n + \\lceil \\log_2 n \\rceil - 2$$",
+              "when_used": "Min-and-max together saves $n/2$ comparisons over $2n-2$."
+            },
+            {
+              "label": "Merge Sort Inversion Counting",
+              "derived_latex": "$$R[j] < L[i] \\implies \\text{add } (\\text{mid} - i + 1) \\text{ inversions}$$",
+              "when_used": "Count inversions in $O(n \\log n)$ time inside Merge step."
+            }
+          ],
+          "partial_uses": [
+            "For any decision-tree problem with $K$ distinct valid outputs, worst-case queries $\\ge \\lceil \\log_2 K \\rceil$.",
+            "Number of inversions equals the exact number of adjacent swaps Bubble Sort performs."
+          ]
+        },
+        {
+          "name": "Quick Sort Partition & Expected Comparisons",
+          "latex": "$$E[C_n] = 2(n+1)H_n - 4n \\approx 2n \\ln n \\approx 1.386\\, n \\log_2 n$$",
+          "variables": [
+            {"symbol": "$C_n$", "meaning": "Key comparisons on $n$ distinct elements", "constraint": "Random pivot or random permutation"},
+            {"symbol": "$H_n$", "meaning": "$n$-th harmonic number $\\sum_{k=1}^n 1/k$", "constraint": "$H_n \\approx \\ln n + 0.577$"}
+          ],
+          "twists": [
+            {
+              "label": "Worst-Case vs Balanced Case",
+              "derived_latex": "$$C_{\\text{worst}} = \\frac{n(n-1)}{2} = \\Theta(n^2), \\qquad C_{\\text{best}} = \\Theta(n \\log n)$$",
+              "when_used": "Sorted / reverse-sorted input with first or last pivot hits worst case!"
+            },
+            {
+              "label": "Constant-Fraction Split (e.g. 9:1 or 99:1)",
+              "derived_latex": "$$T(n) = T(\\alpha n) + T((1-\\alpha)n) + cn = \\Theta(n \\log n)$$",
+              "when_used": "Any constant ratio $0 < \\alpha < 1$ still stays $\\Theta(n \\log n)$!"
+            },
+            {
+              "label": "Stack Space (Tail-Call Elimination)",
+              "derived_latex": "$$\\text{Aux Space} = O(\\log n) \\text{ worst-case (recurse on smaller half first)}$$",
+              "when_used": "Without tail-call on larger half, worst-case stack is $O(n)$."
+            }
+          ],
+          "partial_uses": [
+            "Probability elements $i < j$ are compared in Randomized Quick Sort is exactly $\\frac{2}{j - i + 1}$.",
+            "On all-equal elements, naive Lomuto takes $\\Theta(n^2)$; 3-way (Dutch flag) runs in $\\Theta(n)$."
+          ]
+        },
+        {
+          "name": "Binary Heap Structure & Build-Heap Cost",
+          "latex": "$$\\text{Nodes at height } h \\le \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil, \\qquad T_{\\text{build}}(n) = \\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil O(h) = \\Theta(n)$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Total elements in complete binary heap", "constraint": "$n \\ge 1$"},
+            {"symbol": "$h$", "meaning": "Height of a node above leaves", "constraint": "Leaves have $h = 0$; root has $\\lfloor \\log_2 n \\rfloor$"}
+          ],
+          "twists": [
+            {
+              "label": "Heap Index Arithmetic (1-based vs 0-based)",
+              "derived_latex": "$$\\text{1-based: } (\\lfloor i/2 \\rfloor,\\, 2i,\\, 2i+1); \\qquad \\text{Leaves: } \\lfloor n/2 \\rfloor + 1 \\dots n$$",
+              "when_used": "Count of leaves $= \\lceil n/2 \\rceil$; internal nodes $= \\lfloor n/2 \\rfloor$."
+            },
+            {
+              "label": "Distinct Max-Heaps on $n$ Distinct Keys",
+              "derived_latex": "$$T(n) = \\binom{n-1}{L} T(L) T(R), \\qquad R = n - 1 - L$$",
+              "when_used": "Exact heap-count NATs ($n=3\\Rightarrow 2$, $n=4\\Rightarrow 3$, $n=5\\Rightarrow 8$)."
+            }
+          ],
+          "partial_uses": [
+            "Min element in a max-heap is ALWAYS in the $\\lceil n/2 \\rceil$ leaves $\\implies \\lceil n/2 \\rceil - 1$ comparisons.",
+            "Repeatedly calling Insert $n$ times takes $\\Theta(n \\log n)$ (worst case, e.g., ascending input into max-heap), whereas Floyd's Build-Heap takes $\\Theta(n)$."
+          ]
+        },
+        {
+          "name": "Huffman Coding & Kraft-McMillan Inequality",
+          "latex": "$$L_{\\text{avg}} = \\sum_{i=1}^n p_i l_i \\ge H(X) = -\\sum_{i=1}^n p_i \\log_2 p_i, \\qquad \\sum_{i=1}^n D^{-l_i} \\le 1$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Number of distinct alphabet symbols (leaves)", "constraint": "$n \\ge 2$"},
+            {"symbol": "$p_i$", "meaning": "Probability/frequency of symbol $i$", "constraint": "$\\sum p_i = 1$"},
+            {"symbol": "$l_i$", "meaning": "Codeword length of symbol $i$", "constraint": "Positive integer"},
+            {"symbol": "$D$", "meaning": "Code alphabet arity (binary: $D=2$)", "constraint": "$D \\ge 2$"}
+          ],
+          "twists": [
+            {
+              "label": "Strict Binary Huffman Node Counts",
+              "derived_latex": "$$I = n - 1, \\qquad V_{\\text{total}} = 2n - 1, \\qquad WPL = \\sum_{\\text{internal } u} f(u)$$",
+              "when_used": "Weighted path length equals sum of ALL internal node frequencies!"
+            },
+            {
+              "label": "$D$-ary Huffman Dummy Leaf Padding",
+              "derived_latex": "$$\\text{Pad with } 0\\text{-freq leaves until } (n' - 1) \\equiv 0 \\pmod{D - 1}$$",
+              "when_used": "First merge absorbs dummy leaves so top internal node stays full."
+            }
+          ],
+          "partial_uses": [
+            "Check if a code length vector is realizable as prefix-free code in 3s using Kraft: $\\sum 2^{-l_i} \\le 1$.",
+            "Fibonacci frequencies ($1, 1, 2, 3, 5, \\dots$) force the most skewed Huffman tree (max depth $n-1$)."
+          ]
+        },
+        {
+          "name": "0/1 Knapsack DP Recurrence",
+          "latex": "$$DP[i][w] = \\begin{cases} DP[i-1][w] & w_i > w \\\\ \\max\\big(DP[i-1][w],\\; v_i + DP[i-1][w - w_i]\\big) & w_i \\le w \\end{cases}$$",
+          "variables": [
+            {"symbol": "$i$", "meaning": "Prefix index of items considered", "constraint": "$1 \\le i \\le n$"},
+            {"symbol": "$w$", "meaning": "Current remaining capacity", "constraint": "$0 \\le w \\le W$"},
+            {"symbol": "$w_i, v_i$", "meaning": "Weight and value of item $i$", "constraint": "Positive integers"}
+          ],
+          "twists": [
+            {
+              "label": "Unbounded Knapsack (Infinite Copies)",
+              "derived_latex": "$$DP[w] = \\max_{w_i \\le w} \\big(v_i + DP[w - w_i]\\big) \\quad (\\text{loop } w \\text{ forward } w_i \\to W)$$",
+              "when_used": "1D 0/1 Knapsack loops $w$ BACKWARD ($W \\to w_i$); unbounded loops FORWARD."
+            },
+            {
+              "label": "Subset Sum Specialization",
+              "derived_latex": "$$v_i = w_i,\\; W = T \\implies DP[n][T] \\stackrel{?}{=} T$$",
+              "when_used": "Reduce Partition/Subset Sum directly to 0/1 Knapsack."
+            }
+          ],
+          "partial_uses": [
+            "Time $\\Theta(nW)$ is PSEUDO-polynomial (exponential in input bit-length $\\log_2 W$), NOT polynomial!",
+            "Fractional Knapsack is greedy ($O(n\\log n)$ by $v_i/w_i$); 0/1 Knapsack is NP-Complete."
+          ]
+        },
+        {
+          "name": "Matrix Chain Multiplication (MCM)",
+          "latex": "$$m[i,j] = \\min_{i \\le k < j} \\big\\{ m[i,k] + m[k+1,j] + d_{i-1}\\, d_k\\, d_j \\big\\}, \\qquad m[i,i] = 0$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Number of matrices $A_1 \\dots A_n$", "constraint": "Diagonal DP fill"},
+            {"symbol": "$d_{i-1} \\times d_i$", "meaning": "Dimension of matrix $A_i$", "constraint": "Array $d[0..n]$ has $n+1$ ints"},
+            {"symbol": "$k$", "meaning": "Split point between $A_i\\dots A_k$ and $A_{k+1}\\dots A_j$", "constraint": "$i \\le k < j$"}
+          ],
+          "twists": [
+            {
+              "label": "Total Distinct Parenthesizations",
+              "derived_latex": "$$P(n) = C_{n-1} = \\frac{1}{n}\\binom{2n-2}{n-1}$$",
+              "when_used": "Counts full binary trees on $n$ ordered leaves ($n=3\\Rightarrow 2$, $n=4\\Rightarrow 5$, $n=5\\Rightarrow 14$)."
+            }
+          ],
+          "partial_uses": [
+            "Complexity: $\\Theta(n^3)$ time, $\\Theta(n^2)$ space; outer loop is chain length $L = 2 \\dots n$.",
+            "Optimal cost is strictly computed using outer dims $d_{i-1}, d_j$ and split dim $d_k$ — never forget $d_k$!"
+          ]
+        },
+        {
+          "name": "Longest Common Subsequence (LCS)",
+          "latex": "$$L[i,j] = \\begin{cases} 0 & i=0 \\lor j=0 \\\\ 1 + L[i-1,j-1] & X[i] = Y[j] \\\\ \\max(L[i-1,j],\\, L[i,j-1]) & X[i] \\ne Y[j] \\end{cases}$$",
+          "variables": [
+            {"symbol": "$X, Y$", "meaning": "Input strings of lengths $m$ and $n$", "constraint": "1-indexed in recurrence"},
+            {"symbol": "$L[i,j]$", "meaning": "LCS length of prefixes $X[1..i], Y[1..j]$", "constraint": "$0 \\le L[i,j] \\le \\min(i,j)$"}
+          ],
+          "twists": [
+            {
+              "label": "Shortest Common Supersequence & Min Edits",
+              "derived_latex": "$$|\\text{SCS}(X,Y)| = m + n - \\text{LCS}(X,Y), \\qquad \\text{Min Ins+Del} = m + n - 2\\cdot\\text{LCS}$$",
+              "when_used": "Instant conversion between LCS, SCS, and Longest Palindromic Subsequence ($\\text{LCS}(X, X^R)$)."
+            }
+          ],
+          "partial_uses": [
+            "Length-only LCS takes $\\Theta(\\min(m,n))$ space using 2 rolling rows; reconstructing the string takes $\\Theta(mn)$.",
+            "Subsequence skips characters; Substring must be contiguous (on mismatch, reset to $0$)."
+          ]
+        },
+        {
+          "name": "Shortest Path Relaxations (Bellman-Ford & Floyd-Warshall)",
+          "latex": "$$D^{(k)}[i,j] = \\min\\big(D^{(k-1)}[i,j],\\; D^{(k-1)}[i,k] + D^{(k-1)}[k,j]\\big)$$",
+          "variables": [
+            {"symbol": "$k$", "meaning": "Highest intermediate vertex allowed in $\\{1..k\\}$", "constraint": "MUST be outermost loop!"},
+            {"symbol": "$i, j$", "meaning": "Source and destination vertices", "constraint": "$1 \\le i, j \\le V$"},
+            {"symbol": "$D^{(0)}[i,j]$", "meaning": "Direct edge weight $w(i,j)$ ($0$ if $i=j$, $\\infty$ else)", "constraint": "No neg. self-loop initially"}
+          ],
+          "twists": [
+            {
+              "label": "Bellman-Ford Edge Relaxation (DP over hops)",
+              "derived_latex": "$$d[v] \\leftarrow \\min\\big(d[v],\\; d[u] + w(u,v)\\big) \\quad (|V|-1 \\text{ full passes over } E)$$",
+              "when_used": "Handles negative edges in $O(VE)$; relaxation on pass $|V|$ proves reachable negative cycle."
+            },
+            {
+              "label": "Negative Cycle Detection (Floyd-Warshall)",
+              "derived_latex": "$$\\exists i : D^{(V)}[i,i] < 0 \\iff \\text{negative-weight cycle exists}$$",
+              "when_used": "Check diagonal after all $k=1..V$ iterations complete."
+            },
+            {
+              "label": "Transitive Closure (Warshall)",
+              "derived_latex": "$$T^{(k)}[i,j] = T^{(k-1)}[i,j] \\lor \\big(T^{(k-1)}[i,k] \\land T^{(k-1)}[k,j]\\big)$$",
+              "when_used": "Boolean reachability matrix in $\\Theta(V^3)$."
+            }
+          ],
+          "partial_uses": [
+            "On a DAG, SSSP (even with negative weights!) runs in $\\Theta(V+E)$ by relaxing vertices in topological order.",
+            "With unit/equal positive weights, BFS beats Dijkstra in $\\Theta(V+E)$."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Hashing Probe Lengths (Chaining vs Linear Probing vs Double Hashing)",
+          "trigger_in_question": "Load factor $\\alpha = n/m$, expected probes (hit/miss), clustering, deletion tombstone",
+          "exact_rule": "Chaining: Unsucc $= 1+\\alpha$ (or $\\alpha$), Succ $\\approx 1+\\alpha/2$. Linear Probing: Unsucc $= \\frac{1}{2}(1+\\frac{1}{(1-\\alpha)^2})$, Succ $= \\frac{1}{2}(1+\\frac{1}{1-\\alpha})$. Uniform/Double Hashing: Unsucc $= \\frac{1}{1-\\alpha}$, Succ $= \\frac{1}{\\alpha}\\ln\\frac{1}{1-\\alpha}$. Double hashing $h(k,i)=(h_1(k)+i\\,h_2(k))\\bmod m$ needs $\\gcd(h_2(k),m)=1$ and $h_2(k)\\ne 0$.",
+          "mini_example": "At $\\alpha=0.5$: Uniform unsucc $= 2$, succ $= 2\\ln 2 \\approx 1.39$; Linear probing unsucc $= \\frac{1}{2}(1+4)=2.5$, succ $= \\frac{1}{2}(1+2)=1.5$."
+        },
+        {
+          "title": "DFS Edge Classification & Topological Sort Count",
+          "trigger_in_question": "Directed/undirected cycle detection, discovery/finish timestamps $(d[u], f[u])$, count of topo orders",
+          "exact_rule": "In DFS: Tree $(u\\to v$ new$)$, Back $(v$ ancestor = gray stack$)$, Forward $(v$ descendant, directed only$)$, Cross (other subtree, directed only). Directed graph has cycle $\\iff$ Back edge exists. Undirected DFS has NO forward/cross edges (only tree & back). Topo sort = reverse finish time (DAG only). Disjoint chains of sizes $n_1, n_2$: $\\frac{(n_1+n_2)!}{n_1!n_2!}$ valid topo sorts.",
+          "mini_example": "DAG with edges $A\\to B$, $C\\to D$ (two chains of size 2): $4!/(2!2!) = 6$ valid topological orderings."
+        },
+        {
+          "title": "Constant-Shift Trap: MST vs Shortest Path & Unique MST",
+          "trigger_in_question": "Add $+c$ to all edges, multiply edges by $c>0$, unique MST, second-best MST, distinct weights",
+          "exact_rule": "Add $+c$ to every edge: MST UNCHANGED (every spanning tree has $V-1$ edges); Shortest Path CAN CHANGE (more-edge path pays more $+c$). Multiply all edges by $c>0$ (or square positive weights): BOTH MST & shortest paths unchanged! Distinct edge weights $\\implies$ unique MST (converse FALSE: duplicate heaviest edge not in MST still gives unique MST). Cycle property: max-weight edge on cycle not in any MST (if strictly max); Cut property: min edge crossing cut is in an MST.",
+          "mini_example": "Path $P$: 3 edges sum 10; Path $Q$: 1 edge weight 12. Add $+2$ to all edges: $P=16 > Q=14$ (shortest path flips!)."
+        },
+        {
+          "title": "Strongly Connected Components (Kosaraju / Tarjan)",
+          "trigger_in_question": "SCC condensation DAG, min edges to make directed graph strongly connected",
+          "exact_rule": "Kosaraju: DFS on $G$ for finish times $\\to$ reverse edges $G^T$ $\\to$ DFS in decreasing finish time. Time $\\Theta(V+E)$. Condensing each SCC into a super-node yields a DAG. To make $G$ strongly connected (if $>1$ SCC): add $\\max(\\#\\text{source SCCs},\\, \\#\\text{sink SCCs})$ edges.",
+          "mini_example": "Condensation DAG has 2 sources and 3 sinks $\\implies$ minimum edges needed to strongly connect $= \\max(2,3) = 3$."
+        },
+        {
+          "title": "Sorting Stability, In-Place & Exact Swap/Comparison Matrix",
+          "trigger_in_question": "Which sort is stable/in-place/adaptive, min swaps to sort, $k$-th pass output",
+          "exact_rule": "Stable: Bubble, Insertion, Merge, Counting, Radix. Unstable: Selection, Quick, Heap. In-place $O(1)$ aux: Bubble, Insertion, Selection, Heap (Quick uses $O(\\log n)$ stack). Min swaps to sort arbitrary array of distinct keys = $\\sum_{i}(|C_i|-1) = n - (\\#\\text{cycles})$ (Selection uses $\\le n-1$ swaps). Best $O(n)$: Bubble (flagged), Insertion. Always $\\Theta(n^2)$: Selection.",
+          "mini_example": "Array $[2, 3, 1, 4]$: cycle $(1,2,3)$ of length 3 + fixed $(4)$ $\\implies$ min swaps $= 4 - 2 = 2$."
+        },
+        {
+          "title": "Linear-Time Selection (Median-of-Medians) vs Randomized Quickselect",
+          "trigger_in_question": "$k$-th smallest in worst-case $O(n)$, why group size 5 (not 3)?",
+          "exact_rule": "Group into 5s $\\to$ median of each $\\to$ recursively find median-of-medians $x$ $\\to$ discard $\\ge \\frac{3}{10}n$. Recurrence $T(n) \\le T(\\lceil n/5 \\rceil) + T(\\lfloor 7n/10 \\rfloor + 6) + O(n) = O(n)$ since $1/5+7/10 = 9/10 < 1$. Groups of 3 give $T(n/3)+T(2n/3)+O(n) = \\Theta(n\\log n)$ (fails!).",
+          "mini_example": "Expected Quickselect takes $O(n)$ average, $O(n^2)$ worst-case; Median-of-Medians guarantees $O(n)$ worst-case."
+        },
+        {
+          "title": "External Multi-Way Merge Sort Passes & Disk I/O",
+          "trigger_in_question": "$N$ data pages, $M$ RAM buffer frames, total passes & page I/Os",
+          "exact_rule": "Pass 0 creates $R = \\lceil N/M \\rceil$ sorted runs. Each merge pass merges $M-1$ runs using 1 output buffer. Total passes $= 1 + \\lceil \\log_{M-1} \\lceil N/M \\rceil \\rceil$. Each pass reads & writes every page $\\implies$ Total I/O $= 2N \\times \\text{passes}$.",
+          "mini_example": "$N=100, M=11$: Pass 0 gives $\\lceil 100/11 \\rceil = 10$ runs. Merge factor $= 10 \\implies$ 1 merge pass. Total $= 2$ passes, $400$ I/Os."
+        },
+        {
+          "title": "Activity Selection, Job Sequencing & Max-Flow Min-Cut",
+          "trigger_in_question": "Interval scheduling sort key, jobs with deadlines, $s$-$t$ cut capacity",
+          "exact_rule": "Activity Selection: sort by earliest FINISH time ($O(n\\log n)$); start time & duration FAIL. Job Sequencing: sort by descending PROFIT, place in latest free slot $\\le d_i$ (DSU gives $O(n\\alpha(n))$). Max-Flow Min-Cut: cut capacity sums ONLY forward edges $(S\\to T)$, ignores backward edges $(T\\to S)$. Edmonds-Karp (BFS augmenting paths): $O(VE^2)$.",
+          "mini_example": "Cut $(S,T)$ has forward edges $10, 5$ and backward edge $8 \\implies$ cut capacity $= 15$."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Asymptotic Growth Ladder (Slow -> Fast)",
+          "points": [
+            "$1 < \\log\\log n < \\log n < (\\log n)^k < n^\\epsilon < \\sqrt{n} < n < n\\log n < n^2 < n^{\\log n} < 2^n < n! < n^n$",
+            "Always take $\\ln$ for tower comparisons: $\\ln(n^{\\log n}) = \\log^2 n \\ll n \\ln\\log n = \\ln((\\log n)^n)$",
+            "Constant in exponent IS NOT free: $2^{n+1} = \\Theta(2^n)$, BUT $2^{2n} = 4^n \\ne O(2^n)$!",
+            "Stirling trick: $\\log(n!) = \\Theta(n\\log n)$ and $n! = \\omega(2^n) = o(n^n)$"
+          ]
+        },
+        {
+          "heading": "Graph Algorithm Time Complexity Snapshot",
+          "points": [
+            "BFS / DFS / Topo Sort / SCC: $O(V + E)$ (adj list), $O(V^2)$ (adj matrix)",
+            "Dijkstra: $O((V+E)\\log V)$ binary heap | $O(E + V\\log V)$ Fib heap | $O(V^2)$ dense array",
+            "Bellman-Ford: $O(VE)$ | DAG-SSSP: $O(V+E)$ | Floyd-Warshall: $\\Theta(V^3)$",
+            "Kruskal: $O(E\\log E) = O(E\\log V)$ (DSU $O(m\\alpha(n))$) | Prim: $O(E\\log V)$ bin heap, $O(E+V\\log V)$ Fib heap",
+            "Dense graph ($E = \\Theta(V^2)$): array Dijkstra/Prim $O(V^2)$ beats binary-heap $O(V^2 \\log V)$!"
+          ]
+        },
+        {
+          "heading": "Greedy vs DP Quick Triage",
+          "points": [
+            "Greedy WORKS: Fractional Knapsack, Huffman, Activity Selection, Kruskal, Prim, Dijkstra (non-neg weights)",
+            "Greedy FAILS (use DP): 0/1 Knapsack, Arbitrary Coin Change, Shortest Path w/ neg weights, Longest Path",
+            "NP-Complete reminder: 0/1 Knapsack, Subset Sum, Longest Simple Path, TSP, Vertex Cover"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Applying Master Theorem Case 1 to $T(n) = 2T(n/2) + n/\\log n$",
+          "reality": "Gap is logarithmic, NOT polynomial $n^\\epsilon$. Case 1 fails! Extended Case 2 ($k=-1$) gives $\\Theta(n\\log\\log n)$.",
+          "quick_check": "Compute $n^{\\log_b a}/f(n)$; if it is $\\log^c n$, Master Case 1/3 cannot fire."
+        },
+        {
+          "mistake": "Using Dijkstra on graphs with negative edges or claiming constant $+c$ preserves shortest paths",
+          "reality": "Dijkstra locks popped nodes forever (fails on neg edges); $+c$ penalizes paths with more edges more heavily.",
+          "quick_check": "Any negative edge? Switch to Bellman-Ford. Constant $+c$? MST safe, shortest path NOT safe."
+        },
+        {
+          "mistake": "Calling 0/1 Knapsack polynomial time because DP runs in $O(nW)$",
+          "reality": "Input bit-length of $W$ is $\\log_2 W$, so $W = 2^{\\log_2 W}$ is exponential (pseudo-polynomial!).",
+          "quick_check": "Complexity in numeric value instead of bit length = pseudo-polynomial."
+        },
+        {
+          "mistake": "Assuming sorted array is Quick Sort's best case",
+          "reality": "With first/last element pivot, sorted input gives $(0, n-1)$ splits $\\implies \\Theta(n^2)$ worst case!",
+          "quick_check": "Always ask: how is pivot chosen? Median/random $\\Rightarrow O(n\\log n)$; first/last $\\Rightarrow O(n^2)$."
+        },
+        {
+          "mistake": "Saying Kruskal/Prim with distinct tie-breaks yields different MST weights, or Huffman tie-breaks yield different average lengths",
+          "reality": "Tree shape can change, but total MST weight and total Huffman $L_{\\text{avg}}$ are ALWAYS unique/optimal.",
+          "quick_check": "Different shapes, identical optimal objective value."
+        },
+        {
+          "mistake": "Forgetting $k$ must be the OUTERMOST loop in Floyd-Warshall",
+          "reality": "Putting $i,j$ outside $k$ misses multi-hop updates through newly allowed intermediate vertices.",
+          "quick_check": "Loop order is strictly `for k: for i: for j:`."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Master Extended Case 2 vs Case 2",
+          "problem": "Solve $T(n) = 4T(n/2) + n^2 \\log n$ and $T(n) = 2T(n/2) + n/\\log n$.",
+          "solution_lines": [
+            "1) $a=4,b=2 \\Rightarrow n^{\\log_2 4} = n^2$. $f(n)=n^2\\log^1 n$ ($k=1$). Ans: $\\Theta(n^2 \\log^2 n)$.",
+            "2) $a=2,b=2 \\Rightarrow n^{\\log_2 2} = n$. $f(n)=n\\log^{-1} n$ ($k=-1$). Ans: $\\Theta(n \\log\\log n)$."
+          ]
+        },
+        {
+          "title": "Huffman Internal Nodes & Avg Length",
+          "problem": "Frequencies: $a:0.40, b:0.20, c:0.15, d:0.15, e:0.10$. Find $L_{\\text{avg}}$ and internal nodes.",
+          "solution_lines": [
+            "Merge: $0.10+0.15=0.25$; $0.15+0.20=0.35$; $0.25+0.35=0.60$; $0.40+0.60=1.00$.",
+            "Shortcut: $L_{\\text{avg}} = \\sum \\text{internal freqs} = 0.25+0.35+0.60+1.00 = 2.20$ bits/char.",
+            "Internal nodes $= n - 1 = 5 - 1 = 4$."
+          ]
+        },
+        {
+          "title": "Matrix Chain Cost & Splits",
+          "problem": "Matrices $A_1(10\\times 20), A_2(20\\times 30), A_3(30\\times 40)$. Min scalar mults?",
+          "solution_lines": [
+            "$(A_1A_2)A_3$: $10\\cdot 20\\cdot 30 + 10\\cdot 30\\cdot 40 = 6000 + 12000 = 18000$.",
+            "$A_1(A_2A_3)$: $20\\cdot 30\\cdot 40 + 10\\cdot 20\\cdot 40 = 24000 + 8000 = 32000$.",
+            "Minimum $= 18000$."
+          ]
+        },
+        {
+          "title": "Inversion Count & Decision Tree",
+          "problem": "Inversions in $[4,1,3,2]$ and worst-case min comparisons to sort 4 distinct elements.",
+          "solution_lines": [
+            "Inversions: $(4,1),(4,3),(4,2),(3,2) \\implies 4$ pairs (also 4 adjacent swaps in Bubble Sort).",
+            "Decision tree: $2^h \\ge 4! = 24 \\implies h \\ge \\lceil \\log_2 24 \\rceil = 5$ comparisons."
+          ]
+        }
+      ]
+    }
+  ]
+}

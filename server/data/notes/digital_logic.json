@@ -1,0 +1,594 @@
+{
+  "subject_id": "digital_logic",
+  "subject_name": "Digital Logic",
+  "code": "DL",
+  "weightage": "5-7 Marks",
+  "volume": 3,
+  "overview": "Boolean Algebra, K-Maps, Combinational & Sequential Circuits, Number Representation & Arithmetic — official GATE PYQs (1987-2026).",
+  "textbook_sources": [
+    "M. Morris Mano & Michael Ciletti - Digital Design (5th Ed.)"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "digital_logic_ch04_digital_logic",
+      "chapter_number": 4,
+      "title": "Digital Logic",
+      "expected_question_count": 313,
+      "question_count": 313,
+      "study_pages": [
+        "/assets/study_pages/vol3/ch04_digital_logic/page_275.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_276.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_277.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_278.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_279.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_280.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_281.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_282.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_283.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_284.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_285.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_286.png",
+        "/assets/study_pages/vol3/ch04_digital_logic/page_287.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "4.1",
+          "title": "Adder",
+          "question_count": 9
+        },
+        {
+          "code": "4.2",
+          "title": "Array Multiplier",
+          "question_count": 2
+        },
+        {
+          "code": "4.3",
+          "title": "Binary Codes",
+          "question_count": 1
+        },
+        {
+          "code": "4.4",
+          "title": "Boolean Algebra",
+          "question_count": 34
+        },
+        {
+          "code": "4.5",
+          "title": "Booths Algorithm",
+          "question_count": 7
+        },
+        {
+          "code": "4.6",
+          "title": "Canonical Normal Form",
+          "question_count": 10
+        },
+        {
+          "code": "4.7",
+          "title": "Carry Generator",
+          "question_count": 2
+        },
+        {
+          "code": "4.8",
+          "title": "Circuit Output",
+          "question_count": 40
+        },
+        {
+          "code": "4.9",
+          "title": "Combinational Circuit",
+          "question_count": 2
+        },
+        {
+          "code": "4.10",
+          "title": "Conjunctive Normal Form",
+          "question_count": 1
+        },
+        {
+          "code": "4.11",
+          "title": "Decoder",
+          "question_count": 3
+        },
+        {
+          "code": "4.12",
+          "title": "Digital Circuits",
+          "question_count": 7
+        },
+        {
+          "code": "4.13",
+          "title": "Digital Counter",
+          "question_count": 18
+        },
+        {
+          "code": "4.14",
+          "title": "Dual Function",
+          "question_count": 1
+        },
+        {
+          "code": "4.15",
+          "title": "Finite State Machines",
+          "question_count": 4
+        },
+        {
+          "code": "4.16",
+          "title": "Fixed Point Representation",
+          "question_count": 2
+        },
+        {
+          "code": "4.17",
+          "title": "Flip Flop",
+          "question_count": 7
+        },
+        {
+          "code": "4.18",
+          "title": "Floating Point Representation",
+          "question_count": 8
+        },
+        {
+          "code": "4.19",
+          "title": "Functional Completeness",
+          "question_count": 7
+        },
+        {
+          "code": "4.20",
+          "title": "IEEE Representation",
+          "question_count": 14
+        },
+        {
+          "code": "4.21",
+          "title": "K Map",
+          "question_count": 17
+        },
+        {
+          "code": "4.22",
+          "title": "Little Endian Big Endian",
+          "question_count": 1
+        },
+        {
+          "code": "4.23",
+          "title": "Memory Interfacing",
+          "question_count": 5
+        },
+        {
+          "code": "4.24",
+          "title": "Min No Gates",
+          "question_count": 6
+        },
+        {
+          "code": "4.25",
+          "title": "Min Products of Sum Form",
+          "question_count": 2
+        },
+        {
+          "code": "4.26",
+          "title": "Min Sum of Products Form",
+          "question_count": 16
+        },
+        {
+          "code": "4.27",
+          "title": "Multiplexer",
+          "question_count": 14
+        },
+        {
+          "code": "4.28",
+          "title": "Number Representation",
+          "question_count": 57
+        },
+        {
+          "code": "4.29",
+          "title": "Number System",
+          "question_count": 1
+        },
+        {
+          "code": "4.30",
+          "title": "Prime Implicants",
+          "question_count": 2
+        },
+        {
+          "code": "4.31",
+          "title": "ROM",
+          "question_count": 4
+        },
+        {
+          "code": "4.32",
+          "title": "Reduction",
+          "question_count": 1
+        },
+        {
+          "code": "4.33",
+          "title": "Ripple Counter Operation",
+          "question_count": 1
+        },
+        {
+          "code": "4.34",
+          "title": "Shift Registers",
+          "question_count": 2
+        },
+        {
+          "code": "4.35",
+          "title": "Static Hazard",
+          "question_count": 1
+        },
+        {
+          "code": "4.36",
+          "title": "Synchronous Asynchronous Circuits",
+          "question_count": 4
+        }
+      ],
+      "core_concepts": "4\nDigital Logic (313)\nBoolean algebra. Combinational and sequential circuits. Minimization. Number representations and computer\narithmetic (fixed and floating point)\nWelcome to the \"Digital Logic\" chapter of your GATE Computer Science exam preparation. This foundational subject is\nthe bedrock of computer hardware, providing the essential understanding of how digital circuits process information,\nstore data, and execute instructions. It delves into the fundamental building blocks of modern computing systems, from\nbasic logic gates to complex sequential circuits and memory elements. A strong grasp of Digital Logic is crucial not only\nfor direct questions in the GATE exam but also for understanding related concepts in Computer Architecture, Operating\nSystems, and even some aspects of programming. Typically, Digital Logic carries a weightage of 8-12 marks in the\nGATE CS paper, with questions ranging from conceptual understanding and circuit analysis to design problems\ninvolving minimization, number representation, and sequential circuit behavior. Questions often include Multiple Choice\nQuestions (MCQs), Multiple Select Questions (MSQs), and Numerical Answer Type (NAT) questions, testing both\ntheoretical knowledge and problem-solving skills.\nTopic-wise Key Concepts\nAdder\nAn adder is a digital circuit that performs the addition of numbers. It is a fundamental component in Arithmetic Logic\nUnits (ALUs) of processors.\nHalf Adder (HA): Adds two single-bit binary numbers. It produces a sum (S) and a carry-out (Cout).\nFormulas:\nFull Adder (FA): Adds three single-bit binary numbers (two input bits and a carry-in). It produces a sum (S) and a\ncarry-out (Cout).\nFormulas:\nRipple Carry Adder: An n-bit adder constructed by cascading n full adders, where the carry-out of one stage\nbecomes the carry-in of the next.\nPropagation Delay: The total delay is proportional to n, as carry ripples through all stages. \n.\nCarry Look-Ahead Adder (CLA): A faster adder that generates carries in parallel, reducing propagation delay. It\nuses carry generate (G) and carry propagate (P) signals.\nFormulas for a single stage i:\nFor a 4-bit CLA:\n\nCommon Pitfalls: Confusing half adder and full adder functionality. Incorrectly calculating propagation delay for\nripple carry vs. CLA.\nProblem-solving: Be able to draw and analyze basic adder circuits. Calculate delays for different adder types.\nArray Multiplier\nAn array multiplier is a combinational circuit that performs multiplication of two binary numbers using an array of full\nadders and AND gates. It's a direct hardware implementation of the traditional \"paper-and-pencil\" multiplication method.\nCore Idea: For two n-bit numbers, it requires n rows of partial products. Each partial product is generated by\nANDing the multiplicand with one bit of the multiplier. These partial products are then summed using an array of\nadders (often full adders) in a staggered fashion.\nStructure: An n x m bit array multiplier typically uses n*m AND gates to generate partial products and (n-1)*m full\nadders (or similar) to sum them.\nDelay: The delay is proportional to n+m, as carries propagate diagonally across the array.\nProblem-solving: Understand how partial products are formed and summed. Be able to trace the data flow for\nsmall examples.\nBinary Codes\nBinary codes are systems used to represent numbers, characters, and instructions in digital systems using binary digits\n(bits).\nWeighted Codes: Each bit position has a specific weight.\nBCD (8421): Each decimal digit is represented by its 4-bit binary equivalent. E.g., \n. \n.\nExcess-3: BCD code with 3 added to each digit. Self-complementing.\n2421 Code: Another weighted code.\nNon-Weighted Codes: Bit positions do not have fixed weights.\nGray Code: Only one bit changes between successive numbers. Used to prevent glitches in ADCs and K-maps.\nBinary to Gray: \n (for MSB to LSB, \n, \n for \n). More\ncommonly: \n, with \n for the MSB. Correct: \n, \n for \nfrom MSB-1 down to 0. Alternative: \n for \n, \n. Example: Binary 1011 (11) ->\nGray: \n. So 1110.\nGray to Binary: \n, \n (for MSB to LSB). Correct: \n for  from\nMSB-1 down to 0, \n. Example: Gray 1110 -> Binary: \n. So 1011.\nASCII: 7-bit or 8-bit code for characters.\nError Detection Codes (Parity): Adds an extra bit to detect single-bit errors.\nEven Parity: Total number of 1s (including parity bit) is even.\nOdd Parity: Total number of 1s (including parity bit) is odd.\nError Correction Codes (Hamming Code): Can detect and correct multiple-bit errors.\nCommon Pitfalls: Confusing BCD with pure binary. Incorrectly converting between binary and Gray code.\nProblem-solving: Perform conversions between different binary codes.\nBoolean Algebra\nBoolean algebra is a mathematical system for analyzing and simplifying digital circuits. It deals with binary variables and\nlogical operations.\nBasic Postulates:\n1. Closure: \n and \n are in {0,1}.\n2. Commutative: \n, \n.\n3. Associative: \n, \n.\n\n4. Distributive: \n, \n.\n5. Identity: \n, \n.\n6. Complement: \n, \n.\nTheorems and Identities:\nIdempotence: \n, \n.\nAbsorption: \n, \n.\nConsensus: \n. (If \n is redundant).\nDe Morgan's Laws: \n, \n.\nInvolution: \n.\nNull Elements: \n, \n.\nCommon Pitfalls: Forgetting the dual of De Morgan's Law. Incorrectly applying consensus theorem.\nProblem-solving: Simplify Boolean expressions using theorems. Prove identities.\nBooths Algorithm\nBooth's algorithm is a multiplication algorithm that multiplies two signed binary numbers in 2's complement\nrepresentation. It is efficient for numbers with long sequences of 0s or 1s.\nCore Idea: Instead of adding partial products for every '1' in the multiplier, it looks at pairs of bits in the multiplier.\n No operation (0 * multiplicand).\n Add multiplicand.\n Subtract multiplicand (add 2's complement).\n No operation (0 * multiplicand).\nSteps:\n1. Initialize Product (P) to 0, Multiplicand (M), Multiplier (Q), and an extra bit \n.\n2. Repeat n times (where n is the number of bits in Q):\nExamine \n:\nIf \n: \n.\nIf \n: \n (add 2's complement of M).\nIf \n or \n: No operation.\nArithmetic Right Shift (ASHR) the combined register \n.\n3. The final product is in \n.\nCommon Pitfalls: Incorrectly performing 2's complement subtraction. Errors in arithmetic right shift (especially for\nnegative numbers). Forgetting the \n bit.\nProblem-solving: Trace the algorithm step-by-step for given signed numbers.\nCanonical Normal Form\nCanonical normal forms are standard forms for Boolean expressions, ensuring uniqueness for a given function. They\nare useful for comparison and synthesis.\nCanonical Sum of Products (SOP) / Minterm Canonical Form: A sum of minterms. Each minterm is a product\nterm where all variables appear exactly once, either in true or complemented form.\nA minterm is 1 for exactly one combination of inputs.\nExample: For \n, minterms are \n. So \n.\nNotation: \n, where i, j, k are decimal equivalents of minterms.\nCanonical Product of Sums (POS) / Maxterm Canonical Form: A product of maxterms. Each maxterm is a sum\nterm where all variables appear exactly once, either in true or complemented form.\nA maxterm is 0 for exactly one combination of inputs.\nExample: For \n, maxterms are \n. So \n.\nNotation: \n, where i, j, k are decimal equivalents of maxterms.\nRelationship: If \n, then \n. Also, \n.\nCommon Pitfalls: Confusing minterms with maxterms, and their corresponding sum/product forms. Incorrectly\nconverting between SOP and POS canonical forms.\nProblem-solving: Convert truth tables to canonical SOP/POS. Convert between canonical SOP and POS.\nCarry Generator\n\nA carry generator is a combinational circuit used in adders, particularly in Carry Look-Ahead Adders, to quickly compute\ncarry bits, thereby speeding up addition.\nCore Idea: It uses generate (G) and propagate (P) signals to calculate carries in parallel, rather than waiting for\nthem to ripple.\n (carry is generated if both input bits are 1).\n (carry is propagated if one input bit is 1).\n (carry out is generated or propagated from carry in).\nLook-ahead Logic: For a 4-bit block, the carry out \n can be expressed directly in terms of \n and the \nterms, as shown in the Adder section.\nProblem-solving: Derive carry equations for multi-bit carry look-ahead blocks.\nCircuit Output\nThe circuit output refers to the final value(s) produced by a digital circuit based on its inputs and internal logic. It can be\na single bit or a multi-bit word.\nCombinational Circuits: Output depends only on the present inputs.\nSequential Circuits: Output depends on present inputs and past inputs (stored state).\nAnalysis: For a given circuit diagram, determine the Boolean expression for the output(s) in terms of the inputs.\nProblem-solving: Derive truth tables or Boolean expressions from circuit diagrams. Evaluate output for specific\ninput combinations.\nCombinational Circuit\nA combinational circuit is a type of digital circuit whose output depends solely on the current values of its inputs. It has\nno memory elements.\nCharacteristics:\nNo feedback loops.\nOutput changes instantaneously with input changes (after propagation delay).\nExamples: Adders, Subtractors, Decoders, Encoders, Multiplexers, Demultiplexers.\nDesign Steps:\n1. Define the problem (inputs, outputs).\n2. Derive the truth table.\n3. Obtain simplified Boolean expressions (K-map, Quine-McCluskey).\n4. Draw the logic diagram.\nCommon Pitfalls: Confusing combinational with sequential circuits. Overlooking propagation delays in timing\nanalysis.\nProblem-solving: Design circuits from specifications. Analyze existing circuits.\nConjunctive Normal Form\nConjunctive Normal Form (CNF) is a standardized way of writing Boolean expressions as a conjunction (AND) of\nclauses, where each clause is a disjunction (OR) of literals.\nCore Idea: A product of sums (POS) form where each sum term (clause) contains one or more literals. It is not\nnecessarily canonical (i.e., not all variables need to be present in each clause).\nExample: \n.\nRelationship to Canonical POS: Canonical POS (maxterm form) is a specific type of CNF where each clause is a\nmaxterm (contains all variables).\nProblem-solving: Convert Boolean expressions to CNF.\nDecoder\nA decoder is a combinational circuit that converts n input lines into \n output lines. Only one output line is active (high\nor low) at any given time, corresponding to the binary value of the inputs.\nTypes:\nBinary Decoder (n-to-\n): E.g., 2-to-4 decoder, 3-to-8 decoder.\nBCD-to-7 Segment Decoder: Converts BCD input to control a 7-segment display.\nEnable Input: Most decoders have an enable input (E). If E is inactive, all outputs are inactive.\n\nApplications: Memory address decoding, data demultiplexing, implementing Boolean functions.\nAn n-to-\n decoder can implement any n-variable Boolean function by ORing the appropriate minterms.\nCommon Pitfalls: Incorrectly interpreting active-high vs. active-low outputs.\nProblem-solving: Design decoders. Use decoders to implement Boolean functions.\nDigital Circuits\nDigital circuits are electronic circuits that operate on discrete voltage levels, typically representing binary 0 and 1. They\nform the basis of all modern digital systems.\nCategories:\nCombinational Circuits: Output depends only on current inputs (e.g., gates, adders, decoders).\nSequential Circuits: Output depends on current inputs and past inputs (memory elements) (e.g., flip-flops,\ncounters, registers).\nLogic Gates: AND, OR, NOT, NAND, NOR, XOR, XNOR are the basic building blocks.\nKey Properties: Speed (propagation delay), Power Consumption, Fan-in/Fan-out, Noise Margin.\nProblem-solving: Analyze and design circuits using logic gates.\nDigital Counter\nA digital counter is a sequential circuit that cycles through a predefined sequence of states upon receiving input clock\npulses. It's essentially a register that increments or decrements its stored value.\nTypes:\nAsynchronous (Ripple) Counter: Flip-flops are cascaded, and the output of one FF clocks the next. Simple to\ndesign but suffers from propagation delay.\nSynchronous Counter: All flip-flops are clocked simultaneously by a common clock pulse. More complex\ndesign but faster and more reliable.\nUp/Down Counter: Can count in increasing or decreasing order.\nMod-N Counter: Counts from 0 to N-1 and then resets.\nDesign: Involves state diagrams, state tables, flip-flop excitation tables, and K-maps for logic minimization.\nFormulas: For an n-bit counter, it can count up to \n states (0 to \n).\nCommon Pitfalls: Incorrectly determining the modulus of a counter. Errors in state table derivation or K-map\nminimization for synchronous counters.\nProblem-solving: Analyze existing counter circuits. Design synchronous counters for specific sequences.\nDual Function\nThe dual of a Boolean expression is obtained by interchanging OR and AND operations, and 0s and 1s. Variables and\ntheir complements remain unchanged.\nProcedure:\n1. Replace all '+' with '.' (OR with AND).\n2. Replace all '.' with '+' (AND with OR).\n3. Replace all '0' with '1'.\n4. Replace all '1' with '0'.\nExample: Dual of \n is \n.\nPrinciple of Duality: If a Boolean identity is true, its dual is also true.\nCommon Pitfalls: Accidentally complementing variables when finding the dual.\nProblem-solving: Find the dual of a given Boolean expression.\nFinite State Machines (FSM)\nFinite State Machines (FSMs) are mathematical models of computation used to design sequential circuits. They consist\nof a finite number of states, transitions between states, and actions based on inputs.\nComponents: States, Inputs, Outputs, Transitions.\nTypes:\nMealy Machine: Output depends on the present state AND the present input.\nMoore Machine: Output depends only on the present state.\nRepresentation: State diagrams, state tables.\nDesign Steps:\n\n1. State Diagram.\n2. State Table.\n3. State Assignment (binary encoding).\n4. Flip-flop excitation table.\n5. K-maps for input equations and output equations.\n6. Logic diagram.\nCommon Pitfalls: Confusing Mealy and Moore outputs. Errors in state assignment or deriving excitation equations.\nProblem-solving: Design FSMs from specifications. Analyze given FSMs.\nFixed Point Representation\nFixed-point representation is a method of representing real numbers where the position of the binary point (radix point)\nis fixed. It's used for numbers with a limited range and high precision.\nFormat: \n where I is the integer part and F is the fractional part.\nFor an n-bit number with k bits for the fractional part, the range is \n to \n (for signed 2's\ncomplement).\nValue: \n.\nSigned Fixed-Point: Typically uses 2's complement for negative numbers.\nCommon Pitfalls: Incorrectly determining the range or precision for a given bit allocation.\nProblem-solving: Convert decimal numbers to fixed-point binary and vice-versa. Perform arithmetic operations.\nFlip Flop\nA flip-flop is a basic 1-bit memory element (sequential circuit) that can store a binary value (0 or 1). It has two stable\nstates and is often edge-triggered.\nTypes and Characteristics:\nSR Flip-Flop: Set-Reset.\nCharacteristic Equation: \n, \n (forbidden state if SR=1).\nExcitation Table:\nSR\n0\n0\n0 X\n0\n1\n1 0\n1\n0\n0 1\n1\n1\nX0\nJK Flip-Flop: J-K. Overcomes SR's forbidden state (toggle if JK=11).\nCharacteristic Equation: \n.\nExcitation Table:\nJ K\n0\n0\n0 X\n0\n1\n1 X\n1\n0\nX1\n1\n1\nX0\nD Flip-Flop: Data. Stores the input D when clocked.\nCharacteristic Equation: \n.\nExcitation Table:\nD\n0\n0\n0\n0\n1\n1\n1\n0\n0\n1\n1\n1\nT Flip-Flop: Toggle. Toggles its state if T=1, holds if T=0.\nCharacteristic Equation: \n.\nExcitation Table:\nT\n0\n0\n0\n0\n1\n1\n\n1\n0\n1\n1\n1\n0\nEdge-Triggered vs. Level-Triggered: Flip-flops are edge-triggered (positive or negative), latches are level-\ntriggered.\nSetup Time: Data must be stable before clock edge.\nHold Time: Data must be stable after clock edge.\nPropagation Delay: Time for output to change after clock edge.\nCommon Pitfalls: Confusing characteristic equations with excitation tables. Misinterpreting edge vs. level\ntriggering.\nProblem-solving: Analyze flip-flop behavior. Use flip-flops to design sequential circuits.\nFloating Point Representation\nFloating-point representation is a method to represent real numbers over a wider dynamic range than fixed-point, at the\ncost of precision. It uses a sign, exponent, and mantissa (significand).\nFormat: \n, where M is mantissa, B is base, E is exponent.\nNormalization: Mantissa is typically normalized to have a leading '1' (implicit in IEEE standard).\nBias: Exponent is stored in biased form to allow representation of both positive and negative exponents without a\nseparate sign bit. Biased exponent = Actual exponent + Bias.\nCommon Pitfalls: Errors in converting between decimal and floating-point, especially with bias and normalization.\nProblem-solving: Convert numbers to/from floating-point format. Understand the implications of range and\nprecision.\nFunctional Completeness\nA set of logic gates is functionally complete if any Boolean function can be implemented using only gates from that set.\nMinimum Functionally Complete Sets:\n{AND, OR, NOT}\n{NAND} (NAND is universal)\n{NOR} (NOR is universal)\n{AND, NOT}\n{OR, NOT}\nProperties: To be functionally complete, a set of gates must be able to implement NOT, AND, and OR (or\nNAND/NOR). This requires the ability to implement:\nInversion (NOT)\nAND (or OR)\nThe set must not be monotonic (cannot implement NOT).\nThe set must not be self-dual (cannot implement NOT).\nThe set must not be linear (cannot implement AND/OR).\nThe set must not preserve 0 (cannot implement NOT).\nThe set must not preserve 1 (cannot implement NOT).\nCommon Pitfalls: Incorrectly identifying functionally complete sets.\nProblem-solving: Determine if a given set of gates is functionally complete. Implement basic gates using a\nuniversal gate.\nIEEE Representation\nThe IEEE 754 standard defines formats for representing floating-point numbers in computers, ensuring consistency\nacross different platforms.\nSingle Precision (32-bit):\n1 bit for Sign (S)\n8 bits for Exponent (E) - biased by 127\n23 bits for Mantissa (M) - implicit leading '1'\nValue: \nRange: Approx. \n to \nDouble Precision (64-bit):\n1 bit for Sign (S)\n11 bits for Exponent (E) - biased by 102",
+      "source_pdf": "filter1_volume3.pdf",
+      "source_page_range": [
+        275,
+        363
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    }
+  ],
+  "textbook_supplements": [
+    {
+      "title": "Boolean Algebra, Minimization & K-Maps",
+      "professors_insight": "Students often believe the minimal SOP expression is unique. It is NOT! The Essential Prime Implicants are unique and mandatory, but non-essential prime implicants can often be selected in multiple minimal combinations. However, minimal expressions without redundant consensus terms are prone to static-1 timing hazards.",
+      "core_concepts": "### Boolean Algebra & K-Map Minimization\nDigital circuit efficiency is governed by the minimal algebraic representation of Boolean switching functions.\n\n#### 1. Axiomatic Boolean Algebra & Duality\n- **Huntington's Postulates**: Closure, Identity ($0$ for OR, $1$ for AND), Commutativity, Distributivity (AND distributes over OR AND OR distributes over AND: $A + BC = (A+B)(A+C)$), and Complementarity ($A + A' = 1, A \\cdot A' = 0$).\n- **Principle of Duality**: Any Boolean identity remains valid if AND and OR operators are interchanged, and $0$ and $1$ are interchanged.\n- **De Morgan's Laws**: $(A + B)' = A' B'$, $(A B)' = A' + B'$.\n- **Consensus Theorem**: $AB + A'C + BC = AB + A'C$ (redundant consensus term $BC$ eliminated).\n\n#### 2. Karnaugh Maps (K-Maps) & Prime Implicants\nK-Maps represent Boolean functions on a Gray-code ordered grid where adjacent cells differ in exactly 1 bit.\n- **Implicant**: Any product term that covers one or more minterms.\n- **Prime Implicant (PI)**: A product term obtained by combining the maximum possible adjacent minterms ($2^k$ cells) that cannot be combined into a larger group.\n- **Essential Prime Implicant (EPI)**: A prime implicant that covers at least one minterm that is NOT covered by any other prime implicant. Every minimal SOP expression **must** include all EPIs.\n\n#### 3. Circuit Hazards (Glitches)\n- **Static-1 Hazard**: Output momentarily drops to 0 when it should remain 1. Occurs when adjacent 1s in a K-map belong to different prime implicant groups. Eliminated by adding redundant consensus terms.\n- **Static-0 Hazard**: Output momentarily spikes to 1 when it should remain 0.",
+      "formal_theorems": [
+        "Consensus Theorem: AB + A'C + BC = AB + A'C.",
+        "Shannon's Expansion Theorem: f(x_1, x_2, ..., x_n) = x_1 f(1, x_2, ...) + x_1' f(0, x_2, ...).",
+        "K-Map Gray Code Adjacency Property: Hamming distance between any two adjacent K-map cells is strictly 1."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Counting Prime Implicants and EPIs",
+          "problem": "Find the number of PIs and EPIs for F(A,B,C,D) = Sigma m(0, 1, 2, 5, 8, 9, 10).",
+          "solution_steps": [
+            "Step 1: Plot on 4-variable K-map.",
+            "Step 2: Group four corners {0, 2, 8, 10} -> B'D'.",
+            "Step 3: Group {0, 1, 8, 9} -> B'C'.",
+            "Step 4: Group {1, 5} -> A'C'D.",
+            "Step 5: Prime Implicants are: B'D', B'C', A'C'D (3 PIs).",
+            "Step 6: Minterm 2 is covered ONLY by B'D' -> B'D' is an EPI.",
+            "Step 7: Minterm 5 is covered ONLY by A'C'D -> A'C'D is an EPI.",
+            "Step 8: Minterms for B'C' {0, 1, 8, 9} are already covered by B'D' and A'C'D. Thus B'C' is NOT essential.",
+            "Step 9: Total PIs = 3, Total EPIs = 2."
+          ],
+          "shortcut_trick": "PIs = 3 (B'D', B'C', A'C'D), EPIs = 2 (B'D', A'C'D)."
+        },
+        {
+          "title": "Example 2: Static-1 Hazard Elimination",
+          "problem": "Given F = A B + A' C. Find the hazard-free circuit.",
+          "solution_steps": [
+            "Step 1: As input A transitions from 1 to 0 while B = 1 and C = 1, inverter delay on A can cause both A and A' to momentarily evaluate to 0.",
+            "Step 2: AB drops from 1 to 0 before A'C rises from 0 to 1, creating a momentary glitch to 0.",
+            "Step 3: Apply the Consensus Theorem: AB + A'C has consensus term BC.",
+            "Step 4: Hazard-free circuit: F = AB + A'C + BC."
+          ],
+          "shortcut_trick": "Add consensus term BC to eliminate static-1 hazard: F = AB + A'C + BC."
+        },
+        {
+          "title": "Example 3: Dual of a Boolean Expression",
+          "problem": "Find the dual of F = (A + B') * (C + 0).",
+          "solution_steps": [
+            "Step 1: Principle of duality: Replace AND with OR, OR with AND, 0 with 1, 1 with 0.",
+            "Step 2: Do NOT complement the variables!",
+            "Step 3: (A + B') becomes (A * B').",
+            "Step 4: (C + 0) becomes (C * 1).",
+            "Step 5: Outer product becomes sum: Dual = (A * B') + (C * 1) = A B' + C."
+          ],
+          "shortcut_trick": "Dual of (A + B')(C + 0) is A B' + C."
+        },
+        {
+          "title": "Example 4: Boolean Self-Dual Function Count",
+          "problem": "How many self-dual Boolean functions exist for n variables?",
+          "solution_steps": [
+            "Step 1: A function is self-dual iff F(x1,...,xn) = F'(x1',...,xn').",
+            "Step 2: In a truth table of 2^n rows, minterms pair up with their bitwise complements (2^{n-1} complementary pairs).",
+            "Step 3: For each pair {m, m'}, choosing the output for m automatically forces the output for m'.",
+            "Step 4: Thus, we have 2 choices for each of the 2^{n-1} pairs.",
+            "Step 5: Total self-dual functions = 2^{2^{n-1}}."
+          ],
+          "shortcut_trick": "Self-dual functions on n variables = 2^{2^{n-1}}."
+        },
+        {
+          "title": "Example 5: Distributive Law Simplification",
+          "problem": "Simplify F = A + A' B using first principles.",
+          "solution_steps": [
+            "Step 1: Use the second distributive law: X + YZ = (X + Y)(X + Z).",
+            "Step 2: Let X = A, Y = A', Z = B.",
+            "Step 3: A + A'B = (A + A')(A + B).",
+            "Step 4: Since A + A' = 1, this simplifies to 1 * (A + B) = A + B."
+          ],
+          "shortcut_trick": "A + A'B = A + B."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "A + BC = (A + B)(A + C)",
+        "AB + A'C + BC = AB + A'C (Consensus)",
+        "A + A'B = A + B",
+        "Self-dual functions of n variables: 2^{2^{n-1}}",
+        "Neutral functions: C(2^n, 2^{n-1})"
+      ],
+      "problem_solving_tricks": [
+        "In K-Maps, always check the 4 corners {0, 2, 8, 10} in a 4-variable map; it forms a single product term of 2 literals: B'D'.",
+        "Do NOT invert variables when computing duals; only swap operators (+ <-> *) and constants (0 <-> 1)."
+      ],
+      "common_gate_traps": [
+        "Confusing complement with dual: Complement inverts variables AND operators; Dual inverts ONLY operators and constants.",
+        "Selecting overlapping non-essential PIs when an essential PI already covers the minterm."
+      ],
+      "edge_cases": [
+        "Don't Care conditions (d): Can be treated as 1 to form larger PI groups, or as 0 if they don't help. Never include a group made entirely of don't cares.",
+        "All 1s K-Map: Minimal expression is simply the constant 1."
+      ]
+    },
+    {
+      "title": "Combinational Circuit Design & Arithmetic",
+      "professors_insight": "When designing with multiplexers, IIT test setters test your ability to connect select lines strategically. If select lines are assigned to variables $A, B$, the data inputs become functions of the remaining variable $C$ (chosen from $\\{0, 1, C, C'\\}$).",
+      "core_concepts": "### Combinational Logic Design & Standard Modules\nCombinational circuits produce outputs that depend purely on current input combinations, with zero internal memory.\n\n#### 1. Multiplexers (Data Selectors) as Universal Modules\nAn $2^n$-to-$1$ multiplexer has $n$ select lines $S_{n-1}, \\dots, S_0$ and $2^n$ data inputs:\n$$Y = \\sum_{i=0}^{2^n - 1} m_i D_i$$\n- **Shannon's Expansion Realization**: Any $n$-variable Boolean function can be implemented using a single $2^{n-1}$-to-1 MUX without additional external gates.\n- A $2^n$-to-1 MUX can implement ANY $(n+1)$-variable Boolean function.\n\n#### 2. Decoders, Encoders & Demultiplexers\n- **$n$-to-$2^n$ Decoder**: Generates all $2^n$ minterms. Active-low decoders generate maxterms.\n- **Priority Encoder**: If multiple inputs are active simultaneously, the output reflects the input with the highest designated priority (e.g. 8-to-3 priority encoder uses valid bit $V$).\n\n#### 3. Binary Arithmetic Circuits\n- **Half Adder**: Sum $= A \\oplus B$, Carry $= A B$.\n- **Full Adder**: Sum $= A \\oplus B \\oplus C_{in}$, Carry $= AB + BC_{in} + AC_{in} = AB + C_{in}(A \\oplus B)$.\n- **Ripple Carry Adder (RCA)**: $n$-bit addition creates a carry propagation chain with delay $T = t_{\\text{carry}} \\times n$.\n- **Carry Lookahead Adder (CLA)**: Eliminates carry ripple by generating all carries in parallel:\n  - Generate: $G_i = A_i B_i$\n  - Propagate: $P_i = A_i \\oplus B_i$\n  - Carries: $C_1 = G_0 + P_0 C_0$, $C_2 = G_1 + P_1 G_0 + P_1 P_0 C_0$.",
+      "formal_theorems": [
+        "Shannon's Decomposition: Any Boolean function f(x_1, ..., x_n) can be expanded about x_1 as x_1 f(1, x_2, ...) + x_1' f(0, x_2, ...).",
+        "Carry Lookahead Equation: C_{i+1} = G_i + P_i C_i, where G_i = A_i B_i and P_i = A_i ^ B_i."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Function Implementation using 4:1 MUX",
+          "problem": "Implement F(A, B, C) = Sigma m(1, 3, 5, 6) using a 4:1 MUX with A, B connected to select lines S1, S0.",
+          "solution_steps": [
+            "Step 1: Select lines S1 = A, S0 = B.",
+            "Step 2: Form truth table partitioned by (A, B):",
+            "  AB = 00: minterms 0, 1. F(0,0,0)=0, F(0,0,1)=1 => D0 = C.",
+            "  AB = 01: minterms 2, 3. F(0,1,0)=0, F(0,1,1)=1 => D1 = C.",
+            "  AB = 10: minterms 4, 5. F(1,0,0)=0, F(1,0,1)=1 => D2 = C.",
+            "  AB = 11: minterms 6, 7. F(1,1,0)=1, F(1,1,1)=0 => D3 = C'.",
+            "Step 3: MUX data inputs: D0 = C, D1 = C, D2 = C, D3 = C'."
+          ],
+          "shortcut_trick": "Data inputs: D0=C, D1=C, D2=C, D3=C'."
+        },
+        {
+          "title": "Example 2: Constructing Large Decoders from Small Decoders",
+          "problem": "How many 3-to-8 decoders with enable are needed to construct a 5-to-32 decoder without external gates?",
+          "solution_steps": [
+            "Step 1: Output minterms = 32. Each 3-to-8 decoder provides 8 outputs.",
+            "Step 2: First stage to drive outputs: 32 / 8 = 4 decoders (using inputs x2, x1, x0).",
+            "Step 3: Second stage to enable one of the 4 decoders: requires decoding upper 2 bits (x4, x3).",
+            "Step 4: Use a 5th 3-to-8 decoder (with 1 input tied low) to drive the enable pins of the 4 first-stage decoders.",
+            "Step 5: Total 3-to-8 decoders required = 4 + 1 = 5 decoders."
+          ],
+          "shortcut_trick": "Total = 4 (output) + 1 (enable driver) = 5 decoders."
+        },
+        {
+          "title": "Example 3: Ripple Carry Adder Total Delay",
+          "problem": "A 16-bit ripple carry adder uses full adders where Sum delay = 30 ns and Carry delay = 20 ns. Find total addition time.",
+          "solution_steps": [
+            "Step 1: Carry ripples through 16 stages.",
+            "Step 2: Carry out of first stage: 20 ns. Propagates through remaining 15 stages: 15 * 20 = 300 ns.",
+            "Step 3: Final carry out C_16 available at: 16 * 20 = 320 ns.",
+            "Step 4: Final sum bit S_15 needs carry input C_15 (at 15 * 20 = 300 ns) plus sum delay (30 ns) = 330 ns.",
+            "Step 5: Worst-case delay = max(320, 330) = 330 ns."
+          ],
+          "shortcut_trick": "Delay = (n - 1)*t_carry + t_sum = 15*20 + 30 = 330 ns."
+        },
+        {
+          "title": "Example 4: Parity Bit Generator Circuit",
+          "problem": "Design an odd parity generator for 3-bit data D = (x, y, z).",
+          "solution_steps": [
+            "Step 1: Odd parity bit P must make total number of 1s odd.",
+            "Step 2: Even parity generator uses XOR: P_even = x ^ y ^ z.",
+            "Step 3: Odd parity is complement of even parity: P_odd = ~(x ^ y ^ z) = x XNOR y XNOR z.",
+            "Step 4: Odd parity bit P = x XNOR y XNOR z."
+          ],
+          "shortcut_trick": "P_odd = (x ^ y ^ z)'."
+        },
+        {
+          "title": "Example 5: Full Subtractor using Multiplexers",
+          "problem": "Express Difference and Borrow of Full Subtractor using minimal logic.",
+          "solution_steps": [
+            "Step 1: Inputs A, B, B_in.",
+            "Step 2: Difference D = A ^ B ^ B_in (identical to Full Adder Sum).",
+            "Step 3: Borrow B_out = A' B + A' B_in + B B_in.",
+            "Step 4: Realized with 4:1 MUX: select lines A, B; inputs B_in, B_in, B_in', 1."
+          ],
+          "shortcut_trick": "Difference = A ^ B ^ B_in, Borrow = A'B + A'B_in + B B_in."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "2^n : 1 MUX implements any (n+1) variable function",
+        "RCA delay: (n - 1) * t_carry + t_sum",
+        "Carry Lookahead: C_{i+1} = G_i + P_i C_i",
+        "Full Adder Carry: AB + C_{in}(A ^ B)"
+      ],
+      "problem_solving_tricks": [
+        "Always check if the worst-case adder delay is governed by the final sum bit (t_sum) or final carry-out bit (t_carry).",
+        "A 2:1 MUX implements an inverter (I0=1, I1=0, Sel=A => A'), AND gate (I0=0, I1=B, Sel=A => AB), and OR gate (I0=B, I1=1, Sel=A => A+B)."
+      ],
+      "common_gate_traps": [
+        "Assuming Ripple Carry Adder delay is simply n * t_sum. Carry propagates independently of sum logic!",
+        "Connecting inverted variables to select lines when standard true variables can yield simpler data inputs."
+      ],
+      "edge_cases": [
+        "Decoder Enable: If Enable = 0, all decoder outputs are forced to inactive (0 for active-high, 1 for active-low).",
+        "CLA Fan-in Limit: Beyond 4 bits, the gate fan-in for higher carry terms exceeds practical CMOS limits (requires hierarchical CLA)."
+      ]
+    },
+    {
+      "title": "Sequential Circuits, Flip-Flops & FSMs",
+      "professors_insight": "In GATE, professors frequently test maximum clock frequency in pipelined or counter circuits. The most critical trap: hold time violations CANNOT be fixed by slowing down the clock! If $t_{cq} + t_{\\text{comb}} < t_{\\text{hold}}$, the circuit will fail regardless of whether the clock runs at 1 GHz or 1 Hz.",
+      "core_concepts": "### Sequential Logic & Finite State Machines\nSequential circuits incorporate feedback memory elements whose current state depends on past input history.\n\n#### 1. Latches vs Flip-Flops & Timing Parameters\n- **Latch**: Level-sensitive memory element. Vulnerable to race-around in transparent state.\n- **Flip-Flop**: Edge-triggered memory element (master-slave or edge-detector).\n- **Setup Time ($t_{\\text{setup}}$)**: Minimum time data input must be stable BEFORE active clock edge.\n- **Hold Time ($t_{\\text{hold}}$)**: Minimum time data input must remain stable AFTER active clock edge.\n- **Maximum Clock Frequency Condition**:\n  $$T_{\\text{clk}} \\ge t_{cq} + t_{\\text{comb}} + t_{\\text{setup}} \\implies f_{\\text{max}} = \\frac{1}{T_{\\text{clk}}}$$\n- **Hold Time Violation Condition**:\n  $$t_{cq} + t_{\\text{comb}} \\ge t_{\\text{hold}}$$\n  Notice that hold time compliance is completely INDEPENDENT of clock frequency!\n\n#### 2. Flip-Flop Characteristic & Excitation Equations\n- **SR Flip-Flop**: $Q_{n+1} = S + R' Q_n$ (Constraint: $S R = 0$).\n- **JK Flip-Flop**: $Q_{n+1} = J Q_n' + K' Q_n$. Toggles when $J = K = 1$.\n- **D Flip-Flop**: $Q_{n+1} = D$.\n- **T Flip-Flop**: $Q_{n+1} = T \\oplus Q_n$.\n\n#### 3. Finite State Machines: Mealy vs Moore\n- **Moore Machine**: Outputs depend **solely on current state** ($Y = \\lambda(S)$). Output is synchronized with clock. Requires more states than Mealy for same sequence detection.\n- **Mealy Machine**: Outputs depend on **current state AND current inputs** ($Y = \\lambda(S, X)$). Reacts faster, but outputs can have asynchronous glitches when inputs change.",
+      "formal_theorems": [
+        "Maximum Clock Frequency Theorem: T_clk >= t_{cq,max} + t_{comb,max} + t_{setup} - t_{skew}.",
+        "Hold Time Invariant: t_{cq,min} + t_{comb,min} >= t_{hold} + t_{skew} (Independent of T_clk!)."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Maximum Clock Frequency Calculation",
+          "problem": "Flip-flop parameters: t_setup = 4 ns, t_hold = 2 ns, t_cq = 6 ns. Combinational path delay = 10 ns. Clock skew = 1 ns. Find f_max.",
+          "solution_steps": [
+            "Step 1: Clock period constraint: T_clk >= t_cq + t_comb + t_setup - t_skew.",
+            "Step 2: Worst-case: T_clk >= 6 + 10 + 4 - (-1) = 20 ns (with negative skew).",
+            "Step 3: Assuming zero or worst-case skew: T_clk >= 6 + 10 + 4 = 20 ns.",
+            "Step 4: f_max = 1 / T_clk = 1 / (20 * 10^{-9}) = 50 MHz."
+          ],
+          "shortcut_trick": "T_clk >= 6 + 10 + 4 = 20 ns => f_max = 50 MHz."
+        },
+        {
+          "title": "Example 2: Mod-N Counter State Analysis",
+          "problem": "A 4-bit binary up counter with asynchronous clear reset on state 1010 (10). What is the modulus of this counter?",
+          "solution_steps": [
+            "Step 1: Counter counts up: 0000, 0001, ..., 1001 (9).",
+            "Step 2: On next count, counter momentarily reaches 1010 (10).",
+            "Step 3: State 1010 activates clear logic, resetting counter back to 0000 almost instantaneously.",
+            "Step 4: Stable states are 0 through 9 (10 unique stable states).",
+            "Step 5: The counter is a Mod-10 (Decade) counter."
+          ],
+          "shortcut_trick": "Mod-10 counter (states 0 through 9 are stable)."
+        },
+        {
+          "title": "Example 3: Ring Counter vs Johnson (Twisted Ring) Counter",
+          "problem": "Compare the number of states and decoding complexity for 4-bit Ring vs Johnson counters.",
+          "solution_steps": [
+            "Step 1: Ring Counter: n flip-flops produce strictly n unique states. 4 flip-flops = 4 states. Decoding logic = 0 (each state directly read from flip-flop).",
+            "Step 2: Johnson Counter: Inverted feedback Q0' -> D3. Produces 2n unique states. 4 flip-flops = 2 * 4 = 8 states.",
+            "Step 3: Decoding logic for Johnson counter: 2-input AND gate per state."
+          ],
+          "shortcut_trick": "Ring counter: n states (4). Johnson counter: 2n states (8)."
+        },
+        {
+          "title": "Example 4: Sequence Detector State Count (Overlapping)",
+          "problem": "How many states are required in a Moore FSM to detect the sequence '101' with overlapping allowed?",
+          "solution_steps": [
+            "Step 1: Moore machine requires (n + 1) states to detect sequence of length n.",
+            "Step 2: States: S0 (Initial / no bits), S1 ('1'), S2 ('10'), S3 ('101' detected).",
+            "Step 3: Overlapping transition from S3: on input '0' goes to S2 ('10'); on input '1' goes to S1 ('1').",
+            "Step 4: Total states in Moore machine = 4 states (Mealy would require 3 states)."
+          ],
+          "shortcut_trick": "Moore machine requires 4 states; Mealy requires 3 states."
+        },
+        {
+          "title": "Example 5: Flip-Flop Conversion (JK to D)",
+          "problem": "Convert a JK flip-flop to operate as a D flip-flop using minimal logic.",
+          "solution_steps": [
+            "Step 1: Write excitation table: When D=0, want Q_{n+1}=0 => J=0, K=X. When D=1, want Q_{n+1}=1 => J=X, K=0.",
+            "Step 2: Connect J = D.",
+            "Step 3: Connect K = D'.",
+            "Step 4: Verification: When D=1, J=1, K=0 -> Sets Q to 1. When D=0, J=0, K=1 -> Resets Q to 0."
+          ],
+          "shortcut_trick": "Connect J = D and K = D'."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "T_clk >= t_cq + t_comb + t_setup",
+        "Hold check: t_cq + t_comb >= t_hold",
+        "Ring counter states: n",
+        "Johnson counter states: 2n",
+        "JK characteristic: Q_{n+1} = J Q' + K' Q",
+        "T characteristic: Q_{n+1} = T ^ Q"
+      ],
+      "problem_solving_tricks": [
+        "To find sequence detector state counts: Moore requires length + 1; Mealy requires length.",
+        "If an asynchronous counter triggers on negative edge, and Q connects to clock, it counts UP. If Q' connects to clock, it counts DOWN."
+      ],
+      "common_gate_traps": [
+        "Attempting to fix hold time violations by decreasing clock frequency (Hold violations are frequency-independent!).",
+        "Counting the transient clear state as a stable state in counter modulo calculations."
+      ],
+      "edge_cases": [
+        "Race-Around Condition in JK Latches: Occurs when J=1, K=1, clock pulse width t_p > t_{pd} (propagation delay). Output oscillates wildly during single clock pulse. Solved via Master-Slave flip-flop or edge-triggering.",
+        "Lock-up in Counters: Unused states transition into an infinite loop excluding valid count states. Avoided by self-correcting state transitions."
+      ]
+    },
+    {
+      "title": "Number Representations & Computer Arithmetic",
+      "professors_insight": "In IEEE 754 single precision, students routinely make two mistakes: 1. Forgetting the implicit leading 1 in the normalized significand. 2. Forgetting that the subnormal exponent is $1 - 127 = -126$ (NOT $-127$). Also, precision is governed by mantissa bits: single precision has 24 bits of precision ($23 + 1$), giving approximately $\\log_{10}(2^{24}) \\approx 7.2$ decimal digits.",
+      "core_concepts": "### Computer Arithmetic & Number Representations\nModern processors represent integers and real numbers using standardized binary encodings.\n\n#### 1. 2's Complement Representation\nFor an $n$-bit signed 2's complement number $A = (a_{n-1} a_{n-2} \\dots a_0)_2$:\n$$\\text{Value} = -a_{n-1} 2^{n-1} + \\sum_{i=0}^{n-2} a_i 2^i$$\n- **Dynamic Range**: $[-2^{n-1}, +2^{n-1} - 1]$.\n- Range asymmetry: There is one extra negative number ($-2^{n-1}$) than positive numbers. Negating $-2^{n-1}$ causes an overflow!\n- **Sign Extension**: To extend an $n$-bit 2's complement number to $m$ bits ($m > n$), replicate the most significant sign bit $a_{n-1}$ into all higher $(m - n)$ positions.\n- **Overflow Detection in 2's Complement Addition**:\n  Overflow occurs if and only if adding two numbers of the same sign produces a result of the opposite sign:\n  $$V = C_{\\text{in}} \\oplus C_{\\text{out}}$$\n  where $C_{\\text{in}}$ is carry into the sign bit, and $C_{\\text{out}}$ is carry out of the sign bit.\n\n#### 2. IEEE 754 Floating-Point Standard\n- **Single Precision (32-bit)**:\n  - Sign bit ($S$): 1 bit.\n  - Exponent ($E$): 8 bits (Excess-127 bias).\n  - Fraction / Mantissa ($M$): 23 bits (Normalized with hidden bit $1.M$).\n  $$\\text{Value} = (-1)^S \\times 1.M \\times 2^{E - 127}$$\n- **Double Precision (64-bit)**:\n  - Sign ($S$): 1 bit. Exponent ($E$): 11 bits (Excess-1023 bias). Mantissa ($M$): 52 bits.\n  $$\\text{Value} = (-1)^S \\times 1.M \\times 2^{E - 1023}$$\n- **Special Encodings**:\n  - Zero: $E = 0, M = 0$.\n  - Denormalized / Subnormal: $E = 0, M \\ne 0$. Value $= (-1)^S \\times 0.M \\times 2^{-126}$.\n  - Infinity ($\\pm \\infty$): $E = 255, M = 0$.\n  - NaN (Not a Number): $E = 255, M \\ne 0$.",
+      "formal_theorems": [
+        "2's Complement Overflow Theorem: Overflow V = C_{in, MSB} ^ C_{out, MSB}.",
+        "IEEE 754 Representation Theorem: Real numbers x in [1, 2) are uniformly partitioned into 2^{23} intervals of width 2^{-23} (Machine Epsilon eps = 2^{-23} approx 1.19 * 10^{-7})."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: IEEE 754 Single Precision Hex Encoding",
+          "problem": "Convert real number -0.75 into IEEE 754 32-bit floating point hexadecimal representation.",
+          "solution_steps": [
+            "Step 1: Sign bit S = 1 (negative).",
+            "Step 2: Convert magnitude to binary: 0.75 = 0.5 + 0.25 = 0.11_2.",
+            "Step 3: Normalize to 1.M format: 0.11_2 = 1.1_2 * 2^{-1}.",
+            "Step 4: Biased exponent: E = -1 + 127 = 126 = 01111110_2.",
+            "Step 5: Mantissa: M = 10000000000000000000000 (23 bits, drop implicit leading 1).",
+            "Step 6: Combine: Sign (1) | Exp (0111 1110) | Mantissa (1000 0000 ...)",
+            "  Bits: 1011 1111 0100 0000 0000 0000 0000 0000.",
+            "Step 7: Convert to Hexadecimal: 0xBF400000."
+          ],
+          "shortcut_trick": "Result is 0xBF400000."
+        },
+        {
+          "title": "Example 2: 2's Complement Sign-Extension and Range",
+          "problem": "8-bit 2's complement number is 0x80. Determine its decimal value and its 16-bit sign-extended hex value.",
+          "solution_steps": [
+            "Step 1: Binary: 10000000.",
+            "Step 2: MSB is 1 (negative). Value = -1 * 2^7 = -128.",
+            "Step 3: Sign extension: MSB is 1, so replicate 1s across upper 8 bits.",
+            "Step 4: 16-bit binary: 1111 1111 1000 0000.",
+            "Step 5: Hex: 0xFF80."
+          ],
+          "shortcut_trick": "Value = -128, 16-bit representation = 0xFF80."
+        },
+        {
+          "title": "Example 3: Overflow Detection in Addition",
+          "problem": "Add 8-bit signed 2's complement numbers A = 0x50 (+80) and B = 0x40 (+64). Detect overflow.",
+          "solution_steps": [
+            "Step 1: A = 0101 0000 (+80). B = 0100 0000 (+64).",
+            "Step 2: Sum: 01010000 + 01000000 = 1001 0000 (0x90).",
+            "Step 3: Carry into MSB (C_in) = 1; Carry out of MSB (C_out) = 0.",
+            "Step 4: V = C_in ^ C_out = 1 ^ 0 = 1 (OVERFLOW!).",
+            "Step 5: Result 10010000 represents -112, but true sum is +144 (outside range [-128, +127])."
+          ],
+          "shortcut_trick": "Overflow flag V = 1. (+80) + (+64) = +144 exceeds +127."
+        },
+        {
+          "title": "Example 4: Booth's Multiplier Cycle Operations",
+          "problem": "How many additions/subtractions are performed when multiplying by multiplier Q = 00111100 using Booth's algorithm?",
+          "solution_steps": [
+            "Step 1: Append Q_{-1} = 0: Sequence is 0 0 1 1 1 1 0 0 [0].",
+            "Step 2: Examine adjacent pairs (q_i, q_{i-1}):",
+            "  q0, q_{-1} = 00 -> Shift only.",
+            "  q1, q0 = 00 -> Shift only.",
+            "  q2, q1 = 10 -> SUBTRACTION.",
+            "  q3, q2 = 11 -> Shift only.",
+            "  q4, q3 = 11 -> Shift only.",
+            "  q5, q4 = 11 -> Shift only.",
+            "  q6, q5 = 01 -> ADDITION.",
+            "  q7, q6 = 00 -> Shift only.",
+            "Step 3: Total operations = exactly 1 subtraction and 1 addition (2 operations total)."
+          ],
+          "shortcut_trick": "Only 2 arithmetic operations (1 sub, 1 add) thanks to Booth's algorithm."
+        },
+        {
+          "title": "Example 5: Dynamic Range Comparison of Number Systems",
+          "problem": "Find dynamic range of 8-bit unsigned, sign-magnitude, 1's complement, and 2's complement.",
+          "solution_steps": [
+            "Step 1: Unsigned: [0, 2^8 - 1] = [0, 255].",
+            "Step 2: Sign-Magnitude: [-(2^7 - 1), +(2^7 - 1)] = [-127, +127]. (Has two zeros: +0, -0).",
+            "Step 3: 1's Complement: [-(2^7 - 1), +(2^7 - 1)] = [-127, +127]. (Has two zeros).",
+            "Step 4: 2's Complement: [-2^7, +2^7 - 1] = [-128, +127]. (Single unique zero)."
+          ],
+          "shortcut_trick": "2's complement is [-128, +127]; others are [-127, +127]."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "2's complement range: [-2^{n-1}, 2^{n-1} - 1]",
+        "IEEE 754 value: (-1)^S * (1.M) * 2^{E - 127}",
+        "Overflow: V = C_in ^ C_out",
+        "Single precision bias: 127; Double precision bias: 1023"
+      ],
+      "problem_solving_tricks": [
+        "In Booth's algorithm, count transitions between 0 and 1: a '10' is subtraction, a '01' is addition.",
+        "To negate a 2's complement number in binary quickly: leave all least significant zeros and the FIRST 1 unchanged, then invert all bits to the left!"
+      ],
+      "common_gate_traps": [
+        "Adding implicit 1 to subnormal numbers (E=0 means NO implicit 1).",
+        "Assuming C_out = 1 indicates overflow in signed addition (C_out indicates carry for unsigned; V = C_in ^ C_out indicates overflow for signed!)."
+      ],
+      "edge_cases": [
+        "Subnormal numbers in IEEE 754: When E=0 and M!=0, there is NO implicit leading 1 (significand is 0.M).",
+        "Negation of -128 in 8-bit 2's complement: -128 is 10000000. Inverting gives 01111111 + 1 = 10000000 (-128!). Overflow occurs because +128 cannot be represented in 8 bits."
+      ]
+    }
+  ]
+}

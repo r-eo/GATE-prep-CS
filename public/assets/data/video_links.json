@@ -1,0 +1,714 @@
+{
+  "discrete_mathematics": {
+    "discrete_mathematics_ch02_discrete_mathematics_graph_theory": [
+      {
+        "topic": "Graph Theory Complete Playlist (GO Classes)",
+        "title": "Graph Theory Complete Course - Discrete Mathematics | Complete Graph Theory Course | GO Classes",
+        "channel": "GO Classes for GATE CS",
+        "url": "https://www.youtube.com/playlist?list=PLIPZ2_p3RNHjQoj0k-BlI9zXE0QKdl-lI",
+        "is_playlist": true
+      },
+      {
+        "topic": "Discrete Math Playlist (Gate Smashers)",
+        "title": "Discrete Mathematics",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiH2wwES9vPWsEL6ipTaUSl3",
+        "is_playlist": true
+      },
+      {
+        "topic": "Planar Graphs & Euler's Formula",
+        "title": "Graph Theory Lecture 13 - Planar Graph, Planarity, Euler Formula for Planar Graphs | Deepak Poonia",
+        "channel": "GO Classes for GATE CS",
+        "url": "https://www.youtube.com/watch?v=Wpr43Ihl4_0",
+        "is_playlist": false
+      },
+      {
+        "topic": "Planarity, Graph Coloring & Matching",
+        "title": "Discrete Mathematics 05 : Planarity, Coloring, Matching | CS & IT | GATE 2026 Crash Course",
+        "channel": "GATE Wallah CSE & DA",
+        "url": "https://www.youtube.com/watch?v=nYq8Dd_ncAQ",
+        "is_playlist": false
+      },
+      {
+        "topic": "Kuratowski & Non-Planarity",
+        "title": "Episode 47: Graph Theory: Planar Graphs, Euler's Formula & Graph Coloring | GATE CSE",
+        "channel": "EDUCATA",
+        "url": "https://www.youtube.com/watch?v=lepY49b5SK8",
+        "is_playlist": false
+      }
+    ],
+    "discrete_mathematics_ch01_discrete_mathematics_combinatory": [
+      {
+        "topic": "Counting, Permutations & Pigeonhole (Ch-8)",
+        "title": "Counting | Chapter-8 | Discrete Mathematics | nesoacademy.org",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=lXmRlWy2r2U",
+        "is_playlist": false
+      },
+      {
+        "topic": "Generating Functions (NPTEL)",
+        "title": "Lec 29: Generating Functions",
+        "channel": "NPTEL IIT Guwahati",
+        "url": "https://www.youtube.com/watch?v=4IsWS8xnLLw",
+        "is_playlist": false
+      },
+      {
+        "topic": "Distribution Models (Balls & Bins)",
+        "title": "#09 Combinatorics | Distribution (Bin & Ball) | GATE 2023/24 | By Sachin Sir",
+        "channel": "GATE ACADEMY CS-IT & DSAI by Umesh Dhande",
+        "url": "https://www.youtube.com/watch?v=6s4ZZgZANIw",
+        "is_playlist": false
+      },
+      {
+        "topic": "Onto Functions & Inclusion-Exclusion",
+        "title": "Lecture 24D - Onto Functions - Inclusion Exclusion Principle | Combinatorics | Discrete Mathematics",
+        "channel": "GO Classes for GATE CS",
+        "url": "https://www.youtube.com/watch?v=-9HQqDyVG5k",
+        "is_playlist": false
+      },
+      {
+        "topic": "Inclusion-Exclusion & Derangements",
+        "title": "Discrete Mathematics 19 | Combinatorics - Inclusion Exclusion / Derangement | CS & IT | GATE 2024",
+        "channel": "GATE Wallah CSE & DA",
+        "url": "https://www.youtube.com/watch?v=e0JBSaQ86TA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Combinatorics Crash Course",
+        "title": "Discrete Mathematics 11 | Combinatorics Episode 1 | CS & IT | GATE Crash Course",
+        "channel": "GATE Wallah CSE & DA",
+        "url": "https://www.youtube.com/watch?v=rsRvOlgOw44",
+        "is_playlist": false
+      },
+      {
+        "topic": "Combinatorial Arguments (GO Classes)",
+        "title": "Lecture 14B - Combinatorial Arguments | GATE CSE 2019 Combinatorics | Discrete Mathematics",
+        "channel": "GO Classes for GATE CS",
+        "url": "https://www.youtube.com/watch?v=0z-UMkiXeNA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Combinatorics, Stars & Bars & Balls into Bins",
+        "title": "GATE CS Counting: Permutations, Stars & Bars, Inclusion-Exclusion | UGC NET, ISRO | DM Lesson 7",
+        "channel": "bytetitan",
+        "url": "https://www.youtube.com/watch?v=74hLHexM4cM",
+        "is_playlist": false
+      },
+      {
+        "topic": "Pigeonhole Principle (Textbook Walkthrough)",
+        "title": "A Pigeonhole Proof (6.2.2)",
+        "channel": "SawFin Mathematics",
+        "url": "https://www.youtube.com/watch?v=PeErJk98NRA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Pigeonhole Principle",
+        "title": "PIGEONHOLE PRINCIPLE - DISCRETE MATHEMATICS",
+        "channel": "TrevTutor",
+        "url": "https://www.youtube.com/watch?v=2-mxYrCNX60",
+        "is_playlist": false
+      },
+      {
+        "topic": "Pigeonhole Principle Proofs",
+        "title": "3.5.1 The Pigeonhole Principle: Video",
+        "channel": "MIT OpenCourseWare",
+        "url": "https://www.youtube.com/watch?v=4Dz4vNUxnZM",
+        "is_playlist": false
+      }
+    ],
+    "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic": [
+      {
+        "topic": "Propositional Logic",
+        "title": "Propositional Logic: The Complete Crash Course",
+        "channel": "TrevTutor",
+        "url": "https://www.youtube.com/watch?v=AVl3wK2yTEc",
+        "is_playlist": false
+      },
+      {
+        "topic": "First-Order Logic (Solved Problems)",
+        "title": "First Order Logic (Solved Problems) - Part 1",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=1bpXqRL2dl8",
+        "is_playlist": false
+      }
+    ],
+    "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra": [
+      {
+        "topic": "Lattices (Concept)",
+        "title": "Lattice",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=3UkC3sXLqhQ",
+        "is_playlist": false
+      },
+      {
+        "topic": "Lattices & Bounded/Distributive Lattices",
+        "title": "Lattice (GATE Problems) - Set 1",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=7rdAZHh7iSM",
+        "is_playlist": false
+      },
+      {
+        "topic": "Algebraic Structures & Group Theory",
+        "title": "Cyclic Group in Group Theory Explained | Discrete Mathematics for GATE CSE",
+        "channel": "THE GATEHUB",
+        "url": "https://www.youtube.com/watch?v=vQVk2Cq2cqw",
+        "is_playlist": false
+      },
+      {
+        "topic": "Groups & Cyclic Groups",
+        "title": "Definition of Group,semigroup,monoid,Abelian group,finite,infinite,order",
+        "channel": "Btech Maths Hub",
+        "url": "https://www.youtube.com/watch?v=0XakWaflAKc",
+        "is_playlist": false
+      }
+    ]
+  },
+  "databases": {
+    "databases_ch03_databases": [
+      {
+        "topic": "DBMS Complete Playlist (Gate Smashers)",
+        "title": "DBMS (Database Management system) Complete Playlist",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+        "is_playlist": true
+      },
+      {
+        "topic": "SQL Complete Playlist (Gate Smashers)",
+        "title": "Structured Query Language (SQL)",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiHqU4HKL7-SITyuSIcD93id",
+        "is_playlist": true
+      },
+      {
+        "topic": "Normalization Introduction",
+        "title": "Lec-24: Introduction to Normalization | Insertion, Deletion & Updation Anomaly",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=5GDTIUVlHB8",
+        "is_playlist": false
+      },
+      {
+        "topic": "Relational Algebra Basics",
+        "title": "Lec-50: Introduction to Relational Algebra | Database Management System",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=4YilEjkNPrQ",
+        "is_playlist": false
+      },
+      {
+        "topic": "BCNF (Boyce-Codd Normal Form)",
+        "title": "Lec-30: Boyce Codd Normal Form #BCNF #DBMS #Normalization with best examples",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=mf_PbWPo7VM",
+        "is_playlist": false
+      },
+      {
+        "topic": "Third Normal Form (3NF)",
+        "title": "Lec-29: Third Normal Form in dbms with examples in Hindi | Normalization",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=IeSai2JVm78",
+        "is_playlist": false
+      },
+      {
+        "topic": "All Normal Forms (1NF–BCNF)",
+        "title": "Lec-33: All Normal Forms with Real life examples | 1NF 2NF 3NF BCNF 4NF 5NF | All in One",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=EGEwkad_llA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Relational Algebra GATE Questions",
+        "title": "Lec-130: Important Question on Relational Algebra | DBMS",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=AIaGnc2E5xc",
+        "is_playlist": false
+      }
+    ]
+  },
+  "programming_data_structures": {
+    "programming_data_structures_ch03_programming_and_ds_data_structures": [
+      {
+        "topic": "Binary Trees & BSTs",
+        "title": "Day 10 | Data Structures – Binary Trees & Binary Search Trees | GATE CSE",
+        "channel": "Margam Academy",
+        "url": "https://www.youtube.com/watch?v=Ib1e2-GrsuI",
+        "is_playlist": false
+      },
+      {
+        "topic": "Data Structures Introduction",
+        "title": "Introduction to Data Structures",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=xLetJpcjHS0",
+        "is_playlist": false
+      },
+      {
+        "topic": "Heaps, Heapify & Heap Sort",
+        "title": "2.6.3 Heap - Heap Sort - Heapify - Priority Queues",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=HqPJF2L5h9U",
+        "is_playlist": false
+      },
+      {
+        "topic": "Hashing Techniques & Collisions",
+        "title": "Hashing Technique - Simplified",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=mFY0J5W8Udk",
+        "is_playlist": false
+      },
+      {
+        "topic": "Hashing Overview (GATE)",
+        "title": "Hashing - Introduction to Hasing | C++ Placement Coure | Lecture 32.1",
+        "channel": "Apna College",
+        "url": "https://www.youtube.com/watch?v=0kfM_YEzR94",
+        "is_playlist": false
+      },
+      {
+        "topic": "Max-Heap & Min-Heap Trees",
+        "title": "L-3.13: Introduction to Heap Tree with examples | Max Min Heap",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=uuot9ItgTEI",
+        "is_playlist": false
+      }
+    ],
+    "programming_data_structures_ch05_programming_programming_in_c": [
+      {
+        "topic": "Introduction to Pointers in C",
+        "title": "Introduction to Pointers in C",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=f2i0CnUOniA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Pointers & Arrays in C",
+        "title": "Pointer Application (Finding the Largest & Smallest Elements in an Array)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=qxUd5av1OYI",
+        "is_playlist": false
+      },
+      {
+        "topic": "Pointers in C / C++ Full Course",
+        "title": "Pointers in C / C++ [Full Course]",
+        "channel": "freeCodeCamp.org",
+        "url": "https://www.youtube.com/watch?v=zuegQmMdy8M",
+        "is_playlist": false
+      }
+    ],
+    "programming_data_structures_ch04_programming_and_ds_programming": [
+      {
+        "topic": "Recursion & Tracing",
+        "title": "C Programming for GATE 2027 🔥 Recursion & Variables | Lecture 02 | Abdul Bari Sir",
+        "channel": "GeeksforGeeks GATE",
+        "url": "https://www.youtube.com/watch?v=f9_K2mR0jlA",
+        "is_playlist": false
+      },
+      {
+        "topic": "Recursion in C (Stack Trace)",
+        "title": "C_104 Recursion in C | Introduction to Recursion",
+        "channel": "Jenny's Lectures CS IT",
+        "url": "https://www.youtube.com/watch?v=KQZIBckWK-s",
+        "is_playlist": false
+      },
+      {
+        "topic": "Recursion & Recurrence Basics",
+        "title": "Recursion in Programming | Smallest Recursive Program | Recursion using stack",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=azXr6nTaD9M",
+        "is_playlist": false
+      },
+      {
+        "topic": "Recursion Time Complexity",
+        "title": "Lec-45: The Magic of Recursion: Understanding the Power of Recursive Functions | Time Complexity",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=E3i5Tm9k38s",
+        "is_playlist": false
+      }
+    ]
+  },
+  "computer_networks": {
+    "computer_networks_ch02_computer_networks": [
+      {
+        "topic": "VLSM Subnetting",
+        "title": "Lec-53: VLSM in Classless Addressing(CIDR) | Variable Length Subnet Masking",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=DFjz3yxe3aU",
+        "is_playlist": false
+      },
+      {
+        "topic": "CIDR & Classless Addressing",
+        "title": "Lec-52: Numerical Question on CIDR | Classless Addressing | Very Imp for all Competitive Exams",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=jXioURQ2v8E",
+        "is_playlist": false
+      },
+      {
+        "topic": "TCP Congestion Control",
+        "title": "Lec-74: TCP Congestion Control in Computer Networks in Hindi",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=0bc_T_pEZmo",
+        "is_playlist": false
+      },
+      {
+        "topic": "CSMA/CD Numericals & Backoff",
+        "title": "Lec-38: GATE Question on CSMA/CD | GATE-2015",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=oNOVfVcWBXc",
+        "is_playlist": false
+      },
+      {
+        "topic": "CSMA/CD Protocol",
+        "title": "Lec-36: Carrier Sense Multiple Access/ Collision Detection | CSMA/CD | Computer Networks",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=v_z888gQWq0",
+        "is_playlist": false
+      }
+    ]
+  },
+  "algorithms": {
+    "algorithms_ch01_algorithms": [
+      {
+        "topic": "Introduction to Algorithms (Abdul Bari)",
+        "title": "1. Introduction to Algorithms",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=0IAPZzGSbME",
+        "is_playlist": false
+      },
+      {
+        "topic": "QuickSort Algorithm",
+        "title": "2.8.1  QuickSort Algorithm",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=7h1s2SojIRw",
+        "is_playlist": false
+      },
+      {
+        "topic": "Master Theorem",
+        "title": "2.4.1 Masters Theorem in Algorithms for Dividing Function #1",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=OynWkEj0S-s",
+        "is_playlist": false
+      },
+      {
+        "topic": "MergeSort Algorithm",
+        "title": "2.7.2.  Merge Sort Algorithm",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=mB5HXBb_HY8",
+        "is_playlist": false
+      },
+      {
+        "topic": "Prim's & Kruskal's MST Algorithms",
+        "title": "3.5 Prims and Kruskals Algorithms - Greedy Method",
+        "channel": "Abdul Bari",
+        "url": "https://www.youtube.com/watch?v=4ZlRH0eK-qQ",
+        "is_playlist": false
+      }
+    ]
+  },
+  "general_aptitude": {
+    "general_aptitude_ch09_general_aptitude_quantitative_aptitude": [
+      {
+        "topic": "Quantitative Aptitude Complete Course",
+        "title": "GATE 2026 General Aptitude | Syllabus & Overview | Quant Aptitude | Live Complete Course | Christy V",
+        "channel": "Christy's Classes",
+        "url": "https://www.youtube.com/watch?v=lwoht18OSPk",
+        "is_playlist": false
+      },
+      {
+        "topic": "Fundamental Principle of Counting",
+        "title": "#9 | Fundamental Principle of Counting | Aptitude in 30 Minutes | UPSC CSAT | Christy Varghese",
+        "channel": "Christy's Classes",
+        "url": "https://www.youtube.com/watch?v=BNu9XgJIjro",
+        "is_playlist": false
+      },
+      {
+        "topic": "General Aptitude Full Syllabus Revision",
+        "title": "GATE 2026 | GENERAL APTITUDE GATE Full Syllabus Maha Revision | 15 Marks One-Shot | Vishal Soni Sir",
+        "channel": "Kreatryx GATE - EE, ECE & IN by Unacademy",
+        "url": "https://www.youtube.com/watch?v=6wFXecJGc00",
+        "is_playlist": false
+      }
+    ],
+    "general_aptitude_ch10_general_aptitude_spatial_aptitude": [
+      {
+        "topic": "Cubes, Painting & Dices (Spatial)",
+        "title": "General Aptitude 07 | Cubes and Dices | All Branches | GATE 2027 Preparation",
+        "channel": "GATE Wallah",
+        "url": "https://www.youtube.com/watch?v=UMTnaaQLjqo",
+        "is_playlist": false
+      }
+    ],
+    "general_aptitude_ch08_general_aptitude_analytical_aptitude": [
+      {
+        "topic": "Syllogism & Logical Deduction",
+        "title": "Introduction to syllogism | Rules of Inference | MDU BCA MFCS | BJ SCHOLARS",
+        "channel": "BJ SCHOLARS",
+        "url": "https://www.youtube.com/watch?v=n4dBFTAQxOo",
+        "is_playlist": false
+      },
+      {
+        "topic": "Analytical Reasoning PYQs",
+        "title": "Logical Reasoning & Aptitude PYQ Series || Episode -1 || by Siddharth Sir #ese2025 #gate2026",
+        "channel": "GATE ACADEMY by Umesh Dhande",
+        "url": "https://www.youtube.com/watch?v=NHE_pyqi_Mc",
+        "is_playlist": false
+      }
+    ],
+    "general_aptitude_ch11_general_aptitude_verbal_aptitude": [
+      {
+        "topic": "Verbal Ability One-Shot (GATE)",
+        "title": "GATE Verbal Ability One Shot 🚀 | Complete Aptitude Preparation for All Branches | Ashutosh Sir",
+        "channel": "Masked Monk",
+        "url": "https://www.youtube.com/watch?v=rdj9dxeZAqY",
+        "is_playlist": false
+      },
+      {
+        "topic": "Verbal Ability Revision One-Shot",
+        "title": "GATE 2026 महा Revision | Verbal Ability One Shot | Maha Revision | All Branches | One Shot",
+        "channel": "GeeksforGeeks GATE",
+        "url": "https://www.youtube.com/watch?v=Z8f9la-GZO8",
+        "is_playlist": false
+      }
+    ]
+  },
+  "engineering_mathematics": {
+    "engineering_mathematics_ch06_engineering_mathematics_linear_algebra": [
+      {
+        "topic": "Eigenvectors & Eigenvalues (3Blue1Brown)",
+        "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+        "is_playlist": false
+      },
+      {
+        "topic": "Quick Trick for 2x2 Eigenvalues (3Blue1Brown)",
+        "title": "A quick trick for computing eigenvalues | Chapter 15, Essence of linear algebra",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=e50Bj7jn9IQ",
+        "is_playlist": false
+      }
+    ],
+    "engineering_mathematics_ch07_engineering_mathematics_probability": [
+      {
+        "topic": "Quick Proof of Bayes' Theorem",
+        "title": "The quick proof of Bayes' theorem",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=U_85TaXbeIo",
+        "is_playlist": false
+      },
+      {
+        "topic": "Bayes' Theorem (Visual Geometry)",
+        "title": "Bayes theorem, the geometry of changing beliefs",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+        "is_playlist": false
+      },
+      {
+        "topic": "Bayes' Theorem Worked Example",
+        "title": "Bayes' Theorem - Example: A disjoint union",
+        "channel": "Dr. Trefor Bazett",
+        "url": "https://www.youtube.com/watch?v=k6Dw0on6NtM",
+        "is_playlist": false
+      }
+    ],
+    "engineering_mathematics_ch05_engineering_mathematics_calculus": [
+      {
+        "topic": "The Essence of Calculus (Overview)",
+        "title": "The essence of calculus",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+        "is_playlist": false
+      },
+      {
+        "topic": "Essence of Calculus Playlist",
+        "title": "Essence of calculus",
+        "channel": "3Blue1Brown",
+        "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+        "is_playlist": true
+      }
+    ]
+  },
+  "theory_of_computation": {
+    "theory_of_computation_ch06_theory_of_computation": [
+      {
+        "topic": "TOC Complete Playlist (Neso Academy)",
+        "title": "Theory of Computation (TOC)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhd3kSEsaT5rxvVnIh4UK-r",
+        "is_playlist": true
+      },
+      {
+        "topic": "Pumping Lemma (Regular Languages)",
+        "title": "Pumping Lemma (For Regular Languages)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=dikEDuepOtI",
+        "is_playlist": false
+      },
+      {
+        "topic": "Myhill-Nerode & DFA Minimization",
+        "title": "Minimization of Deterministic Finite Automata (DFA)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=hOzc4BUIXRk",
+        "is_playlist": false
+      },
+      {
+        "topic": "Turing Machine Introduction",
+        "title": "Turing Machine - Introduction (Part 1)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=PvLaPKPzq2I",
+        "is_playlist": false
+      }
+    ]
+  },
+  "operating_systems": {
+    "operating_systems_ch05_operating_system": [
+      {
+        "topic": "CPU Scheduling Algorithms",
+        "title": "L-2.1: Process Scheduling Algorithms (Preemption Vs Non-Preemption) | CPU Scheduling in OS",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=zFnrUVqtiOY",
+        "is_playlist": false
+      },
+      {
+        "topic": "CPU Scheduling Introduction",
+        "title": "Introduction to CPU Scheduling",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=EWkQl0n0w5M",
+        "is_playlist": false
+      },
+      {
+        "topic": "Paging & TLB",
+        "title": "L-5.9: What is Paging | Memory management |  Operating System",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=6c-mOFZwP_8",
+        "is_playlist": false
+      },
+      {
+        "topic": "Page Replacement (FIFO / LRU / OPT)",
+        "title": "L-5.22: Page Replacement Introduction | FIFO Page Replacement algorithm | Operating System",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=8rcUs5RutX0",
+        "is_playlist": false
+      },
+      {
+        "topic": "Disk Scheduling (SCAN / LOOK / SSTF)",
+        "title": "L-6.3: Disk Scheduling Algorithm | Operating System",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=9uoa_p8q47Y",
+        "is_playlist": false
+      }
+    ]
+  },
+  "compiler_design": {
+    "compiler_design_ch02_compiler_design": [
+      {
+        "topic": "Semantic Analysis & SDT",
+        "title": "Semantic Analysis | Chapter-5 | Compiler Design | nesoacademy.org",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=0i8q9Gubu6Q",
+        "is_playlist": false
+      },
+      {
+        "topic": "Compiler Design Complete Playlist",
+        "title": "Compiler Design (Complete Playlist)",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc",
+        "is_playlist": true
+      },
+      {
+        "topic": "Compiler Design Intro & Syllabus",
+        "title": "Lec-1: Compiler Design Syllabus Discussion for Competitive & College/University Exams",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=XUsw5igq4DM",
+        "is_playlist": false
+      },
+      {
+        "topic": "FOLLOW() Set",
+        "title": "Lec-6: Find FOLLOW() in Compiler Design | Learn First() & Follow() in Easiest way",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=WUwG50xJ9vc",
+        "is_playlist": false
+      },
+      {
+        "topic": "SLR(1) Parsing Table",
+        "title": "Lec-12: SLR(1) Parsing Table | Check Whether a Grammar is SLR(1) or Not | Bottom-Up Parser",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=Z1Hu9TIef9k",
+        "is_playlist": false
+      },
+      {
+        "topic": "LL(1) Parsing Table",
+        "title": "Lec-8: LL(1) Parsing Table | Check Whether a Grammar is LL(1) or Not",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=WTxdKQmsfho",
+        "is_playlist": false
+      },
+      {
+        "topic": "Comparison of All Parsers",
+        "title": "Lec-32: Comparison of all Parsers in Compiler Design",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=ixymnEQrlWU",
+        "is_playlist": false
+      },
+      {
+        "topic": "LALR vs CLR Parsing Table",
+        "title": "Lec-14: LALR Parsing Table | LALR vs CLR | Compiler Design",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=GOlsYofJjyQ",
+        "is_playlist": false
+      }
+    ]
+  },
+  "computer_organization": {
+    "computer_organization_ch01_co_architecture": [
+      {
+        "topic": "Instruction Pipelining",
+        "title": "Instruction Pipelining | Chapter-7 | Computer Organization & Architecture (COA)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=j8RKaeANQ-o",
+        "is_playlist": false
+      },
+      {
+        "topic": "Cache Mapping Techniques",
+        "title": "L-3.5: What is Cache Mapping || Cache Mapping techniques || Computer Organisation and Architecture",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=m1dA7D6c3C0",
+        "is_playlist": false
+      },
+      {
+        "topic": "Direct Mapping & Address Split",
+        "title": "L-3.6: Direct Mapping with Example in Hindi | Cache Mapping | Computer Organisation and Architecture",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=eObN3u3eAnU",
+        "is_playlist": false
+      },
+      {
+        "topic": "Cache Mapping GATE PYQs",
+        "title": "L-3.7: GATE 2005 Question on Direct Mapping | Cache Mapping Questions | Computer Organization",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=jZ2jRBVhgSY",
+        "is_playlist": false
+      }
+    ]
+  },
+  "digital_logic": {
+    "digital_logic_ch04_digital_logic": [
+      {
+        "topic": "JK Flip-Flop & Excitation Table",
+        "title": "Lec - 34: JK flip flop Characteristic & Excitation Table | Sequential Circuits | Digital Electronics",
+        "channel": "Gate Smashers",
+        "url": "https://www.youtube.com/watch?v=iX_jzBL1-Dk",
+        "is_playlist": false
+      },
+      {
+        "topic": "Logic Gates & Boolean Basics",
+        "title": "Logic Gates (Part 1)",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=xDARFvArIpc",
+        "is_playlist": false
+      },
+      {
+        "topic": "Flip-Flops & Sequential Circuits",
+        "title": "Introduction to Sequential Circuits | Important",
+        "channel": "Neso Academy",
+        "url": "https://www.youtube.com/watch?v=AaN72s5WfOM",
+        "is_playlist": false
+      }
+    ]
+  }
+}

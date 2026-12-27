@@ -1,0 +1,227 @@
+{
+  "total_mocks": 10,
+  "unique_questions_total": 650,
+  "blueprint": "Official GATE CS: 10 GA (15 marks) + 55 CS (85 marks) = 65 Qs, 100 marks, 180 min",
+  "mocks": [
+    {
+      "id": "mock_01",
+      "title": "Mock Test 01 — PYQ Foundation I",
+      "description": "Classic official GATE CS questions paired with core Tier-1 warm-up drills to calibrate pacing and accuracy.",
+      "focus": "PYQ-Heavy Foundation (80% PYQ / 20% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "Practice": 13,
+        "PYQ": 52
+      },
+      "type_mix": {
+        "NAT": 16,
+        "MCQ": 41,
+        "MSQ": 8
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_02",
+      "title": "Mock Test 02 — PYQ Foundation II",
+      "description": "Broad syllabus coverage anchored in recent GATE papers with zero overlap against Mock 01.",
+      "focus": "PYQ-Heavy Foundation (80% PYQ / 20% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "PYQ": 52,
+        "Practice": 13
+      },
+      "type_mix": {
+        "MCQ": 38,
+        "MSQ": 12,
+        "NAT": 15
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_03",
+      "title": "Mock Test 03 — PYQ Foundation III",
+      "description": "Official multi-year GATE PYQs supplemented with solver-verified numerical and MSQ checkpoints.",
+      "focus": "PYQ-Heavy Foundation (75% PYQ / 25% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "PYQ": 49,
+        "Practice": 16
+      },
+      "type_mix": {
+        "MCQ": 39,
+        "MSQ": 10,
+        "NAT": 16
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_04",
+      "title": "Mock Test 04 — Balanced Simulation I",
+      "description": "Mirrors modern GATE CS MCQ/MSQ/NAT structure with balanced emphasis across Tier 1 and Tier 2.",
+      "focus": "Balanced Official Simulation (55% PYQ / 45% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "PYQ": 36,
+        "Practice": 29
+      },
+      "type_mix": {
+        "MCQ": 43,
+        "MSQ": 7,
+        "NAT": 15
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_05",
+      "title": "Mock Test 05 — Balanced Simulation II",
+      "description": "Full-length exam stamina test mixing contemporary PYQs with fresh textbook-derived derivations.",
+      "focus": "Balanced Official Simulation (55% PYQ / 45% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "PYQ": 36,
+        "Practice": 29
+      },
+      "type_mix": {
+        "MCQ": 40,
+        "NAT": 16,
+        "MSQ": 9
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_06",
+      "title": "Mock Test 06 — Balanced Simulation III",
+      "description": "Equal blend of official GATE questions and solver-verified drills targeting partial-formula twists.",
+      "focus": "Balanced Official Simulation (50% PYQ / 50% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "PYQ": 33,
+        "Practice": 32
+      },
+      "type_mix": {
+        "MCQ": 41,
+        "MSQ": 9,
+        "NAT": 15
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_07",
+      "title": "Mock Test 07 — Tier-1 Mastery Sprint I",
+      "description": "Sharp focus on high-yield scoring traps in DM, GA, PDS, DBMS, and CN alongside tougher 2-mark NAT/MSQ items.",
+      "focus": "Tier-1 Scoring Challenge (35% PYQ / 65% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "Practice": 42,
+        "PYQ": 23
+      },
+      "type_mix": {
+        "NAT": 18,
+        "MCQ": 37,
+        "MSQ": 10
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_08",
+      "title": "Mock Test 08 — Tier-1 Mastery Sprint II",
+      "description": "High-discrimination mock testing edge cases, multi-select reasoning, and time pressure management.",
+      "focus": "Tier-1 Scoring Challenge (35% PYQ / 65% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "Practice": 42,
+        "PYQ": 23
+      },
+      "type_mix": {
+        "NAT": 18,
+        "MCQ": 37,
+        "MSQ": 10
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_09",
+      "title": "Mock Test 09 — Grand Finale Capstone I",
+      "description": "Complete GATE 2027 dress rehearsal combining tricky PYQs with demanding solver-verified problems.",
+      "focus": "Full-Difficulty Capstone (40% PYQ / 60% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "Practice": 39,
+        "PYQ": 26
+      },
+      "type_mix": {
+        "NAT": 18,
+        "MCQ": 35,
+        "MSQ": 12
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    },
+    {
+      "id": "mock_10",
+      "title": "Mock Test 10 — Grand Finale Capstone II",
+      "description": "Final full-length GATE CS 2027 mock designed to stress-test elimination, virtual calculator speed, and accuracy.",
+      "focus": "Full-Difficulty Capstone (40% PYQ / 60% Practice)",
+      "duration_minutes": 180,
+      "total_questions": 65,
+      "total_marks": 100,
+      "source_mix": {
+        "Practice": 39,
+        "PYQ": 26
+      },
+      "type_mix": {
+        "NAT": 17,
+        "MCQ": 38,
+        "MSQ": 10
+      },
+      "sections_summary": {
+        "GA": 15,
+        "CS": 85
+      }
+    }
+  ]
+}

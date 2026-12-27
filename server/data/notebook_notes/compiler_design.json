@@ -1,0 +1,351 @@
+{
+  "subject_id": "compiler_design",
+  "subject_name": "Compiler Design",
+  "code": "CD",
+  "tier": "tier2",
+  "priority_label": "Tier 2 — Core",
+  "weightage": "4-6 Marks",
+  "chapters": [
+    {
+      "chapter_id": "compiler_design_ch02_compiler_design",
+      "title": "Compiler Design",
+      "one_line_hook": "Compiler Design is 5 deterministic checks: count tokens, build FIRST/FOLLOW, compare LR state/conflict tables, trace SDT direction, and solve data-flow fixed points.",
+      "must_know_order": [
+        "1. Phases, Symbol Table & Lexical Token Counting (Maximal Munch)",
+        "2. FIRST / FOLLOW, Left Recursion & LL(1) Conditions",
+        "3. LR(0) / SLR(1) / LALR(1) / CLR(1) Hierarchy & Conflict Rules",
+        "4. SDT: S-Attributed vs L-Attributed & Embedded Action Markers",
+        "5. 3AC (Quads / Triples / Indirect), SSA $\\phi$ & Backpatching",
+        "6. Basic Block Leaders (3 Rules), DAG & Loop Optimizations",
+        "7. Data-Flow: Liveness (Backward) & Reaching Defs (Forward)",
+        "8. Register Allocation: Graph Coloring ($\\chi$) & Sethi-Ullman"
+      ],
+      "formulas": [
+        {
+          "name": "Lexical Buffer Pair & Thompson's NFA Bound",
+          "latex": "$$\\text{Max Lexeme} \\le N, \\qquad |Q_{\\text{Thompson NFA}}(r)| \\le 2|r|$$",
+          "variables": [
+            {"symbol": "$N$", "meaning": "Size (bytes) of each half of the twin input buffer", "constraint": "Uses EOF sentinels"},
+            {"symbol": "$|r|$", "meaning": "Length (symbols + operators) of regular expression $r$", "constraint": "Exact bound $O(|r|)$ states"}
+          ],
+          "twists": [
+            {
+              "label": "Double-Buffer Sentinel Speedup",
+              "derived_latex": "$$\\text{Sentinel } \\text{EOF} \\text{ at end of each } N\\text{-byte half} \\implies 1 \\text{ test/char (not 2)}$$",
+              "when_used": "Eliminates separate buffer-boundary check on every character advance."
+            }
+          ],
+          "partial_uses": [
+            "String literal `\"a + b = %d\"` ALWAYS counts as **1 single token** regardless of spaces/symbols inside.",
+            "Comments and `#include` / macros are removed before parsing — zero parser tokens!"
+          ]
+        },
+        {
+          "name": "`FIRST` & `FOLLOW` Set Propagation Rules",
+          "latex": "$$A \\to \\alpha B \\beta \\implies \\big(\\operatorname{FIRST}(\\beta)\\setminus\\{\\epsilon\\}\\big) \\subseteq \\operatorname{FOLLOW}(B); \\quad \\epsilon\\in\\operatorname{FIRST}(\\beta) \\Rightarrow \\operatorname{FOLLOW}(A)\\subseteq\\operatorname{FOLLOW}(B)$$",
+          "variables": [
+            {"symbol": "$A, B$", "meaning": "Non-terminals ($S$ = start symbol)", "constraint": "$\\$ \\in \\operatorname{FOLLOW}(S)$ always"},
+            {"symbol": "$\\alpha, \\beta$", "meaning": "Strings in $(V\\cup\\Sigma)^*$", "constraint": "If $\\beta = \\epsilon$, treat $\\epsilon \\in \\operatorname{FIRST}(\\beta)$"},
+            {"symbol": "$\\operatorname{FIRST}, \\operatorname{FOLLOW}$", "meaning": "Leading / immediately-following terminals", "constraint": "$\\epsilon$ NEVER enters `FOLLOW`!"}
+          ],
+          "twists": [
+            {
+              "label": "`FIRST` of Sequence $X_1 X_2 \\dots X_k$",
+              "derived_latex": "$$\\operatorname{FIRST}(X_1\\dots X_k) = \\bigcup_{j=1}^m \\big(\\operatorname{FIRST}(X_j)\\setminus\\{\\epsilon\\}\\big) \\;\\;\\text{(stop at first non-nullable } X_m\\text{)}$$",
+              "when_used": "Include $\\epsilon$ iff ALL $X_1,\\dots,X_k$ can derive $\\epsilon$."
+            }
+          ],
+          "partial_uses": [
+            "Iterate `FOLLOW` propagation until sets stabilize (fixed point) — 1 missed cyclic dependency breaks LL(1)/SLR(1) tables!",
+            "Sanity check: if you ever write $\\epsilon$ inside a `FOLLOW` set, erase it immediately."
+          ]
+        },
+        {
+          "name": "`LL(1)` Grammar Disjointness Conditions",
+          "latex": "$$A \\to \\alpha \\mid \\beta \\;\\text{ is } LL(1) \\iff \\operatorname{FIRST}(\\alpha) \\cap \\operatorname{FIRST}(\\beta) = \\emptyset \\;\\land\\; \\big(\\alpha \\Rightarrow^* \\epsilon \\Rightarrow \\operatorname{FIRST}(\\beta) \\cap \\operatorname{FOLLOW}(A) = \\emptyset\\big)$$",
+          "variables": [
+            {"symbol": "$\\alpha, \\beta$", "meaning": "Distinct right-hand alternatives of non-terminal $A$", "constraint": "Check every pair $(\\alpha,\\beta)$"},
+            {"symbol": "$M[A, a]$", "meaning": "LL(1) parsing table cell for non-terminal $A$, terminal $a$", "constraint": "At most 1 entry per cell"}
+          ],
+          "twists": [
+            {
+              "label": "Compact Equivalent Check",
+              "derived_latex": "$$\\operatorname{FIRST}\\big(\\alpha\\cdot\\operatorname{FOLLOW}(A)\\big) \\cap \\operatorname{FIRST}\\big(\\beta\\cdot\\operatorname{FOLLOW}(A)\\big) = \\emptyset$$",
+              "when_used": "Unifies both LL(1) conditions into one rule; also handles BOTH $\\alpha, \\beta \\Rightarrow^* \\epsilon$ (not LL(1)!)."
+            },
+            {
+              "label": "Where `A -> ε` Goes in Table $M$",
+              "derived_latex": "$$A \\to \\epsilon \\implies \\text{insert in } M[A, t] \\;\\;\\forall t \\in \\operatorname{FOLLOW}(A)$$",
+              "when_used": "Never create a column for $\\epsilon$; use `FOLLOW(A)` (which may contain `$`)."
+            }
+          ],
+          "partial_uses": [
+            "If BOTH $\\alpha \\Rightarrow^* \\epsilon$ and $\\beta \\Rightarrow^* \\epsilon$, grammar is ambiguous $\\implies$ NEVER LL(1)!"
+          ]
+        },
+        {
+          "name": "Direct Left Recursion Elimination",
+          "latex": "$$A \\to A\\alpha \\mid \\beta \\quad\\Longleftrightarrow\\quad A \\to \\beta A', \\quad A' \\to \\alpha A' \\mid \\epsilon$$",
+          "variables": [
+            {"symbol": "$A$", "meaning": "Left-recursive non-terminal", "constraint": "Direct: starts with $A$"},
+            {"symbol": "$\\alpha$", "meaning": "Recursive tail string", "constraint": "Assume $\\alpha \\ne \\epsilon$"},
+            {"symbol": "$\\beta$", "meaning": "Base alternative NOT starting with $A$", "constraint": "At least 1 $\\beta$ required"}
+          ],
+          "twists": [
+            {
+              "label": "Multiple Alternatives Form",
+              "derived_latex": "$$A \\to A\\alpha_1 \\mid \\dots \\mid A\\alpha_m \\mid \\beta_1 \\mid \\dots \\mid \\beta_n \\Rightarrow A \\to \\beta_j A',\\; A' \\to \\alpha_i A' \\mid \\epsilon$$",
+              "when_used": "Also note associativity flips: left-recursive $E\\to E+T$ becomes right-recursive $E'\\to +TE'$!"
+            }
+          ],
+          "partial_uses": [
+            "After eliminating left recursion, remember to preserve left-associativity in semantic actions (use inherited attribute in $E'$!)."
+          ]
+        },
+        {
+          "name": "`LR` Parser Power & State Count Hierarchy",
+          "latex": "$$LR(0) \\subsetneq SLR(1) \\subsetneq LALR(1) \\subsetneq CLR(1), \\qquad |LR(0)| = |SLR(1)| = |LALR(1)| \\le |CLR(1)|$$",
+          "variables": [
+            {"symbol": "$|P|$", "meaning": "Number of canonical item-set states (DFA rows)", "constraint": "Same $LR(0)$ core $\\Rightarrow$ merged in LALR"},
+            {"symbol": "$\\subsetneq$", "meaning": "Strict inclusion of GRAMMAR classes", "constraint": "All 3 LR(1) parsers recognize ALL DCFLs!"}
+          ],
+          "twists": [
+            {
+              "label": "Where `LL(1)` Actually Sits!",
+              "derived_latex": "$$LL(1) \\subsetneq CLR(1) = LR(1), \\qquad LL(1) \\text{ incomparable with } LR(0), SLR(1), LALR(1)$$",
+              "when_used": "Frequent GATE MCQ trap: LL(1) is NOT a subset of LALR(1) or SLR(1)!"
+            },
+            {
+              "label": "SLR(1) Reduce Placement vs LR(0)",
+              "derived_latex": "$$LR(0): A\\to\\alpha\\cdot \\text{ in ALL } \\Sigma\\cup\\{\\$\\}; \\qquad SLR(1): \\text{ONLY in } \\operatorname{FOLLOW}(A)$$",
+              "when_used": "Check if shift terminal falls outside `FOLLOW(A)` to resolve an LR(0) S-R conflict."
+            }
+          ],
+          "partial_uses": [
+            "Instant NAT: given 18 LR(0) states and 32 CLR(1) states, LALR(1) = **18** states, SLR(1) = **18** states!",
+            "Grammar language class: $L(SLR(1)) = L(LALR(1)) = L(CLR(1)) = \\text{DCFL}$; $L(LR(0)) =$ prefix-free DCFLs."
+          ]
+        },
+        {
+          "name": "`S`-Attributed vs `L`-Attributed Dependency Rule",
+          "latex": "$$A \\to X_1 X_2 \\dots X_j \\dots X_n: \\quad X_j.\\text{inh} = f\\big(A.\\text{inh},\\; X_1.\\text{any}, \\dots, X_{j-1}.\\text{any}\\big)$$",
+          "variables": [
+            {"symbol": "$A.\\text{inh}$", "meaning": "Inherited attribute of parent LHS $A$", "constraint": "Allowed in L-attr; forbidden in S-attr"},
+            {"symbol": "$X_1..X_{j-1}$", "meaning": "Siblings strictly to the LEFT of $X_j$", "constraint": "NEVER depend on $X_{j+1}..X_n$!"},
+            {"symbol": "$A.\\text{syn}$", "meaning": "Synthesized attribute of LHS $A$", "constraint": "Only attr allowed in S-attr"}
+          ],
+          "twists": [
+            {
+              "label": "Inclusion & Parser Pairing",
+              "derived_latex": "$$\\text{S-Attributed} \\subsetneq \\text{L-Attributed}; \\qquad \\text{S-attr} \\to LR \\text{ (bottom-up)},\\quad \\text{L-attr} \\to LL \\text{ / DFS (L-to-R)}$$",
+              "when_used": "Every S-attributed SDD is automatically L-attributed!"
+            }
+          ],
+          "partial_uses": [
+            "5-second check: spot ANY right-hand sibling dependency like `B.i = C.s` in `A -> B C` $\\implies$ NOT L-attributed!"
+          ]
+        },
+        {
+          "name": "Liveness Analysis (Backward Data-Flow)",
+          "latex": "$$OUT[B] = \\bigcup_{S \\in \\operatorname{Succ}(B)} IN[S], \\qquad IN[B] = USE[B] \\cup \\big(OUT[B] \\setminus DEF[B]\\big)$$",
+          "variables": [
+            {"symbol": "$USE[B]$", "meaning": "Vars read in $B$ BEFORE any definition in $B$", "constraint": "Upward-exposed uses"},
+            {"symbol": "$DEF[B]$", "meaning": "Vars assigned in $B$ BEFORE any read in $B$ (or killed)", "constraint": "Strictly defined in $B$"},
+            {"symbol": "$IN[B], OUT[B]$", "meaning": "Variables live at entry / exit of block $B$", "constraint": "Init $IN[B]=\\emptyset$; iterate to fixed point"}
+          ],
+          "twists": [
+            {
+              "label": "Careful with `x = x + 1` in $B$",
+              "derived_latex": "$$x = x + 1 \\text{ (first stmt)}: \\quad x \\in USE[B], \\;\\; x \\notin DEF_{\\text{before}}[B]$$",
+              "when_used": "RHS `x` is read BEFORE LHS `x` is overwritten $\\implies$ `x` IS live entering $B$!"
+            },
+            {
+              "label": "Use Case: Dead Code & Register Allocation",
+              "derived_latex": "$$x \\notin OUT[B] \\implies \\text{assignment to } x \\text{ at end of } B \\text{ is DEAD (removable)}$$",
+              "when_used": "Two vars live at the same point interfere $\\implies$ add edge in interference graph."
+            }
+          ],
+          "partial_uses": [
+            "Must-vs-May check: Liveness is a **MAY** (union $\\cup$) **BACKWARD** problem — reverse post-order converges fastest."
+          ]
+        },
+        {
+          "name": "Reaching Definitions (Forward Data-Flow)",
+          "latex": "$$IN[B] = \\bigcup_{P \\in \\operatorname{Pred}(B)} OUT[P], \\qquad OUT[B] = GEN[B] \\cup \\big(IN[B] \\setminus KILL[B]\\big)$$",
+          "variables": [
+            {"symbol": "$GEN[B]$", "meaning": "Definitions `d: x = ...` in $B$ that reach exit of $B$ unimpeded", "constraint": "Last def of $x$ in $B$ only"},
+            {"symbol": "$KILL[B]$", "meaning": "ALL other definitions of variables redefined in $B$", "constraint": "Includes earlier defs in $B$"},
+            {"symbol": "$IN[B], OUT[B]$", "meaning": "Sets of definition IDs reaching entry/exit", "constraint": "Init $OUT[B]=\\emptyset$; union meet"}
+          ],
+          "twists": [
+            {
+              "label": "Available Expressions (Forward + Intersection!)",
+              "derived_latex": "$$IN[B] = \\bigcap_{P \\in \\operatorname{Pred}(B)} OUT[P], \\qquad OUT[B] = e\\_GEN[B] \\cup \\big(IN[B] \\setminus e\\_KILL[B]\\big)$$",
+              "when_used": "MUST analysis: init non-entry $OUT[B] = U$ (all expressions), $OUT[\\text{ENTRY}] = \\emptyset$!"
+            }
+          ],
+          "partial_uses": [
+            "Reaching defs is **FORWARD + MAY ($\\cup$)** $\\implies$ drives constant propagation & def-use chains.",
+            "Available expressions is **FORWARD + MUST ($\\cap$)** $\\implies$ drives global CSE."
+          ]
+        },
+        {
+          "name": "Register Allocation: Coloring ($\\chi(G)$) & Sethi-Ullman",
+          "latex": "$$R_{\\min} = \\chi(G_{\\text{interf}}), \\qquad \\ell(n) = \\begin{cases} \\max(\\ell_L, \\ell_R) & \\ell_L \\ne \\ell_R \\\\ \\ell_L + 1 & \\ell_L = \\ell_R \\end{cases}$$",
+          "variables": [
+            {"symbol": "$\\chi(G_{\\text{interf}})$", "meaning": "Chromatic number of variable interference graph", "constraint": "Edge = simultaneously live"},
+            {"symbol": "$\\ell(n)$", "meaning": "Minimum registers to evaluate expression subtree $n$", "constraint": "Ershov / Sethi-Ullman number"}
+          ],
+          "twists": [
+            {
+              "label": "Leaf Rule: Memory-Op vs Load-Both (RISC)",
+              "derived_latex": "$$\\text{Dragon Book (OP R,mem)}: \\ell(\\text{left leaf})=1,\\; \\ell(\\text{right leaf})=0; \\qquad \\text{RISC (load both)}: \\text{all leaves}=1$$",
+              "when_used": "Always check if the question allows memory operands or requires loading both operands into registers!"
+            },
+            {
+              "label": "Optimal Code-Gen Evaluation Order",
+              "derived_latex": "$$\\text{Evaluate child with HIGHER } \\ell \\text{ FIRST (tie: either)}$$",
+              "when_used": "Avoids holding an extra register waiting for the heavier subtree."
+            }
+          ],
+          "partial_uses": [
+            "If $G_{\\text{interf}}$ has a clique of size $k$, at least $k$ registers are needed (or spill!).",
+            "Kempe's simplification: repeatedly peel vertices with degree $< K$; if all remaining have degree $\\ge K$, spill!"
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "`LL(1)` Disqualifiers, Dangling Else & Left Factoring",
+          "trigger_in_question": "Fast test: Is grammar $G$ LL(1)? Resolve ambiguity or common prefix",
+          "exact_rule": "Instant disqualifiers (NO table needed): (1) Direct or indirect Left Recursion $\\Rightarrow$ NEVER LL(1). (2) Common prefix `A -> aB | aC` (needs left factoring `A -> aA', A' -> B | C`) $\\Rightarrow$ NOT LL(1). (3) Ambiguous (e.g., dangling `if-then-else`, `E -> E+E | id`) $\\Rightarrow$ NEVER LL(1) or LR(k)! Note: Left factoring can fix common prefixes; unambiguous rewrite fixes dangling else (match `else` to nearest `if`).",
+          "mini_example": "`S -> aSb | ab` fails immediately (common prefix `a` $\\in$ FIRST of both) $\\Rightarrow$ NOT LL(1)."
+        },
+        {
+          "title": "`SLR(1)` / `LALR(1)` / `CLR(1)` Conflict Hierarchy & Merge Rule",
+          "trigger_in_question": "Does merging CLR(1) states introduce S-R or R-R conflicts? Compare tables",
+          "exact_rule": "CLR(1) states with identical LR(0) cores are merged to form LALR(1). Merging lookaheads CAN introduce a **Reduce-Reduce (R-R)** conflict, and **NEVER** introduces a new **Shift-Reduce (S-R)** conflict! (Proof: S-R in merged state needs shift on `a` and reduce `[B->β., a]` — since merged states share the exact same LR(0) core, the state that originally held `[B->β., a]` ALREADY had shift on `a`, so CLR(1) already had that S-R conflict!). Power: LR(0) $\\subsetneq$ SLR(1) $\\subsetneq$ LALR(1) $\\subsetneq$ CLR(1). Unambiguous grammar $\\not\\Rightarrow$ CLR(1) (e.g. palindromes aren't DCFL).",
+          "mini_example": "State 1: `[A->a., c]`, `[B->a., d]`. State 2: `[A->a., d]`, `[B->a., c]`. No conflict separately; merge $\\Rightarrow$ R-R conflict on BOTH `c` and `d`!"
+        },
+        {
+          "title": "`S`-Attributed vs `L`-Attributed & Embedded Action Markers",
+          "trigger_in_question": "Classify SDD/SDT; translate `A -> B {act} C` for bottom-up LR parser; print order",
+          "exact_rule": "S-attr: ONLY synthesized (bottom-up LR post-order). L-attr: synthesized + inherited from parent or LEFT siblings only (top-down LL / L-to-R DFS). Every S-attr is L-attr! For LR parser with mid-production action `A -> B {act} C`, replace with marker non-terminal `A -> B M C; M -> ε {act}` (warning: marker can cause S-R/R-R conflicts!). Postfix SDT prints operator AFTER children reduce.",
+          "mini_example": "`A -> B C { B.i = C.s }` $\\Rightarrow$ NOT L-attributed (inherits from right sibling `C`)."
+        },
+        {
+          "title": "Data-Flow Analysis 4-Problem Matrix",
+          "trigger_in_question": "Forward vs Backward? Union (May) vs Intersection (Must)? Initial boundary value?",
+          "exact_rule": "• Reaching Definitions: Forward | Union ($\\cup$, May) | Init $\\emptyset$ | GEN/KILL defs\n• Available Expressions: Forward | Intersection ($\\cap$, Must) | Init $U$ (ENTRY $=\\emptyset$) | e_GEN/e_KILL exprs\n• Live Variables: Backward | Union ($\\cup$, May) | Init $\\emptyset$ | USE/DEF vars\n• Very Busy Expressions: Backward | Intersection ($\\cap$, Must) | Init $U$ (EXIT $=\\emptyset$) | used-before-redef",
+          "mini_example": "Liveness (backward $\\cup$) drives register interference; Available exprs (forward $\\cap$) drives global CSE."
+        },
+        {
+          "title": "Basic Block Leaders (The 3 Rules) & Control Flow Graph",
+          "trigger_in_question": "Count basic blocks / leaders / edges in 3AC snippet",
+          "exact_rule": "Leader Rules: (1) Statement 1 is a leader. (2) Any TARGET of a conditional or unconditional jump is a leader. (3) Any statement IMMEDIATELY FOLLOWING a conditional or unconditional jump is a leader. Each basic block runs from a leader up to (excluding) the next leader. CFG edge $B_i \\to B_j$ if $B_i$ jumps to $B_j$ OR falls through (last stmt of $B_i$ is NOT an unconditional `goto`/`return`).",
+          "mini_example": "`4: if t>5 goto 7; 5: i=i+1; 6: goto 3; 7: return` $\\implies$ leaders include `{1, 3, 5, 7}` (don't forget `5`!)."
+        },
+        {
+          "title": "Register Coloring, Spilling & Interference Graph Tricks",
+          "trigger_in_question": "Live ranges of variables $a,b,c,d$ across instructions — min registers needed",
+          "exact_rule": "Build interference graph: vertex = variable; edge $(u,v)$ if $u$ is live right when $v$ is defined (exception: copy `u = v` does not interfere if coalesced, or check exact question def). Minimum registers = chromatic number $\\chi(G)$! Remember: even cycle $C_{2k}$ = 2 colors; odd cycle $C_{2k+1}$ = 3 colors; interval graph (straight-line code, no loops!) $\\implies \\chi(G) =$ max simultaneously live count (clique number!).",
+          "mini_example": "4-cycle `A-B-D-C-A` $\\implies$ bipartite $\\implies$ $\\chi = 2$ registers (`{A,D}`, `{B,C}`)."
+        },
+        {
+          "title": "Lexical Tokenization Traps & Compilation Phases",
+          "trigger_in_question": "Count tokens in C line; which compiler phase catches error X?",
+          "exact_rule": "Maximal munch: take longest matching prefix (`x+++++y` $\\to$ `x`, `++`, `++`, `+`, `y`); ties go to FIRST rule listed (keyword before identifier). String literal = 1 token. Errors: illegal char / unclosed string = Lexical; missing `;` / unmatched `)` = Syntax; type mismatch / undeclared var / arg count = Semantic. Note: `a = b + \"hi\"` passes syntax, fails semantic! Front-end (analysis, machine-independent): Lex $\\to$ Syntax $\\to$ Semantic $\\to$ IR. Back-end (synthesis, machine-dependent): Opt $\\to$ Code Gen (uses Symbol Table & Error Handler throughout).",
+          "mini_example": "`printf(\"%d=%d\",a,b);` $\\to$ `printf`, `(`, `\"%d=%d\"`, `,`, `a`, `,`, `b`, `)`, `;` = **9 tokens**."
+        },
+        {
+          "title": "3AC Encodings (Quads / Triples / Indirect), SSA & Backpatching",
+          "trigger_in_question": "Compare Quadruples vs Triples vs Indirect Triples; $\\phi$-function in SSA; `truelist`/`falselist`",
+          "exact_rule": "Quadruples `(op, arg1, arg2, res)`: explicit temps, easy to reorder! Triples `(op, arg1, arg2)`: implicit index `(i)`, saves space, hard to reorder (breaks refs!). Indirect Triples: pointer array to triples — space-efficient AND easy to reorder! SSA: every var assigned EXACTLY once; merge points insert $x_3 = \\phi(x_1, x_2)$ (at iterated dominance frontier!). Backpatching: single-pass jumps store unfilled jump indices in `truelist`/`falselist`, patched once target label is known.",
+          "mini_example": "`A[i]` with 4-byte ints gives 3 quads: `(*,i,4,t1)`, `(=[],A,t1,t2)`, `(=,t2,_,x)`."
+        },
+        {
+          "title": "Runtime Environment, Scoping, Parameter Passing & Local DAG",
+          "trigger_in_question": "Static vs Dynamic scope, Call-by-Value/Ref/Name, Activation Record, DAG/Peephole/Loop opts",
+          "exact_rule": "Activation record holds: Return addr, Actual params, Control link (dynamic chain = caller), Access link (static chain = lexical enclosing), Saved regs, Locals, Temps. Static scope follows access links (compile-time); Dynamic follows control links (runtime stack). Call-by-Name (macro-like lazy thunk) can cause Jensen's device surprise! Local DAG inside 1 basic block does CSE + dead code + algebraic simplification (`x*1=x`, `x+0=x`). Strength reduction: `i*4` $\\to$ `t+=4`. Assembler (2-pass handles forward refs), Linker (relocates + resolves externals), Loader (maps into RAM).",
+          "mini_example": "DAG for `a=b+c; d=b+c; e=a*d;` creates only **2** operator nodes (`+` labeled `a,d`, and `*` with both inputs pointing to `+`)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Valid Prefix Property & Error Detection",
+          "points": [
+            "Both LL(1) and LR(k) have the Valid Prefix Property — they catch syntax errors at the earliest invalid token!",
+            "Operator precedence grammar: NO $\\epsilon$-productions AND NO two adjacent non-terminals ($A \\to BC$ banned)",
+            "Bottom-up LR parses rightmost derivation IN REVERSE; top-down LL parses leftmost derivation forward"
+          ]
+        },
+        {
+          "heading": "Quick Grammar Ambiguity & Recursion Checklist",
+          "points": [
+            "`E -> E+E | id` = ambiguous $\\to$ fix with precedence/assoc levels: `E -> E+T | T; T -> T*F | F; F -> (E) | id`",
+            "Left-associative ops (`+`, `-`, `*`, `/`) use LEFT recursion in LR; right-associative (`^`, `=`) use RIGHT recursion",
+            "Both `A -> aA | b` (right) and `A -> Aa | b` (left) generate same regular set `a*b`, with opposite parse-tree tilt"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Writing `LL(1) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1)`",
+          "reality": "FALSE! `LL(1)` is ONLY a subset of `CLR(1) = LR(1)`, NOT of `SLR(1)` or `LALR(1)`.",
+          "quick_check": "Draw `LL(1)` overlapping `SLR/LALR` inside the big `CLR(1)` circle."
+        },
+        {
+          "mistake": "Claiming merging CLR(1) states into LALR(1) can create Shift-Reduce conflicts",
+          "reality": "Merging identical LR(0) cores can ONLY introduce new Reduce-Reduce conflicts, NEVER new Shift-Reduce conflicts!",
+          "quick_check": "Remember: 'LALR merge = R-R risk, zero S-R risk'."
+        },
+        {
+          "mistake": "Putting $\\epsilon$ inside a `FOLLOW` set",
+          "reality": "Mathematically impossible! `FOLLOW` holds only terminals and `$`.",
+          "quick_check": "If `β` is nullable, copy `FOLLOW(LHS)` into `FOLLOW(B)` — never copy `ε`."
+        },
+        {
+          "mistake": "Forgetting leader rule #3 (statement right after a conditional jump)",
+          "reality": "Fall-through instruction after `if ... goto L` is ALWAYS a basic-block leader!",
+          "quick_check": "Every jump creates up to TWO leaders: `target` AND `jump + 1`."
+        },
+        {
+          "mistake": "Confusing `S-attr ⊂ L-attr` or missing `x = x + 1` upward-exposed use in Liveness",
+          "reality": "Every S-attributed SDT is L-attributed (converse false). In `x = x + 1`, `x` is READ before written, so `x ∈ USE[B]`!",
+          "quick_check": "Scan each stmt RHS-first for `USE`, then LHS for `DEF`."
+        },
+        {
+          "mistake": "Counting format specifiers or comments as tokens in C lexing",
+          "reality": "Comments/preprocessor vanish before lexing; an entire quoted string literal counts as 1 single token.",
+          "quick_check": "Put a box around each `\"...\"` string and label it `1`."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "SLR(1) Resolving LR(0) S-R Conflict",
+          "problem": "State has `A -> a.` and `B -> .b`, with `FOLLOW(A) = {c}`. Conflict in LR(0)? SLR(1)?",
+          "solution_lines": [
+            "LR(0): `A->a.` reduces on ALL cols incl. `b`; `B->.b` shifts on `b` $\\Rightarrow$ S-R conflict!",
+            "SLR(1): `A->a.` reduces ONLY on `c`; shift is on `b` ($\\{b\\}\\cap\\{c\\}=\\emptyset$) $\\Rightarrow$ conflict-free!"
+          ]
+        },
+        {
+          "title": "Sethi-Ullman Expression `(a+b) - (c+d)`",
+          "problem": "Min registers under (a) Dragon Book (`OP R,mem`) vs (b) RISC load-both?",
+          "solution_lines": [
+            "(a) Leaves L=1, R=0 $\\implies$ `a+b`$=\\max(1,0)=1$, `c+d`$=1$, root `-`$=1+1=\\mathbf{2}$ regs.",
+            "(b) All leaves $=1 \\implies$ `a+b`$=2$, `c+d`$=2$, root `-`$=2+1=\\mathbf{3}$ regs."
+          ]
+        },
+        {
+          "title": "Basic Block Leaders Count",
+          "problem": "`1: i=1; 2: j=1; 3: t=10*i; 4: if t>50 goto 7; 5: i=i+1; 6: goto 3; 7: return`",
+          "solution_lines": [
+            "Rule 1: `{1}`. Rule 2 (targets): `{3, 7}`. Rule 3 (after jumps 4, 6): `{5, 7}`.",
+            "Leaders $= \\{1, 3, 5, 7\\} \\implies$ **4** basic blocks: `[1-2], [3-4], [5-6], [7]`."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter PYQs | GATE CS 2027</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body data-page="pyqs">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">GATE 2027</span>
+        <span class="brand-text">
+          <span class="brand-title">CS Exam Prep</span>
+          <span class="brand-subtitle">Official Chapter PYQs (1987–2026)</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Dashboard</a></li>
+          <li><a href="notes.html" class="nav-link">Notes</a></li>
+          <li><a href="pyqs.html" class="nav-link active" aria-current="page">Chapter PYQs</a></li>
+          <li><a href="workout.html" class="nav-link">Practice Drills</a></li>
+          <li><a href="mocks.html" class="nav-link">10-Test Mocks</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <div class="mobile-sidebar-bar">
+        <button type="button" id="toggleSidebarBtn" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="workoutSidebar">
+          Chapters &amp; Subtopics
+        </button>
+        <span id="mobileScopeLabel" class="mobile-scope-label">All Chapters</span>
+      </div>
+
+      <div class="workout-layout">
+
+        <aside class="workout-sidebar" id="workoutSidebar" aria-label="Curriculum navigation">
+          <div class="sidebar-section">
+            <label for="workoutSubjectSelect" class="sidebar-label">Subject</label>
+            <select id="workoutSubjectSelect" class="form-select form-select-full">
+              <option value="">Loading subjects...</option>
+            </select>
+            <div class="sidebar-links-row">
+              <a id="sidebarNotesLink" href="notes.html" class="sidebar-study-link">Revision Notes →</a>
+              <a id="sidebarAltSourceLink" href="workout.html" class="sidebar-study-link">Practice Drills →</a>
+            </div>
+          </div>
+
+          <div class="sidebar-section sidebar-scroll">
+            <div class="sidebar-label">Chapters &amp; Subtopics</div>
+            <div id="sidebarTree" class="sidebar-tree">
+              <div class="muted-text">Loading chapters...</div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="workout-main">
+
+          <div class="panel scope-header">
+            <div class="scope-header-top">
+              <div>
+                <div id="workoutBreadcrumb" class="breadcrumb">Loading...</div>
+                <h1 id="workoutTitle" class="page-title page-title-compact">Official Chapter PYQs</h1>
+              </div>
+              <div class="scope-actions">
+                <div class="mode-switcher" role="navigation" aria-label="Question pool switcher">
+                  <a id="switchPyqsLink" href="pyqs.html" class="mode-pill active" aria-current="page">Official PYQs</a>
+                  <a id="switchPracticeLink" href="workout.html" class="mode-pill">Practice Drills</a>
+                </div>
+                <button type="button" id="evaluateQuizBtn" class="btn btn-success btn-sm">Evaluate</button>
+                <button type="button" id="resetChapterBtn" class="btn btn-outline-danger btn-sm">Reset Progress</button>
+              </div>
+            </div>
+            <div id="workoutStatsStrip" class="scope-stats-strip">Loading progress...</div>
+          </div>
+
+          <div class="panel filter-bar" id="filterBar" aria-label="Question filters">
+            <div class="filter-field">
+              <label for="filterType">Type</label>
+              <select id="filterType" class="form-select form-select-sm">
+                <option value="">All</option>
+                <option value="MCQ">MCQ</option>
+                <option value="MSQ">MSQ</option>
+                <option value="NAT">NAT</option>
+                <option value="SUBJ">SUBJ</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterDifficulty">Difficulty</label>
+              <select id="filterDifficulty" class="form-select form-select-sm">
+                <option value="">All</option>
+                <option value="easy">Easy</option>
+                <option value="normal">Normal</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="filter-field" id="filterYearWrap">
+              <label for="filterYear">Year</label>
+              <select id="filterYear" class="form-select form-select-sm">
+                <option value="">All Years</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus" class="form-select form-select-sm">
+                <option value="">All</option>
+                <option value="unattempted">Unattempted</option>
+                <option value="correct">Correct</option>
+                <option value="wrong">Wrong</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="bookmarked">Bookmarked</option>
+              </select>
+            </div>
+
+            <div class="filter-field filter-field-search">
+              <label for="filterSearch">Search</label>
+              <input type="search" id="filterSearch" class="form-input form-input-sm" placeholder="ref code, topic, keyword...">
+            </div>
+
+            <div class="filter-field">
+              <label for="filterPageSize">Per page</label>
+              <select id="filterPageSize" class="form-select form-select-sm">
+                <option value="15">15</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+
+            <div class="filter-field filter-field-reset">
+              <button type="button" id="clearFiltersBtn" class="btn btn-outline btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <div id="paginationTop" class="pagination-bar"></div>
+
+          <div id="questionsList" class="questions-stack">
+            <div class="panel state-box">Loading official GATE PYQs...</div>
+          </div>
+
+          <div id="paginationBottom" class="pagination-bar"></div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Zoomed image viewer" aria-hidden="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption" class="lightbox-caption">Image Preview</span>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" id="lightboxZoomOut" title="Zoom out">−</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomFit" title="Fit to screen">Fit</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomIn" title="Zoom in">+</button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="Zoomed question image" class="lightbox-img">
+    </div>
+  </div>
+
+  <!-- Evaluation Modal -->
+  <div class="modal-overlay" id="evalModalOverlay" role="dialog" aria-modal="true" aria-labelledby="evalModalTitle" aria-hidden="true">
+    <div class="modal-window modal-window-sm">
+      <div class="modal-header">
+        <h3 id="evalModalTitle" class="modal-title">Evaluation Summary</h3>
+        <button type="button" id="evalModalClose" class="btn btn-outline btn-sm" aria-label="Close evaluation">✕</button>
+      </div>
+      <div class="modal-body" id="evalModalContent"></div>
+    </div>
+  </div>
+
+  <!-- AI Mentor Modal -->
+  <div class="modal-overlay" id="aiModalOverlay" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle" aria-hidden="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="aiModalTitle" class="modal-title">Grounded Gemini AI Mentor</h3>
+        <button type="button" id="aiModalClose" class="btn btn-outline btn-sm" aria-label="Close AI mentor">✕</button>
+      </div>
+      <div class="modal-body" id="aiModalBody"></div>
+      <div class="modal-footer">
+        <input type="text" id="aiQueryInput" class="form-input ai-input" placeholder="Ask a doubt or request a step-by-step derivation..." />
+        <button type="button" id="aiSendBtn" class="btn btn-primary btn-sm">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      GATE CS 2027 Workspace &middot; Offline KaTeX &middot; Press Esc to close previews
+    </div>
+  </footer>
+
+  <script src="assets/vendor/dompurify/purify.min.js"></script>
+  <script src="assets/js/shared.js?v=6.0"></script>
+  <script src="assets/js/calculator.js?v=5.0"></script>
+  <script src="assets/js/app.js?v=6.0"></script>
+</body>
+</html>

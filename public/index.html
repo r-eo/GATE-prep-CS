@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | GATE CS 2027 Curriculum</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <script defer src="assets/vendor/katex/katex.min.js"></script>
+  <script defer src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body data-page="dashboard">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">GATE 2027</span>
+        <span class="brand-text">
+          <span class="brand-title">CS Exam Prep</span>
+          <span class="brand-subtitle">Strict Curriculum Workspace</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Dashboard</a></li>
+          <li><a href="notes.html" class="nav-link">Notes</a></li>
+          <li><a href="pyqs.html" class="nav-link">Chapter PYQs</a></li>
+          <li><a href="workout.html" class="nav-link">Practice Drills</a></li>
+          <li><a href="mocks.html" class="nav-link">10-Test Mocks</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <section class="summary-strip" aria-label="Overall Curriculum Progress">
+        <div class="summary-strip-head">
+          <div>
+            <h1 class="page-title">GATE CS 2027 Curriculum Dashboard</h1>
+            <p class="page-subtitle">Priority-grouped revision notes, official 1987–2026 PYQs, solver-verified drills, and 10 full-length mock tests.</p>
+          </div>
+          <div class="summary-actions">
+            <a href="notes.html" class="btn btn-secondary btn-sm">Open Notes</a>
+            <a href="pyqs.html" class="btn btn-primary btn-sm">Chapter PYQs</a>
+            <a href="workout.html" class="btn btn-secondary btn-sm">Practice Drills</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="dashboardStats">
+          <div class="kpi-card">
+            <span class="kpi-label">Subjects</span>
+            <span class="kpi-value" id="statSubjects">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Official PYQs</span>
+            <span class="kpi-value kpi-blue" id="statPyqs">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Practice Drills</span>
+            <span class="kpi-value kpi-teal" id="statPractice">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Attempted</span>
+            <span class="kpi-value" id="statAttempted">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Accuracy</span>
+            <span class="kpi-value kpi-green" id="statAccuracy">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Bookmarked</span>
+            <span class="kpi-value kpi-amber" id="statBookmarked">0</span>
+          </div>
+        </div>
+
+        <div class="overall-progress">
+          <div class="progress-track progress-track-lg" aria-label="Overall completion bar">
+            <div class="progress-fill-correct" id="overallBarCorrect"></div>
+            <div class="progress-fill-wrong" id="overallBarWrong"></div>
+            <div class="progress-fill-reviewed" id="overallBarReviewed"></div>
+          </div>
+          <div class="overall-progress-meta" id="overallProgressText">Loading curriculum summary...</div>
+        </div>
+      </section>
+
+      <section class="mock-strip" aria-label="10-Test Full-Length Mock Series">
+        <div class="mock-strip-info">
+          <div class="mock-strip-title">
+            <span>10-Test Full-Length Mock Series</span>
+            <span class="badge badge-mono">65 Qs · 100 Marks · 180 min</span>
+          </div>
+          <div class="mock-strip-meta">Blind TCS iON-style exam interface with GA + CS sections, question palette, virtual calculator, and subject-wise score reports.</div>
+        </div>
+        <div class="mock-strip-actions">
+          <span class="mock-strip-stat" id="mockSeriesStat">0 / 10 completed</span>
+          <a href="mocks.html" class="btn btn-primary btn-sm">Open Mock Series</a>
+        </div>
+      </section>
+
+      <div id="tiersContainer" class="tiers-stack">
+        <div class="panel state-box">Loading priority tiers and question counts...</div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      GATE CS 2027 Workspace &middot; Offline KaTeX &middot; Progress stored locally in your browser
+    </div>
+  </footer>
+
+  <script src="assets/vendor/dompurify/purify.min.js"></script>
+  <script src="assets/js/shared.js?v=6.0"></script>
+  <script src="assets/js/app.js?v=6.0"></script>
+</body>
+</html>

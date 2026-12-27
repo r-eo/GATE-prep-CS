@@ -1,0 +1,572 @@
+{
+  "subject_id": "databases",
+  "subject_name": "Databases (DBMS)",
+  "code": "DBMS",
+  "tier": "tier1",
+  "priority_label": "Tier 1 — Top Priority",
+  "weightage": "6-8 Marks",
+  "chapters": [
+    {
+      "chapter_id": "databases_ch03_databases",
+      "title": "Databases",
+      "one_line_hook": "DBMS is 4 clean math engines: Relational Algebra/SQL sets-vs-bags, FD closures & decomposition, B+ disk-block equations, and schedule graphs.",
+      "must_know_order": [
+        "1. ER Model -> Relational Tables (cardinality, weak entity, total participation merge)",
+        "2. Relational Algebra (selection/projection/natural join/division) & Safe TRC/DRC",
+        "3. SQL Execution Order, Aggregates, NULL 3-Valued Logic, Outer Joins & Correlated Subqueries",
+        "4. Functional Dependencies (Armstrong axioms, attribute closure X+, superkeys, candidate keys, minimal cover)",
+        "5. Normal Forms (1NF -> 2NF -> 3NF -> BCNF -> 4NF) + Lossless Join & Dependency Preservation",
+        "6. File Organization (blocking factor, primary/clustering/secondary) & B / B+ Trees",
+        "7. Transactions & Concurrency (ACID, Conflict vs View, Precedence Graph, Recoverable/Cascadeless/Strict)",
+        "8. Protocols & Recovery (2PL/Strict/Rigorous, TO & Thomas Write Rule, WAL/Checkpoint/ARIES)"
+      ],
+      "formulas": [
+        {
+          "name": "Relational Join & Product Degree / Cardinality Bounds",
+          "latex": "$$\\text{deg}(R \\bowtie S) = \\text{deg}(R) + \\text{deg}(S) - |R \\cap S|, \\qquad 0 \\le |R \\bowtie S| \\le |R| \\cdot |S|$$",
+          "variables": [
+            {"symbol": "$R, S$", "meaning": "Input relations with tuple counts |R|, |S|", "constraint": "Set semantics in RA; bag semantics in SQL"},
+            {"symbol": "$|R \\cap S|$", "meaning": "Number of common attribute names", "constraint": "If 0, natural join degenerates to R x S"}
+          ],
+          "twists": [
+            {
+              "label": "Foreign Key Join (R.fk -> S.pk, No NULLs)",
+              "derived_latex": "$$|R \\bowtie S| = |R| \\quad (\\text{with NULLs in } R.fk:\\; 0 \\le |R \\bowtie S| \\le |R|)$$",
+              "when_used": "Common attribute is a key in S and FK in R — each R-row matches at most 1 S-row!"
+            },
+            {
+              "label": "Outer Join Cardinality Bounds",
+              "derived_latex": "$$|R| \\le |R \\mathbin{\\bowtie_{\\text{L}}} S| \\le |R| \\cdot |S| \\qquad \\max(|R|, |S|) \\le |R \\mathbin{\\bowtie_{\\text{F}}} S| \\le |R| \\cdot |S|$$",
+              "when_used": "Left outer join preserves every tuple of R (padding S with NULL if unmatched); full outer preserves both"
+            },
+            {
+              "label": "Equi-Join / Theta-Join Degree",
+              "derived_latex": "$$\\text{deg}(R \\bowtie_\\theta S) = \\text{deg}(R) + \\text{deg}(S)$$",
+              "when_used": "Unlike Natural Join, Theta/Equi-Join KEEPS duplicate join columns!"
+            }
+          ],
+          "partial_uses": [
+            "Division cardinality: 0 <= |R / S| <= floor(|R| / |S|).",
+            "RA Division formula: R / S = pi_{R-S}(R) - pi_{R-S}((pi_{R-S}(R) x S) - R).",
+            "Projection pi_L(R) can shrink cardinality (dedup!) but SQL SELECT L preserves duplicates unless DISTINCT."
+          ]
+        },
+        {
+          "name": "Superkey Count via Attribute Closure & Inclusion-Exclusion",
+          "latex": "$$\\#\\text{SK}(\\text{single CK } K) = 2^{n - |K|}, \\qquad \\#\\text{SK}(K_1, K_2) = 2^{n-|K_1|} + 2^{n-|K_2|} - 2^{n-|K_1 \\cup K_2|}$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Total number of attributes in relation R", "constraint": "n >= 1"},
+            {"symbol": "$K_1, K_2$", "meaning": "Distinct candidate keys of R", "constraint": "Apply general inclusion-exclusion for >= 3 CKs"}
+          ],
+          "twists": [
+            {
+              "label": "Essential Attribute Shortcut",
+              "derived_latex": "$$E = R \\setminus \\text{RHS}(F) \\implies E \\subseteq \\text{EVERY candidate key!}$$",
+              "when_used": "Attributes missing from RHS of all non-trivial FDs MUST be in every candidate key; compute E+ first!"
+            },
+            {
+              "label": "Maximum Candidate Keys (Sperner's Bound)",
+              "derived_latex": "$$\\#\\text{CK}_{\\max}(n) = \\binom{n}{\\lfloor n/2 \\rfloor}$$",
+              "when_used": "All subsets of size floor(n/2) can simultaneously be candidate keys (no CK is a subset of another)"
+            }
+          ],
+          "partial_uses": [
+            "Attributes appearing ONLY on RHS (never LHS) NEVER belong to any candidate key (prune immediately!).",
+            "Attributes appearing on NEITHER side MUST belong to every candidate key.",
+            "Every superkey contains at least one candidate key: X is SK iff X+ = R."
+          ]
+        },
+        {
+          "name": "Normal Forms Formal Decision Test (2NF / 3NF / BCNF / 4NF)",
+          "latex": "$$\\text{3NF: } X \\text{ is SK } \\lor \\text{ every } A \\in (Y \\setminus X) \\text{ is prime} \\qquad \\text{BCNF: } X \\text{ is SK}$$",
+          "variables": [
+            {"symbol": "$X \\to Y$", "meaning": "Every non-trivial FD (i.e., Y not subset of X) in F+", "constraint": "Trivial FDs vacuously pass ALL normal forms"},
+            {"symbol": "$\\text{prime}$", "meaning": "Attribute belonging to AT LEAST ONE candidate key", "constraint": "NOT just the chosen primary key!"}
+          ],
+          "twists": [
+            {
+              "label": "2NF Violation Test (Partial Dependency)",
+              "derived_latex": "$$\\exists \\text{ CK } K,\\; X \\subsetneq K,\\; \\text{non-prime } A : X \\to A$$",
+              "when_used": "If ALL CKs are single-attribute (size 1), R is AUTOMATICALLY in 2NF!"
+            },
+            {
+              "label": "Binary Relation Theorem",
+              "derived_latex": "$$|R| = 2 \\implies R \\text{ is ALWAYS in BCNF (even 4NF!)}$$",
+              "when_used": "For R(A,B), any non-trivial FD is A->B or B->A, making its LHS a superkey"
+            },
+            {
+              "label": "4NF (Multivalued Dependency X ->> Y)",
+              "derived_latex": "$$\\text{For every non-trivial } X \\twoheadrightarrow Y \\; (Y \\nsubseteq X,\\; X \\cup Y \\neq R):\\; X \\text{ is SK}$$",
+              "when_used": "Eliminates independent repeating pairs (e.g., Teacher ->> Course | Book => split into two tables!)"
+            }
+          ],
+          "partial_uses": [
+            "Hierarchy: 1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF ⊃ 4NF ⊃ 5NF (strict inclusions!).",
+            "If ALL attributes in R are prime => R is AUTOMATICALLY in 3NF (need not be BCNF!).",
+            "To test normal form: checking ONLY canonical cover F_c suffices for 2NF, 3NF, AND BCNF!"
+          ]
+        },
+        {
+          "name": "Lossless Join Test (Heath's Binary Theorem)",
+          "latex": "$$(R_1, R_2) \\text{ lossless} \\iff (R_1 \\cap R_2)^+ \\supseteq R_1 \\quad \\lor \\quad (R_1 \\cap R_2)^+ \\supseteq R_2$$",
+          "variables": [
+            {"symbol": "$R_1, R_2$", "meaning": "Decomposition with R1 ∪ R2 = R", "constraint": "Computed using FULL closure under F (not just projected FDs!)"},
+            {"symbol": "$R_1 \\cap R_2$", "meaning": "Common attribute set between sub-relations", "constraint": "If empty, lossless ONLY if trivial/single-tuple; practically lossy!"}
+          ],
+          "twists": [
+            {
+              "label": "Multi-Way Decomposition (n >= 3) -> Chase Table",
+              "derived_latex": "$$\\text{Lossless} \\iff \\exists \\text{ row with ALL } a_1, a_2, \\dots, a_m \\text{ after FD chasing}$$",
+              "when_used": "NEVER test binary pairwise for n>=3! Build k x m tableau with a_j if present, b_{ij} otherwise, equate RHS on matching LHS."
+            },
+            {
+              "label": "3NF vs BCNF Decomposition Guarantee",
+              "derived_latex": "$$\\text{3NF: Lossless } + \\text{ Dep-Preserving (ALWAYS)} \\qquad \\text{BCNF: Lossless (ALWAYS), Dep-Preserving (MAYBE)}$$",
+              "when_used": "Standard theoretical 1-mark & 2-mark GATE comparison"
+            }
+          ],
+          "partial_uses": [
+            "Dependency preservation: (F1 ∪ F2 ∪ ... ∪ Fk)+ == F+ (check each X->Y in F_c via attribute closure using ONLY projected FDs Fi!).",
+            "Watch: X -> Y is NOT required to sit inside one table directly — it may be implied by transitivity across tables!",
+            "Every decomposition creates NO lost tuples (R ⊆ join); 'lossy' actually means SPURIOUS extra tuples appear!"
+          ]
+        },
+        {
+          "name": "3NF Synthesis Algorithm (Lossless + Dep-Preserving)",
+          "latex": "$$\\text{Merge } F_c \\text{ by LHS} \\to \\text{1 table per } (X \\to Y_1\\dots Y_k) \\;+\\; (\\text{add CK if none contains a CK})$$",
+          "variables": [
+            {"symbol": "$F_c$", "meaning": "Canonical (minimal) cover of F", "constraint": "Singleton RHS, no extraneous LHS, no redundant FDs"}
+          ],
+          "twists": [
+            {
+              "label": "Minimal Cover 3-Step Order",
+              "derived_latex": "$$1.\\text{ Split RHS} \\to 2.\\text{ Trim extraneous LHS} \\to 3.\\text{ Drop redundant FDs}$$",
+              "when_used": "Wrong order leaves extra FDs/attributes! Always re-check redundancy after LHS trimming"
+            },
+            {
+              "label": "Remove Subsumed Tables",
+              "derived_latex": "$$R_i \\subseteq R_j \\implies \\text{drop } R_i$$",
+              "when_used": "Final step of Bernstein's 3NF synthesis shrinks table count cleanly"
+            }
+          ],
+          "partial_uses": [
+            "Minimal cover of F is NOT unique (depends on order of testing redundant FDs) — all give valid 3NF!",
+            "BCNF decomp: pick violating FD X->Y, split into (X ∪ Y) and (R - (Y - X)), repeat until all BCNF.",
+            "3NF synthesis guarantees poly-time; checking whether a dependency-preserving BCNF exists is NP-hard."
+          ]
+        },
+        {
+          "name": "Blocking Factor & File Block Count (Unspanned vs Spanned)",
+          "latex": "$$bfr = \\left\\lfloor \\frac{B}{R} \\right\\rfloor, \\qquad b_{\\text{unspanned}} = \\left\\lceil \\frac{r}{bfr} \\right\\rceil, \\qquad b_{\\text{spanned}} = \\left\\lceil \\frac{r \\cdot R}{B} \\right\\rceil$$",
+          "variables": [
+            {"symbol": "$B$", "meaning": "Disk block size in bytes (subtract block header if given)", "constraint": "Usually 512B – 4KB"},
+            {"symbol": "$R$", "meaning": "Fixed record size in bytes", "constraint": "R <= B for unspanned"},
+            {"symbol": "$r$", "meaning": "Total number of records in data file", "constraint": "r >= 1"}
+          ],
+          "twists": [
+            {
+              "label": "Multi-Level Sparse Index Block Accesses",
+              "derived_latex": "$$bfr_i = \\left\\lfloor \\frac{B}{K + P_b} \\right\\rfloor, \\qquad \\text{levels } t = \\left\\lceil \\log_{bfr_i}(b_1) \\right\\rceil + 1, \\qquad \\text{I/O} = t + 1$$",
+              "when_used": "Iterative ceiling: b2 = ceil(b1/bfr_i), ..., until bk = 1; +1 for final data block!"
+            },
+            {
+              "label": "First-Level Index Entries (r1) by Type",
+              "derived_latex": "$$r_1 = b \\text{ (Primary)} \\quad | \\quad r_1 = d \\text{ (Clustering)} \\quad | \\quad r_1 = r \\text{ (Secondary, DENSE!)}$$",
+              "when_used": "d = number of distinct values of ordering non-key attribute; Secondary uses P_r (record ptr) if unsorted!"
+            }
+          ],
+          "partial_uses": [
+            "Wasted space per block (unspanned) = B - (bfr * R) bytes.",
+            "Linear search avg = b/2 blocks (worst = b); binary search on sorted file = ceil(log2 b).",
+            "Index record pointer P_r = (block ptr + record offset); block pointer P_b = block address only."
+          ]
+        },
+        {
+          "name": "B+ Tree Internal Node Capacity Equation",
+          "latex": "$$p \\cdot P_b + (p - 1) \\cdot K \\le B \\implies p = \\left\\lfloor \\frac{B + K}{P_b + K} \\right\\rfloor$$",
+          "variables": [
+            {"symbol": "$p$", "meaning": "Internal node order (max child block pointers)", "constraint": "Max keys = p - 1"},
+            {"symbol": "$P_b$", "meaning": "Block (tree child) pointer size in bytes", "constraint": "NO record pointers in internal nodes!"},
+            {"symbol": "$K$", "meaning": "Search key size in bytes", "constraint": "K > 0"},
+            {"symbol": "$B$", "meaning": "Disk block size in bytes", "constraint": "B >= P_b + K"}
+          ],
+          "twists": [
+            {
+              "label": "Min Pointers & Min Keys (Non-Root Internal)",
+              "derived_latex": "$$P_{\\min} = \\left\\lceil \\frac{p}{2} \\right\\rceil, \\qquad K_{\\min} = \\left\\lceil \\frac{p}{2} \\right\\rceil - 1$$",
+              "when_used": "Root exception: min 2 pointers, 1 key (unless root itself is a leaf)"
+            },
+            {
+              "label": "Max & Min Records (Search Keys) at Level h",
+              "derived_latex": "$$N_{\\max} = p^{h} \\cdot p_{\\text{leaf}}, \\qquad N_{\\min} = 2 \\cdot \\left\\lceil \\frac{p}{2} \\right\\rceil^{h-1} \\cdot \\left\\lceil \\frac{p_{\\text{leaf}}}{2} \\right\\rceil$$",
+              "when_used": "Here root is level 0, leaves at level h (for h >= 1). Check GATE's height convention!"
+            }
+          ],
+          "partial_uses": [
+            "Internal node order p is ALWAYS larger than B-tree order for same B, K, P_b, P_r => shorter tree!",
+            "If problem specifies a block header H bytes, replace B with (B - H) first.",
+            "Always take floor() — never round up node order!"
+          ]
+        },
+        {
+          "name": "B+ Tree Leaf Node vs Classic B-Tree Node Equations",
+          "latex": "$$\\text{B+ Leaf: } p_{\\text{leaf}}(K + P_r) + P_b \\le B \\qquad \\text{B-Tree: } p_B \\cdot P_b + (p_B - 1)(K + P_r) \\le B$$",
+          "variables": [
+            {"symbol": "$p_{\\text{leaf}}$", "meaning": "Max (key, record-ptr) entries in a B+ tree leaf", "constraint": "+ 1 next-leaf block pointer P_b (or + 2 P_b if doubly linked!)"},
+            {"symbol": "$p_B$", "meaning": "Order (max child ptrs) of a classic B-tree node", "constraint": "Stores record pointers P_r inside EVERY node (internal + leaf)!"},
+            {"symbol": "$P_r$", "meaning": "Record (data) pointer size in bytes", "constraint": "Often larger than block pointer P_b"}
+          ],
+          "twists": [
+            {
+              "label": "B+ Leaf Minimum Entries (Non-Root)",
+              "derived_latex": "$$p_{\\text{leaf},\\min} = \\left\\lceil \\frac{p_{\\text{leaf}}}{2} \\right\\rceil \\quad (\\text{or } \\left\\lfloor \\frac{p_{\\text{leaf}} + 1}{2} \\right\\rfloor)$$",
+              "when_used": "Minimum fill factor of B+ tree leaves (note: Navathe defines ceil((p_leaf-1)/2) — double-check option convention!)"
+            },
+            {
+              "label": "B+ Tree Split Rule (Copy vs Push!)",
+              "derived_latex": "$$\\text{Leaf Split: COPY key up} \\qquad \\text{Internal Split: PUSH (move) key up}$$",
+              "when_used": "Tracing insertions: every key MUST still exist in some leaf of a B+ tree!"
+            }
+          ],
+          "partial_uses": [
+            "Point search in B+ tree = always h + 1 block accesses (plus 1 if data file not clustered inside leaves).",
+            "Range query [a, b] in B+ tree: descend to leaf of `a`, then walk next-leaf pointers linearly (unlike B-tree!).",
+            "Classic B-tree best case finds key at root (1 I/O); worst case at leaf."
+          ]
+        },
+        {
+          "name": "Concurrent Schedule Counting (Total vs Serial)",
+          "latex": "$$\\#\\text{Total} = \\frac{(n_1 + n_2 + \\dots + n_k)!}{n_1!\\,n_2!\\cdots n_k!}, \\qquad \\#\\text{Serial} = k!$$",
+          "variables": [
+            {"symbol": "$k$", "meaning": "Number of concurrent transactions", "constraint": "k >= 1"},
+            {"symbol": "$n_i$", "meaning": "Number of read/write operations inside transaction T_i", "constraint": "Preserves internal relative order of each T_i"}
+          ],
+          "twists": [
+            {
+              "label": "Non-Serial Schedules",
+              "derived_latex": "$$\\#\\text{Non-Serial} = \\frac{(\\sum n_i)!}{\\prod n_i!} - k!$$",
+              "when_used": "When question explicitly excludes serial orderings"
+            },
+            {
+              "label": "Conflicting Operation Pairs",
+              "derived_latex": "$$\\text{Conflict}(o_i, o_j) \\iff (T_i \\neq T_j) \\land (\\text{item}_i = \\text{item}_j) \\land (\\text{write} \\in \\{o_i, o_j\\})$$",
+              "when_used": "Building precedence graph: R-R is NEVER a conflict! R-W, W-R, W-W ARE conflicts."
+            }
+          ],
+          "partial_uses": [
+            "Two transactions with 2 ops each: 4!/(2!2!) = 6 total, 2 serial, 4 non-serial.",
+            "Number of possible equivalent serial orders = number of topological sorts of the DAG precedence graph.",
+            "If schedule has NO cycles in precedence graph => Conflict Serializable (test in O(V + E))."
+          ]
+        },
+        {
+          "name": "View Equivalence 3-Condition Check",
+          "latex": "$$S \\equiv_v S' \\iff \\text{Same } (1)\\text{ Initial Reads,}\\; (2)\\text{ Reads-From Pairs,}\\; (3)\\text{ Final Writes } \\forall Q$$",
+          "variables": [
+            {"symbol": "$Q$", "meaning": "Every data item accessed in schedule S", "constraint": "Check ALL 3 conditions independently per data item Q"}
+          ],
+          "twists": [
+            {
+              "label": "No-Blind-Write Collapse Theorem",
+              "derived_latex": "$$\\text{No blind writes} \\implies (\\text{View Serializable} \\iff \\text{Conflict Serializable})$$",
+              "when_used": "Saves massive time! Only check view-serializability when a cycle exists AND a blind write W(Q) exists!"
+            },
+            {
+              "label": "Polygraph Constraint for Blind Writes",
+              "derived_latex": "$$\\text{If } T_j \\text{ reads from } T_i \\text{ and } T_k \\text{ overwrites } Q:\\; T_k \\to T_i \\text{ OR } T_j \\to T_k$$",
+              "when_used": "Testing view serializability systematically (NP-complete in general)"
+            }
+          ],
+          "partial_uses": [
+            "Conflict Serializable ⊂ View Serializable (strict subset!).",
+            "Read-only schedules are always both conflict and view serializable.",
+            "A blind write W_i(Q) means T_i writes Q without having read Q earlier."
+          ]
+        },
+        {
+          "name": "Recoverability Hierarchy (Commit & Read Ordering)",
+          "latex": "$$\\text{Strict} \\subset \\text{Cascadeless (ACA)} \\subset \\text{Recoverable}$$",
+          "variables": [
+            {"symbol": "$T_i \\xrightarrow{\\text{rf}} T_j$", "meaning": "T_j reads item Q last written by uncommitted T_i", "constraint": "Applies to W-R dependencies (and W-W in Strict!)"}
+          ],
+          "twists": [
+            {
+              "label": "Exact Formal Definitions",
+              "derived_latex": "$$\\begin{aligned} \\text{Recoverable:} &\\; c(T_i) < c(T_j) \\\\ \\text{Cascadeless:} &\\; c(T_i) < r_j(Q) \\\\ \\text{Strict:} &\\; (c(T_i) \\lor a(T_i)) < (r_j(Q) \\lor w_j(Q)) \\end{aligned}$$",
+              "when_used": "Strict ALSO forbids overwriting uncommitted W_i(Q) by W_j(Q) before T_i commits/aborts!"
+            }
+          ],
+          "partial_uses": [
+            "Strict ensures undo recovery just restores before-images cleanly (no lost committed overwrite!).",
+            "Notice: Serializability and Recoverability are ORTHOGONAL — a conflict-serializable schedule can be irrecoverable!",
+            "Check Rigorous 2PL => guarantees Strict + Conflict Serializable."
+          ]
+        },
+        {
+          "name": "Timestamp Ordering (Basic TO & Thomas Write Rule)",
+          "latex": "$$\\text{Read } R_i(Q):\\; TS(T_i) < W\\text{-TS}(Q) \\Rightarrow \\text{ABORT} \\qquad \\text{Write } W_i(Q):\\; TS(T_i) < R\\text{-TS}(Q) \\Rightarrow \\text{ABORT}$$",
+          "variables": [
+            {"symbol": "$TS(T_i)$", "meaning": "Unique immutable timestamp assigned when T_i starts", "constraint": "On abort/restart, T_i gets a BRAND NEW larger timestamp"},
+            {"symbol": "$R\\text{-TS}(Q), W\\text{-TS}(Q)$", "meaning": "Largest TS of any txn that successfully read / wrote Q", "constraint": "Updated on valid op: max(old_TS, TS(T_i))"}
+          ],
+          "twists": [
+            {
+              "label": "Basic TO vs Thomas Write Rule (when TS(T_i) < W-TS(Q))",
+              "derived_latex": "$$\\text{Basic TO: ABORT } T_i \\qquad \\text{Thomas Write Rule: IGNORE obsolete } W_i(Q) \\text{ (if } TS(T_i) \\ge R\\text{-TS}(Q)\\text{)}$$",
+              "when_used": "Thomas allows schedules that are View Serializable (NOT necessarily Conflict Serializable!)"
+            }
+          ],
+          "partial_uses": [
+            "Basic TO guarantees Conflict Serializability + FREEDOM from deadlock (Wait-Die/Wound-Wait also deadlock-free!).",
+            "Basic TO does NOT prevent starvation (long txn may abort repeatedly) and is NOT automatically recoverable!",
+            "Wait-Die (older waits, younger dies — non-preemptive) vs Wound-Wait (older wounds/aborts younger, younger waits — preemptive)."
+          ]
+        },
+        {
+          "name": "2PL Family Properties Matrix",
+          "latex": "$$\\text{Conservative 2PL} \\subset \\text{Rigorous 2PL} \\text{ (diff axis)}, \\quad \\text{Rigorous} \\subset \\text{Strict} \\subset \\text{Basic 2PL}$$",
+          "variables": [
+            {"symbol": "$S, X$", "meaning": "Shared (read) and Exclusive (write) locks", "constraint": "S-S compatible; S-X and X-X conflict"}
+          ],
+          "twists": [
+            {
+              "label": "Lock-Point Serialization Rule",
+              "derived_latex": "$$\\text{Equivalent Serial Order} = \\text{increasing order of Lock Points}$$",
+              "when_used": "Lock Point = exact instant when transaction acquires its FINAL lock (just before shrinking phase!)"
+            }
+          ],
+          "partial_uses": [
+            "Basic 2PL: Conflict Serializable YES, Deadlock-Free NO, Cascadeless NO, Recoverable NO.",
+            "Strict 2PL (holds X locks till commit/abort): Conflict Serializable YES, Cascadeless/Strict YES, Deadlock-Free NO.",
+            "Rigorous 2PL (holds S AND X locks till commit): serial order = COMMIT order! Deadlock-Free NO.",
+            "Conservative/Static 2PL (acquires ALL locks up front before start): Deadlock-Free YES! (hard to know read/write sets ahead)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "3NF Prime-Attribute Escape Hatch",
+          "trigger_in_question": "FD X -> Y where X is NOT a superkey, asking 'is R in 3NF?'",
+          "exact_rule": "In 3NF, X -> Y is STILL VALID if EVERY attribute in (Y - X) is a PRIME attribute (part of ANY candidate key — not just primary key!). Check all candidate keys first. Only BCNF bans prime-attribute RHS when X is not a superkey.",
+          "mini_example": "R(A,B,C), {AB->C, C->B}. CKs={AB, AC}. All {A,B,C} are prime! C->B violates BCNF, PASSES 3NF."
+        },
+        {
+          "title": "Lossless Binary vs n-Way Chase Tableau",
+          "trigger_in_question": "Decomposition into 3 or more sub-relations R1, R2, R3, ...",
+          "exact_rule": "Do NOT only check pairwise intersections — valid n-way lossless splits can FAIL every single pairwise check (if you order poorly) or vice-versa (passing some pairwise checks can still fail!). Build the k x n Chase matrix: put `a_j` if col j is in R_i, else `b_{ij}`. Apply FDs: equate rows agreeing on LHS (always prefer `a_j` over `b`). Lossless iff ANY single row turns into all `a_1..a_n`!",
+          "mini_example": "R(A,B,C,D) -> (A,B),(B,C),(C,D) with B->C, C->D: row 1 gets a_3 via B->C, then a_4 via C->D => all a's => LOSSLESS."
+        },
+        {
+          "title": "SQL `NOT IN` with `NULL` Trap",
+          "trigger_in_question": "`SELECT ... FROM R WHERE x NOT IN (SELECT y FROM S)` when S.y contains even ONE NULL",
+          "exact_rule": "SQL uses 3-valued logic (TRUE, FALSE, UNKNOWN). `x NOT IN (1, 2, NULL)` expands to `x<>1 AND x<>2 AND x<>NULL`. `x<>NULL` is UNKNOWN! `TRUE AND UNKNOWN = UNKNOWN` (treated as FALSE by WHERE) => returns **0 rows ALWAYS**! `IN` still returns matches (`TRUE OR UNKNOWN = TRUE`). Fix: `WHERE y IS NOT NULL` or `NOT EXISTS`!",
+          "mini_example": "5 NOT IN (1, NULL) -> TRUE AND UNKNOWN -> UNKNOWN (dropped!). 1 IN (1, NULL) -> TRUE OR UNKNOWN -> TRUE."
+        },
+        {
+          "title": "`COUNT(*)` vs `COUNT(col)` vs `COUNT(DISTINCT col)` & NULL Aggregates",
+          "trigger_in_question": "Aggregates (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) over a column containing NULLs",
+          "exact_rule": "`COUNT(*)` counts ALL rows including all-NULL rows. `COUNT(col)`, `SUM(col)`, `AVG(col)`, `MIN(col)`, `MAX(col)` IGNORE NULLs! Thus `AVG(col) = SUM(col)/COUNT(col)` (NOT `/COUNT(*)`!). Empty table/all-NULL group: `COUNT` returns `0`, while `SUM/AVG/MIN/MAX` return `NULL`! `GROUP BY` groups ALL NULLs together into ONE group.",
+          "mini_example": "Rows: {10, NULL, 20} -> COUNT(*)=3, COUNT(x)=2, AVG(x)=15 (NOT 10!)."
+        },
+        {
+          "title": "`LEFT OUTER JOIN` Unmatched Rows & `ON` vs `WHERE` Trap",
+          "trigger_in_question": "Filter condition placed in `ON` clause vs `WHERE` clause of an outer join",
+          "exact_rule": "In `R LEFT OUTER JOIN S ON (R.id=S.id AND S.sal>50)`: `S.sal>50` filters S BEFORE padding, so unmatched R-rows STILL appear with NULLs for S! Moving `S.sal>50` into `WHERE` drops all NULL-padded rows (turning the LEFT JOIN into an INNER JOIN!).",
+          "mini_example": "Count stays >= |R| if S-filter is in ON; can shrink to 0 if S-filter is in WHERE."
+        },
+        {
+          "title": "Blind Writes in View vs Conflict Serializability",
+          "trigger_in_question": "Schedule has a precedence-graph cycle, asking if it is View Serializable",
+          "exact_rule": "Search for a blind write `W_i(Q)` (no prior `R_i(Q)`). Test candidate serial orders matching initial-read, reads-from, and final-write on every item. If `T_1` reads, `T_2` blind-writes, `T_1` overwrites, `T_3` final-writes -> often View Serializable (e.g., T1, T2, T3) despite cycle T1 <-> T2!",
+          "mini_example": "S: R1(A) W2(A) W1(A) W3(A) -> cycle T1<->T2 (not CS), but View ≡ T1->T2->T3 (W2 buried under W1!)."
+        },
+        {
+          "title": "Checkpoint Undo / Redo Boundary (Deferred vs Immediate & ARIES)",
+          "trigger_in_question": "System crash after `<CHECKPOINT L>` with log of T1, T2, T3, T4",
+          "exact_rule": "Classify every transaction at crash time: (1) Committed BEFORE checkpoint => IGNORE (flushed at checkpoint!). (2) Active at checkpoint AND committed before crash => REDO. (3) Started after checkpoint AND committed before crash => REDO. (4) Uncommitted at crash (started before OR after checkpoint) => UNDO (scan backward using old values, reverse order!). In ARIES (STEAL / NO-FORCE): Analysis -> Redo (repeat history from smallest recLSN) -> Undo (write CLRs so crashes during recovery never loop!).",
+          "mini_example": "Deferred Update (NO-UNDO/REDO) skips undo entirely; Immediate Update (STEAL/NO-FORCE) needs BOTH Undo and Redo."
+        },
+        {
+          "title": "ER-to-Relational Minimum Tables Rule",
+          "trigger_in_question": "Given an ER diagram with entities, cardinalities, total participation, weak entities — min tables?",
+          "exact_rule": "1:1 (total on 1 side) -> merge relationship into total side (2 tables). 1:1 (total on BOTH) -> can merge into 1 table! 1:N (total on N side) -> merge relationship into N side (2 tables; even if partial on N, FK can be NULL so still 2 tables if no extra conflict!). M:N -> ALWAYS 3 tables (separate junction table, PK = PK1 ∪ PK2). Weak entity -> merged with identifying relationship (PK = owner PK + discriminator/partial key). Multivalued attribute -> +1 separate table per multivalued attr!",
+          "mini_example": "Student(1) - Enrolls - (M) Course(N): 3 tables. Dept(1) <- WorksIn - (N, total) Emp: 2 tables (Dept.id FK in Emp)."
+        },
+        {
+          "title": "Relational Calculus Safety & Universal Quantifier (`∀`)",
+          "trigger_in_question": "Identify safe TRC query or translate 'for all' / 'enrolled in every course'",
+          "exact_rule": "Safe TRC = result finite over active domain dom(Q). `{t | NOT R(t)}` is UNSAFE (infinite complement!). For ALL pattern: `∀s (Course(s) -> ∃e (Enrolled(e) ∧ e.sid=t.sid ∧ e.cid=s.cid))`, equivalently `¬∃s (Course(s) ∧ ¬∃e (...))` (double NOT EXISTS in SQL!). Always guard `∀s` with `->` (implication), NOT `∧`!",
+          "mini_example": "In SQL: `SELECT sid FROM Student t WHERE NOT EXISTS (SELECT cid FROM Course c WHERE NOT EXISTS (SELECT * FROM Enrolled e WHERE e.sid=t.sid AND e.cid=c.cid))`."
+        },
+        {
+          "title": "SQL `ON DELETE CASCADE` / Referential Integrity Triggers",
+          "trigger_in_question": "Foreign key deletion with CASCADE, SET NULL, RESTRICT, NO ACTION across self-referencing table",
+          "exact_rule": "Self-referencing FK `mgr_id REFERENCES emp(emp_id) ON DELETE CASCADE`: deleting the CEO cascades recursively down the entire reporting subtree! `ON DELETE SET NULL` sets only direct subordinates' `mgr_id` to NULL (does NOT delete rows). Insert/Update on child fails if non-null FK misses parent PK; Delete/Update on parent triggers policy.",
+          "mini_example": "Deleting root node in tree-shaped `ON DELETE CASCADE` table deletes ALL rows in that component!"
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "SQL Clause Execution Order (NEVER Forget!)",
+          "points": [
+            "1. `FROM` / `JOIN` (cartesian + ON) -> 2. `WHERE` (row filter — NO aggregates!)",
+            "3. `GROUP BY` (buckets; NULLs grouped together) -> 4. `HAVING` (group filter — aggregates OK!)",
+            "5. `SELECT` (projection + expressions + aliases) -> 6. `DISTINCT` -> 7. `ORDER BY` -> 8. `LIMIT`.",
+            "Correlated subquery re-executes ONCE per outer candidate row; uncorrelated runs once!"
+          ]
+        },
+        {
+          "heading": "SQL 3-Valued Logic Truth Table (NULL = UNKNOWN)",
+          "points": [
+            "`NULL = NULL` -> UNKNOWN (use `IS NULL` / `IS NOT NULL`!).",
+            "`TRUE AND UNKNOWN` = UNKNOWN | `FALSE AND UNKNOWN` = FALSE.",
+            "`TRUE OR UNKNOWN` = TRUE | `FALSE OR UNKNOWN` = UNKNOWN.",
+            "`NOT UNKNOWN` = UNKNOWN. `WHERE` keeps strictly TRUE rows (drops FALSE & UNKNOWN!)."
+          ]
+        },
+        {
+          "heading": "Relational Algebra — Set vs SQL Bag & Minimal Complete Set",
+          "points": [
+            "5 primitive (complete) RA operators: σ (select), π (project), × (product), ∪ (union), − (diff).",
+            "Derived (expressible): ∩ = R − (R − S), ⋈ = σ(R × S), ÷ (division), ρ (rename).",
+            "Union compatibility: same degree AND compatible domains (attribute names taken from LEFT relation).",
+            "RA = Safe TRC = Safe DRC in expressive power (Codd's Theorem). SQL adds bags, aggregates, recursion!"
+          ]
+        },
+        {
+          "heading": "Armstrong's Axioms + Derived Rules",
+          "points": [
+            "Core 3 (sound & complete): Reflexivity (Y⊆X => X->Y), Augmentation (X->Y => XZ->YZ), Transitivity (X->Y, Y->Z => X->Z).",
+            "Derived: Union (X->Y, X->Z => X->YZ), Decomposition (X->YZ => X->Y, X->Z), Pseudo-transitivity (X->Y, WY->Z => WX->Z).",
+            "WARNING: Left-side decomposition is FALSE! AB -> C does NOT imply A -> C or B -> C!"
+          ]
+        },
+        {
+          "heading": "Index Types Quick Grid (Primary / Clustering / Secondary)",
+          "points": [
+            "Primary: sorted on key field | SPARSE (1 entry / block) | max 1 per file.",
+            "Clustering: sorted on non-key field | SPARSE (1 entry / distinct value or block) | max 1 per file.",
+            "Secondary: unordered (or secondary field) | ALWAYS DENSE (1 entry / record) | many allowed.",
+            "B+ Tree stores data ptrs ONLY in leaves + linked leaves for O(log_p N + k) range queries."
+          ]
+        },
+        {
+          "heading": "Concurrency Anomaly -> Isolation Level Map",
+          "points": [
+            "Dirty Read (W-R uncommitted): prevented by Read Committed+.",
+            "Non-Repeatable Read (R-W-R value change): prevented by Repeatable Read+.",
+            "Phantom Read (range query gains/loses new row): prevented by Serializable.",
+            "Lost Update (W-W overwrite): prevented by locking / Repeatable Read."
+          ]
+        },
+        {
+          "heading": "Recovery Modes & Write-Ahead Logging (WAL)",
+          "points": [
+            "WAL Rule: flush `<Ti, X, old, new>` log record to stable storage BEFORE writing dirty page to disk!",
+            "NO-STEAL/FORCE -> no undo, no redo (poor perf). STEAL/NO-FORCE (ARIES) -> UNDO + REDO (best perf!).",
+            "Undo scans BACKWARD (restores old_val). Redo scans FORWARD (applies new_val).",
+            "Idempotency: Redo/Undo repeated after a second crash produces the exact same DB state."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Writing `SELECT dept, name, MAX(sal) FROM emp GROUP BY dept;`",
+          "reality": "Illegal in standard SQL! Every non-aggregated column in SELECT must appear in GROUP BY.",
+          "quick_check": "One row per group — ungrouped column has no single value."
+        },
+        {
+          "mistake": "Decomposing LHS of an FD: assuming AB -> C gives A -> C",
+          "reality": "Decomposition ONLY applies to the RHS! You can split X -> YZ, never XY -> Z.",
+          "quick_check": "Both A and B together determine C; either alone may repeat with different C."
+        },
+        {
+          "mistake": "Checking only the Primary Key when testing 3NF/2NF",
+          "reality": "Prime attribute = member of ANY candidate key! Find ALL candidate keys first.",
+          "quick_check": "Missing one CK flips a valid 3NF table into a false '2NF' answer."
+        },
+        {
+          "mistake": "Assuming BCNF decomposition preserves dependencies",
+          "reality": "BCNF guarantees LOSSLESS join, NOT dependency preservation (3NF guarantees both!).",
+          "quick_check": "Classic counterexample: R(A,B,C), {AB->C, C->B} -> (C,B) & (C,A) loses AB->C!"
+        },
+        {
+          "mistake": "Putting `P_r` (record pointer) in B+ tree internal node equation",
+          "reality": "B+ internal nodes hold ONLY (p block ptrs + p-1 keys): `p*P_b + (p-1)*K <= B`. Record ptrs sit ONLY at leaves!",
+          "quick_check": "Only classic B-tree mixes `P_b` and `P_r` in internal nodes."
+        },
+        {
+          "mistake": "Forgetting the extra `P_b` (next-leaf pointer) in B+ tree leaf equation",
+          "reality": "`p_leaf * (K + P_r) + P_b <= B` — subtract `P_b` before dividing by `(K + P_r)`!",
+          "quick_check": "Leaves form a linked list for range scans -> at least 1 block pointer."
+        },
+        {
+          "mistake": "Thinking 2PL prevents deadlocks",
+          "reality": "Basic/Strict/Rigorous 2PL guarantee conflict serializability, NOT deadlock freedom! Only Conservative 2PL prevents deadlocks.",
+          "quick_check": "T1 locks A waits B; T2 locks B waits A — both still in growing phase!"
+        },
+        {
+          "mistake": "Adding precedence edges for operations on DIFFERENT items or R-R pairs",
+          "reality": "Conflict requires different txns + SAME data item + at least one WRITE.",
+          "quick_check": "R1(A) then W2(B) = NO edge. R1(A) then R2(A) = NO edge."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Candidate Keys + Normal Form (All-Prime 3NF)",
+          "problem": "R(A,B,C,D), F = {AB->C, C->D, D->A}. Find CKs and highest NF.",
+          "solution_lines": [
+            "B never appears on RHS => B is in EVERY CK. Test B+ = {B} (not SK).",
+            "(AB)+ = {A,B,C,D}; (CB)+ = {C,B,D,A}; (DB)+ = {D,B,A,C}.",
+            "CKs = {AB, BC, BD}. Prime attrs = {A,B,C,D} (ALL prime!).",
+            "C->D and D->A fail BCNF (C,D not SK), pass 3NF (RHS prime) => Highest NF = 3NF."
+          ]
+        },
+        {
+          "title": "B+ Tree Internal + Leaf Orders",
+          "problem": "Block B=1024B, key K=12B, block ptr P_b=8B, record ptr P_r=10B. Find internal order p and leaf capacity p_leaf.",
+          "solution_lines": [
+            "Internal: p*8 + (p-1)*12 <= 1024 => 20p <= 1036 => p = floor(51.8) = 51 (max 50 keys).",
+            "Leaf: p_leaf*(12 + 10) + 8 <= 1024 => 22*p_leaf <= 1016 => p_leaf = floor(46.18) = 46 entries."
+          ]
+        },
+        {
+          "title": "SQL `NOT IN` with NULL Surprise",
+          "problem": "Table R(x) = {1,2,3}, Table S(y) = {2, NULL}. Output of `SELECT x FROM R WHERE x NOT IN (SELECT y FROM S)`?",
+          "solution_lines": [
+            "x=1: 1!=2 AND 1!=NULL -> TRUE AND UNKNOWN = UNKNOWN (dropped).",
+            "x=2: FALSE AND UNKNOWN = FALSE (dropped). x=3: UNKNOWN (dropped).",
+            "Answer: 0 rows (empty set!). Fix: add `WHERE y IS NOT NULL` or use `NOT EXISTS`."
+          ]
+        },
+        {
+          "title": "Precedence Graph + View + Recoverability Check",
+          "problem": "S: R1(X); W2(X); W1(X); R3(X); Commit(T3); Commit(T1); Commit(T2). Check CS, VS, Recoverable.",
+          "solution_lines": [
+            "Edges on X: R1->W2 (T1->T2), W2->W1 (T2->T1), W2->R3 (T2->T3), W1->R3 (T1->T3). Cycle T1<->T2 => NOT CS!",
+            "View Serializable? Initial read is by T1 (so T1 must precede T2); final write is W1(X) (so T1 must follow T2). Contradiction => NOT VS!",
+            "Recoverable? T3 reads X written by T1, yet Commit(T3) < Commit(T1) => IRRECOVERABLE!"
+          ]
+        },
+        {
+          "title": "Multi-Level Secondary Index I/O",
+          "problem": "r = 10^5 records, B = 4096B, K = 12B, P_b = 8B, P_r = 12B (dense leaf stores K+P_r; upper levels store K+P_b). Total I/Os?",
+          "solution_lines": [
+            "Leaf bfr = floor(4096/24) = 170 -> b1 = ceil(100000/170) = 589 blocks.",
+            "Internal bfr = floor(4096/20) = 204 -> b2 = ceil(589/204) = 3 blocks -> b3 = ceil(3/204) = 1 block.",
+            "Index levels = 3 + 1 data block access = 4 disk I/Os total!"
+          ]
+        },
+        {
+          "title": "Minimal Cover 3-Step Trace",
+          "problem": "F = {A->BC, B->C, A->B, AB->C}. Find canonical cover F_c.",
+          "solution_lines": [
+            "1. Split RHS: {A->B, A->C, B->C, AB->C}.",
+            "2. Extraneous LHS in AB->C: A+ without AB->C gives B (via A->B) then C (via B->C) => B extraneous -> becomes A->C.",
+            "3. Set is {A->B, A->C, B->C}. Drop A->C since A->B, B->C implies it => F_c = {A->B, B->C}."
+          ]
+        }
+      ]
+    }
+  ]
+}

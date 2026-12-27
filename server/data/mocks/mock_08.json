@@ -1,0 +1,501 @@
+{
+  "id": "mock_08",
+  "title": "Mock Test 08 — Tier-1 Mastery Sprint II",
+  "description": "High-discrimination mock testing edge cases, multi-select reasoning, and time pressure management.",
+  "focus": "Tier-1 Scoring Challenge (35% PYQ / 65% Practice)",
+  "duration_minutes": 180,
+  "total_questions": 65,
+  "total_marks": 100,
+  "source_mix": {
+    "Practice": 42,
+    "PYQ": 23
+  },
+  "type_mix": {
+    "NAT": 18,
+    "MCQ": 37,
+    "MSQ": 10
+  },
+  "subject_counts": {
+    "general_aptitude": 10,
+    "programming_data_structures": 7,
+    "discrete_mathematics": 6,
+    "databases": 6,
+    "computer_networks": 6,
+    "algorithms": 6,
+    "engineering_mathematics": 5,
+    "operating_systems": 5,
+    "theory_of_computation": 5,
+    "compiler_design": 3,
+    "computer_organization": 3,
+    "digital_logic": 3
+  },
+  "sections": [
+    {
+      "code": "GA",
+      "name": "General Aptitude",
+      "items": [
+        {
+          "q_id": "GA-PR-111",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "GA-PR-137",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "GA-PR-062",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "GA-PR-167",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "GA-9-29-1",
+          "subject_id": "general_aptitude",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "GA-PR-036",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "GA-8-8-9",
+          "subject_id": "general_aptitude",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "GA-9-25-5",
+          "subject_id": "general_aptitude",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "GA-9-48-3",
+          "subject_id": "general_aptitude",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "GA-PR-175",
+          "subject_id": "general_aptitude",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        }
+      ]
+    },
+    {
+      "code": "CS",
+      "name": "Computer Science & Information Technology",
+      "items": [
+        {
+          "q_id": "DBMS-PR-182",
+          "subject_id": "databases",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "DBMS-3-25-17",
+          "subject_id": "databases",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "CN-PR-152",
+          "subject_id": "computer_networks",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "OS-PR-109",
+          "subject_id": "operating_systems",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "DM-PR-149",
+          "subject_id": "discrete_mathematics",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "ALGO-PR-099",
+          "subject_id": "algorithms",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "CN-2-5-3",
+          "subject_id": "computer_networks",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "TOC-PR-112",
+          "subject_id": "theory_of_computation",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "COA-HY-016",
+          "subject_id": "computer_organization",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "PDS-PR-035",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "PDS-PR-047",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "DM-PR-113",
+          "subject_id": "discrete_mathematics",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "EM-5-8-1",
+          "subject_id": "engineering_mathematics",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "TOC-PR-121",
+          "subject_id": "theory_of_computation",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "EM-7-9-1",
+          "subject_id": "engineering_mathematics",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DBMS-PR-038",
+          "subject_id": "databases",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "DL-4-4-30",
+          "subject_id": "digital_logic",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DM-4-4-31",
+          "subject_id": "discrete_mathematics",
+          "source_type": "PYQ",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "OS-PR-003",
+          "subject_id": "operating_systems",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DL-HY-055",
+          "subject_id": "digital_logic",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "CN-PR-124",
+          "subject_id": "computer_networks",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "CD-PR-031",
+          "subject_id": "compiler_design",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "ALGO-PR-133",
+          "subject_id": "algorithms",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "CD-PR-097",
+          "subject_id": "compiler_design",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.33
+        },
+        {
+          "q_id": "PDS-PR-161",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 1,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DBMS-3-11-15",
+          "subject_id": "databases",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DM-PR-025",
+          "subject_id": "discrete_mathematics",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DL-HY-039",
+          "subject_id": "digital_logic",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "CN-2-14-5",
+          "subject_id": "computer_networks",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "EM-PR-133",
+          "subject_id": "engineering_mathematics",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "CN-2-34-13",
+          "subject_id": "computer_networks",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DBMS-3-6-41",
+          "subject_id": "databases",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "PDS-PR-100",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "DM-3-3-38",
+          "subject_id": "discrete_mathematics",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "DM-PR-150",
+          "subject_id": "discrete_mathematics",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "CD-PR-105",
+          "subject_id": "compiler_design",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "OS-5-23-41",
+          "subject_id": "operating_systems",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "COA-1-12-7",
+          "subject_id": "computer_organization",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "PDS-PR-167",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "PDS-PR-086",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "DBMS-3-4-10",
+          "subject_id": "databases",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "PDS-PR-062",
+          "subject_id": "programming_data_structures",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "TOC-PR-049",
+          "subject_id": "theory_of_computation",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "TOC-PR-149",
+          "subject_id": "theory_of_computation",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "COA-HY-007",
+          "subject_id": "computer_organization",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "EM-7-19-8",
+          "subject_id": "engineering_mathematics",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "CN-PR-072",
+          "subject_id": "computer_networks",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "ALGO-1-1-8",
+          "subject_id": "algorithms",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "ALGO-PR-144",
+          "subject_id": "algorithms",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "TOC-PR-143",
+          "subject_id": "theory_of_computation",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "OS-5-29-1",
+          "subject_id": "operating_systems",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "ALGO-1-35-33",
+          "subject_id": "algorithms",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "EM-6-3-25",
+          "subject_id": "engineering_mathematics",
+          "source_type": "PYQ",
+          "marks": 2,
+          "negative_marks": 0.67
+        },
+        {
+          "q_id": "OS-PR-102",
+          "subject_id": "operating_systems",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.0
+        },
+        {
+          "q_id": "ALGO-PR-005",
+          "subject_id": "algorithms",
+          "source_type": "Practice",
+          "marks": 2,
+          "negative_marks": 0.67
+        }
+      ]
+    }
+  ]
+}

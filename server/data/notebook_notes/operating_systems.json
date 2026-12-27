@@ -1,0 +1,425 @@
+{
+  "subject_id": "operating_systems",
+  "subject_name": "Operating Systems",
+  "code": "OS",
+  "tier": "tier2",
+  "priority_label": "Tier 2 — Core",
+  "weightage": "8-10 Marks",
+  "chapters": [
+    {
+      "chapter_id": "operating_systems_ch05_operating_system",
+      "title": "Operating System",
+      "one_line_hook": "OS numericals are pure accounting: Gantt timelines, semaphore counters, page-table bit slices, TLB hops, and inode powers of $B/P$.",
+      "must_know_order": [
+        "1. fork() Process Trees & User vs Kernel Threads",
+        "2. CPU Scheduling: Gantt Chart, SRTF, RR Tie-Break, HRRN",
+        "3. Sync: Critical Section 3 Rules, Peterson, Semaphores & Classics",
+        "4. Deadlocks: Coffman, Min Resources, RAG & Banker's Algorithm",
+        "5. Paging: Address Slicing, Multi-Level PT, Inverted PT & TLB EMAT",
+        "6. Page Replacement: FIFO (Belady!), LRU, OPT, Clock & Thrashing",
+        "7. File Systems: Contiguous/Linked/Indexed, UNIX Inode Max Size",
+        "8. Disk Latency & Arm Scheduling (SCAN vs LOOK!)"
+      ],
+      "formulas": [
+        {
+          "name": "CPU Scheduling Metrics & HRRN Priority",
+          "latex": "$$TAT = CT - AT, \\qquad WT = TAT - BT, \\qquad RR = \\frac{WT + BT}{BT} = 1 + \\frac{WT}{BT}$$",
+          "variables": [
+            {"symbol": "$CT$", "meaning": "Completion timestamp of process", "constraint": "$CT \\ge AT + BT$"},
+            {"symbol": "$AT$", "meaning": "Arrival time into ready queue", "constraint": "Check every integer tick!"},
+            {"symbol": "$BT$", "meaning": "Total CPU burst time", "constraint": "$BT > 0$"},
+            {"symbol": "$TAT, WT$", "meaning": "Turnaround time and Waiting time", "constraint": "$WT \\ge 0$"},
+            {"symbol": "$RR$", "meaning": "Highest Response Ratio Next priority", "constraint": "Non-preemptive, starvation-free"}
+          ],
+          "twists": [
+            {
+              "label": "Response Time vs Waiting Time",
+              "derived_latex": "$$RT = T_{\\text{first CPU}} - AT \\qquad (RT = WT \\text{ for all non-preemptive algos})$$",
+              "when_used": "Preemptive RR/SRTF can have $RT < WT$."
+            },
+            {
+              "label": "Context-Switch CPU Efficiency",
+              "derived_latex": "$$\\eta = \\frac{q}{q + s} \\quad (\\text{where } s = \\text{context switch overhead})$$",
+              "when_used": "If burst $b < q$, replace $q$ with $b$ (or average run length)."
+            }
+          ],
+          "partial_uses": [
+            "Sum invariant: $\\sum TAT = \\sum CT - \\sum AT$; skip full Gantt subtraction when only average $TAT$ is asked!",
+            "Average $WT = \\text{Avg } TAT - \\text{Avg } BT$."
+          ]
+        },
+        {
+          "name": "Counting Semaphore Value & Blocked Queue",
+          "latex": "$$S_{\\text{final}} = S_0 - n_P + n_V, \\qquad \\text{Blocked} = \\begin{cases} 0 & S_{\\text{final}} \\ge 0 \\\\ |S_{\\text{final}}| & S_{\\text{final}} < 0 \\end{cases}$$",
+          "variables": [
+            {"symbol": "$S_0$", "meaning": "Initial semaphore value", "constraint": "Integer (binary: $0$ or $1$)"},
+            {"symbol": "$n_P$", "meaning": "Number of `wait()` / `P()` operations executed", "constraint": "$n_P \\ge 0$"},
+            {"symbol": "$n_V$", "meaning": "Number of `signal()` / `V()` operations executed", "constraint": "$n_V \\ge 0$"}
+          ],
+          "twists": [
+            {
+              "label": "Max Processes Simultaneously in CS",
+              "derived_latex": "$$\\text{Max active} = S_0 \\quad (\\text{assuming all do } P \\text{ before CS and } V \\text{ after})$$",
+              "when_used": "Only if no stray $V()$ runs without a matching prior $P()$."
+            },
+            {
+              "label": "Binary Semaphore Blocked Ceiling",
+              "derived_latex": "$$S \\in \\{0, 1\\}: \\; V(S) \\text{ wakes 1 blocked process OR caps } S \\text{ at } 1$$",
+              "when_used": "Formula $S_0 - n_P + n_V$ breaks for binary semaphores once $S=1$ gets extra `V()`."
+            }
+          ],
+          "partial_uses": [
+            "If $S_{\\text{final}} = -k$, exactly $k$ processes are sleeping in $S$'s wait queue and $0$ permits remain.",
+            "Remember ordering: $P$ decrements then blocks if $< 0$; $V$ increments then wakes if $\\le 0$."
+          ]
+        },
+        {
+          "name": "Deadlock-Free Resource Threshold & Banker's Need",
+          "latex": "$$R_{\\min} = \\sum_{i=1}^n (k_i - 1) + 1, \\qquad \\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Alloc}[i][j]$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Number of competing processes", "constraint": "$n \\ge 1$"},
+            {"symbol": "$k_i$", "meaning": "Max identical units needed by process $P_i$", "constraint": "$k_i \\ge 1$"},
+            {"symbol": "$R_{\\min}$", "meaning": "Minimum total resource units guaranteeing no deadlock", "constraint": "Single resource type"},
+            {"symbol": "$\\text{Max}, \\text{Alloc}$", "meaning": "Max claim and currently held matrices", "constraint": "Entrywise $\\text{Alloc} \\le \\text{Max}$"}
+          ],
+          "twists": [
+            {
+              "label": "Uniform Peak Demand ($k_i = k$)",
+              "derived_latex": "$$R \\ge n(k - 1) + 1 \\iff n_{\\max} = \\left\\lfloor \\frac{R - 1}{k - 1} \\right\\rfloor$$",
+              "when_used": "Find max processes safely runnable on $R$ identical printers/tapes."
+            },
+            {
+              "label": "Banker's Safety Check Cost",
+              "derived_latex": "$$\\text{Run } P_i \\text{ if } \\text{Need}_i \\le \\text{Work} \\Rightarrow \\text{Work} \\mathrel{+}= \\text{Alloc}_i; \\quad T = O(m n^2)$$",
+              "when_used": "$m$ resource types, $n$ processes; request needs $\\text{Req} \\le \\text{Need}$ AND $\\text{Req} \\le \\text{Avail}$."
+            }
+          ],
+          "partial_uses": [
+            "Worst-case deadlock = give every process $k_i - 1$ units (all stuck!); add just $+1$ unit so one finishes and releases all.",
+            "Sum invariant: $\\sum_i \\text{Alloc}[i][j] + \\text{Avail}[j] = \\text{Total}[j]$."
+          ]
+        },
+        {
+          "name": "Multi-Level Paging Address Split & Table Size",
+          "latex": "$$d = \\log_2(\\text{Page Size}), \\qquad p_k = \\log_2\\!\\left(\\frac{\\text{Page Size}}{\\text{PTE Size}}\\right), \\qquad PT_1 = 2^{p_1} \\times \\text{PTE Size}$$",
+          "variables": [
+            {"symbol": "$d$", "meaning": "Offset bits within page/frame", "constraint": "Byte-addressable assumed"},
+            {"symbol": "$p_k$", "meaning": "Index bits per inner page-table page", "constraint": "Table fits in 1 frame"},
+            {"symbol": "$p_1$", "meaning": "Outer-level bits: $VA - \\sum_{j=2}^L p_j - d$", "constraint": "Add level while $PT >$ Page Size"},
+            {"symbol": "$\\text{PTE}$", "meaning": "Page Table Entry size in bytes", "constraint": "Round up to bytes if asked"}
+          ],
+          "twists": [
+            {
+              "label": "Single-Level Page Table Size",
+              "derived_latex": "$$PT_{\\text{single}} = \\frac{VAS}{\\text{Page Size}} \\times \\text{PTE Size} = 2^{VA - d} \\times \\text{PTE}$$",
+              "when_used": "Per-process overhead (often huge, e.g., $2^{20}\\times 4\\text{B} = 4\\text{MB}$)."
+            },
+            {
+              "label": "Optimal Page Size (Internal Frag + PT)",
+              "derived_latex": "$$\\text{Overhead} = \\frac{P}{2} + \\frac{S \\cdot e}{P} \\implies P^* = \\sqrt{2 S e}$$",
+              "when_used": "Minimizes avg internal fragmentation ($P/2$) + PT bytes ($S \\cdot e / P$) for process size $S$."
+            },
+            {
+              "label": "Minimum Page Table Levels",
+              "derived_latex": "$$L = \\left\\lceil \\frac{VA - d}{\\log_2(\\text{Page Size} / \\text{PTE Size})} \\right\\rceil$$",
+              "when_used": "Fastest NAT shortcut for 'how many levels so outer PT fits in 1 frame?'"
+            }
+          ],
+          "partial_uses": [
+            "PTE stores Physical Frame bits $+ $ Valid, Dirty, Ref, Protection bits — NEVER the virtual page number (except inverted PT!).",
+            "Notice Physical Address width determines frame-number bits $f = PA - d$ inside each PTE."
+          ]
+        },
+        {
+          "name": "Inverted Page Table Size",
+          "latex": "$$\\text{IPT Size} = \\left(\\frac{\\text{Physical RAM}}{\\text{Page Size}}\\right) \\times \\text{Entry Size}$$",
+          "variables": [
+            {"symbol": "$\\text{Physical RAM}$", "meaning": "Installed physical memory in bytes", "constraint": "Independent of $VA$ width!"},
+            {"symbol": "$\\text{Page Size}$", "meaning": "Frame size = page size in bytes", "constraint": "Power of 2"},
+            {"symbol": "$\\text{Entry Size}$", "meaning": "Size of `(PID, VPN, flags, chain)` entry", "constraint": "Stores PID + VPN"}
+          ],
+          "twists": [
+            {
+              "label": "Single Shared Table Across All Processes",
+              "derived_latex": "$$\\text{Total OS IPT Memory} = 1 \\times \\text{IPT Size} \\quad (\\text{NOT } \\times \\#\\text{processes!})$$",
+              "when_used": "Traditional PT multiplies by number of active processes; IPT does not."
+            }
+          ],
+          "partial_uses": [
+            "If a 64-bit OS question gives RAM size and asks PT size, check whether it asks for Inverted PT (depends ONLY on RAM!)."
+          ]
+        },
+        {
+          "name": "TLB Effective Memory Access Time ($EMAT$)",
+          "latex": "$$EMAT = h(t + m) + (1 - h)\\big(t + (k + 1)m\\big) = t + m + (1 - h)k m$$",
+          "variables": [
+            {"symbol": "$h$", "meaning": "TLB hit ratio", "constraint": "$0 \\le h \\le 1$"},
+            {"symbol": "$t$", "meaning": "TLB lookup latency", "constraint": "Checked first (serial model)"},
+            {"symbol": "$m$", "meaning": "Main memory access latency", "constraint": "1 access per PT level + 1 data"},
+            {"symbol": "$k$", "meaning": "Number of page-table levels", "constraint": "Single-level: $k=1$"}
+          ],
+          "twists": [
+            {
+              "label": "Simultaneous / Parallel TLB Lookup",
+              "derived_latex": "$$EMAT_{\\parallel} = h\\,m + (1-h)(k+1)m \\quad (\\text{only if explicitly overlapped & } t \\le m)$$",
+              "when_used": "Rarely default in GATE; use serial $t+m+(1-h)km$ unless problem says parallel."
+            },
+            {
+              "label": "TLB + Page-Fault Combined",
+              "derived_latex": "$$EMAT = h(t+m) + (1-h)\\big[t + k m + p\\cdot T_{pf} + (1-p)m\\big]$$",
+              "when_used": "Here $p$ is page-fault rate on a TLB miss (read wording carefully: per memory ref vs per miss!)."
+            }
+          ],
+          "partial_uses": [
+            "Notice the algebraic cancellation: $t + m + (1-h)km$ avoids arithmetic errors on $h$ vs $1-h$!",
+            "Each TLB hit executes 1 memory access (data); each miss executes $k$ PT accesses + 1 data access."
+          ]
+        },
+        {
+          "name": "Demand Paging $EMAT$ (Page Fault Service Time)",
+          "latex": "$$EMAT = (1 - p)\\, m + p\\, T_{pf}$$",
+          "variables": [
+            {"symbol": "$p$", "meaning": "Page fault probability per memory access", "constraint": "$0 \\le p \\le 1$"},
+            {"symbol": "$m$", "meaning": "Normal RAM access time", "constraint": "Usually in nanoseconds"},
+            {"symbol": "$T_{pf}$", "meaning": "Full page fault service time (trap + disk + restart)", "constraint": "Usually in milliseconds!"}
+          ],
+          "twists": [
+            {
+              "label": "Dirty Victim Writeback Fraction ($d$)",
+              "derived_latex": "$$T_{pf} = T_{\\text{overhead}} + (1 - d)T_{\\text{swap-in}} + d(T_{\\text{swap-out}} + T_{\\text{swap-in}})$$",
+              "when_used": "Probability $d$ that replaced page is modified (dirty bit = 1)."
+            },
+            {
+              "label": "Unit Trap Conversion",
+              "derived_latex": "$$1\\text{ ms} = 10^6\\text{ ns}, \\qquad 1\\,\\mu\\text{s} = 10^3\\text{ ns}$$",
+              "when_used": "Convert $m$ and $T_{pf}$ to the SAME unit before plugging in!"
+            }
+          ],
+          "partial_uses": [
+            "Because $T_{pf} \\approx 10^5 m$, even $p = 0.001$ explodes EMAT by $100\\times$ — solve $p \\le \\frac{EMAT_{\\max} - m}{T_{pf} - m}$ directly!"
+          ]
+        },
+        {
+          "name": "UNIX Inode Maximum File Size",
+          "latex": "$$S_{\\max} = \\left(D + \\frac{B}{P} + \\left(\\frac{B}{P}\\right)^2 + \\left(\\frac{B}{P}\\right)^3\\right) \\times B$$",
+          "variables": [
+            {"symbol": "$D$", "meaning": "Number of direct block pointers in inode", "constraint": "Classic UNIX: $D = 12$"},
+            {"symbol": "$B$", "meaning": "Disk block size in bytes", "constraint": "Power of 2 (e.g., $4\\text{ KB}$)"},
+            {"symbol": "$P$", "meaning": "Block address pointer size in bytes", "constraint": "$n_p = B/P$ (floor if non-power-of-2)"}
+          ],
+          "twists": [
+            {
+              "label": "Addressable Cap (File Offset / Pointer Width)",
+              "derived_latex": "$$S_{\\text{usable}} = \\min\\big(S_{\\max},\\; 2^{8P} \\cdot B,\\; 2^{\\text{offset bits}}\\big)$$",
+              "when_used": "Check if disk/partition or `off_t` limit is smaller than triple-indirect capacity!"
+            },
+            {
+              "label": "Inode Block Accesses to Read Byte $x$",
+              "derived_latex": "$$\\text{Direct}: 1,\\quad \\text{Single}: 2,\\quad \\text{Double}: 3,\\quad \\text{Triple}: 4 \\text{ (+1 for inode if not cached)}$$",
+              "when_used": "Counts pointer-block reads + 1 data-block read."
+            }
+          ],
+          "partial_uses": [
+            "Triple-indirect term $(B/P)^3 B$ dominates (~99.9%); compute exact powers of 2 if question asks in KB/MB/GB.",
+            "Remember: if disk block size $= 4$ KB and pointer $= 4$ B, fanout $B/P = 1024 = 2^{10}$."
+          ]
+        },
+        {
+          "name": "Disk Access Time & Rotational Latency",
+          "latex": "$$T_{\\text{access}} = T_{\\text{seek}} + \\frac{60}{2 \\cdot \\text{RPM}} + \\frac{\\text{Data Bytes}}{\\text{Transfer Rate}}$$",
+          "variables": [
+            {"symbol": "$T_{\\text{seek}}$", "meaning": "Arm positioning time to target cylinder", "constraint": "Convert to ms"},
+            {"symbol": "$\\text{RPM}$", "meaning": "Platter revolutions per minute", "constraint": "1 rev $= 60000/\\text{RPM}$ ms"},
+            {"symbol": "$\\text{Transfer Rate}$", "meaning": "Bytes/sec $= (\\text{RPM}/60) \\times \\text{Bytes/Track}$", "constraint": "Match KB/MB decimal vs binary"}
+          ],
+          "twists": [
+            {
+              "label": "Sequential Multi-Sector Read (Same Track)",
+              "derived_latex": "$$T_{\\text{seq}} = T_{\\text{seek}} + T_{\\text{rot,avg}} + \\frac{k \\cdot \\text{Sector Size}}{\\text{Rate}}$$",
+              "when_used": "Only ONE seek + ONE avg rotational latency for contiguous same-track read."
+            },
+            {
+              "label": "Total Capacity (CHS Formula)",
+              "derived_latex": "$$\\text{Cap} = \\text{Surfaces} \\times \\text{Tracks/Surface} \\times \\text{Sectors/Track} \\times \\text{Bytes/Sector}$$",
+              "when_used": "Multiply heads ($2\\times$ platters if double-sided) $\\times$ tracks $\\times$ sectors $\\times$ size."
+            }
+          ],
+          "partial_uses": [
+            "Common RPM cheat values (avg rot latency): $6000\\Rightarrow 5$ ms, $7200\\Rightarrow 4.17$ ms, $10000\\Rightarrow 3$ ms, $15000\\Rightarrow 2$ ms.",
+            "Remember `1000/rev_per_sec` ms for 1 full revolution; ALWAYS divide by 2 for average latency!"
+          ]
+        },
+        {
+          "name": "`fork()` Process Creation Count",
+          "latex": "$$\\text{Total Processes} = 2^n, \\qquad \\text{New Child Processes} = 2^n - 1$$",
+          "variables": [
+            {"symbol": "$n$", "meaning": "Number of unconditional sequential `fork()` calls", "constraint": "All processes hit every `fork()`"}
+          ],
+          "twists": [
+            {
+              "label": "Return Value Branching",
+              "derived_latex": "$$\\text{fork}() = \\begin{cases} 0 & \\text{in child} \\\\ \\text{child\\_pid} > 0 & \\text{in parent} \\\\ -1 & \\text{on failure} \\end{cases}$$",
+              "when_used": "Short-circuit `&&` / `||` or `if (fork()==0)` breaks the $2^n$ rule — draw the tree!"
+            },
+            {
+              "label": "Loop with `fork()` and `printf` Buffer",
+              "derived_latex": "$$\\text{for }(i=0; i<n; i++)\\; \\text{fork}(); \\implies 2^n \\text{ procs, } 2^n - 1 \\text{ children}$$",
+              "when_used": "Unflushed stdout buffer is COPIED to child on `fork()` (prints more than $2^n$ if no `\\n`!)."
+            }
+          ],
+          "partial_uses": [
+            "Read carefully: 'How many total processes?' ($2^n$) vs 'How many CHILD processes created?' ($2^n - 1$).",
+            "`exec()` replaces the process image WITHOUT creating a new process (same PID)."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Round Robin Tie-Breaker & Scheduling Anomalies",
+          "trigger_in_question": "New process arrives at exact tick $t$ when quantum $q$ expires; starvation / convoy effect",
+          "exact_rule": "Standard GATE convention: at tick $t$, newly arriving processes enter the Ready Queue tail FIRST, THEN the preempted running process is appended behind them. SJF/SRTF minimizes avg WT (optimal!) but starves long jobs. FCFS suffers convoy effect. RR with $q \\to \\infty \\equiv$ FCFS; $q \\to 0$ causes thrashing. Aging prevents starvation in Priority scheduling.",
+          "mini_example": "P1($q=2$) runs $[0,2]$, P2 arrives at 1, P3 arrives at 2. Ready queue at $t=2$: `[P2, P3, P1]`."
+        },
+        {
+          "title": "Critical Section 3 Conditions & Hardware Lock Matrix",
+          "trigger_in_question": "Strict alternation, Peterson's algorithm, `TestAndSet`, `Swap`, Disabling Interrupts",
+          "exact_rule": "Must check: (1) Mutual Exclusion, (2) Progress (idle process cannot block willing one!), (3) Bounded Waiting (no starvation). Strict alternation: ME✓, Progress✗, BW✓. Peterson (2 procs, atomic R/W): ME✓, Progress✓, BW✓. Naive `while(TestAndSet(&lock));`: ME✓, Progress✓, BW✗ (needs waiting[] ring for BW). Interrupt disabling: fails on multicore!",
+          "mini_example": "If P0 finishes CS setting `turn=1`, stays in remainder forever, P1 takes turn 1 then stalls at `turn==0` $\\Rightarrow$ Progress violated."
+        },
+        {
+          "title": "Classical Sync Deadlock & Starvation Traps",
+          "trigger_in_question": "Producer-Consumer semaphore swap, Readers-Writers, Dining Philosophers",
+          "exact_rule": "Bounded Buffer: ALWAYS `wait(empty); wait(mutex);` (Producer) and `wait(full); wait(mutex);` (Consumer). Swapping `wait(mutex)` first deadlocks when buffer is full/empty! First Readers-Writers (reader pref) starves WRITERS; Second (writer pref) starves READERS. Dining Philosophers breaks circular wait via: max $N-1$ seated, odd-left/even-right, or atomic pickup.",
+          "mini_example": "Full buffer (`empty=0`): Producer grabs `mutex=0`, blocks on `empty`; Consumer blocks on `mutex` $\\Rightarrow$ instant deadlock."
+        },
+        {
+          "title": "RAG Cycles vs Deadlock & Safe vs Unsafe State",
+          "trigger_in_question": "Cycle in Resource Allocation Graph, Banker's safe vs unsafe claim",
+          "exact_rule": "Single-instance per resource type: Cycle $\\iff$ Deadlock (necessary AND sufficient). Multi-instance: Cycle is necessary, NOT sufficient (unblocked external process can finish and release!). Safe $\\Rightarrow$ guaranteed deadlock-free. Unsafe $\\not\\Rightarrow$ deadlocked (just cannot guarantee freedom if everyone claims Max). Deadlock prevention kills 1 of 4 Coffman rules; strict global ordering kills Circular Wait.",
+          "mini_example": "Cycle `P1→R1→P2→R2→P1` with 2 instances of R1 where idle `P3` holds 1 instance of R1 and exits $\\Rightarrow$ NO deadlock."
+        },
+        {
+          "title": "Belady's Anomaly & Stack Algorithms (LRU / OPT / Clock)",
+          "trigger_in_question": "More frames causes MORE page faults; which policies are Stack Algorithms?",
+          "exact_rule": "Stack property: pages in $k$ frames $\\subseteq$ pages in $k+1$ frames for every ref string. Stack algorithms (LRU, OPT, LFU, MRU!) NEVER show Belady's anomaly. Non-stack (FIFO, Second-Chance/Clock, Random) CAN exhibit Belady's anomaly! In MRU, best for cyclic sequential loops bigger than RAM. Reference string `1,2,3,4,1,2,5,1,2,3,4,5` in FIFO: 3 frames = 9 faults, 4 frames = 10 faults!",
+          "mini_example": "LRU & OPT contain the most-recent / soonest-next $k$ distinct pages $\\implies$ strict subset as $k$ grows."
+        },
+        {
+          "title": "Thrashing, Working Set & Contiguous Fit Allocation",
+          "trigger_in_question": "Working set window $\\Delta$, degree of multiprogramming drops CPU util, First/Best/Worst Fit",
+          "exact_rule": "Thrashing happens when $\\sum WSS_i >$ total frames: CPU util collapses, disk I/O saturates. Fix: Working Set model ($D=\\sum WSS_i$; suspend process if $D>m$) or PFF bounds. Fragmentation: Paging = Internal only (avg $P/2$ in last page); Segmentation / Dynamic partitions = External (fix: compaction). Contiguous fit: First Fit (fast), Best Fit (smallest hole $\\to$ tiny unusable slivers), Worst Fit (largest hole $\\to$ leaves usable remnants).",
+          "mini_example": "Holes `[100, 500, 200, 300]`, request `212`: First Fit picks `500`, Best Fit picks `300`, Worst Fit picks `500`."
+        },
+        {
+          "title": "Disk Scheduling: SCAN vs C-SCAN vs LOOK vs C-LOOK",
+          "trigger_in_question": "Disk cylinders `0..199`, head starts at `x` moving toward higher/lower, total head movement",
+          "exact_rule": "SSTF: nearest request (min local seek, STARVES distant tracks!). SCAN (Elevator): sweeps ALL the way to physical boundary (`199` or `0`), reverses. LOOK: stops at extreme pending REQUEST (no wasted trip to boundary!). C-SCAN: goes to max boundary, jumps to `0`, services same direction (uniform wait!). C-LOOK: goes to max request, jumps to min request. (Check if question counts return-jump cylinders in C-SCAN/C-LOOK — standard GATE usually counts jump travel unless told 'return seek ignored'!)",
+          "mini_example": "Start `53` going right, max req `183`, min req `14`, disk `0..199`: LOOK $= (183-53)+(183-14)=299$; SCAN $= (199-53)+(199-14)=331$."
+        },
+        {
+          "title": "Threads (User vs Kernel), Allocation Methods & RAID",
+          "trigger_in_question": "What threads share vs keep private; Contiguous/Linked/Indexed file block overhead; RAID 0/1/5/6",
+          "exact_rule": "Threads share: Code, Data, Heap, Open Files, Signals. Threads own PRIVATE: Stack, Registers, PC, Thread ID, errno. ULT (many-to-1): fast switch, NO multicore, 1 blocking syscall blocks ENTIRE process! KLT (1-to-1): true multicore, slower trap switch. File alloc: Contiguous (best random, external frag), Linked (no ext frag, bad random $O(n)$), Indexed (good random, index overhead). RAID: 0 (stripe, 0 fault), 1 (mirror, 50% cap), 5 (1 parity, $(N-1)S$, 1 fail), 6 (2 parity, $(N-2)S$, 2 fails).",
+          "mini_example": "Reading block $k$ in a Linked-allocated file requires $k$ disk reads (following chain pointers from head); Indexed needs 2 reads (index + data)."
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Process States & Scheduler Ownership",
+          "points": [
+            "Long-Term Scheduler: New $\\to$ Ready (controls degree of multiprogramming)",
+            "Medium-Term Scheduler: Swap out/in (Ready/Blocked $\\leftrightarrow$ Suspended; fights thrashing)",
+            "Short-Term (CPU) Scheduler: Ready $\\to$ Running (runs every millisecond; must be ultra-fast)",
+            "Context switch saves PC, registers, SP, PTBR in PCB — zero useful work during switch"
+          ]
+        },
+        {
+          "heading": "Virtual Memory & Protection One-Liners",
+          "points": [
+            "ASLR + Page-table Valid/Read/Write/Exec/Supervisor bits enforce process isolation",
+            "User-to-Kernel mode switch triggers via: Trap (syscall), Fault/Exception (page fault, div-by-0), Interrupt (timer/I/O)",
+            "Sparse file hole in UNIX inode: null pointer consumes 0 data blocks on disk",
+            "Copy-on-Write (`fork`): parent & child share read-only frames until first write faults and duplicates"
+          ]
+        },
+        {
+          "heading": "Memory & Disk Quick Unit Conversions",
+          "points": [
+            "$1\\text{ KB} = 2^{10}\\text{ B},\\; 1\\text{ MB} = 2^{20}\\text{ B},\\; 1\\text{ GB} = 2^{30}\\text{ B},\\; 1\\text{ TB} = 2^{40}\\text{ B}$",
+            "Byte-addressable vs Word-addressable: divide memory bytes by word bytes ONLY for word count!",
+            "DMA steals CPU bus cycles (cycle stealing) — interrupts CPU only once per block transfer"
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Treating SCAN and LOOK identically (forgetting cylinder 0 or 199)",
+          "reality": "SCAN touches the physical boundary (e.g., 199 or 0) even with no request there; LOOK stops at the outermost request.",
+          "quick_check": "Underline the word SCAN vs LOOK and the disk range `[0..max]` before adding."
+        },
+        {
+          "mistake": "Claiming an unsafe state in Banker's Algorithm means deadlock has already occurred",
+          "reality": "Unsafe merely means deadlock cannot be prevented if all processes demand Max; processes can still finish safely.",
+          "quick_check": "Safe $\\subset$ No-Deadlock; Unsafe = Unknown (maybe deadlocked, maybe fine)."
+        },
+        {
+          "mistake": "Forgetting to subtract arrival time $AT$ in Turnaround Time",
+          "reality": "$TAT = CT - AT$, never just $CT$! And $WT = TAT - BT$.",
+          "quick_check": "Verify non-zero arrival times before computing averages."
+        },
+        {
+          "mistake": "Assuming Inverted Page Table size depends on 64-bit virtual address width",
+          "reality": "IPT has exactly 1 entry per PHYSICAL FRAME — completely independent of virtual address size.",
+          "quick_check": "See 'Inverted'? Divide RAM size (not VAS!) by Page Size."
+        },
+        {
+          "mistake": "Saying Belady's anomaly can happen in LRU, OPT, or MRU",
+          "reality": "Stack algorithms guarantee $M(k) \\subseteq M(k+1)$; Belady's anomaly hits non-stack policies like FIFO/Clock.",
+          "quick_check": "Only FIFO (and non-stack heuristics) can increase faults when frames increase."
+        },
+        {
+          "mistake": "Using $2^n$ for `fork()` when `&&`, `||`, or `if` guards a call",
+          "reality": "Short-circuiting prevents some children/parents from reaching later `fork()` calls.",
+          "quick_check": "Always draw the parent-child binary tree for conditional `fork()` snippets."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "Short-Circuit `fork()` Tree",
+          "problem": "How many total processes & new children does `fork() && fork() || fork();` produce?",
+          "solution_lines": [
+            "P0 runs 1st `fork()` $\\to$ P0 (ret$>0$), P1 (ret$=0$).",
+            "P0 evaluates 2nd `fork()` $\\to$ P0 (ret$>0$, short-circuits `||`, done!), P2 (ret$=0$, runs 3rd `fork()` $\\to$ P3).",
+            "P1 skips 2nd `fork()` (`0 && ?` = false), runs 3rd `fork()` $\\to$ P4.",
+            "Total $= \\{P0,P1,P2,P3,P4\\} = 5$ processes; new children $= 4$."
+          ]
+        },
+        {
+          "title": "2-Level TLB EMAT",
+          "problem": "2-level paging, TLB $= 10$ ns, RAM $= 100$ ns, TLB hit ratio $= 90\\%$. Find EMAT.",
+          "solution_lines": [
+            "Formula: $EMAT = t + m + (1-h)km = 10 + 100 + (0.1)(2)(100)$.",
+            "$= 110 + 20 = 130$ ns."
+          ]
+        },
+        {
+          "title": "Banker's / Min Resources Quick Check",
+          "problem": "3 processes each need max 4 units of $R$. Min units to guarantee no deadlock? Max processes with 11 units?",
+          "solution_lines": [
+            "Min units: $3(4-1) + 1 = 10$ units.",
+            "With 11 units: $n_{\\max} = \\lfloor (11-1)/(4-1) \\rfloor = \\lfloor 10/3 \\rfloor = 3$ processes."
+          ]
+        },
+        {
+          "title": "UNIX Inode Max File Size",
+          "problem": "Block $B = 2$ KB, pointer $P = 4$ B; 12 direct, 1 single, 1 double indirect. Max file size?",
+          "solution_lines": [
+            "Fanout $B/P = 2048/4 = 512 = 2^9$ pointers/block.",
+            "Blocks $= 12 + 2^9 + 2^{18} = 12 + 512 + 262144 = 262668$ blocks.",
+            "Size $= 262668 \\times 2\\text{ KB} \\approx 513.02$ MB (double indirect alone $= 2^{18}\\cdot 2^{11} = 512$ MB)."
+          ]
+        }
+      ]
+    }
+  ]
+}

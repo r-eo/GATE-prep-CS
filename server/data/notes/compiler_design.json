@@ -1,0 +1,720 @@
+{
+  "subject_id": "compiler_design",
+  "subject_name": "Compiler Design",
+  "code": "CD",
+  "weightage": "4-6 Marks",
+  "volume": 2,
+  "overview": "Lexical Analysis, Parsing, Syntax-Directed Translation, Intermediate Code, and Optimization — official GATE PYQs (1987-2026).",
+  "textbook_sources": [
+    "Aho, Lam, Sethi, Ullman - Compilers: Principles, Techniques, and Tools (2nd Ed.)"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "compiler_design_ch02_compiler_design",
+      "chapter_number": 2,
+      "title": "Compiler Design",
+      "expected_question_count": 242,
+      "question_count": 242,
+      "study_pages": [
+        "/assets/study_pages/vol2/ch02_compiler_design/page_117.png",
+        "/assets/study_pages/vol2/ch02_compiler_design/page_118.png",
+        "/assets/study_pages/vol2/ch02_compiler_design/page_119.png"
+      ],
+      "subtopics_index": [
+        {
+          "code": "2.1",
+          "title": "Abstract Syntax Tree",
+          "question_count": 1
+        },
+        {
+          "code": "2.2",
+          "title": "Ambiguous Grammar",
+          "question_count": 2
+        },
+        {
+          "code": "2.3",
+          "title": "Assembler",
+          "question_count": 9
+        },
+        {
+          "code": "2.4",
+          "title": "Backpatching",
+          "question_count": 1
+        },
+        {
+          "code": "2.5",
+          "title": "Basic Blocks",
+          "question_count": 2
+        },
+        {
+          "code": "2.6",
+          "title": "Code Optimization",
+          "question_count": 8
+        },
+        {
+          "code": "2.7",
+          "title": "Compilation Phases",
+          "question_count": 13
+        },
+        {
+          "code": "2.8",
+          "title": "Compiler tokenization",
+          "question_count": 1
+        },
+        {
+          "code": "2.9",
+          "title": "Directed Acyclic Graph",
+          "question_count": 2
+        },
+        {
+          "code": "2.10",
+          "title": "Expression Evaluation",
+          "question_count": 2
+        },
+        {
+          "code": "2.11",
+          "title": "First and Follow",
+          "question_count": 6
+        },
+        {
+          "code": "2.12",
+          "title": "Grammar",
+          "question_count": 47
+        },
+        {
+          "code": "2.13",
+          "title": "Intermediate Code",
+          "question_count": 11
+        },
+        {
+          "code": "2.14",
+          "title": "LR Parser",
+          "question_count": 20
+        },
+        {
+          "code": "2.15",
+          "title": "Lexical Analysis",
+          "question_count": 6
+        },
+        {
+          "code": "2.16",
+          "title": "Linker",
+          "question_count": 3
+        },
+        {
+          "code": "2.17",
+          "title": "Live Variable Analysis",
+          "question_count": 3
+        },
+        {
+          "code": "2.18",
+          "title": "Ll Parser",
+          "question_count": 2
+        },
+        {
+          "code": "2.19",
+          "title": "Macros",
+          "question_count": 4
+        },
+        {
+          "code": "2.20",
+          "title": "Operator Precedence",
+          "question_count": 9
+        },
+        {
+          "code": "2.21",
+          "title": "Parameter Passing",
+          "question_count": 14
+        },
+        {
+          "code": "2.22",
+          "title": "Parsing",
+          "question_count": 22
+        },
+        {
+          "code": "2.23",
+          "title": "Register Allocation",
+          "question_count": 6
+        },
+        {
+          "code": "2.24",
+          "title": "Runtime Environment",
+          "question_count": 22
+        },
+        {
+          "code": "2.25",
+          "title": "Static Single Assignment",
+          "question_count": 3
+        },
+        {
+          "code": "2.26",
+          "title": "Symbol Table",
+          "question_count": 1
+        },
+        {
+          "code": "2.27",
+          "title": "Syntax Directed Translation",
+          "question_count": 19
+        },
+        {
+          "code": "2.28",
+          "title": "Variable Scope",
+          "question_count": 2
+        },
+        {
+          "code": "2.29",
+          "title": "Viable Prefix",
+          "question_count": 1
+        }
+      ],
+      "core_concepts": "2\nCompiler Design (242)\nLexical analysis, Parsing, Syntax-directed translation, Runtime environments, Intermediate code generation.\nSubject Overview\nCompiler Design is a fundamental area of Computer Science that deals with the theory and practice of building\ncompilers – programs that translate source code written in a high-level programming language into an equivalent low-\nlevel machine-understandable form (like assembly or machine code). Understanding compiler design is crucial for a\nGATE CS aspirant as it provides deep insights into how programming languages work, how software interacts with\nhardware, and the underlying mechanisms of program execution. This subject often carries a weightage of 6-10 marks\nin the GATE CS exam, typically involving 2-3 questions of 2 marks and 1-2 questions of 1 mark. Questions range from\ntheoretical concepts (phases of compilation, definitions) and conceptual understanding (optimization techniques,\nruntime environment) to numerical problems (parsing table construction, FIRST/FOLLOW sets, DAG generation,\nregister allocation). A strong grasp of this subject is vital not just for the exam, but also for a holistic understanding of\ncomputer systems.\nTopic-wise Key Concepts\nAbstract Syntax Tree (AST)\nAn AST is a tree representation of the abstract syntactic structure of source code, where each node denotes a construct\nin the source code. It abstracts away the concrete syntax (like parentheses or semicolons) and focuses on the essential\nstructure and meaning of the program. ASTs are crucial for semantic analysis, intermediate code generation, and\nvarious optimization techniques.\nKey Properties:\nNodes represent operators and keywords, while leaves represent operands and identifiers.\nMore compact than a parse tree, omitting unnecessary details like non-terminals that only derive other non-\nterminals.\nUsed as an intermediate representation for subsequent compiler phases.\nCommon Pitfalls: Confusing AST with a parse tree. A parse tree shows every detail of the derivation; an AST\nshows only the essential structure.\nStandard Problem-Solving Technique: Given a grammar and an expression, construct its parse tree first, then\nderive the AST by eliminating redundant nodes and structuring it based on operator precedence and associativity.\nAmbiguous Grammar\nA grammar is said to be ambiguous if there exists at least one string that can be generated by the grammar in more\nthan one leftmost derivation, or more than one rightmost derivation, or has more than one parse tree. Ambiguity is\nundesirable in programming language grammars because it leads to multiple interpretations of the same program\nstatement.\nKey Properties:\nCauses difficulty for parsers as they cannot uniquely determine the structure of an input string.\nCommon sources include dangling-else problem and lack of operator precedence/associativity rules.\nCommon Pitfalls: Not being able to identify ambiguity. A common test is to find a string with two distinct parse\ntrees.\nStandard Problem-Solving Technique: To resolve ambiguity, rewrite the grammar by introducing new non-\nterminals or by incorporating precedence and associativity rules directly into the grammar productions. For example,\nfor arithmetic expressions, introduce non-terminals like Term and Factor.\nAssembler\nAn assembler is a program that translates assembly language code into machine code. Assembly language uses\n\nmnemonics for operations and symbolic names for memory locations, making it more human-readable than raw\nmachine code. Assemblers typically perform a one-to-one translation of assembly instructions to machine instructions.\nKey Properties:\nTwo-Pass Assembler:\n1. Pass 1: Scans the source code to build a symbol table (mapping symbolic labels to memory addresses) and\ndetermines the length of machine instructions.\n2. Pass 2: Uses the symbol table to translate assembly instructions into machine code, filling in operand\naddresses.\nHandles pseudo-operations (directives) like ORG, EQU, START, END, which guide the assembly process but\ndon't translate into machine instructions.\nCommon Pitfalls: Confusing assembler with compiler or linker. Assembler works at a lower level, translating\nassembly to machine code.\nStandard Problem-Solving Technique: Trace the assembly process, building a symbol table and calculating\nlocation counter values for each instruction and data item.\nBackpatching\nBackpatching is a technique used in one-pass code generation, particularly for control flow statements (like if-else, while\nloops) and boolean expressions. It involves generating jump instructions with initially unspecified target addresses,\nwhich are later filled in (patched) once the true target address becomes known.\nKey Properties:\nUses lists of incomplete jumps (e.g., truelist, falselist, nextlist).\n: Creates a new list containing only  (an index into the list of quadruples).\n: Concatenates lists \n and \n, returning the combined list.\n: Inserts  as the target label for each of the jumps in list .\nStandard Problem-Solving Technique: Trace the generation of three-address code for control flow statements,\nmaintaining and updating \n, \n, and \n as new quadruples are generated.\nBasic Blocks\nA basic block is a sequence of consecutive statements in which flow of control enters at the beginning and leaves at the\nend without halt or possibility of branching except at the end. Basic blocks are fundamental units for many code\noptimization techniques.\nKey Properties:\nNo jumps into the middle of a basic block.\nNo jumps out of the middle of a basic block.\nThe first statement is called a leader.\nStandard Problem-Solving Technique:\n1. Identify leaders:\nThe first statement of the program is a leader.\nAny statement that is the target of a conditional or unconditional jump is a leader.\nAny statement immediately following a conditional or unconditional jump is a leader.\n2. For each leader, its basic block consists of the leader and all subsequent statements up to, but not including, the\nnext leader or the end of the program.\nCode Optimization\nCode optimization is the phase of a compiler that attempts to improve the intermediate code or target code to make it\nrun faster, use less memory, or consume less power, without changing the program's observable behavior. It can be\nmachine-independent or machine-dependent.\nKey Types/Techniques:\nMachine-Independent:\nPeephole Optimization: Examines a small sliding window of instructions and replaces suboptimal\nsequences with better ones (e.g., redundant loads/stores, strength reduction).\nCommon Subexpression Elimination (CSE): Identifies and removes redundant computations of the same\nexpression.\nDead Code Elimination: Removes code that is never executed or whose results are never used.\nConstant Folding: Evaluates constant expressions at compile time (e.g., \n becomes \n).\n\nLoop Optimizations: Loop invariant code motion, induction variable elimination, loop unrolling.\nStrength Reduction: Replacing expensive operations with cheaper ones (e.g., \n with \n or \n).\nMachine-Dependent: Register allocation, instruction scheduling.\nKey Property: Optimization must preserve the semantic equivalence of the program.\nCommon Pitfalls: Misidentifying opportunities for optimization or applying an optimization that changes program\nbehavior.\nCompilation Phases\nThe compilation process is typically divided into several phases, each performing a specific task in the translation of\nsource code to target code. These phases operate sequentially, with the output of one phase serving as the input to the\nnext.\nPhases in Order:\n1. Lexical Analysis (Scanning): Breaks source code into tokens.\n2. Syntax Analysis (Parsing): Checks grammar rules and builds a parse tree/AST.\n3. Semantic Analysis: Checks for type compatibility, undeclared variables, etc. (meaning of the program).\n4. Intermediate Code Generation: Creates an abstract machine-independent representation (e.g., three-address\ncode).\n5. Code Optimization: Improves the intermediate or target code for efficiency.\n6. Code Generation: Translates intermediate code into target machine code (e.g., assembly).\nSupporting Components:\nSymbol Table Management: Stores information about identifiers, used across multiple phases.\nError Handling: Detects and reports errors at each phase.\nCommon Pitfalls: Confusing the order or specific responsibilities of each phase.\nCompiler Tokenization (Lexical Analysis)\nCompiler tokenization, or Lexical Analysis, is the first phase of a compiler where the input stream of characters is\ngrouped into meaningful sequences called tokens. Each token represents a basic unit of the language, such as\nkeywords, identifiers, operators, or literals.\nCore Idea: Converts a stream of characters into a stream of tokens.\nKey Properties:\nTokens are defined by regular expressions.\nLexical analyzers (scanners) are typically implemented using Finite Automata (NFA or DFA).\nHandles whitespace and comments, usually discarding them.\nLongest Match Rule: When multiple token patterns match a prefix of the input, the longest possible token is\nchosen.\nPrecedence Rule: If multiple patterns match the same longest prefix, the pattern listed first (or with higher\nprecedence) is chosen.\nCommon Pitfalls: Incorrectly applying longest match or precedence rules.\nStandard Problem-Solving Technique: Given a string and a set of regular expressions for tokens, identify the\nsequence of tokens.\nDirected Acyclic Graph (DAG)\nA DAG is a directed graph data structure used as an intermediate representation for basic blocks in compilers. Nodes in\na DAG represent operations, and edges represent the flow of values between operations. It effectively highlights\ncommon subexpressions and the order of operations within a basic block.\nKey Properties:\nEach node has a unique value. If an expression is computed multiple times, it corresponds to a single node in\nthe DAG.\nLeaf nodes are identifiers or constants. Interior nodes are operators.\nUsed for common subexpression elimination, dead code elimination, and reordering of operations.\nStandard Problem-Solving Technique:\n1. For each statement \n:\nIf  or  are not in the DAG, create nodes for them.\nIf \n is not in the DAG with children  and , create a node for it.\nAdd  as a label to the node representing \n.\n2. If \n, make  a label for the node representing .",
+      "source_pdf": "filter1_volume2.pdf",
+      "source_page_range": [
+        117,
+        188
+      ],
+      "formula_cheat_sheet": [],
+      "problem_solving_tricks": [],
+      "common_gate_traps": [],
+      "worked_examples": []
+    }
+  ],
+  "textbook_supplements": [
+    {
+      "title": "Lexical Analysis & Regular Expressions",
+      "professors_insight": "In GATE token counting questions, the most common trap is string literals. A string literal like `\"Value = %d\\n\"` is ONE single token, regardless of spaces, punctuation, or format specifiers inside it! Also, preprocessor directives (like `#include <stdio.h>`) and comments are discarded by the preprocessor/lexer and do NOT count as tokens in the compiled translation unit.",
+      "core_concepts": "### Lexical Analysis: Automata-Driven Tokenization\nThe Lexical Analyzer (Scanner) reads the continuous character stream of source code and groups characters into meaningful atomic units called **tokens**.\n\n#### 1. Terminology\n- **Token**: Abstract syntactic category returned to parser (e.g. `<id, pointer>`, `<num, 42>`, `<relop, LE>`).\n- **Lexeme**: The concrete sequence of characters in the source text matching a pattern (e.g. `count`, `3.1415`).\n- **Pattern**: The formal regular expression defining the lexical specification of a token.\n\n#### 2. Input Buffering & Lookahead\n- Scanning identifiers and numbers requires lookahead. Using a two-buffer scheme (each of size $N$ bytes, with EOF sentinels) prevents disk thrashing.\n- Pointers: `lexeme_beginning` and `forward`. If `forward` reaches the end of buffer 1, buffer 2 is reloaded.\n- Maximum lexeme length safely recognized without reload conflicts is strictly bounded by buffer size $N$.\n\n#### 3. Conflict Resolution Rules in Lexical Analyzers\n1. **Longest Match (Maximal Munch)**: The lexer greedily prefers the longest prefix matching any pattern (e.g. `---x` is tokenized as `--` followed by `-` followed by `x`, NOT three subtractions).\n2. **Rule Priority (First Match)**: If multiple patterns match the exact same longest prefix, the rule listed earliest in the Lex specification wins (e.g. keyword `while` takes precedence over general identifier pattern `[a-z]+`).",
+      "formal_theorems": [
+        "Maximal Munch Invariant: At each step, the scanner transitions until no valid DFA state exists, then rolls back to the most recently visited accepting state.",
+        "Thompson's NFA Construction Theorem: An NFA recognizing regex r of length n can be constructed in O(n) time with at most 2n states."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Strict Token Count in C Program Fragment",
+          "problem": "Count exact tokens in: printf(\"%d + %d = %d\", a, b, a + b);",
+          "solution_steps": [
+            "Step 1: Identify tokens sequentially:",
+            "  1. printf (identifier)",
+            "  2. ( (left parenthesis)",
+            "  3. \"%d + %d = %d\" (string literal - counts as ONE token)",
+            "  4. , (comma)",
+            "  5. a (identifier)",
+            "  6. , (comma)",
+            "  7. b (identifier)",
+            "  8. , (comma)",
+            "  9. a (identifier)",
+            "  10. + (arithmetic operator)",
+            "  11. b (identifier)",
+            "  12. ) (right parenthesis)",
+            "  13. ; (semicolon)",
+            "Step 2: Total count = 13 tokens."
+          ],
+          "shortcut_trick": "Total = 13 tokens (string literal counts as 1 single token)."
+        },
+        {
+          "title": "Example 2: Maximal Munch Tokenization Conflict",
+          "problem": "How is the character sequence 'x+++++y' tokenized in C under the maximal munch rule?",
+          "solution_steps": [
+            "Step 1: First token: 'x' (identifier).",
+            "Step 2: From '+++++y': Longest match for '++' matches post-increment operator (two characters).",
+            "Step 3: Next longest match for '++' matches another increment operator.",
+            "Step 4: Next is single '+' (addition operator).",
+            "Step 5: Finally 'y' (identifier).",
+            "Step 6: Resulting token sequence: [x, ++, ++, +, y]."
+          ],
+          "shortcut_trick": "Tokens: x, ++, ++, +, y."
+        },
+        {
+          "title": "Example 3: Buffer Pairs Window Bound",
+          "problem": "A lexer uses two buffers of size 4096 bytes each. What is the maximum lexeme length it can safely read without risking a buffer reload overwrite?",
+          "solution_steps": [
+            "Step 1: With two buffers of size N, the forward pointer can advance at most N bytes ahead of lexeme_beginning.",
+            "Step 2: If a lexeme exceeds N = 4096 bytes, reloading the inactive buffer would overwrite the start of the uncommitted lexeme.",
+            "Step 3: Maximum safe lexeme length = N = 4096 bytes."
+          ],
+          "shortcut_trick": "Max length = N = 4096 bytes."
+        },
+        {
+          "title": "Example 4: Regular Expression for C Floating-Point Constants",
+          "problem": "Construct a regular expression that accepts unsigned decimal floating-point numbers with optional fractional and exponential parts.",
+          "solution_steps": [
+            "Step 1: Digits: D = [0-9]+.",
+            "Step 2: Optional fraction: ('.' D)?",
+            "Step 3: Optional exponent: ([eE] [+-]? D)?",
+            "Step 4: Combined: D '.' D ([eE] [+-]? D)? | D [eE] [+-]? D."
+          ],
+          "shortcut_trick": "Regex: [0-9]+ ('.' [0-9]+)? ([eE] [+-]? [0-9]+)?"
+        },
+        {
+          "title": "Example 5: Keywords vs Identifiers Priority Resolution",
+          "problem": "If keyword 'if' and identifier pattern '[a-z]+' are both valid, why is 'if' tokenized as KEYWORD?",
+          "solution_steps": [
+            "Step 1: Both patterns match the 2-character lexeme 'if' with equal length.",
+            "Step 2: Maximal munch results in a tie.",
+            "Step 3: Lexer breaks ties by Rule Priority: the pattern declared first in the specification file wins.",
+            "Step 4: Since keyword rules precede general identifier rules, 'if' is recognized as a KEYWORD."
+          ],
+          "shortcut_trick": "Rule Priority breaks length ties in favor of keywords."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Maximal munch: Longest prefix match wins",
+        "Tie break: First declared rule wins",
+        "Buffer pair max lexeme: N bytes",
+        "String literal: Exactly 1 token"
+      ],
+      "problem_solving_tricks": [
+        "Treat string literals as a single token regardless of what is written inside the quotes.",
+        "Operators with multiple characters (++, ==, ->, <=) are always matched before single characters."
+      ],
+      "common_gate_traps": [
+        "Counting individual words or format specifiers inside a printf string literal as tokens.",
+        "Counting #include lines or comments as tokens (preprocessor eliminates them!)."
+      ],
+      "edge_cases": [
+        "Nested comment syntax: Standard regex cannot match nested comments /* /* */ */ because regular languages cannot maintain unbounded counting of nesting depth.",
+        "Lookahead for float literals: In Fortran `DO 10 I = 1.25` is an assignment to variable `DO10I`, while `DO 10 I = 1, 25` is a loop; requires lookahead past the number to see the comma."
+      ]
+    },
+    {
+      "title": "Top-Down Parsing: LL(1), FIRST & FOLLOW",
+      "professors_insight": "In GATE, you can immediately disqualify a grammar from being LL(1) without computing full FIRST/FOLLOW tables if: 1. It contains direct or indirect left recursion. 2. It has common prefixes (needs left factoring). 3. It is ambiguous (like dangling else). If a grammar has $A \\to \\alpha \\mid \\epsilon$, the cell in the LL(1) table for row $A$ and column $a$ contains multiple entries if $a \\in \\text{FIRST}(\\alpha) \\cap \\text{FOLLOW}(A)$.",
+      "core_concepts": "### Top-Down Syntax Analysis & LL(1) Grammars\nTop-down parsers construct parse trees starting from the root start symbol down to the leaves, predicting productions via lookahead.\n\n#### 1. FIRST and FOLLOW Sets\n- **$\\text{FIRST}(\\alpha)$**: Set of terminals that can appear as the first symbol of a string derived from $\\alpha$.\n  - If $\\alpha \\Rightarrow^* \\epsilon$, then $\\epsilon \\in \\text{FIRST}(\\alpha)$.\n- **$\\text{FOLLOW}(A)$**: Set of terminals that can appear immediately to the right of non-terminal $A$ in some sentential form ($S \\Rightarrow^* \\alpha A a \\beta$).\n  - $\\$ \\in \\text{FOLLOW}(S)$ (end-marker is in FOLLOW of start symbol).\n  - If $A \\to \\alpha B \\beta$, then $(\\text{FIRST}(\\beta) \\setminus \\{\\epsilon\\}) \\subseteq \\text{FOLLOW}(B)$.\n  - If $A \\to \\alpha B$ OR ($A \\to \\alpha B \\beta$ and $\\epsilon \\in \\text{FIRST}(\\beta)$), then $\\text{FOLLOW}(A) \\subseteq \\text{FOLLOW}(B)$.\n  - **$\\epsilon$ NEVER belongs to any FOLLOW set!**\n\n#### 2. LL(1) Grammar Invariant\nA grammar is $LL(1)$ ($L$: Left-to-right scan; $L$: Leftmost derivation; $1$: 1 terminal lookahead) if and only if for every non-terminal production choice $A \\to \\alpha \\mid \\beta$:\n1. $\\text{FIRST}(\\alpha) \\cap \\text{FIRST}(\\beta) = \\emptyset$.\n2. If $\\alpha \\Rightarrow^* \\epsilon$, then $\\text{FIRST}(\\beta) \\cap \\text{FOLLOW}(A) = \\emptyset$.\n- **Disqualifiers for LL(1)**:\n  - Any grammar with **Left Recursion** ($A \\to A \\alpha$) is **NEVER LL(1)**!\n  - Any grammar that is **Ambiguous** is **NEVER LL(1)**!\n  - Any grammar requiring **Left Factoring** ($A \\to \\alpha \\beta_1 \\mid \\alpha \\beta_2$) is **NOT LL(1)**.",
+      "formal_theorems": [
+        "LL(1) Determinism Condition: A CFG is LL(1) iff for all A -> alpha | beta, FIRST(alpha . FOLLOW(A)) ^ FIRST(beta . FOLLOW(A)) = emptyset.",
+        "Left Recursion Elimination Theorem: A -> A alpha | beta converts to A -> beta A', A' -> alpha A' | epsilon."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: FIRST and FOLLOW Computation",
+          "problem": "Compute FIRST and FOLLOW for: S -> A B, A -> a | eps, B -> b | eps.",
+          "solution_steps": [
+            "Step 1: Compute FIRST sets:",
+            "  FIRST(A) = {a, eps}.",
+            "  FIRST(B) = {b, eps}.",
+            "  FIRST(S): Since A can derive eps, FIRST(S) = (FIRST(A) \\ {eps}) U FIRST(B) = {a, b, eps}.",
+            "Step 2: Compute FOLLOW sets:",
+            "  FOLLOW(S) = {$} (start symbol).",
+            "  FOLLOW(A): B follows A. Thus (FIRST(B) \\ {eps}) = {b} is in FOLLOW(A). Since B derives eps, FOLLOW(S) = {$} is also in FOLLOW(A). FOLLOW(A) = {b, $}.",
+            "  FOLLOW(B): B is at the end of S. Thus FOLLOW(S) = {$} is in FOLLOW(B). FOLLOW(B) = {$}.",
+            "Step 3: Summary: FIRST(S)={a,b,eps}, FOLLOW(A)={b,$}, FOLLOW(B)={$}."
+          ],
+          "shortcut_trick": "FIRST(S)={a,b,eps}, FOLLOW(A)={b,$}, FOLLOW(B)={$}"
+        },
+        {
+          "title": "Example 2: Testing LL(1) Grammar Condition",
+          "problem": "Is the grammar S -> a S b | a b LL(1)?",
+          "solution_steps": [
+            "Step 1: Non-terminal S has two choices: alpha = a S b and beta = a b.",
+            "Step 2: Compute FIRST(alpha) = {a}.",
+            "Step 3: Compute FIRST(beta) = {a}.",
+            "Step 4: Check LL(1) condition: FIRST(alpha) n FIRST(beta) = {a} n {a} = {a} != emptyset.",
+            "Step 5: Violates Condition 1. The grammar is NOT LL(1) (requires left factoring!)."
+          ],
+          "shortcut_trick": "NOT LL(1) because FIRST sets intersect: {a}."
+        },
+        {
+          "title": "Example 3: Eliminating Left Recursion",
+          "problem": "Eliminate left recursion from: E -> E + T | T.",
+          "solution_steps": [
+            "Step 1: Here alpha = + T and beta = T.",
+            "Step 2: Apply standard formula: E -> beta E' and E' -> alpha E' | eps.",
+            "Step 3: Resulting productions:",
+            "  E -> T E'",
+            "  E' -> + T E' | eps."
+          ],
+          "shortcut_trick": "E -> T E', E' -> + T E' | eps."
+        },
+        {
+          "title": "Example 4: LL(1) Table Conflict Identification",
+          "problem": "Grammar: S -> A a, A -> b | eps. Compute LL(1) parsing table entry for M[A, a].",
+          "solution_steps": [
+            "Step 1: For production A -> b: placed in M[A, b] (since FIRST(b) = {b}).",
+            "Step 2: For production A -> eps: placed in M[A, terminal] for all terminals in FOLLOW(A).",
+            "Step 3: Compute FOLLOW(A): S -> A a implies 'a' follows A. Thus FOLLOW(A) = {a}.",
+            "Step 4: Entry M[A, a] contains production A -> eps.",
+            "Step 5: Since M[A, a] has exactly 1 production, there is no conflict at this cell."
+          ],
+          "shortcut_trick": "M[A, a] = { A -> eps }."
+        },
+        {
+          "title": "Example 5: Left Factoring Transformation",
+          "problem": "Left factor grammar: A -> a B 1 | a B 2 | c.",
+          "solution_steps": [
+            "Step 1: Common prefix is 'a B'.",
+            "Step 2: Factor out 'a B': A -> a B A' | c.",
+            "Step 3: New production: A' -> 1 | 2.",
+            "Step 4: Now FIRST(a B A') = {a} and FIRST(c) = {c} are disjoint."
+          ],
+          "shortcut_trick": "A -> a B A' | c, A' -> 1 | 2."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "LL(1) requires: FIRST(alpha) n FIRST(beta) = emptyset",
+        "If nullable: FIRST(beta) n FOLLOW(A) = emptyset",
+        "FOLLOW(S) always contains $",
+        "FOLLOW sets NEVER contain epsilon",
+        "Left recursion grammar is NEVER LL(1)"
+      ],
+      "problem_solving_tricks": [
+        "Scan for common prefixes or left recursion immediately to disqualify LL(1) in under 5 seconds.",
+        "If a non-terminal derives epsilon, its epsilon-production goes into columns corresponding to its FOLLOW set in the LL(1) table."
+      ],
+      "common_gate_traps": [
+        "Putting epsilon into a FOLLOW set (mathematically impossible!).",
+        "Forgetting to propagate FOLLOW(Left-Hand-Side) when a trailing non-terminal derives epsilon."
+      ],
+      "edge_cases": [
+        "Epsilon in FOLLOW: FOLLOW sets NEVER contain epsilon; they only contain terminal symbols and $.",
+        "Nullable non-terminals: If A -> eps, eps must be included in FIRST(A)."
+      ]
+    },
+    {
+      "title": "Bottom-Up LR Parsing: LR(0), SLR(1), LALR(1) & CLR(1)",
+      "professors_insight": "The golden rule of LR parsing in GATE: LALR(1) state count is ALWAYS strictly equal to LR(0) and SLR(1) state counts. If a question asks: 'A grammar has 20 LR(0) states and 35 CLR(1) states; how many LALR(1) states does it have?' The answer is instantaneously 20! Furthermore, if a grammar is SLR(1), it is GUARANTEED to be LALR(1) and CLR(1).",
+      "core_concepts": "### Bottom-Up LR Parsing & Automata\nBottom-up parsers construct parse trees starting from leaves and reducing substrings towards the start symbol (Shift-Reduce parsing).\n\n#### 1. The LR Hierarchy\n$$LR(0) \\subset SLR(1) \\subset LALR(1) \\subset CLR(1)$$\n- **Parser State Counts**:\n  $$|LR(0)| = |SLR(1)| = |LALR(1)| < |CLR(1)|$$\n  $LALR(1)$ merges states in $CLR(1)$ that have identical $LR(0)$ cores.\n\n#### 2. Item Formats\n- **$LR(0)$ Item**: Production with a dot marker indicating parsing progress: $A \\to \\alpha \\cdot \\beta$.\n- **$LR(1)$ Item**: $LR(0)$ item augmented with a lookahead terminal: $[A \\to \\alpha \\cdot \\beta, \\; a]$.\n\n#### 3. Shift-Reduce & Reduce-Reduce Conflicts\n- **Shift-Reduce (S-R) Conflict**: State contains both a shift item ($A \\to \\alpha \\cdot a \\beta$) and a reduce item ($B \\to \\gamma \\cdot$) on the same lookahead terminal.\n- **Reduce-Reduce (R-R) Conflict**: State contains two distinct reduce items ($A \\to \\alpha \\cdot$ and $B \\to \\beta \\cdot$) on the same lookahead terminal.\n- **Merging CLR(1) States into LALR(1)**:\n  - Merging states **CANNOT introduce Shift-Reduce conflicts**!\n  - Merging states **CAN introduce Reduce-Reduce conflicts**!",
+      "formal_theorems": [
+        "LALR Conflict Invariant: Merging two CLR(1) states with identical cores cannot create a Shift-Reduce conflict, but may create a Reduce-Reduce conflict.",
+        "LR State Equality: Number of states in LR(0), SLR(1), and LALR(1) parsing tables are strictly identical."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: LR State Count Equivalence",
+          "problem": "A grammar has 18 LR(0) states and 32 CLR(1) states. How many states do SLR(1) and LALR(1) have?",
+          "solution_steps": [
+            "Step 1: State count property: |LR(0)| = |SLR(1)| = |LALR(1)|.",
+            "Step 2: SLR(1) has 18 states.",
+            "Step 3: LALR(1) has 18 states."
+          ],
+          "shortcut_trick": "SLR(1) = 18, LALR(1) = 18."
+        },
+        {
+          "title": "Example 2: Diagnosing LR(0) vs SLR(1) Conflict",
+          "problem": "State contains I = { A -> a ., B -> . b }. FOLLOW(A) = { c }. Does an LR(0) or SLR(1) conflict exist?",
+          "solution_steps": [
+            "Step 1: In LR(0): A -> a . places reduce in ALL columns including 'b'. B -> . b shifts on 'b'.",
+            "  Col 'b' has both Shift and Reduce -> Shift-Reduce (S-R) conflict in LR(0)!",
+            "Step 2: In SLR(1): A -> a . places reduce ONLY in FOLLOW(A) = { c }.",
+            "  Shift on 'b' is in column 'b'. Reduce is in column 'c'.",
+            "  Since {b} n {c} = emptyset, the conflict is RESOLVED in SLR(1)!"
+          ],
+          "shortcut_trick": "LR(0) has S-R conflict; SLR(1) is conflict-free."
+        },
+        {
+          "title": "Example 3: Reduce-Reduce Conflict Identification",
+          "problem": "A state contains I = { A -> alpha ., B -> beta . }. What conflict exists?",
+          "solution_steps": [
+            "Step 1: Both items have dot at the end (both are reductions).",
+            "Step 2: Parser cannot choose whether to reduce by rule A or rule B.",
+            "Step 3: This is a REDUCE-REDUCE (R-R) conflict."
+          ],
+          "shortcut_trick": "Reduce-Reduce (R-R) conflict."
+        },
+        {
+          "title": "Example 4: Total LR(0) Items in Augmented Grammar",
+          "problem": "Grammar: S -> A A, A -> a A | b. Find number of productions in augmented grammar.",
+          "solution_steps": [
+            "Step 1: Add augmented production S' -> S.",
+            "Step 2: Productions: 1. S' -> S; 2. S -> A A; 3. A -> a A; 4. A -> b.",
+            "Step 3: Total productions = 4."
+          ],
+          "shortcut_trick": "4 productions."
+        },
+        {
+          "title": "Example 5: Error Detection Point: LL(1) vs LR(1)",
+          "problem": "Which parser detects syntax errors earliest on invalid input: LL(1) or LR(1)?",
+          "solution_steps": [
+            "Step 1: Both LL(1) and LR(1) parsers possess the Valid Prefix Property.",
+            "Step 2: Neither will ever perform a shift or reduction action past the earliest terminal where input cannot be extended to a valid sentence.",
+            "Step 3: Both detect errors at the earliest possible symbol."
+          ],
+          "shortcut_trick": "Both detect errors at earliest possible terminal (Valid Prefix Property)."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "LR(0) = SLR(1) = LALR(1) states < CLR(1) states",
+        "SLR(1) reduces only in FOLLOW(A)",
+        "LALR merge can create R-R conflicts, NEVER S-R conflicts",
+        "LR hierarchy: LR(0) subset SLR(1) subset LALR(1) subset CLR(1)"
+      ],
+      "problem_solving_tricks": [
+        "LALR(1) states count is ALWAYS identical to LR(0) state count.",
+        "If a grammar is SLR(1), it is guaranteed to be LALR(1) and CLR(1)."
+      ],
+      "common_gate_traps": [
+        "Believing LALR(1) merging can cause Shift-Reduce conflicts (it CANNOT!).",
+        "Assuming CLR(1) and LALR(1) have different language recognition powers (they recognize the exact same class of DCFLs!)."
+      ],
+      "edge_cases": [
+        "Handle Pruning: A handle is a substring that matches the right side of a production and whose reduction represents one step along the reverse of a rightmost derivation.",
+        "Augmented Grammar: Start production $S' \\to S$ is added to ensure parser has a unique acceptance state when $S' \\to S \\cdot$ is reached."
+      ]
+    },
+    {
+      "title": "Syntax-Directed Translation (SDT)",
+      "professors_insight": "In GATE SDT questions, finding if an SDT is L-attributed takes 5 seconds: Look at the dependencies of inherited attributes. If ANY attribute depends on a symbol to its RIGHT, it is NOT L-attributed! For example, in $A \\to B C \\; \\{ B.i = C.s \\}$, $B$ is inheriting from $C$ (which is to its right). This immediately violates the L-attributed condition!",
+      "core_concepts": "### Syntax-Directed Translation & Attribute Grammars\nSyntax-Directed Translation (SDT) attaches semantic rules and actions directly to production rules in a CFG.\n\n#### 1. Synthesized vs Inherited Attributes\n- **Synthesized Attribute**: Value at node $N$ is computed solely from the attributes of $N$'s **children** (bottom-up flow).\n- **Inherited Attribute**: Value at node $N$ is computed from the attributes of $N$'s **parent and/or siblings** (top-down or sideways flow).\n\n#### 2. Attribute Grammar Classifications\n- **S-Attributed SDT**:\n  - Uses **ONLY synthesized attributes**.\n  - Evaluated naturally during bottom-up parsing ($LR$ parsers) on reductions without extra machinery.\n- **L-Attributed SDT**:\n  - Allows synthesized attributes AND restricted inherited attributes.\n  - An inherited attribute of symbol $X_j$ in production $A \\to X_1 X_2 \\dots X_j \\dots X_n$ can depend ONLY on:\n    1. Inherited attributes of parent $A$.\n    2. Any attributes of symbols $X_1, X_2, \\dots, X_{j-1}$ appearing to the **LEFT of $X_j$**.\n  - Can be evaluated in a single depth-first, left-to-right parse tree traversal.\n- **Subsumption Invariant**:\n  $$\\text{S-Attributed SDT} \\subset \\text{L-Attributed SDT}$$\n  Every S-attributed definition is automatically L-attributed!",
+      "formal_theorems": [
+        "S-Attributed Bottom-Up Evaluability Theorem: Every S-attributed SDD can be evaluated directly on the parse stack of an LR parser during reductions.",
+        "L-Attributed Depth-First Theorem: Every L-attributed SDD can be evaluated in a single depth-first left-to-right traversal."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Classifying S-Attributed vs L-Attributed SDT",
+          "problem": "Classify SDT: A -> B C { B.i = A.i + 1; C.i = B.s + 2; A.s = C.s; }.",
+          "solution_steps": [
+            "Step 1: Check B.i: B is child, inherits from parent A.i (Valid for L-attributed).",
+            "Step 2: Check C.i: C inherits from B.s (B is to the left of C -> Valid for L-attributed!).",
+            "Step 3: Check A.s: A synthesizes from child C.s (Valid synthesized).",
+            "Step 4: All dependencies flow parent/left-to-right.",
+            "Step 5: The SDT is L-ATTRIBUTED (but not S-attributed, because it contains inherited attributes)."
+          ],
+          "shortcut_trick": "L-attributed (not S-attributed)."
+        },
+        {
+          "title": "Example 2: Detecting Violation of L-Attribution",
+          "problem": "Is production A -> B C { B.i = C.s + 1 } L-attributed?",
+          "solution_steps": [
+            "Step 1: Inspect B.i: B is inheriting from C.s.",
+            "Step 2: C appears to the RIGHT of B in production body.",
+            "Step 3: L-attributed rules strictly forbid inheriting from right siblings.",
+            "Step 4: The SDT is NOT L-attributed."
+          ],
+          "shortcut_trick": "NOT L-attributed (inherits from right sibling)."
+        },
+        {
+          "title": "Example 3: Tracing Postfix Print Output in SDT",
+          "problem": "E -> E1 + T { printf('+'); } | T, T -> T1 * F { printf('*'); } | F, F -> id { printf(id.val); }. Trace input '2 + 3 * 4'.",
+          "solution_steps": [
+            "Step 1: Parse tree for '2 + 3 * 4': 3 * 4 is reduced first by precedence.",
+            "Step 2: F -> 2 (prints 2). T -> F. E -> T.",
+            "Step 3: F -> 3 (prints 3). F -> 4 (prints 4).",
+            "Step 4: T -> T1 * F executes { printf('*'); } -> prints '*'.",
+            "Step 5: E -> E1 + T executes { printf('+'); } -> prints '+'.",
+            "Step 6: Complete output sequence: 2 3 4 * +."
+          ],
+          "shortcut_trick": "Output: 2 3 4 * + (Postfix translation)."
+        },
+        {
+          "title": "Example 4: Value Synthesis in Parse Tree",
+          "problem": "S -> L . L, L -> L1 B { L.val = L1.val * 2 + B.val }, L -> B { L.val = B.val }, B -> 0 { B.val = 0 } | 1 { B.val = 1 }. Find L.val for '101'.",
+          "solution_steps": [
+            "Step 1: Binary number evaluation.",
+            "Step 2: '1' -> B.val = 1 => L.val = 1.",
+            "Step 3: '1 0' -> L1.val * 2 + 0 = 1 * 2 + 0 = 2.",
+            "Step 4: '1 0 1' -> L1.val * 2 + 1 = 2 * 2 + 1 = 5.",
+            "Step 5: L.val evaluates to 5."
+          ],
+          "shortcut_trick": "L.val = 5 (Binary to decimal conversion)."
+        },
+        {
+          "title": "Example 5: Marker Non-Terminal Introduction",
+          "problem": "Transform A -> B { printf('mid'); } C into an equivalent grammar without embedded action.",
+          "solution_steps": [
+            "Step 1: Introduce fresh marker non-terminal M.",
+            "Step 2: Replace embedded action with M: A -> B M C.",
+            "Step 3: Add production for M: M -> eps { printf('mid'); }."
+          ],
+          "shortcut_trick": "A -> B M C, M -> eps { printf('mid'); }."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "S-attributed: ONLY synthesized attributes",
+        "L-attributed: Inherits only from parent and LEFT siblings",
+        "S-attributed subset L-attributed",
+        "Dependency graph must be a DAG for valid evaluation"
+      ],
+      "problem_solving_tricks": [
+        "If an inherited attribute depends on a symbol to its right, it is NEVER L-attributed.",
+        "S-attributed definitions evaluate on LR parsers during reduction actions without modifications."
+      ],
+      "common_gate_traps": [
+        "Assuming every L-attributed grammar is S-attributed (the reverse is true: S subset L).",
+        "Ignoring parse tree evaluation order when tracing print side effects."
+      ],
+      "edge_cases": [
+        "Circular SDD: An SDD whose dependency graph contains a directed cycle cannot be evaluated for that parse tree.",
+        "Side-effects in SDT: Print statements inside SDTs execute in traversal order, outputting postfix or intermediate code."
+      ]
+    },
+    {
+      "title": "Intermediate Code Generation & Three-Address Code",
+      "professors_insight": "In GATE questions on Three-Address Code and Triples vs Quadruples: A quadruple uses explicit result temporary variables, while a triple refers to earlier expressions using position index pointers (like `(0)`, `(1)`). In array address calculation for `A[i]`, the 3AC requires computing base offset `t1 = i * 4` followed by `t2 = A[t1]`.",
+      "core_concepts": "### Intermediate Code Generation & Three-Address Code (3AC)\nIntermediate representations decouple source-language frontend processing from target-machine backend code generation, providing machine independence.\n\n#### 1. Three-Address Code (3AC) Formal Specification\nIn Three-Address Code, every instruction has at most one operator and at most three address references:\n$$x = y \\; \\text{op} \\; z$$\n- Standard Forms:\n  - Binary arithmetic: `x = y + z`\n  - Unary / Copy: `x = -y`, `x = y`\n  - Unconditional Jump: `goto L`\n  - Conditional Jump: `if x relop y goto L`\n  - Procedure calls: `param x`, `call p, n`, `return y`\n  - Indexed assignments: `x = y[i]`, `x[i] = y`\n  - Pointer assignments: `x = &y`, `x = *y`, `*x = y`\n\n#### 2. Three Concrete Representations of 3AC\n1. **Quadruples**: Record with 4 fields: `(op, arg1, arg2, result)`.\n   - Results are explicit temporary names (`t1, t2`).\n   - Easy to reorder for code optimization.\n2. **Triples**: Record with 3 fields: `(op, arg1, arg2)`.\n   - Results are implicitly referred to by the **index of the triple** `(i)`.\n   - Saves space by eliminating temporary variable names, but reordering instructions requires updating all internal pointer references!\n3. **Indirect Triples**: Separate array of pointers to triples.\n   - Reordering instructions merely permutes pointers in the array without altering triple contents.\n\n#### 3. Static Single Assignment (SSA) Form\nIn SSA, **every variable is defined exactly once**. When control flow paths merge (e.g. after an if-else block), a special $\\phi$-function (phi-function) chooses the value depending on the incoming branch:\n$$x_3 = \\phi(x_1, x_2)$$\nSSA dramatically simplifies data-flow optimizations (constant propagation, dead code elimination).",
+      "formal_theorems": [
+        "3AC Linearization Invariant: Any complex nested expression tree can be linearized into 3AC with at most one operator per instruction using auxiliary temporaries.",
+        "SSA Single Definition Invariant: In SSA form, def-use chains are explicit and unique for every variable."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Generating Three-Address Code for Arithmetic",
+          "problem": "Generate minimal 3AC for: x = a + b * c - d / e.",
+          "solution_steps": [
+            "Step 1: Multiplication has precedence: t1 = b * c.",
+            "Step 2: Division has precedence: t2 = d / e.",
+            "Step 3: Addition (left to right): t3 = a + t1.",
+            "Step 4: Subtraction: t4 = t3 - t2.",
+            "Step 5: Assignment: x = t4.",
+            "Step 6: Exactly 4 temporary variables and 5 instructions."
+          ],
+          "shortcut_trick": "t1 = b * c; t2 = d / e; t3 = a + t1; t4 = t3 - t2; x = t4."
+        },
+        {
+          "title": "Example 2: Quadruple Encoding of Array Access",
+          "problem": "Write quadruples for: x = A[i].",
+          "solution_steps": [
+            "Step 1: Calculate byte offset: t1 = i * 4 (assuming 4-byte elements).",
+            "  Quadruple: (*, i, 4, t1).",
+            "Step 2: Read array offset: t2 = A[t1].",
+            "  Quadruple: (=[], A, t1, t2).",
+            "Step 3: Assign to x: x = t2.",
+            "  Quadruple: (=, t2, _, x)."
+          ],
+          "shortcut_trick": "Three quadruples: (*, i, 4, t1), (=[], A, t1, t2), (=, t2, _, x)."
+        },
+        {
+          "title": "Example 3: Triples Representation without Temporaries",
+          "problem": "Represent x = -a * b using triples.",
+          "solution_steps": [
+            "Step 1: Unary minus: (0): (uminus, a, _).",
+            "Step 2: Multiplication: (1): (*, (0), b).",
+            "Step 3: Assignment: (2): (=, x, (1)).",
+            "Step 4: Notice zero named temporaries are allocated!"
+          ],
+          "shortcut_trick": "(0): (uminus, a, _); (1): (*, (0), b); (2): (=, x, (1))."
+        },
+        {
+          "title": "Example 4: Converting Code into SSA Form",
+          "problem": "Convert: y = 1; y = y + 2; x = y; into Static Single Assignment (SSA) form.",
+          "solution_steps": [
+            "Step 1: First assignment to y: y1 = 1.",
+            "Step 2: Second assignment to y reads y1, defines y2: y2 = y1 + 2.",
+            "Step 3: Assignment to x reads y2: x1 = y2.",
+            "Step 4: Resulting SSA code: y1 = 1; y2 = y1 + 2; x1 = y2."
+          ],
+          "shortcut_trick": "y1 = 1; y2 = y1 + 2; x1 = y2."
+        },
+        {
+          "title": "Example 5: Conditional Branching in 3AC",
+          "problem": "Generate 3AC for: while (a < b) a = a + 1;",
+          "solution_steps": [
+            "Step 1: Label L1 for loop entry: L1: if a >= b goto L2.",
+            "Step 2: Body: a = a + 1.",
+            "Step 3: Jump back: goto L1.",
+            "Step 4: Exit label: L2: ...",
+            "Step 5: Minimal conditional jump representation."
+          ],
+          "shortcut_trick": "L1: if a >= b goto L2; a = a + 1; goto L1; L2:"
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Quadruples: (op, arg1, arg2, result)",
+        "Triples: (op, arg1, arg2) referencing (index)",
+        "Indirect triples: Pointer array to triples",
+        "SSA: Every variable defined strictly once"
+      ],
+      "problem_solving_tricks": [
+        "Remember that array access in 3AC requires an explicit multiplication by element size for byte addressing.",
+        "Triples eliminate temporary variable names; quadruples keep temporary names explicit."
+      ],
+      "common_gate_traps": [
+        "Forgetting the unary minus operation as a separate 3AC instruction.",
+        "Confusing Quadruples (has result field) with Triples (uses instruction index as result)."
+      ],
+      "edge_cases": [
+        "Short-circuit evaluation in 3AC: if a or b goto L generates conditional jump on a immediately without evaluating b.",
+        "Array element assignment: A[i] = x uses 3AC x[i] = y, which requires two address registers."
+      ]
+    },
+    {
+      "title": "Code Optimization, Basic Blocks & Liveness",
+      "professors_insight": "In leader identification questions, students frequently forget rule 3: 'The instruction IMMEDIATELY FOLLOWING a conditional jump is a leader'. If instruction 4 is `if t1 > 10 goto 8`, then BOTH instruction 8 (jump target) AND instruction 5 (instruction right after branch) are leaders!",
+      "core_concepts": "### Code Optimization & Data-Flow Analysis\nCode optimization transforms intermediate code into semantically equivalent code that consumes fewer execution cycles, memory, or registers.\n\n#### 1. Basic Blocks & Control Flow Graphs (CFG)\nA Basic Block is a sequence of consecutive 3AC statements where control enters strictly at the beginning and leaves strictly at the end without halting or branching except at the final statement.\n- **Algorithm to Identify Leaders**:\n  1. Instruction 1 is a leader.\n  2. Any instruction that is the **target of a conditional or unconditional branch** is a leader.\n  3. Any instruction that **immediately follows a conditional or unconditional branch** is a leader.\n- A basic block extends from a leader up to, but not including, the next leader (or end of program).\n\n#### 2. Directed Acyclic Graphs (DAG) for Basic Blocks\nWithin a single basic block, an expression DAG eliminates local redundancies:\n- Leaves represent initial variable values.\n- Interior nodes represent operator applications.\n- Automatically accomplishes:\n  1. **Common Subexpression Elimination (CSE)**\n  2. **Dead Code Elimination**\n  3. **Algebraic Identities** ($x + 0 = x, x \\times 1 = x, x \\times 0 = 0$).\n\n#### 3. Data-Flow Analysis: Liveness & Available Expressions\n- **Liveness Analysis (Backward Flow)**: A variable $v$ is live at point $p$ if there exists an execution path from $p$ along which $v$'s current value is read before any redefinition:\n  $$IN[B] = USE[B] \\cup (OUT[B] \\setminus DEF[B]), \\quad OUT[B] = \\bigcup_{S \\in \\text{Succ}(B)} IN[S]$$\n- **Available Expressions (Forward Flow)**: Expression $x + y$ is available at point $p$ if every path from entry to $p$ computes $x + y$ without redefinition of $x$ or $y$. Uses intersection meet operator ($\bigcap$).\n- **Register Allocation via Graph Coloring**: Variables live simultaneously interfere with each other. Construct an Interference Graph (vertices = variables; edges = concurrent liveness). Minimum registers required equals the chromatic number $\\chi(G)$.",
+      "formal_theorems": [
+        "Kempe's Heuristic for Register Allocation: If graph G has node v with degree < K, v can be removed and colored after coloring G \\ {v}.",
+        "Available Expressions Convergence Theorem: Forward data-flow iteration on a semi-lattice with meet intersection converges monotonically to the Maximum Fixed Point (MFP)."
+      ],
+      "worked_examples": [
+        {
+          "title": "Example 1: Identifying Leaders and Basic Blocks",
+          "problem": "Find number of basic blocks in code:\n1: i = 1\n2: j = 1\n3: t1 = 10 * i\n4: if t1 > 50 goto 7\n5: i = i + 1\n6: goto 3\n7: return",
+          "solution_steps": [
+            "Step 1: Rule 1: Instruction 1 is a leader.",
+            "Step 2: Rule 2: Targets of jumps: goto 7 -> (7) is a leader; goto 3 -> (3) is a leader.",
+            "Step 3: Rule 3: Instruction immediately after conditional branch (4) -> (5) is a leader.",
+            "Step 4: Instruction immediately after unconditional branch (6) -> (7) is already a leader.",
+            "Step 5: Complete set of leaders: {1, 3, 5, 7}.",
+            "Step 6: Basic blocks: B1: [1, 2], B2: [3, 4], B3: [5, 6], B4: [7].",
+            "Step 7: Total basic blocks = 4."
+          ],
+          "shortcut_trick": "4 basic blocks (Leaders: 1, 3, 5, 7)."
+        },
+        {
+          "title": "Example 2: DAG Construction for Common Subexpression Elimination",
+          "problem": "Construct DAG and find operator nodes for: a = b + c; d = b + c; e = a * d.",
+          "solution_steps": [
+            "Step 1: Create leaf nodes for 'b' and 'c'.",
+            "Step 2: Create '+' node with children b, c. Label node with 'a'.",
+            "Step 3: For d = b + c: Search DAG. Node '+' with children b, c already exists! Re-label existing node with 'd'.",
+            "Step 4: For e = a * d: Both 'a' and 'd' point to the exact same '+' node. Create '*' node with both left and right children pointing to the '+' node. Label with 'e'.",
+            "Step 5: Total operator nodes = 2 (one '+', one '*')."
+          ],
+          "shortcut_trick": "2 operator nodes ('+' and '*')."
+        },
+        {
+          "title": "Example 3: Register Allocation via Interference Graph",
+          "problem": "Variables A, B, C, D have live ranges: A interferes with B and C; B interferes with A and D; C interferes with A and D; D interferes with B and C. Minimum registers needed.",
+          "solution_steps": [
+            "Step 1: Construct interference graph: Edges (A, B), (A, C), (B, D), (C, D).",
+            "Step 2: Notice this graph is a 4-cycle C4: A - B - D - C - A.",
+            "Step 3: C4 is bipartite (no odd cycles).",
+            "Step 4: Chromatic number of an even cycle = 2.",
+            "Step 5: Minimum registers needed = 2 (Color 1: A, D; Color 2: B, C)."
+          ],
+          "shortcut_trick": "2 registers."
+        },
+        {
+          "title": "Example 4: Strength Reduction Optimization",
+          "problem": "Apply strength reduction to: for (i=0; i<100; i++) A[i] = i * 8;",
+          "solution_steps": [
+            "Step 1: Multiplication by 8 inside the loop is expensive.",
+            "Step 2: Notice i increases by 1 each iteration, so i * 8 increases by 8.",
+            "Step 3: Initialize temporary outside loop: t = 0.",
+            "Step 4: Inside loop: A[i] = t; t = t + 8.",
+            "Step 5: Replaced multiplication with addition (strength reduction)."
+          ],
+          "shortcut_trick": "Replace i * 8 with t = t + 8."
+        },
+        {
+          "title": "Example 5: Loop Invariant Code Motion",
+          "problem": "Identify loop invariant statement in: for (i=0; i<N; i++) { x = a + b; y = x * i; }",
+          "solution_steps": [
+            "Step 1: Neither 'a' nor 'b' is modified within the loop.",
+            "Step 2: Therefore, 'a + b' produces identical result on every iteration.",
+            "Step 3: Move 'x = a + b;' before loop header.",
+            "Step 4: Saves N - 1 redundant additions."
+          ],
+          "shortcut_trick": "x = a + b is loop invariant."
+        }
+      ],
+      "formula_cheat_sheet": [
+        "Leaders: 1st, jump targets, instruction immediately following jump",
+        "Liveness: IN = USE U (OUT \\ DEF)",
+        "Available expressions: OUT = GEN U (IN \\ KILL) with meet intersection",
+        "Registers needed: Chromatic number of interference graph"
+      ],
+      "problem_solving_tricks": [
+        "Always check instruction following a conditional branch; it is ALWAYS a leader.",
+        "If the interference graph is bipartite (no odd cycles), exactly 2 registers suffice."
+      ],
+      "common_gate_traps": [
+        "Forgetting that unconditional jump targets AND the statements following them are both leaders.",
+        "Confusing local optimization (inside basic block via DAG) with global optimization (across CFG via data flow)."
+      ],
+      "edge_cases": [
+        "Aliasing in Liveness: Pointers invalidate standard liveness because storing through `*p` can overwrite ANY variable.",
+        "Single-Instruction Basic Block: A branch instruction targeting the very next instruction forms a 1-instruction basic block."
+      ]
+    }
+  ]
+}

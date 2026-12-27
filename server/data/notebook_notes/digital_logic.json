@@ -1,0 +1,519 @@
+{
+  "subject_id": "digital_logic",
+  "subject_name": "Digital Logic",
+  "code": "DL",
+  "tier": "high_yield",
+  "priority_label": "Tier 3 — High-Yield Only",
+  "weightage": "5-7 Marks (Focus: Top 5 Patterns)",
+  "chapters": [
+    {
+      "chapter_id": "digital_logic_ch04_digital_logic",
+      "title": "Digital Logic",
+      "one_line_hook": "Freeest 5–7 marks in GATE: memorize 2's complement/IEEE-754, K-map PI/EPIs, MUX Shannon mapping, self-dual counts, and FF timing + Mod-N counters — instant 80% accuracy.",
+      "must_know_order": [
+        "1. Number Systems, 2's Complement Range/Overflow & IEEE-754 Single Precision (fast, zero tricks).",
+        "2. K-Map Grouping, Prime Implicants vs EPIs & Don't Care rules.",
+        "3. Boolean Identities, Consensus, Dual vs Complement & Self-Dual Function Count.",
+        "4. Multiplexers (Shannon Expansion + Tree Count) & Decoders.",
+        "5. Ripple Carry vs Carry-Lookahead Adder delay.",
+        "6. Flip-Flop Characteristic/Excitation Tables, Setup/Hold Timing & Mod-N Counters."
+      ],
+      "formulas": [
+        {
+          "name": "2's Complement Value, Range & Signed Overflow",
+          "latex": "$$V_{\\text{2's}} = -a_{n-1}2^{n-1} + \\sum_{i=0}^{n-2} a_i 2^i, \\quad \\text{Range} = [-2^{n-1},\\, 2^{n-1}-1], \\quad O = C_{\\text{in,MSB}} \\oplus C_{\\text{out,MSB}}$$",
+          "variables": [
+            {
+              "symbol": "$n$",
+              "meaning": "Total bit width of integer",
+              "constraint": "Integer $n \\ge 2$ for signed representations"
+            },
+            {
+              "symbol": "$a_{n-1}$",
+              "meaning": "Most Significant Bit (sign bit)",
+              "constraint": "Carries negative weight $-2^{n-1}$ (1 = negative, 0 = non-negative)"
+            },
+            {
+              "symbol": "$a_i$",
+              "meaning": "Remaining magnitude bits ($0 \\le i \\le n-2$)",
+              "constraint": "$a_i \\in \\{0, 1\\}$"
+            },
+            {
+              "symbol": "$C_{\\text{in,MSB}},\\, C_{\\text{out,MSB}}$",
+              "meaning": "Carry into and carry out of the MSB adder stage",
+              "constraint": "$O = 1$ iff signed 2's complement overflow occurs"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Unsigned vs Sign-Mag vs 1's Comp Ranges",
+              "derived_latex": "$$\\text{Unsigned: } [0,\\, 2^n-1], \\qquad \\text{SM / 1's: } [-(2^{n-1}-1),\\, 2^{n-1}-1]$$",
+              "when_used": "Comparing representations (SM & 1's comp have two zeros: +0 and -0; 2's comp has unique 0)"
+            },
+            {
+              "label": "Negating $-2^{n-1}$ Overflow",
+              "derived_latex": "$$-(-2^{n-1}) \\equiv -2^{n-1} \\pmod{2^n}$$",
+              "when_used": "8-bit `-(-128)` stays `10000000` (`-128`) and sets overflow!"
+            },
+            {
+              "label": "Sign Extension ($n \\to m$ bits, $m > n$)",
+              "derived_latex": "$$\\underbrace{a_{n-1} \\cdots a_{n-1}}_{m-n\\text{ copies}}\\,a_{n-1}a_{n-2}\\cdots a_0$$",
+              "when_used": "Widening a signed 2's complement integer without changing its value"
+            }
+          ],
+          "partial_uses": [
+            "Fast overflow check without carries: `(pos + pos -> neg)` or `(neg + neg -> pos)`. Opposite signs NEVER overflow!",
+            "Fast 2's complement negation trick: scan from LSB, copy all trailing `0`s and the FIRST `1`, then flip every bit to its left.",
+            "Base-$r$ validity: smallest valid radix $= (\\max\\text{ digit in string}) + 1$."
+          ]
+        },
+        {
+          "name": "IEEE-754 Single-Precision (32-bit) & Double (64-bit)",
+          "latex": "$$x = (-1)^S \\times (1.M)_2 \\times 2^{E - B}, \\qquad \\text{Single: } (1,8,23),\\, B=127 \\quad | \\quad \\text{Double: } (1,11,52),\\, B=1023$$",
+          "variables": [
+            {
+              "symbol": "$S$",
+              "meaning": "Sign bit",
+              "constraint": "$S = 0$ positive, $S = 1$ negative"
+            },
+            {
+              "symbol": "$E$",
+              "meaning": "Biased exponent stored as unsigned integer",
+              "constraint": "Normal single: $1 \\le E \\le 254$; double: $1 \\le E \\le 2046$"
+            },
+            {
+              "symbol": "$B$",
+              "meaning": "Exponent bias",
+              "constraint": "$B = 2^{e-1} - 1$ (127 single, 1023 double)"
+            },
+            {
+              "symbol": "$M$",
+              "meaning": "Stored fractional mantissa bits",
+              "constraint": "23 bits (single) or 52 bits (double); hidden leading `1.` applies only to normals"
+            },
+            {
+              "symbol": "$x$",
+              "meaning": "Represented real number",
+              "constraint": "Machine epsilon $\\varepsilon = 2^{-23}$ (single), $2^{-52}$ (double)"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Special Encodings (Zero, Subnormal, Inf, NaN)",
+              "derived_latex": "$$E=0, M=0 \\Rightarrow \\pm 0; \\quad E=0, M\\ne 0 \\Rightarrow (-1)^S(0.M)_2 \\cdot 2^{1-B}; \\quad E=2^e-1 \\Rightarrow \\begin{cases}\\pm\\infty & M=0\\\\ \\text{NaN} & M\\ne 0\\end{cases}$$",
+              "when_used": "Boundary / smallest-number / NaN MCQs (subnormal single exponent is `-126`, NOT `-127`!)"
+            },
+            {
+              "label": "Extreme Positive Values (Single Precision)",
+              "derived_latex": "$$x_{\\min,\\text{norm}} = 2^{-126}, \\quad x_{\\min,\\text{sub}} = 2^{-149}, \\quad x_{\\max} = (2 - 2^{-23})\\cdot 2^{127}$$",
+              "when_used": "Questions asking smallest positive normal/denormalized float or max representable float"
+            }
+          ],
+          "partial_uses": [
+            "Any custom $(1, e, m)$ floating-point format uses the exact same bias formula $B = 2^{e-1} - 1$ and subnormal exponent $1 - B$.",
+            "Biased exponent lets positive IEEE-754 floats be compared directly as unsigned integers (why IEEE avoided 2's comp for $E$)."
+          ]
+        },
+        {
+          "name": "Boolean Function Counts & Self-Dual Theorem",
+          "latex": "$$N_{\\text{all}} = 2^{2^n}, \\qquad N_{\\text{self-dual}} = 2^{2^{n-1}}, \\qquad N_{\\text{neutral}} = \\binom{2^n}{2^{n-1}}$$",
+          "variables": [
+            {
+              "symbol": "$n$",
+              "meaning": "Number of Boolean input variables",
+              "constraint": "Integer $n \\ge 1$; truth table has $2^n$ rows"
+            },
+            {
+              "symbol": "$N_{\\text{all}}$",
+              "meaning": "Total distinct $n$-variable Boolean functions",
+              "constraint": "2 choices per row across $2^n$ rows"
+            },
+            {
+              "symbol": "$N_{\\text{self-dual}}$",
+              "meaning": "Functions satisfying $f(x_1,\\dots,x_n) = \\overline{f(\\bar x_1,\\dots,\\bar x_n)}$",
+              "constraint": "Equivalently `dual(f) = f`; $2^{n-1}$ mutually complementary minterm pairs"
+            },
+            {
+              "symbol": "$N_{\\text{neutral}}$",
+              "meaning": "Balanced functions having exactly $2^{n-1}$ ones and $2^{n-1}$ zeros",
+              "constraint": "Every self-dual function is neutral, but not conversely for $n \\ge 2$"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Symmetric Functions (Depend Only on # of 1s)",
+              "derived_latex": "$$N_{\\text{sym}} = 2^{n+1}$$",
+              "when_used": "Counting functions invariant under any permutation of input variables (e.g., XOR, majority)"
+            },
+            {
+              "label": "Exact $k$-Minterm Functions",
+              "derived_latex": "$$N_k = \\binom{2^n}{k}$$",
+              "when_used": "Functions outputting 1 on exactly $k$ input combinations"
+            }
+          ],
+          "partial_uses": [
+            "Quick self-duality test for a given minterm list: check (1) count of minterms $= 2^{n-1}$, AND (2) no pair $(m,\\, 2^n-1-m)$ is both present.",
+            "Sanity table for $n = 3$: total = 256, self-dual = 16, neutral = 70, symmetric = 16."
+          ]
+        },
+        {
+          "name": "Boolean Laws, Consensus Theorem & Shannon Expansion",
+          "latex": "$$AB + A'C + BC = AB + A'C, \\qquad f(x, \\mathbf{y}) = x\\,f(1, \\mathbf{y}) + x'\\,f(0, \\mathbf{y})$$",
+          "variables": [
+            {
+              "symbol": "$A, B, C$",
+              "meaning": "Boolean variables or product terms",
+              "constraint": "$BC$ is the redundant consensus term generated by $A$ and $A'$"
+            },
+            {
+              "symbol": "$x, \\mathbf{y}$",
+              "meaning": "Expansion variable $x$ and remaining $(n-1)$ variables $\\mathbf{y}$",
+              "constraint": "Directly maps $x$ to a 2:1 MUX select line"
+            },
+            {
+              "symbol": "$f(1,\\mathbf{y}),\\, f(0,\\mathbf{y})$",
+              "meaning": "Positive and negative cofactors of $f$ with respect to $x$",
+              "constraint": "Plug directly into MUX data inputs `I1` and `I0`"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Dual of Consensus & 2nd Distributive Law",
+              "derived_latex": "$$(A+B)(A'+C)(B+C) = (A+B)(A'+C), \\qquad A + BC = (A+B)(A+C)$$",
+              "when_used": "POS simplification and absorption (`A + A'B = A + B`)"
+            },
+            {
+              "label": "Chained XOR vs XNOR Parity Rule",
+              "derived_latex": "$$x_1 \\oplus \\cdots \\oplus x_n = \\begin{cases} x_1 \\odot \\cdots \\odot x_n & n \\text{ odd} \\\\ (x_1 \\odot \\cdots \\odot x_n)' & n \\text{ even} \\end{cases}$$",
+              "when_used": "Classic GATE trap! For odd number of variables (e.g., 3-input), XOR equals XNOR!"
+            }
+          ],
+          "partial_uses": [
+            "De Morgan's fast flip: complement expression = swap `+`↔`·`, swap `0`↔`1`, AND flip every literal; Dual = skip flipping literals.",
+            "Cancel pairs in XOR chains immediately: `A ^ B ^ A ^ 1 = B ^ 1 = B'`."
+          ]
+        },
+        {
+          "name": "K-Map Grouping, PI / EPI & Minimal Literal Cost",
+          "latex": "$$\\text{Group size} = 2^r \\implies \\text{Literals} = n - r, \\qquad \\text{SOP}_{\\min} = \\text{EPIs} \\cup \\text{min cover}(\\text{remaining } 1\\text{s})$$",
+          "variables": [
+            {
+              "symbol": "$n$",
+              "meaning": "Number of input variables in K-map",
+              "constraint": "Gray-code axis ordering: `00, 01, 11, 10` (wrap edges & 4 corners!)"
+            },
+            {
+              "symbol": "$r$",
+              "meaning": "Log base 2 of group size ($2^r$ cells)",
+              "constraint": "$0 \\le r \\le n$; larger group = fewer literals = lower gate cost"
+            },
+            {
+              "symbol": "$\\text{EPI}$",
+              "meaning": "Essential Prime Implicant",
+              "constraint": "A PI covering at least one required minterm (NOT don't care) covered by NO other PI"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Minimal POS Shortcut",
+              "derived_latex": "$$\\text{Group } 0\\text{s in K-map: write } 0 \\to X,\\; 1 \\to X' \\text{ as sum terms}$$",
+              "when_used": "Directly read minimal Product-of-Sums without converting SOP via De Morgan"
+            },
+            {
+              "label": "Static-1 Hazard-Free SOP",
+              "derived_latex": "$$F_{\\text{hf}} = \\text{SOP}_{\\min} + \\text{consensus PI bridging adjacent } 1\\text{s}$$",
+              "when_used": "Eliminating momentary `1 -> 0 -> 1` glitches across disjoint adjacent K-map loops"
+            }
+          ],
+          "partial_uses": [
+            "Don't cares `d`: use them as `1` ONLY to enlarge groups that contain at least one real `1`. Never form an all-`d` PI, and never require covering `d`!",
+            "4-corner quad in 4-variable K-map `{0, 2, 8, 10}` always equals `B'D'` (2 literals)."
+          ]
+        },
+        {
+          "name": "Multiplexer / Decoder Tree Sizing & Universality",
+          "latex": "$$N_{\\text{mux}}(M:k) = \\sum_{j \\ge 1} \\left\\lceil \\frac{M}{k^j} \\right\\rceil \\;(\\text{stop at } 1), \\qquad 2^{n-1}\\text{:1 MUX} \\Rightarrow \\text{any } n\\text{-var } f$$",
+          "variables": [
+            {
+              "symbol": "$M$",
+              "meaning": "Number of inputs of the target larger multiplexer",
+              "constraint": "Integer $M > k$"
+            },
+            {
+              "symbol": "$k$",
+              "meaning": "Number of inputs per building-block multiplexer",
+              "constraint": "Usually power of 2 (2, 4, 8)"
+            },
+            {
+              "symbol": "$j$",
+              "meaning": "Tree stage index ($1, 2, \\dots$)",
+              "constraint": "Add stage counts iteratively; identity $\\lceil \\lceil M/k \\rceil / k \\rceil = \\lceil M/k^2 \\rceil$"
+            },
+            {
+              "symbol": "$n$",
+              "meaning": "Variables in Boolean function $f$",
+              "constraint": "Connect $n-1$ vars to selects; data inputs $\\in \\{0, 1, x_n, x_n'\\}$"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Exact Power-of-$k$ Shortcut ($M = k^t$)",
+              "derived_latex": "$$N_{\\text{mux}} = \\frac{M - 1}{k - 1}$$",
+              "when_used": "e.g., 16:1 from 4:1 = `15/3 = 5`; 64:1 from 4:1 = `63/3 = 21`"
+            },
+            {
+              "label": "2:1 MUX as Universal Gate (S=A)",
+              "derived_latex": "$$\\text{NOT}(A)=(1,0),\\; AB=(0,B),\\; A+B=(B,1),\\; A\\oplus B=(B,B')$$",
+              "when_used": "Counting minimum 2:1 MUXes to realize any gate (tuples show `(I0, I1)`)"
+            },
+            {
+              "label": "Decoder Tree ($a$-to-$2^a$ from $b$-to-$2^b$ with Enable)",
+              "derived_latex": "$$\\text{Stage 1} = 2^{a-b} \\text{ decoders} + \\text{decode upper } (a-b) \\text{ bits for EN}$$",
+              "when_used": "e.g., 5-to-32 from 3-to-8 = 4 output decoders + 1 enable decoder = 5 total"
+            }
+          ],
+          "partial_uses": [
+            "Wait for a trap: a $2^n$:1 MUX implements ANY $(n+1)$-variable function WITHOUT extra gates — don't waste a $2^{n+1}$:1 MUX!",
+            "An active-high $n$-to-$2^n$ decoder outputs all minterms (OR them for SOP); active-low outputs all maxterms (AND them for POS)."
+          ]
+        },
+        {
+          "name": "Ripple Carry Adder (RCA) vs Carry Lookahead Adder (CLA)",
+          "latex": "$$T_{\\text{RCA}} = (n - 1)\\,t_c + \\max(t_c, t_s), \\qquad C_{i+1} = G_i + P_i C_i, \\quad G_i = A_i B_i, \\; P_i = A_i \\oplus B_i$$",
+          "variables": [
+            {
+              "symbol": "$n$",
+              "meaning": "Adder operand bit width",
+              "constraint": "RCA scales $O(n)$; ideal CLA scales $O(1)$ (4 gate levels)"
+            },
+            {
+              "symbol": "$t_c, t_s$",
+              "meaning": "Full-adder carry propagation delay and sum delay",
+              "constraint": "Check whether $S_{n-1}$ or $C_n$ arrives last via $\\max(t_c, t_s)$"
+            },
+            {
+              "symbol": "$G_i$",
+              "meaning": "Carry generate signal at bit $i$",
+              "constraint": "$G_i = A_i B_i$ (creates carry regardless of $C_i$)"
+            },
+            {
+              "symbol": "$P_i$",
+              "meaning": "Carry propagate signal at bit $i$",
+              "constraint": "$P_i = A_i \\oplus B_i$ (lets sum reuse $P_i$: $S_i = P_i \\oplus C_i$, and $P_i G_i = 0$)"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Expanded 4-Bit CLA Carries & Gate Count",
+              "derived_latex": "$$C_2 = G_1 + P_1 G_0 + P_1 P_0 C_0, \\quad \\#\\text{ANDs} = \\frac{n(n+1)}{2}, \\quad \\#\\text{ORs} = n$$",
+              "when_used": "Counting carry-block gates or max fan-in ($n + 1$) inside an $n$-bit CLA"
+            },
+            {
+              "label": "Gate-Level CLA Delay (Unlimited Fan-In)",
+              "derived_latex": "$$T_{\\text{CLA}} = t_{\\text{XOR}}(P_i) + t_{\\text{AND}} + t_{\\text{OR}} + t_{\\text{XOR}}(S_i)$$",
+              "when_used": "Assuming $t_{\\text{AND}} \\le t_{\\text{XOR}}$, all $P_i, G_i$ complete in 1st level; $C_i$ in levels 2–3; $S_i$ in level 4"
+            }
+          ],
+          "partial_uses": [
+            "Using $P_i = A_i + B_i$ works for carry generation alone, but loses `S_i = P_i ^ C_i` reuse (still 1 level if separate).",
+            "In RCA, `A_i ^ B_i` is already ready in parallel at $t=0$; only the carry chain `C_i -> C_{i+1}` ripples across $n$ stages."
+          ]
+        },
+        {
+          "name": "Flip-Flop Timing, Skew & Mod-$N$ Counters",
+          "latex": "$$T_{\\text{clk}} \\ge t_{cq,\\max} + t_{\\text{comb},\\max} + t_{\\text{setup}} - t_{\\text{skew}}, \\qquad f_{\\text{out}} = \\frac{f_{\\text{clk}}}{N}, \\quad n_{\\text{FF}} \\ge \\lceil \\log_2 N \\rceil$$",
+          "variables": [
+            {
+              "symbol": "$T_{\\text{clk}}$",
+              "meaning": "Minimum valid clock period ($f_{\\max} = 1/T_{\\text{clk}}$)",
+              "constraint": "Setup constraint only; must hold across every launch->capture FF path"
+            },
+            {
+              "symbol": "$t_{cq}$",
+              "meaning": "Clock-to-Q propagation delay of launching flip-flop",
+              "constraint": "Use max for setup, min for hold"
+            },
+            {
+              "symbol": "$t_{\\text{comb}}$",
+              "meaning": "Combinational logic delay between launch Q and capture D",
+              "constraint": "Use max for setup, min for hold"
+            },
+            {
+              "symbol": "$t_{\\text{setup}}, t_{\\text{hold}}$",
+              "meaning": "Required data stability window before and after active clock edge",
+              "constraint": "Hold rule: $t_{cq,\\min} + t_{\\text{comb},\\min} \\ge t_{\\text{hold}} + t_{\\text{skew}}$"
+            },
+            {
+              "symbol": "$t_{\\text{skew}}$",
+              "meaning": "Clock skew ($t_{\\text{clk,capture}} - t_{\\text{clk,launch}}$)",
+              "constraint": "Positive skew helps setup (reduces min $T_{\\text{clk}}$) but hurts hold!"
+            },
+            {
+              "symbol": "$N, n_{\\text{FF}}$",
+              "meaning": "Counter modulus (number of stable states) and flip-flop count",
+              "constraint": "Mod-$M$ followed by Mod-$N$ cascades to Mod-$(M \\cdot N)$"
+            }
+          ],
+          "twists": [
+            {
+              "label": "Characteristic Equations (All 4 Flip-Flops)",
+              "derived_latex": "$$\\text{SR: } S + R'Q\\;(SR=0), \\quad \\text{JK: } JQ' + K'Q, \\quad \\text{D: } D, \\quad \\text{T: } T \\oplus Q$$",
+              "when_used": "Tracing next-state transitions in counters & FSMs"
+            },
+            {
+              "label": "Async (Ripple) Counter Max Clock Frequency",
+              "derived_latex": "$$T_{\\text{clk}} \\ge n\\,t_{pd,\\text{FF}} + t_{\\text{decode/comb}}$$",
+              "when_used": "Worst case occurs when all $n$ FFs toggle sequentially (e.g., `1111 -> 0000`)"
+            },
+            {
+              "label": "Ring vs Johnson (Twisted-Ring) States",
+              "derived_latex": "$$\\text{Ring: } N = n, \\qquad \\text{Johnson (}Q_0' \\to D_{n-1}\\text{): } N = 2n$$",
+              "when_used": "Shift-register counters; Johnson needs only 2-input AND gates to decode each state"
+            }
+          ],
+          "partial_uses": [
+            "Hold time check is 100% independent of clock frequency — slowing the clock NEVER fixes a hold violation (add min path delay instead!).",
+            "Unused states in counters: check if state diagram loops back into valid states (self-correcting) or traps in a lock-up cycle."
+          ]
+        }
+      ],
+      "niche_subtopics": [
+        {
+          "title": "Flip-Flop Excitation Table & Conversion Shortcut",
+          "trigger_in_question": "'Convert JK FF to T/D/SR FF' or 'find input logic driving D/JK/T FFs for a given state sequence'.",
+          "exact_rule": "Memorize transition -> (SR | JK | D | T): `0->0`: `(0X | 0X | 0 | 0)`, `0->1`: `(10 | 1X | 1 | 1)`, `1->0`: `(01 | X1 | 0 | 1)`, `1->1`: `(X0 | X0 | 1 | 0)`. Always verify `T = Q ^ Q+` and `D = Q+` instantly!",
+          "mini_example": "JK -> D: need `D=0 => Q+=0 (0X or X1)` and `D=1 => Q+=1 (1X or X0)` -> connect `J = D, K = D'`. JK -> T: connect `J = K = T`."
+        },
+        {
+          "title": "Ripple Counter Up/Down Edge-Trigger Rule",
+          "trigger_in_question": "Diagram of async counter asking 'does it count UP or DOWN?' with positive/negative edge arrows and `Q` or `Q'` wired to next CLK.",
+          "exact_rule": "Opposite polarity = UP (`NEG-edge + Q->CLK` OR `POS-edge + Q'->CLK`). Same polarity = DOWN (`POS-edge + Q->CLK` OR `NEG-edge + Q'->CLK`).",
+          "mini_example": "3-bit NEG-edge JK FFs (`J=K=1`) with `Q'` feeding next CLK => same polarity => DOWN counter (`7 -> 6 -> ... -> 0 -> 7`)."
+        },
+        {
+          "title": "Mealy vs Moore Sequence Detector State Count",
+          "trigger_in_question": "'Minimum states to detect pattern of length $k$' (overlapping vs non-overlapping, Mealy vs Moore).",
+          "exact_rule": "For a non-trivial sequence of length $k$ (e.g., `101`, `1011`): Mealy needs $k$ states (output on transition edge, reacts 1 cycle faster, can glitch with input); Moore needs $k + 1$ states (output depends strictly on state, glitch-free, 1-cycle lag).",
+          "mini_example": "Overlapping `101` detector: Moore = 4 states (`S0, '1', '10', '101'`); Mealy = 3 states (`S0, '1', '10'`, outputs `1` on input `1` from `'10'`)."
+        },
+        {
+          "title": "Functional Completeness & Min NAND/NOR Gate Counts",
+          "trigger_in_question": "'Which set of gates is functionally complete?' or 'minimum 2-input NAND/NOR gates to build XOR/XNOR/OR/AND'.",
+          "exact_rule": "Universal singles: `{NAND}`, `{NOR}`, `{2:1 MUX}` (also `{AND, NOT}`, `{OR, NOT}`, `{XOR, AND, 1}`). Monotonic sets `{AND, OR}` fail (cannot invert!). Min 2-input NAND counts: NOT=1, AND=2, OR=3, XOR=4, XNOR=5. Swap AND↔OR and XOR↔XNOR for 2-input NOR!",
+          "mini_example": "Need 2-input NOR count for `A XNOR B`: dual of NAND-XOR = **4** NOR gates (`A XOR B` needs **5** NOR gates)."
+        },
+        {
+          "title": "Static-1 & Static-0 Hazards (Timing Glitches)",
+          "trigger_in_question": "Circuit or SOP/POS expression asking 'does it have a static hazard, and which term removes it?'",
+          "exact_rule": "Static-1 hazard occurs in 2-level SOP when two adjacent `1`s in K-map belong to DIFFERENT prime implicant loops (output briefly dips `1->0->1`). Fix by adding the redundant consensus PI loop spanning both `1`s. Static-0 hazard is dual in POS (brief `0->1->0` spike).",
+          "mini_example": "`F = AB + A'C`: at `B=C=1`, flipping `A: 1->0` can glitch to 0. Add consensus term `BC`: `F = AB + A'C + BC` is hazard-free."
+        },
+        {
+          "title": "Booth's Multiplication Bit-Pair Rule",
+          "trigger_in_question": "Signed multiplier bit pattern asking 'number of add/sub operations in Booth's algorithm' (or worst-case multiplier).",
+          "exact_rule": "Append `Q_{-1} = 0` on the right and inspect adjacent pairs `(q_i, q_{i-1})`: `10` => Subtract M; `01` => Add M; `00` or `11` => Shift only (no ALU op!). Best case: all `0`s or all `1`s (0 ops); worst case: alternating `010101...` ($n$ ops).",
+          "mini_example": "Multiplier `00111100` (60 = 64 - 4): append `0` -> `00111100[0]`. Only `10` (bit 2 -> Sub M) and `01` (bit 6 -> Add M) = **2 ALU ops** instead of 4!"
+        }
+      ],
+      "handwritten_sections": [
+        {
+          "heading": "Top 5 PYQ Money-Makers (80% of DL Marks)",
+          "points": [
+            "IEEE-754 single-precision hex <-> decimal + 2's complement range/overflow (easy freebies!).",
+            "K-Map PI / EPI counts (watch cyclic maps with 0 EPIs and don't care rules).",
+            "4:1 / 8:1 MUX Shannon expansion + tree size `(M-1)/(k-1)`.",
+            "Self-dual / neutral / symmetric function counts + De Morgan / XOR-XNOR odd-even rule.",
+            "FF setup/hold timing, Mod-N counters (async vs sync reset!) & ripple counter UP/DOWN rule."
+          ]
+        },
+        {
+          "heading": "Instant Conversion & Memory Card",
+          "points": [
+            "Gray Code from Binary: keep MSB; XOR adjacent binary bits (`G_i = B_{i+1} ^ B_i`).",
+            "Min NAND (2-input): NOT=1, AND=2, OR=3, XOR=4, XNOR=5. (NOR swaps AND↔OR, XOR↔XNOR.)",
+            "Async reset on binary state `K` => **Mod-K** (transient `K`); Sync reset on state `K` => **Mod-(K+1)** (stable `K`).",
+            "Low-ROI (skip if short on time): Quine-McCluskey full tables, non-restoring division step traces, array multiplier gate grids, PLA/ROM deep trivia."
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "mistake": "Treating Dual as Complement",
+          "reality": "Dual swaps `+`↔`·` and `0`↔`1` ONLY — never invert variables! Complement flips variables too.",
+          "quick_check": "Dual of `(A + B')(C + 0)` = `AB' + C·1 = AB' + C` (notice `B'` stays `B'`!)."
+        },
+        {
+          "mistake": "Counting transient Async Reset state `K` as a stable state",
+          "reality": "Asynchronous clear resets immediately on `K` (states `0..K-1` = Mod-K). Synchronous clear holds `K` for 1 full clock (states `0..K` = Mod-(K+1)).",
+          "quick_check": "Check `ASYNC` vs `SYNC` word on the clear/reset pin before writing Mod!"
+        },
+        {
+          "mistake": "Adding hidden leading `1.` to IEEE-754 subnormals (`E = 0, M != 0`)",
+          "reality": "Subnormals have NO hidden 1 (`0.M`) and exponent is `1 - 127 = -126`, NOT `-127`!",
+          "quick_check": "Whenever `E == 0` and `M != 0`, write `0.M * 2^-126`."
+        },
+        {
+          "mistake": "Using `C_out = 1` as signed 2's complement overflow",
+          "reality": "`C_out` detects UNSIGNED overflow only. Signed 2's comp overflow is `V = C_in,MSB ^ C_out,MSB`.",
+          "quick_check": "Adding `+80` and `+64` in 8-bit gives `0x90` (`C_out=0`, `C_in=1` => OVERFLOW!)."
+        },
+        {
+          "mistake": "Slowing the clock to fix a Hold-Time violation",
+          "reality": "Hold constraint `t_cq,min + t_comb,min >= t_hold + t_skew` does NOT contain `T_clk`!",
+          "quick_check": "Fix hold violations by adding min-path buffer delay (or reducing positive skew)."
+        },
+        {
+          "mistake": "Including all-don't-care groups as PIs, or assuming minimal SOP is unique",
+          "reality": "Don't cares never form their own PI and cyclic K-maps have 0 EPIs with multiple equally minimal SOPs.",
+          "quick_check": "Verify every PI covers at least one real `1` minterm."
+        }
+      ],
+      "quick_examples": [
+        {
+          "title": "IEEE-754 Single-Precision Hex Conversion",
+          "problem": "Convert -13.25 into 32-bit IEEE-754 hexadecimal format.",
+          "solution_lines": [
+            "Sign: negative => S = 1.",
+            "Magnitude: 13.25 = 1101.01_2 = 1.10101_2 * 2^3.",
+            "Biased exponent: E = 3 + 127 = 130 = 10000010_2.",
+            "Mantissa (drop leading 1, pad to 23 bits): 10101000000000000000000.",
+            "Bits: 1100 0001 0101 0100 0000 0000 0000 0000 => 0xC1540000."
+          ]
+        },
+        {
+          "title": "Cyclic K-Map: PIs, EPIs & Non-Unique Minimal SOP",
+          "problem": "Find # of PIs, # of EPIs, and minimal SOPs for F(A,B,C) = Sum m(0, 1, 2, 5, 6, 7).",
+          "solution_lines": [
+            "No quads exist; every minterm pairs with 2 neighbors -> 6 Prime Implicants:",
+            "  {0,1}=A'B', {0,2}=A'C', {1,5}=B'C, {2,6}=BC', {5,7}=AC, {6,7}=AB.",
+            "Every minterm is covered by 2 PIs => EPI count = 0!",
+            "Two equally minimal SOPs (3 terms / 6 literals each):",
+            "  F1 = A'B' + BC' + AC   OR   F2 = A'C' + B'C + AB."
+          ]
+        },
+        {
+          "title": "Shannon Expansion on a 4:1 MUX",
+          "problem": "Implement F(A,B,C) = Sum m(1, 3, 5, 6) using a 4:1 MUX with select lines S1 = A, S0 = B.",
+          "solution_lines": [
+            "AB = 00 (m0=0, m1=1) => I0 = C.",
+            "AB = 01 (m2=0, m3=1) => I1 = C.",
+            "AB = 10 (m4=0, m5=1) => I2 = C.",
+            "AB = 11 (m6=1, m7=0) => I3 = C'.",
+            "Answer: (I0, I1, I2, I3) = (C, C, C, C')."
+          ]
+        },
+        {
+          "title": "FF Setup/Hold Skew Timing & Async Mod-N Counter",
+          "problem": "FF has t_cq = 5 ns (min 2), t_setup = 3 ns, t_hold = 4 ns, t_comb = 12 ns (min 1), t_skew = +1 ns (capture later). Find f_max & hold status. Also find Mod of 4-bit up-counter with async active-low clear driven by NAND(Q3, Q1).",
+          "solution_lines": [
+            "Setup: T_clk >= 5 + 12 + 3 - 1 = 19 ns => f_max = 1000 / 19 ≈ 52.63 MHz.",
+            "Hold: t_cq,min + t_comb,min = 2 + 1 = 3 ns vs t_hold + t_skew = 4 + 1 = 5 ns.",
+            "3 < 5 => HOLD VIOLATION! (Slowing clock won't fix; add >= 2 ns min-path buffer.)",
+            "Async clear triggers first when Q3 = Q1 = 1 => 1010 (10) resets immediately to 0000.",
+            "Stable states = 0..9 => Mod-10 (Decade) counter."
+          ]
+        }
+      ]
+    }
+  ]
+}
