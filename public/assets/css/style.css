@@ -138,13 +138,13 @@ summary:focus-visible {
 /* Layout Containers */
 .container {
   width: 100%;
-  max-width: 1480px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding-inline: clamp(1rem, 1.5vw, 1.75rem);
 }
 
 .container-narrow {
-  max-width: 1120px;
+  max-width: none;
 }
 
 .main-content {
@@ -2529,11 +2529,12 @@ body.is-mock-live .gate-calc-floating-btn {
   background: #0f172a;
   color: #f8fafc;
   border-bottom: 2px solid #1e293b;
-  padding: 0.55rem 1.25rem;
+  padding: 0.55rem clamp(1rem, 1.5vw, 1.75rem);
 }
 
 .exam-topbar-inner {
-  max-width: 1480px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -2622,9 +2623,10 @@ body.is-mock-live .gate-calc-floating-btn {
 }
 
 .exam-shell {
-  max-width: 1480px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 0.85rem 1.25rem 0;
+  padding: 0.85rem clamp(1rem, 1.5vw, 1.75rem) 0;
 }
 
 .exam-section-tabs {
@@ -4341,7 +4343,7 @@ summary:focus-visible {
 
 /* Calculated Card Breathing Room & Overflow Protection Layer */
 .container-narrow {
-  max-width: 1180px;
+  max-width: none;
 }
 
 .panel {
