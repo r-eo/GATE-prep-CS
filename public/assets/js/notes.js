@@ -37,7 +37,7 @@
 
   async function loadVideoLinks() {
     try {
-      const res = await fetch("assets/data/video_links.json?v=1.0", { cache: "no-cache" });
+      const res = await fetch("assets/data/video_links.json?v=2.0", { cache: "no-cache" });
       if (!res.ok) return {};
       const data = await res.json();
       return data && typeof data === "object" ? data : {};
@@ -388,16 +388,18 @@
       <section id="sec-videos" class="nb-section">
         <div class="nb-section-head">
           <h3 class="nb-section-title">Video Lectures (${videos.length})</h3>
-          <span class="nb-section-hint">Verified YouTube lectures &amp; playlists — opens in a new tab</span>
+          <span class="nb-section-hint">Topic-specific YouTube lectures (no playlists or promo videos) — opens in a new tab</span>
         </div>
         <div class="video-links-grid">
           ${videos
-            .map(
-              (v) => `
+            .map((v) => {
+              const mins = Number(v.length_min);
+              const badgeText = Number.isFinite(mins) && mins > 0 ? `${Math.round(mins)} min` : "Video";
+              return `
                 <a class="video-link-card" href="${G.escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">
                   <div class="video-link-top">
                     <span class="video-topic-tag">${G.escapeHtml(v.topic || "Lecture")}</span>
-                    <span class="badge ${v.is_playlist ? "badge-tier1" : "badge-mono"}">${v.is_playlist ? "Playlist" : "Video"}</span>
+                    <span class="badge badge-mono">${G.escapeHtml(badgeText)}</span>
                   </div>
                   <div class="video-link-title">${G.escapeHtml(v.title || v.topic || "Watch on YouTube")}</div>
                   <div class="video-link-meta">
@@ -405,8 +407,8 @@
                     <span class="video-open-label">Watch</span>
                   </div>
                 </a>
-              `
-            )
+              `;
+            })
             .join("")}
         </div>
       </section>
