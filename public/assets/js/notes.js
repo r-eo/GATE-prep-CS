@@ -293,12 +293,14 @@
     const traps = Array.isArray(ch.traps) ? ch.traps : [];
     const examples = Array.isArray(ch.quick_examples) ? ch.quick_examples : [];
     const orderItems = Array.isArray(ch.must_know_order) ? ch.must_know_order : [];
+    const textbookTopics = Array.isArray(ch.textbook_topics) ? ch.textbook_topics : [];
     const videos = (state.videoLinks[subId] && Array.isArray(state.videoLinks[subId][ch.chapter_id]))
       ? state.videoLinks[subId][ch.chapter_id].filter((v) => v && isSafeYouTubeUrl(v.url))
       : [];
 
     const jumpPills = [];
     if (orderItems.length) jumpPills.push(`<a class="jump-pill" href="#sec-order">Must-Know Order</a>`);
+    if (textbookTopics.length) jumpPills.push(`<a class="jump-pill jump-pill-primary" href="#sec-textbook">Textbook Guide (${textbookTopics.length} topics)</a>`);
     if (videos.length) jumpPills.push(`<a class="jump-pill" href="#sec-videos">Video Lectures (${videos.length})</a>`);
     if (formulas.length) jumpPills.push(`<a class="jump-pill" href="#sec-formulas">Formulas (${formulas.length})</a>`);
     if (niche.length) jumpPills.push(`<a class="jump-pill" href="#sec-niche">Niche Topics (${niche.length})</a>`);
@@ -323,6 +325,7 @@
         </header>
 
         ${renderOrderChecklist(ch.chapter_id, orderItems)}
+        ${renderTextbookSection(textbookTopics)}
         ${renderVideosSection(videos)}
         ${renderFormulasSection(formulas)}
         ${renderNicheSection(niche)}
@@ -351,7 +354,218 @@
     `;
 
     bindRefSheetsDrawer(ch.title);
+    bindTextbookControls(container);
     G.renderKaTeX(container);
+  }
+
+  function bindTextbookControls(container) {
+    const expandBtn = container.querySelector("[data-action='tb-expand-all']");
+    const collapseBtn = container.querySelector("[data-action='tb-collapse-all']");
+    if (expandBtn) {
+      expandBtn.addEventListener("click", () => {
+        container.querySelectorAll("details.tb-topic-card").forEach((d) => { d.open = true; });
+      });
+    }
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", () => {
+        container.querySelectorAll("details.tb-topic-card").forEach((d) => { d.open = false; });
+      });
+    }
+    container.querySelectorAll(".tb-toc-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetId = link.getAttribute("href")?.slice(1);
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (target && target.tagName === "DETAILS") target.open = true;
+      });
+    });
+  }
+
+  function getCalloutTone(label) {
+    const l = String(label || "").toLowerCase();
+    if (l.includes("watch") || l.includes("trap") || l.includes("careful") || l.includes("mistake")) return "is-warn";
+    if (l.includes("shortcut") || l.includes("tip") || l.includes("trick")) return "is-tip";
+    if (l.includes("analogy") || l.includes("think") || l.includes("intuition")) return "is-analogy";
+    return "is-idea";
+  }
+
+  function renderTextbookBlock(block) {
+    if (!block || typeof block !== "object") return "";
+    const type = String(block.type || "").toLowerCase();
+
+    if (type === "explain") {
+      return `
+        <div class="tb-explain">
+          ${block.heading ? `<h5 class="tb-block-heading">${formatInline(block.heading)}</h5>` : ""}
+          <div class="tb-prose">${G.formatMarkdown(String(block.body || ""))}</div>
+        </div>
+      `;
+    }
+
+    if (type === "callout") {
+      const tone = getCalloutTone(block.label);
+      return `
+        <aside class="tb-callout ${tone}">
+          <div class="tb-callout-label">${G.escapeHtml(block.label || "Key Idea")}</div>
+          <div class="tb-callout-body">${G.formatMarkdown(String(block.body || ""))}</div>
+        </aside>
+      `;
+    }
+
+    if (type === "code") {
+      return `
+        <div class="tb-code-wrap">
+          ${block.label ? `<div class="tb-code-label">${G.escapeHtml(block.label)}</div>` : ""}
+          <pre class="tb-code-pre"><code>${G.escapeHtml(String(block.code || ""))}</code></pre>
+        </div>
+      `;
+    }
+
+    if (type === "table") {
+      const headers = Array.isArray(block.headers) ? block.headers : [];
+      const rows = Array.isArray(block.rows) ? block.rows : [];
+      if (!headers.length && !rows.length) return "";
+      return `
+        <div class="tb-table-block">
+          ${block.heading ? `<div class="tb-table-heading">${formatInline(block.heading)}</div>` : ""}
+          <div class="table-wrap">
+            <table class="var-table tb-compare-table">
+              ${headers.length ? `<thead><tr>${headers.map((h) => `<th>${formatInline(h)}</th>`).join("")}</tr></thead>` : ""}
+              <tbody>
+                ${rows
+                  .map((r) => `<tr>${(Array.isArray(r) ? r : []).map((cell) => `<td>${formatInline(cell)}</td>`).join("")}</tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    if (type === "example") {
+      const steps = Array.isArray(block.walkthrough) ? block.walkthrough : [];
+      return `
+        <article class="tb-example">
+          <div class="tb-example-head">
+            <span class="tb-example-badge">Worked Example</span>
+            <h5 class="tb-example-title">${formatInline(block.title || "Example")}</h5>
+          </div>
+          ${block.problem ? `<div class="tb-example-problem">${G.formatMarkdown(String(block.problem))}</div>` : ""}
+          ${steps.length
+            ? `
+              <div class="tb-example-steps-label">Step-by-step walkthrough</div>
+              <ol class="tb-example-steps">
+                ${steps
+                  .map(
+                    (st, i) => `
+                      <li class="tb-example-step">
+                        <span class="tb-step-num">${i + 1}</span>
+                        <div class="tb-step-text">${G.formatMarkdown(String(st))}</div>
+                      </li>
+                    `
+                  )
+                  .join("")}
+              </ol>
+            `
+            : ""}
+          ${block.answer
+            ? `<div class="tb-example-answer"><span class="tb-answer-label">Answer</span><div class="tb-answer-text">${formatInline(block.answer)}</div></div>`
+            : ""}
+          ${block.takeaway
+            ? `<div class="tb-example-takeaway"><strong>Why this matters:</strong> ${formatInline(block.takeaway)}</div>`
+            : ""}
+        </article>
+      `;
+    }
+
+    if (type === "try_it") {
+      return `
+        <div class="tb-tryit">
+          <div class="tb-tryit-head">Try It Yourself</div>
+          <div class="tb-tryit-prompt">${G.formatMarkdown(String(block.prompt || ""))}</div>
+          ${block.hint ? `<div class="tb-tryit-hint"><strong>Hint:</strong> ${formatInline(block.hint)}</div>` : ""}
+          ${block.solution
+            ? `
+              <details class="tb-tryit-reveal">
+                <summary>Check Answer &amp; Explanation</summary>
+                <div class="tb-tryit-solution">${G.formatMarkdown(String(block.solution))}</div>
+              </details>
+            `
+            : ""}
+        </div>
+      `;
+    }
+
+    return "";
+  }
+
+  function renderTextbookSection(topics) {
+    if (!topics.length) return "";
+    const tocLinks = topics
+      .map((t, i) => {
+        const anchor = `topic-${String(t.topic_id || `t${i + 1}`).replace(/[^a-zA-Z0-9_-]/g, "")}`;
+        const num = t.number ? `${t.number}. ` : `${i + 1}. `;
+        return `<a class="tb-toc-link" href="#${G.escapeHtml(anchor)}">${G.escapeHtml(num + (t.title || "Topic"))}</a>`;
+      })
+      .join("");
+
+    const topicCards = topics
+      .map((t, i) => {
+        const anchor = `topic-${String(t.topic_id || `t${i + 1}`).replace(/[^a-zA-Z0-9_-]/g, "")}`;
+        const num = t.number || String(i + 1);
+        const blocks = Array.isArray(t.blocks) ? t.blocks : [];
+        return `
+          <details class="tb-topic-card" id="${G.escapeHtml(anchor)}" open>
+            <summary class="tb-topic-summary">
+              <div class="tb-topic-summary-main">
+                <span class="tb-topic-num">Topic ${G.escapeHtml(num)}</span>
+                <h4 class="tb-topic-title">${formatInline(t.title || `Topic ${num}`)}</h4>
+              </div>
+              <div class="tb-topic-meta">
+                ${t.difficulty ? `<span class="badge badge-mono">${G.escapeHtml(t.difficulty)}</span>` : ""}
+                ${t.est_minutes ? `<span class="tb-topic-time">${G.escapeHtml(String(t.est_minutes))} min read</span>` : ""}
+              </div>
+            </summary>
+            <div class="tb-topic-body">
+              ${t.big_idea ? `<p class="tb-big-idea"><strong>The big idea:</strong> ${formatInline(t.big_idea)}</p>` : ""}
+              ${t.pyq_focus ? `<div class="tb-pyq-focus"><span>Covers PYQ subtopics:</span> ${G.escapeHtml(t.pyq_focus)}</div>` : ""}
+              <div class="tb-blocks">
+                ${blocks.map(renderTextbookBlock).join("")}
+              </div>
+              ${t.how_gate_asks_it
+                ? `
+                  <div class="tb-gate-bridge">
+                    <div class="tb-gate-bridge-label">How GATE Asks This</div>
+                    <div class="tb-gate-bridge-body">${G.formatMarkdown(String(t.how_gate_asks_it))}</div>
+                  </div>
+                `
+                : ""}
+            </div>
+          </details>
+        `;
+      })
+      .join("");
+
+    return `
+      <section id="sec-textbook" class="nb-section">
+        <div class="nb-section-head">
+          <div>
+            <h3 class="nb-section-title">Textbook Study Guide (${topics.length} topic${topics.length === 1 ? "" : "s"})</h3>
+            <span class="nb-section-hint">Plain-English explanations with worked examples &amp; self-check sums right in between</span>
+          </div>
+          <div class="tb-controls">
+            <button type="button" class="btn btn-outline btn-sm" data-action="tb-expand-all">Expand All</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="tb-collapse-all">Collapse All</button>
+          </div>
+        </div>
+        <nav class="tb-toc" aria-label="Topics in this chapter">
+          ${tocLinks}
+        </nav>
+        <div class="tb-topics-stack">
+          ${topicCards}
+        </div>
+      </section>
+    `;
   }
 
   function renderOrderChecklist(chapterId, items) {

@@ -25,11 +25,31 @@
           "name": "CPU Scheduling Metrics & HRRN Priority",
           "latex": "$$TAT = CT - AT, \\qquad WT = TAT - BT, \\qquad RR = \\frac{WT + BT}{BT} = 1 + \\frac{WT}{BT}$$",
           "variables": [
-            {"symbol": "$CT$", "meaning": "Completion timestamp of process", "constraint": "$CT \\ge AT + BT$"},
-            {"symbol": "$AT$", "meaning": "Arrival time into ready queue", "constraint": "Check every integer tick!"},
-            {"symbol": "$BT$", "meaning": "Total CPU burst time", "constraint": "$BT > 0$"},
-            {"symbol": "$TAT, WT$", "meaning": "Turnaround time and Waiting time", "constraint": "$WT \\ge 0$"},
-            {"symbol": "$RR$", "meaning": "Highest Response Ratio Next priority", "constraint": "Non-preemptive, starvation-free"}
+            {
+              "symbol": "$CT$",
+              "meaning": "Completion timestamp of process",
+              "constraint": "$CT \\ge AT + BT$"
+            },
+            {
+              "symbol": "$AT$",
+              "meaning": "Arrival time into ready queue",
+              "constraint": "Check every integer tick!"
+            },
+            {
+              "symbol": "$BT$",
+              "meaning": "Total CPU burst time",
+              "constraint": "$BT > 0$"
+            },
+            {
+              "symbol": "$TAT, WT$",
+              "meaning": "Turnaround time and Waiting time",
+              "constraint": "$WT \\ge 0$"
+            },
+            {
+              "symbol": "$RR$",
+              "meaning": "Highest Response Ratio Next priority",
+              "constraint": "Non-preemptive, starvation-free"
+            }
           ],
           "twists": [
             {
@@ -52,9 +72,21 @@
           "name": "Counting Semaphore Value & Blocked Queue",
           "latex": "$$S_{\\text{final}} = S_0 - n_P + n_V, \\qquad \\text{Blocked} = \\begin{cases} 0 & S_{\\text{final}} \\ge 0 \\\\ |S_{\\text{final}}| & S_{\\text{final}} < 0 \\end{cases}$$",
           "variables": [
-            {"symbol": "$S_0$", "meaning": "Initial semaphore value", "constraint": "Integer (binary: $0$ or $1$)"},
-            {"symbol": "$n_P$", "meaning": "Number of `wait()` / `P()` operations executed", "constraint": "$n_P \\ge 0$"},
-            {"symbol": "$n_V$", "meaning": "Number of `signal()` / `V()` operations executed", "constraint": "$n_V \\ge 0$"}
+            {
+              "symbol": "$S_0$",
+              "meaning": "Initial semaphore value",
+              "constraint": "Integer (binary: $0$ or $1$)"
+            },
+            {
+              "symbol": "$n_P$",
+              "meaning": "Number of `wait()` / `P()` operations executed",
+              "constraint": "$n_P \\ge 0$"
+            },
+            {
+              "symbol": "$n_V$",
+              "meaning": "Number of `signal()` / `V()` operations executed",
+              "constraint": "$n_V \\ge 0$"
+            }
           ],
           "twists": [
             {
@@ -77,10 +109,26 @@
           "name": "Deadlock-Free Resource Threshold & Banker's Need",
           "latex": "$$R_{\\min} = \\sum_{i=1}^n (k_i - 1) + 1, \\qquad \\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Alloc}[i][j]$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Number of competing processes", "constraint": "$n \\ge 1$"},
-            {"symbol": "$k_i$", "meaning": "Max identical units needed by process $P_i$", "constraint": "$k_i \\ge 1$"},
-            {"symbol": "$R_{\\min}$", "meaning": "Minimum total resource units guaranteeing no deadlock", "constraint": "Single resource type"},
-            {"symbol": "$\\text{Max}, \\text{Alloc}$", "meaning": "Max claim and currently held matrices", "constraint": "Entrywise $\\text{Alloc} \\le \\text{Max}$"}
+            {
+              "symbol": "$n$",
+              "meaning": "Number of competing processes",
+              "constraint": "$n \\ge 1$"
+            },
+            {
+              "symbol": "$k_i$",
+              "meaning": "Max identical units needed by process $P_i$",
+              "constraint": "$k_i \\ge 1$"
+            },
+            {
+              "symbol": "$R_{\\min}$",
+              "meaning": "Minimum total resource units guaranteeing no deadlock",
+              "constraint": "Single resource type"
+            },
+            {
+              "symbol": "$\\text{Max}, \\text{Alloc}$",
+              "meaning": "Max claim and currently held matrices",
+              "constraint": "Entrywise $\\text{Alloc} \\le \\text{Max}$"
+            }
           ],
           "twists": [
             {
@@ -103,10 +151,26 @@
           "name": "Multi-Level Paging Address Split & Table Size",
           "latex": "$$d = \\log_2(\\text{Page Size}), \\qquad p_k = \\log_2\\!\\left(\\frac{\\text{Page Size}}{\\text{PTE Size}}\\right), \\qquad PT_1 = 2^{p_1} \\times \\text{PTE Size}$$",
           "variables": [
-            {"symbol": "$d$", "meaning": "Offset bits within page/frame", "constraint": "Byte-addressable assumed"},
-            {"symbol": "$p_k$", "meaning": "Index bits per inner page-table page", "constraint": "Table fits in 1 frame"},
-            {"symbol": "$p_1$", "meaning": "Outer-level bits: $VA - \\sum_{j=2}^L p_j - d$", "constraint": "Add level while $PT >$ Page Size"},
-            {"symbol": "$\\text{PTE}$", "meaning": "Page Table Entry size in bytes", "constraint": "Round up to bytes if asked"}
+            {
+              "symbol": "$d$",
+              "meaning": "Offset bits within page/frame",
+              "constraint": "Byte-addressable assumed"
+            },
+            {
+              "symbol": "$p_k$",
+              "meaning": "Index bits per inner page-table page",
+              "constraint": "Table fits in 1 frame"
+            },
+            {
+              "symbol": "$p_1$",
+              "meaning": "Outer-level bits: $VA - \\sum_{j=2}^L p_j - d$",
+              "constraint": "Add level while $PT >$ Page Size"
+            },
+            {
+              "symbol": "$\\text{PTE}$",
+              "meaning": "Page Table Entry size in bytes",
+              "constraint": "Round up to bytes if asked"
+            }
           ],
           "twists": [
             {
@@ -134,9 +198,21 @@
           "name": "Inverted Page Table Size",
           "latex": "$$\\text{IPT Size} = \\left(\\frac{\\text{Physical RAM}}{\\text{Page Size}}\\right) \\times \\text{Entry Size}$$",
           "variables": [
-            {"symbol": "$\\text{Physical RAM}$", "meaning": "Installed physical memory in bytes", "constraint": "Independent of $VA$ width!"},
-            {"symbol": "$\\text{Page Size}$", "meaning": "Frame size = page size in bytes", "constraint": "Power of 2"},
-            {"symbol": "$\\text{Entry Size}$", "meaning": "Size of `(PID, VPN, flags, chain)` entry", "constraint": "Stores PID + VPN"}
+            {
+              "symbol": "$\\text{Physical RAM}$",
+              "meaning": "Installed physical memory in bytes",
+              "constraint": "Independent of $VA$ width!"
+            },
+            {
+              "symbol": "$\\text{Page Size}$",
+              "meaning": "Frame size = page size in bytes",
+              "constraint": "Power of 2"
+            },
+            {
+              "symbol": "$\\text{Entry Size}$",
+              "meaning": "Size of `(PID, VPN, flags, chain)` entry",
+              "constraint": "Stores PID + VPN"
+            }
           ],
           "twists": [
             {
@@ -153,10 +229,26 @@
           "name": "TLB Effective Memory Access Time ($EMAT$)",
           "latex": "$$EMAT = h(t + m) + (1 - h)\\big(t + (k + 1)m\\big) = t + m + (1 - h)k m$$",
           "variables": [
-            {"symbol": "$h$", "meaning": "TLB hit ratio", "constraint": "$0 \\le h \\le 1$"},
-            {"symbol": "$t$", "meaning": "TLB lookup latency", "constraint": "Checked first (serial model)"},
-            {"symbol": "$m$", "meaning": "Main memory access latency", "constraint": "1 access per PT level + 1 data"},
-            {"symbol": "$k$", "meaning": "Number of page-table levels", "constraint": "Single-level: $k=1$"}
+            {
+              "symbol": "$h$",
+              "meaning": "TLB hit ratio",
+              "constraint": "$0 \\le h \\le 1$"
+            },
+            {
+              "symbol": "$t$",
+              "meaning": "TLB lookup latency",
+              "constraint": "Checked first (serial model)"
+            },
+            {
+              "symbol": "$m$",
+              "meaning": "Main memory access latency",
+              "constraint": "1 access per PT level + 1 data"
+            },
+            {
+              "symbol": "$k$",
+              "meaning": "Number of page-table levels",
+              "constraint": "Single-level: $k=1$"
+            }
           ],
           "twists": [
             {
@@ -179,9 +271,21 @@
           "name": "Demand Paging $EMAT$ (Page Fault Service Time)",
           "latex": "$$EMAT = (1 - p)\\, m + p\\, T_{pf}$$",
           "variables": [
-            {"symbol": "$p$", "meaning": "Page fault probability per memory access", "constraint": "$0 \\le p \\le 1$"},
-            {"symbol": "$m$", "meaning": "Normal RAM access time", "constraint": "Usually in nanoseconds"},
-            {"symbol": "$T_{pf}$", "meaning": "Full page fault service time (trap + disk + restart)", "constraint": "Usually in milliseconds!"}
+            {
+              "symbol": "$p$",
+              "meaning": "Page fault probability per memory access",
+              "constraint": "$0 \\le p \\le 1$"
+            },
+            {
+              "symbol": "$m$",
+              "meaning": "Normal RAM access time",
+              "constraint": "Usually in nanoseconds"
+            },
+            {
+              "symbol": "$T_{pf}$",
+              "meaning": "Full page fault service time (trap + disk + restart)",
+              "constraint": "Usually in milliseconds!"
+            }
           ],
           "twists": [
             {
@@ -203,9 +307,21 @@
           "name": "UNIX Inode Maximum File Size",
           "latex": "$$S_{\\max} = \\left(D + \\frac{B}{P} + \\left(\\frac{B}{P}\\right)^2 + \\left(\\frac{B}{P}\\right)^3\\right) \\times B$$",
           "variables": [
-            {"symbol": "$D$", "meaning": "Number of direct block pointers in inode", "constraint": "Classic UNIX: $D = 12$"},
-            {"symbol": "$B$", "meaning": "Disk block size in bytes", "constraint": "Power of 2 (e.g., $4\\text{ KB}$)"},
-            {"symbol": "$P$", "meaning": "Block address pointer size in bytes", "constraint": "$n_p = B/P$ (floor if non-power-of-2)"}
+            {
+              "symbol": "$D$",
+              "meaning": "Number of direct block pointers in inode",
+              "constraint": "Classic UNIX: $D = 12$"
+            },
+            {
+              "symbol": "$B$",
+              "meaning": "Disk block size in bytes",
+              "constraint": "Power of 2 (e.g., $4\\text{ KB}$)"
+            },
+            {
+              "symbol": "$P$",
+              "meaning": "Block address pointer size in bytes",
+              "constraint": "$n_p = B/P$ (floor if non-power-of-2)"
+            }
           ],
           "twists": [
             {
@@ -228,9 +344,21 @@
           "name": "Disk Access Time & Rotational Latency",
           "latex": "$$T_{\\text{access}} = T_{\\text{seek}} + \\frac{60}{2 \\cdot \\text{RPM}} + \\frac{\\text{Data Bytes}}{\\text{Transfer Rate}}$$",
           "variables": [
-            {"symbol": "$T_{\\text{seek}}$", "meaning": "Arm positioning time to target cylinder", "constraint": "Convert to ms"},
-            {"symbol": "$\\text{RPM}$", "meaning": "Platter revolutions per minute", "constraint": "1 rev $= 60000/\\text{RPM}$ ms"},
-            {"symbol": "$\\text{Transfer Rate}$", "meaning": "Bytes/sec $= (\\text{RPM}/60) \\times \\text{Bytes/Track}$", "constraint": "Match KB/MB decimal vs binary"}
+            {
+              "symbol": "$T_{\\text{seek}}$",
+              "meaning": "Arm positioning time to target cylinder",
+              "constraint": "Convert to ms"
+            },
+            {
+              "symbol": "$\\text{RPM}$",
+              "meaning": "Platter revolutions per minute",
+              "constraint": "1 rev $= 60000/\\text{RPM}$ ms"
+            },
+            {
+              "symbol": "$\\text{Transfer Rate}$",
+              "meaning": "Bytes/sec $= (\\text{RPM}/60) \\times \\text{Bytes/Track}$",
+              "constraint": "Match KB/MB decimal vs binary"
+            }
           ],
           "twists": [
             {
@@ -253,7 +381,11 @@
           "name": "`fork()` Process Creation Count",
           "latex": "$$\\text{Total Processes} = 2^n, \\qquad \\text{New Child Processes} = 2^n - 1$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Number of unconditional sequential `fork()` calls", "constraint": "All processes hit every `fork()`"}
+            {
+              "symbol": "$n$",
+              "meaning": "Number of unconditional sequential `fork()` calls",
+              "constraint": "All processes hit every `fork()`"
+            }
           ],
           "twists": [
             {
@@ -418,6 +550,1165 @@
             "Blocks $= 12 + 2^9 + 2^{18} = 12 + 512 + 262144 = 262668$ blocks.",
             "Size $= 262668 \\times 2\\text{ KB} \\approx 513.02$ MB (double indirect alone $= 2^{18}\\cdot 2^{11} = 512$ MB)."
           ]
+        }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "processes_threads_syscalls_fork",
+          "number": "1",
+          "title": "Processes, Threads, System Calls & fork() Trees",
+          "difficulty": "Foundational",
+          "est_minutes": 14,
+          "pyq_focus": "Process states, PCB, context switch, schedulers, IPC, user vs kernel threads, system calls, fork() trees & stdout buffering",
+          "big_idea": "A program on disk is just passive instructions, while a process is a living run of that program that the OS tracks, pauses, clones with fork(), and splits into lighter threads to keep the CPU busy.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "From a program to a living process",
+              "body": "A program saved on your disk is passive, like an executable file sitting quietly in a folder. The moment you run it, the operating system loads it into RAM, hands it a stack, heap, and open files, and creates a process.\n\nEach process gets a small ID card inside the kernel called a Process Control Block (PCB). It stores the process ID, current state, Program Counter (next instruction address), CPU registers, memory limits, and open-file list.\n\nWhen the CPU switches from process A to process B, it performs a context switch: it saves A's snapshot into A's PCB and loads B's snapshot from B's PCB. Because no user instructions advance during that swap, context-switch time is pure overhead."
+            },
+            {
+              "type": "callout",
+              "label": "Analogy",
+              "body": "Think of a program as a printed recipe on a shelf. A process is a chef actively cooking that recipe with a frying pan (CPU registers), open jars (files), and a bookmark showing which line comes next (Program Counter). Switching recipes means tidying up one bookmark before opening another."
+            },
+            {
+              "type": "explain",
+              "heading": "Process states, three schedulers, and IPC",
+              "body": "As a process runs, it moves through five main states: New (being created), Ready (waiting in RAM for CPU time), Running (currently on a CPU core), Waiting/Blocked (paused for I/O or an event), and Terminated (finished). If RAM gets crowded, a process can also be swapped out to disk into a Suspended state.\n\nThree different schedulers manage these moves. The long-term scheduler admits jobs from New to Ready, the short-term (CPU) scheduler picks the next Ready process every few milliseconds, and the medium-term scheduler swaps idle or overloaded processes out to disk and back in to control RAM pressure.\n\nWhen two separate processes need to talk, they use Inter-Process Communication (IPC). Shared memory lets both map the same chunk of RAM (very fast after setup, but needs synchronization), while message passing sends structured packets through OS calls like pipes or mailboxes (safer and works across networks, slightly slower)."
+            },
+            {
+              "type": "table",
+              "heading": "The Three OS Schedulers at a Glance",
+              "headers": [
+                "Scheduler",
+                "Transition Controlled",
+                "How Often It Runs",
+                "Main Goal"
+              ],
+              "rows": [
+                [
+                  "Long-Term (Job)",
+                  "New to Ready",
+                  "Seconds or minutes",
+                  "Control degree of multiprogramming (mix of CPU- and I/O-bound jobs)"
+                ],
+                [
+                  "Medium-Term (Swapper)",
+                  "Ready/Blocked to Suspended",
+                  "Seconds",
+                  "Free RAM and calm down thrashing"
+                ],
+                [
+                  "Short-Term (CPU)",
+                  "Ready to Running",
+                  "Milliseconds",
+                  "Keep the CPU busy and response times crisp"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "System calls, fork(), exec(), and return values",
+              "body": "Normal programs cannot directly touch disk drives, create processes, or modify page tables. Whenever they need privileged help from the kernel, they make a system call, which traps into kernel mode, performs the safe action, and returns to user mode.\n\nIn UNIX/Linux, `fork()` is the system call that clones the calling process into an almost identical child process that continues from the very next instruction. Both parent and child return from `fork()`, and you tell them apart by the return value: `0` in the child, the child's positive PID in the parent, and `-1` if creation failed.\n\nBy contrast, `exec()` does NOT create a new process. It overwrites the current process's code and data with a brand-new program while keeping the exact same PID. Meanwhile, `n` unconditional back-to-back `fork()` calls double the process count each time, giving $2^n$ total processes and $2^n - 1$ new children."
+            },
+            {
+              "type": "code",
+              "label": "C Pattern — Short-Circuit fork() & Buffered printf()",
+              "code": "// Snippet A: Conditional short-circuiting breaks the 2^n rule\nif (fork() || fork()) {\n    fork();\n}\n\n// Snippet B: Standard output buffer is copied during fork()\nprintf(\"X\");   // no '\\n' -> sits in user-space stdout buffer!\nfork();\nprintf(\"Y\");\nfork();\nprintf(\"Z\\n\"); // '\\n' flushes the whole buffer!"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — Counting Processes in a Short-Circuit fork() Tree",
+              "problem": "A single parent process `P0` executes Snippet A above: `if (fork() || fork()) { fork(); }`. How many total processes exist at the end, and how many new child processes were created?",
+              "walkthrough": [
+                "Label the three calls `f1` (left of `||`), `f2` (right of `||`), and `f3` (inside the `if` body). Remember how C evaluates `A || B`: if `A` is non-zero (true), C skips `B` completely (short-circuiting).",
+                "`P0` runs `f1` and creates child `P1`. In `P0`, `f1` returns `P1`'s PID ($>0$, true), so `P0` skips `f2` and enters the `if` body to run `f3`. In `P1`, `f1` returns `0` (false), so `P1` must run `f2`.",
+                "`P1` runs `f2` and creates child `P2`. In `P1`, `f2` returns `P2`'s PID ($>0$, true), so `P1` enters the `if` body to run `f3`. In `P2`, `f2` returns `0` (false), so the whole `||` expression is false and `P2` skips `f3` and finishes.",
+                "Only `P0` and `P1` reach `f3`. `P0` forks `P3`, and `P1` forks `P4`. Count everyone alive: `{P0, P1, P2, P3, P4}`."
+              ],
+              "answer": "5 total processes (4 new child processes created).",
+              "takeaway": "Whenever `fork()` sits inside `if`, `&&`, or `||`, throw away the $2^n$ shortcut and trace a tiny parent-child tree node by node."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — Why Unflushed printf() Buffers Multiply Output",
+              "problem": "In Snippet B above, stdout is line-buffered (flushes when it sees `\\n` or exits). What gets printed when `printf(\"X\"); fork(); printf(\"Y\"); fork(); printf(\"Z\\n\");` runs?",
+              "walkthrough": [
+                "Before the first `fork()`, `P0` puts `\"X\"` into its user-space stdout buffer. Because there is no `\\n`, nothing is written to the screen yet.",
+                "The first `fork()` copies `P0`'s entire user-space memory, including that buffered `\"X\"`. Now 2 processes exist, each holding `\"X\"` in its own buffer.",
+                "Both append `\"Y\"` to their buffers, so each holds `\"XY\"`. The second `fork()` doubles them again: now 4 processes exist, and each holds `\"XY\"`.",
+                "All 4 processes execute `printf(\"Z\\n\")`, appending `\"Z\"` and flushing! Every process prints `XYZ` on its own line. (By contrast, if every `printf` ended with `\\n`, it would flush before cloning and print 1 `X`, 2 `Y`s, and 4 `Z`s — 7 lines total.)"
+              ],
+              "answer": "`XYZ` is printed 4 times (4 `X`s, 4 `Y`s, 4 `Z`s).",
+              "takeaway": "`fork()` duplicates user-space buffers too, so missing `\\n` can quietly multiply earlier `printf()` output."
+            },
+            {
+              "type": "explain",
+              "heading": "Threads: lightweight workers inside one process",
+              "body": "Creating a whole new process is heavy because the OS must allocate a separate address space. A thread is a lighter unit of execution inside a process: multiple threads belonging to the same process share the code, global data, heap, and open files, so they talk to each other effortlessly.\n\nHowever, each thread still needs its own private execution path. So every thread keeps its own private stack (for local variables and function calls), CPU registers, Program Counter (PC), thread ID, and error status (`errno`).\n\nUser-Level Threads (ULT) are managed by a user-space library without the kernel knowing they exist, so switching between them is blazingly fast — but one blocking system call freezes the whole process, and they cannot run in parallel on multiple cores. Kernel-Level Threads (KLT) are scheduled directly by the OS: slightly slower to switch, but true multicore parallelism works and one blocked thread never stalls its siblings."
+            },
+            {
+              "type": "table",
+              "heading": "User-Level Threads vs Kernel-Level Threads",
+              "headers": [
+                "Feature",
+                "User-Level Threads (Many-to-One)",
+                "Kernel-Level Threads (One-to-One)"
+              ],
+              "rows": [
+                [
+                  "Managed by",
+                  "User-space thread library",
+                  "Operating system kernel"
+                ],
+                [
+                  "Context switch speed",
+                  "Very fast (no kernel trap)",
+                  "Slower (requires kernel mode switch)"
+                ],
+                [
+                  "One thread makes a blocking syscall",
+                  "Entire process blocks",
+                  "Only that thread blocks; others keep running"
+                ],
+                [
+                  "True parallelism on multicore",
+                  "No (kernel sees 1 process)",
+                  "Yes (scheduled on separate cores)"
+                ],
+                [
+                  "Shared vs private memory",
+                  "Shared: code, data, heap, files",
+                  "Private: stack, registers, PC, TID"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 1.3 — Context-Switch Efficiency",
+              "problem": "A system runs processes in Round Robin slices of $q = 20\\text{ ms}$, and each context switch costs $s = 5\\text{ ms}$ of pure overhead (saving/loading PCBs). What percentage of CPU time does useful work?",
+              "walkthrough": [
+                "Every slice spends $q = 20\\text{ ms}$ running a user process and $s = 5\\text{ ms}$ switching to the next one, so one full cycle takes $q + s = 25\\text{ ms}$.",
+                "Efficiency is the fraction of useful time: $\\eta = \\frac{q}{q + s} = \\frac{20}{20 + 5} = 0.80$.",
+                "Multiply by 100 to get the percentage. (Notice if you shrink $q$ to $2\\text{ ms}$ while keeping $s = 5\\text{ ms}$, efficiency crashes to $\\frac{2}{7} \\approx 28.6\\%$!)"
+              ],
+              "answer": "$80\\%$ useful CPU time ($20\\%$ lost to context-switch overhead).",
+              "takeaway": "Context switches do zero useful work, so making the time slice too tiny relative to switch cost wrecks CPU throughput."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Read `fork()` questions twice: **\"total processes\"** includes the original parent (`P0`), while **\"child processes created\"** subtracts 1. Also, `exec()` keeps the same PID and creates 0 new processes."
+            },
+            {
+              "type": "try_it",
+              "prompt": "How many total processes exist, how many new child processes are created, and how many times is `Hi` printed by: `fork(); if (fork() == 0) { fork(); } printf(\"Hi\\n\");`?",
+              "hint": "After the first `fork()`, 2 identical processes enter the `if (fork() == 0)` line. Track each branch separately!",
+              "solution": "The 1st `fork()` creates 2 processes (`P0`, `P1`). Both execute the 2nd `fork()`, turning 2 processes into 4: the 2 parents receive PID $>0$ and skip the `if` body, while the 2 children receive `0` and enter it. Those 2 children each run the 3rd `fork()`, adding 2 more processes. Total = $4 + 2 = 6$ processes (5 new children created). Because `\\n` flushes cleanly, `Hi` is printed $6$ times."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves short C snippets mixing `fork()`, `&&`/`||`, `for` loops, and unflushed `printf()` calls — look carefully for missing `\\n` and whether the prompt asks for *child* processes or *total* processes. Theory questions often list 5 resources (heap, stack, PC, open files, registers) and ask which ones threads share versus keep private, or ask what happens when a ULT executes a blocking I/O call."
+        },
+        {
+          "topic_id": "cpu_scheduling_algorithms",
+          "number": "2",
+          "title": "CPU Scheduling Algorithms & Gantt Charts",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "FCFS, SJF, SRTF, Round Robin tie-breaking, Priority scheduling, starvation, aging, HRRN, TAT, WT, RT",
+          "big_idea": "CPU scheduling is deciding who sits in the single fast chair next — and every exam numerical comes down to drawing an exact Gantt timeline and subtracting arrival and burst times cleanly.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The five clock numbers every scheduling sum uses",
+              "body": "Picture a bakery with one counter. Customers walk in at different Arrival Times ($AT$) with orders that take different Burst Times ($BT$) to finish. Once the counter clears a customer, we record their Completion Time ($CT$).\n\nFrom those three numbers, we measure fairness and speed using three formulas: Turnaround Time $TAT = CT - AT$ (total time from walking in to walking out), Waiting Time $WT = TAT - BT$ (time spent standing in line doing nothing), and Response Time $RT = T_{\\text{first CPU}} - AT$ (wait until you get served for the very first time).\n\nIn non-preemptive scheduling (once a process starts, it holds the CPU until it finishes), $RT$ always equals $WT$. In preemptive scheduling (the OS can pause a running job to hand the CPU to someone else), a job might start early, get paused, and finish later, so $RT$ can be strictly smaller than $WT$."
+            },
+            {
+              "type": "table",
+              "heading": "Core CPU Scheduling Algorithms Compared",
+              "headers": [
+                "Algorithm",
+                "Mode",
+                "Picks Next",
+                "Starvation?",
+                "Signature Behavior"
+              ],
+              "rows": [
+                [
+                  "FCFS",
+                  "Non-preemptive",
+                  "Earliest arrival",
+                  "No",
+                  "Simple queue, but convoy effect hurts short jobs behind long ones"
+                ],
+                [
+                  "SJF",
+                  "Non-preemptive",
+                  "Shortest total burst",
+                  "Yes (long jobs)",
+                  "Optimal avg WT among non-preemptive methods"
+                ],
+                [
+                  "SRTF",
+                  "Preemptive",
+                  "Shortest remaining time",
+                  "Yes (long jobs)",
+                  "Lowest possible avg WT overall!"
+                ],
+                [
+                  "Round Robin",
+                  "Preemptive",
+                  "FIFO with time slice $q$",
+                  "No",
+                  "Great response time; $q \\to \\infty$ acts like FCFS"
+                ],
+                [
+                  "Priority",
+                  "Either",
+                  "Highest priority number",
+                  "Yes (low priority)",
+                  "Fix starvation using aging (boost priority over time)"
+                ],
+                [
+                  "HRRN",
+                  "Non-preemptive",
+                  "Highest $(WT+BT)/BT$",
+                  "No",
+                  "Balances short jobs and long waiting jobs"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "FCFS, SJF, and SRTF — why preemption wins",
+              "body": "First-Come First-Served (FCFS) is dead simple, like a single checkout line, but it suffers from the convoy effect: if one huge job needing 50 ms arrives first, ten tiny 1 ms jobs get stuck staring behind it, blowing up average waiting time.\n\nShortest Job First (SJF) fixes this by picking the smallest burst among already-arrived jobs. Shortest Remaining Time First (SRTF) goes one step further: every time a new job arrives, if its burst is strictly shorter than the remaining time of the currently running job, the OS interrupts the current job and runs the newcomer right away.\n\nSRTF provably gives the minimum possible average waiting time across all scheduling algorithms! The catch is that in real life the OS cannot see the future burst time exactly, so it estimates it using exponential averaging — and long jobs can suffer starvation (waiting forever as short jobs keep cutting in line)."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — SRTF Gantt Chart & Metrics Table",
+              "problem": "Schedule these four processes using **SRTF** (tie-break: earlier arrival time, then lower PID): `P1` ($AT=0, BT=7$), `P2` ($AT=2, BT=4$), `P3` ($AT=4, BT=1$), `P4` ($AT=5, BT=4$). Find the average $TAT$, $WT$, and $RT$.",
+              "walkthrough": [
+                "At $t=0$, only `P1` is here, so `P1` runs. At $t=2$, `P2` arrives with remaining time $4 < 5$ (`P1` has $7-2=5$ left), so `P2` preempts `P1`!",
+                "At $t=4$, `P3` arrives with remaining time $1 < 2$ (`P2` has $4-2=2$ left), so `P3` preempts `P2` and finishes at $t=5$.",
+                "At $t=5$, `P4` arrives with burst $4$. Remaining times are `P1=5`, `P2=2`, `P4=4`. `P2` is shortest, so it finishes from $5 \\to 7$.",
+                "At $t=7$, between `P1=5` and `P4=4`, `P4` runs from $7 \\to 11$, and finally `P1` finishes from $11 \\to 16$. Gantt timeline: `P1[0-2] | P2[2-4] | P3[4-5] | P2[5-7] | P4[7-11] | P1[11-16]`.",
+                "Compute metrics row by row (`TAT = CT - AT`, `WT = TAT - BT`, `RT = first CPU - AT`): `P1`: CT=16, TAT=16, WT=9, RT=0; `P2`: CT=7, TAT=5, WT=1, RT=0; `P3`: CT=5, TAT=1, WT=0, RT=0; `P4`: CT=11, TAT=6, WT=2, RT=2.",
+                "Averages: $\\text{Avg } TAT = (16+5+1+6)/4 = 28/4 = 7.00$, $\\text{Avg } WT = (9+1+0+2)/4 = 12/4 = 3.00$, $\\text{Avg } RT = (0+0+0+2)/4 = 0.50$. (Non-preemptive SJF on the same jobs gives Avg $WT = 4.00$ and Avg $RT = 4.00$ — SRTF beats both!)"
+              ],
+              "answer": "Avg $TAT = 7.00$, Avg $WT = 3.00$, Avg $RT = 0.50$.",
+              "takeaway": "Always check the sum invariant: $\\sum TAT = \\sum CT - \\sum AT$ ($28 = 39 - 11$) and $\\sum WT = \\sum TAT - \\sum BT$ ($12 = 28 - 16$) to catch silly subtraction errors."
+            },
+            {
+              "type": "explain",
+              "heading": "Round Robin, starvation, aging, and HRRN",
+              "body": "Round Robin (RR) gives everyone a fair turn of at most one time quantum $q$. If a job finishes early, the next job starts immediately; if it still has work left when $q$ expires, it moves to the back of the Ready Queue. As $q$ becomes huge, RR behaves just like FCFS; as $q$ becomes tiny, responsiveness improves until context-switch overhead dominates.\n\nIn Priority scheduling, a stream of high-priority tasks can starve a low-priority task forever. The classic cure is aging: gradually raise a process's priority the longer it waits in the Ready Queue so it eventually wins the CPU.\n\nHighest Response Ratio Next (HRRN) bakes aging right into its formula: $RR = \\frac{WT + BT}{BT} = 1 + \\frac{WT}{BT}$. Short jobs start with a high ratio because $BT$ is in the denominator, yet even a huge job's ratio climbs steadily as $WT$ grows, guaranteeing zero starvation."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "In Round Robin, if a new process arrives at the **exact same timestamp $t$** that the running process's quantum expires, standard GATE convention puts the **new arrival into the Ready Queue FIRST**, and THEN appends the preempted process behind it!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Round Robin (q = 2) with Exact-Tick Arrivals",
+              "problem": "Run **Round Robin** with quantum $q = 2$ on `P1` ($AT=0, BT=5$), `P2` ($AT=1, BT=4$), `P3` ($AT=2, BT=2$), `P4` ($AT=4, BT=1$). Track the Ready Queue at every switch and compute Avg $TAT$, $WT$, and $RT$.",
+              "walkthrough": [
+                "`t=0`: Queue is `[P1]`. `P1` runs `[0-2]` (3 left). During `(0,2]`, `P2` (at 1) and `P3` (at 2) arrive — they enter FIRST, then `P1` goes to the back. Queue: `[P2, P3, P1]`.",
+                "`t=2`: `P2` runs `[2-4]` (2 left). `P4` arrives at 4 and enters BEFORE `P2`. Queue: `[P3, P1, P4, P2]`.",
+                "`t=4`: `P3` runs `[4-6]` (0 left, DONE at `CT=6`!). Queue: `[P1, P4, P2]`.",
+                "`t=6`: `P1` runs `[6-8]` (1 left) and re-queues. Queue: `[P4, P2, P1]`. Next, `P4` runs `[8-9]` (DONE at `CT=9`!), `P2` runs `[9-11]` (DONE at `CT=11`!), and `P1` runs `[11-12]` (DONE at `CT=12`!).",
+                "Gantt: `P1[0-2] | P2[2-4] | P3[4-6] | P1[6-8] | P4[8-9] | P2[9-11] | P1[11-12]`.",
+                "Metrics: `P1` (TAT=12, WT=7, RT=0), `P2` (TAT=10, WT=6, RT=1), `P3` (TAT=4, WT=2, RT=2), `P4` (TAT=5, WT=4, RT=4). Sums: TAT=31, WT=19, RT=7."
+              ],
+              "answer": "Avg $TAT = 7.75$, Avg $WT = 4.75$, Avg $RT = 1.75$.",
+              "takeaway": "Putting `P1` before `P3` at `t=2` is the single most common Round Robin mistake — draw the Ready Queue list right under each tick!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.3 — HRRN Picking the Next Job",
+              "problem": "Using **HRRN** (non-preemptive) on `P1` ($AT=0, BT=3$), `P2` ($AT=2, BT=6$), `P3` ($AT=4, BT=4$), `P4` ($AT=6, BT=5$), `P5` ($AT=8, BT=2$), find the execution order and average waiting time.",
+              "walkthrough": [
+                "At $t=0$, only `P1` is ready, so `P1` runs `[0-3]`. At $t=3$, only `P2` is ready, so `P2` runs `[3-9]`.",
+                "At $t=9$, `P3`, `P4`, and `P5` are waiting. Compute $RR = (WT + BT)/BT$: `P3`: $(5+4)/4 = 2.25$; `P4`: $(3+5)/5 = 1.60$; `P5`: $(1+2)/2 = 1.50$. Pick `P3` (`[9-13]`).",
+                "At $t=13$, compute for `P4` and `P5`: `P4`: $(7+5)/5 = 2.40$; `P5`: $(5+2)/2 = 3.50$. `P5` wins (`[13-15]`), then `P4` finishes last (`[15-20]`).",
+                "Waiting times (`CT - AT - BT`): `P1=0, P2=1, P3=5, P4=9, P5=5`. Sum $= 20$, average $= 20/5 = 4.00$."
+              ],
+              "answer": "Order: `P1 -> P2 -> P3 -> P5 -> P4`, Avg $WT = 4.00$ (Avg $TAT = 8.00$).",
+              "takeaway": "Remember HRRN is non-preemptive: recompute response ratios ONLY when the CPU finishes a job and becomes idle."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Run **SRTF** on `P1` ($AT=0, BT=6$), `P2` ($AT=1, BT=3$), and `P3` ($AT=3, BT=1$). Find the completion time of each process and the average waiting time.",
+              "hint": "Check every time a new job arrives: at `t=1`, `P1` has 5 left vs `P2` with 3. At `t=3`, `P2` has 1 left vs `P3` with 1 (tie!).",
+              "solution": "At `t=0`, `P1` runs `[0-1]`. At `t=1`, `P2` (3) beats `P1` (5), so `P2` runs. At `t=3`, `P2` has 1 left and `P3` arrives with 1 — keeping `P2` finishes it at `t=4` (`CT(P2)=4`), then `P3` runs `[4-5]` (`CT(P3)=5`), and `P1` resumes `[5-10]` (`CT(P1)=10`). `WT`: `P1 = 10-0-6 = 4`, `P2 = 4-1-3 = 0`, `P3 = 5-3-1 = 1`. Avg $WT = (4+0+1)/3 = 5/3 \\approx 1.67$."
+            }
+          ],
+          "how_gate_asks_it": "GATE scheduling questions test exact integer-tick discipline: zero vs non-zero arrival times, whether preemption happens on a strict `<` tie, and the Round Robin rule that arrivals queue before the expiring process. Watch for sneaky wording asking for *Response Time* instead of *Waiting Time*, or mixing in a context-switch overhead $s$ per dispatch."
+        },
+        {
+          "topic_id": "sync_mutex_semaphores_classics",
+          "number": "3",
+          "title": "Critical Section, Mutex, Semaphores & Classic Sync Problems",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "Race conditions, Critical Section 3 rules, Peterson's solution, TestAndSet, binary vs counting semaphores, precedence graphs, Producer-Consumer, Readers-Writers, Dining Philosophers",
+          "big_idea": "When two processes touch the same data at the same time, their tiny steps can interleave and corrupt the result — synchronization tools like mutexes and semaphores force orderly turns without causing deadlock or starvation.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Race conditions and the three rules for a safe critical section",
+              "body": "A race condition happens when the final value of shared data depends on the exact order in which concurrent processes happen to interleave. Even one innocent C line like `count++` compiles into three separate machine steps: load `count` into a register, add 1, and store it back.\n\nThe piece of code that touches shared data is called the critical section (CS). Every valid solution to the critical-section problem must satisfy three rules: (1) **Mutual Exclusion** — at most one process can sit inside the CS at a time; (2) **Progress** — if nobody is inside the CS and someone wants in, an idle process in its unrelated remainder code must NOT block it; and (3) **Bounded Waiting** — after a process asks to enter, there is a finite limit on how many times others can cut ahead of it (no starvation)."
+            },
+            {
+              "type": "callout",
+              "label": "Analogy",
+              "body": "Imagine a single-stall washroom (the critical section). **Mutual Exclusion** means only one person inside at a time. **Progress** means if the washroom is empty, nobody waiting outside can be forced to stand there just because someone at home hasn't taken their turn yet. **Bounded Waiting** means a polite line exists so you aren't skipped forever."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Minimum & Maximum Value in a Race Condition",
+              "problem": "Shared variable `x` starts at `0`. Processes `P1` and `P2` run concurrently without locks. Each loops **3 times**, executing `load r, x; add r, 1; store x, r;` (one register per process). What are the **maximum** and **minimum** possible final values of `x`?",
+              "walkthrough": [
+                "**Maximum:** Run `P1` completely (3 increments: `0 -> 1 -> 2 -> 3`), then run `P2` completely (`3 -> 4 -> 5 -> 6`). No update is ever overwritten, so max $= 6$.",
+                "**Minimum (surprisingly, NOT 3 — it's 2!):** Let `P1` load `x=0`, compute `r1=1`, and pause before storing. Now `P2` runs **2 full iterations** (`x` becomes `2`).",
+                "`P1` wakes up and stores its stale `1` into `x` (wiping out `P2`'s work! Now `x=1`, `P1` has 2 iters left, `P2` has 1 iter left).",
+                "Now flip roles: `P2` loads `x=1`, computes `r2=2`, and pauses. `P1` finishes its remaining **2 full iterations** (`x` becomes `3`). Finally, `P2` wakes up and stores its stale `2` into `x`! So `x` ends at `2`.",
+                "Exhaustive interleaving confirms no execution can finish below `2` (because the last writer always wrote at least `1` after the opposite process already did a write that could seed `2`)."
+              ],
+              "answer": "Minimum final value $= 2$; Maximum final value $= 6$.",
+              "takeaway": "With two processes each doing $k \\ge 2$ unprotected increments from `0`, the classic GATE minimum is `2` (NOT $k$) — verify with the pause-wipe-flip trick!"
+            },
+            {
+              "type": "explain",
+              "heading": "Software and hardware locks: Strict Alternation, Peterson & TestAndSet",
+              "body": "Strict alternation (`while (turn != id);`) uses one shared `turn` variable. It gives Mutual Exclusion and Bounded Waiting, but FAILS Progress: if `P0` finishes and stops wanting the CS, `turn` sits at `1`, so after `P1` runs once and hands `turn = 0`, `P1` cannot re-enter even though the CS is completely empty!\n\nPeterson's Solution fixes this for two processes by combining `flag[2]` (\"I want to enter\") and `turn` (\"I will politely let you go first\"). Under atomic reads/writes (and sequential memory ordering), Peterson satisfies all three rules. Hardware instructions like `TestAndSet(&lock)` execute read-and-set atomically in one uninterruptible step, satisfying Mutual Exclusion and Progress — though the bare `while(TestAndSet(&lock));` spinloop lacks Bounded Waiting unless paired with a waiting array.\n\nDisabling interrupts guarantees Mutual Exclusion on a single-core CPU (nobody can preempt you), but it completely fails on multicore processors because disabling interrupts on Core 0 does not pause a thread running simultaneously on Core 1."
+            },
+            {
+              "type": "code",
+              "label": "Pseudocode — Peterson's Solution for Process Pi (j = 1 - i)",
+              "code": "flag[i] = true;            // I want to enter the critical section\nturn = j;                  // Politely give priority to the other process\nwhile (flag[j] && turn == j)\n    ;                      // Busy-wait only if j wants in AND it's j's turn\n// --- CRITICAL SECTION ---\nflag[i] = false;           // Done; let j enter if waiting\n// --- REMAINDER SECTION ---"
+            },
+            {
+              "type": "table",
+              "heading": "Comparing Critical-Section Mechanisms",
+              "headers": [
+                "Mechanism",
+                "Mutual Exclusion",
+                "Progress",
+                "Bounded Waiting",
+                "Works on Multicore?"
+              ],
+              "rows": [
+                [
+                  "Strict Alternation (`turn`)",
+                  "Yes",
+                  "No",
+                  "Yes",
+                  "Yes (2 procs)"
+                ],
+                [
+                  "Peterson's Solution",
+                  "Yes",
+                  "Yes",
+                  "Yes",
+                  "Yes (2 procs, sequential memory)"
+                ],
+                [
+                  "Bare `TestAndSet(&lock)`",
+                  "Yes",
+                  "Yes",
+                  "No",
+                  "Yes (atomic hardware op)"
+                ],
+                [
+                  "Disabling Interrupts",
+                  "Single-core only",
+                  "Yes (single)",
+                  "No",
+                  "No! Fails across cores"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Semaphores, mutexes, and precedence graphs",
+              "body": "A semaphore is an integer variable `S` accessed only through two atomic operations: `wait(S)` (also called `P(S)` or down) decrements `S` and puts the caller to sleep if `S < 0`, while `signal(S)` (also called `V(S)` or up) increments `S` and wakes one sleeping process if `S <= 0`.\n\nA counting semaphore can hold any integer and tracks how many copies of a resource are free — if `S = -k`, exactly $k$ processes are blocked in its wait queue and $0$ permits remain. A binary semaphore only takes values `0` or `1` (just like a mutex lock, except a mutex also enforces ownership: only the thread that locked it should unlock it). Be careful: extra `V()` calls on a binary semaphore cap it at `1`, so simple subtraction breaks!\n\nSemaphores also enforce execution order (precedence graphs). Whenever arrow $A \\to B$ means \"statement $A$ must finish before $B$ starts\", create a semaphore `s = 0`, put `signal(s)` right after `A`, and put `wait(s)` right before `B`."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Counting Semaphore Value & Blocked Queue",
+              "problem": "A counting semaphore `S` starts at $S_0 = 5$. Over a period of time, processes execute `16` `P(S)` operations and `9` `V(S)` operations (with no process killed). What is the final value of `S`, and how many processes are blocked?",
+              "walkthrough": [
+                "Every `P()` subtracts 1 from a counting semaphore, and every `V()` adds 1 (assuming standard blocking implementation where `S` is allowed to go negative).",
+                "Plug into $S_{\\text{final}} = S_0 - n_P + n_V = 5 - 16 + 9 = -2$.",
+                "Interpret the sign: since $S_{\\text{final}} = -2 < 0$, there are `0` free permits left and `|-2| = 2` processes sleeping in `S`'s wait queue."
+              ],
+              "answer": "$S_{\\text{final}} = -2$; **2 processes are currently blocked**.",
+              "takeaway": "Formula $S_0 - n_P + n_V$ works ONLY for counting semaphores; for binary semaphores, a `V()` when `S = 1` keeps `S` stuck at `1`!"
+            },
+            {
+              "type": "explain",
+              "heading": "The three classic synchronization problems",
+              "body": "**1. Producer-Consumer (Bounded Buffer):** Shared buffer of size $N$. Semaphores: `mutex = 1` (protects buffer access), `empty = N` (counts empty slots), `full = 0` (counts filled slots). Producer always runs `wait(empty)` before `wait(mutex)`; Consumer always runs `wait(full)` before `wait(mutex)`.\n\n**2. Readers-Writers:** Multiple readers may read simultaneously, while writers need exclusive access. The *First Readers-Writers* solution gives priority to readers (so a nonstop stream of readers can starve writers!). The *Second* gives priority to writers (which can starve readers!).\n\n**3. Dining Philosophers:** Five philosophers sit around a table with five chopsticks between them; each needs both left and right chopstick to eat. If all five grab their left chopstick simultaneously, nobody can grab the right — instant deadlock! Fix it by allowing at most $N - 1$ philosophers at the table, making odd philosophers pick left-then-right and even ones pick right-then-left, or picking up both atomically."
+            },
+            {
+              "type": "code",
+              "label": "Pseudocode — Correct Producer & Consumer Order",
+              "code": "// Producer (CORRECT: resource semaphore FIRST, mutex SECOND)\nwait(empty);\nwait(mutex);\n  add_item_to_buffer();\nsignal(mutex);\nsignal(full);\n\n// Consumer\nwait(full);\nwait(mutex);\n  remove_item_from_buffer();\nsignal(mutex);\nsignal(empty);"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.3 — Spotting the Swapped-wait() Deadlock",
+              "problem": "Suppose a programmer swaps the first two lines of the Producer to `wait(mutex); wait(empty);` while leaving the Consumer unchanged. The buffer has size $N = 3$ and is currently **full** (`empty = 0, full = 3, mutex = 1`). Trace what happens when the Producer runs next.",
+              "walkthrough": [
+                "Producer calls `wait(mutex)`. Since `mutex = 1`, it succeeds and sets `mutex = 0` (Producer now holds the lock).",
+                "Producer calls `wait(empty)`. Since the buffer is full (`empty = 0`), it drops to `-1` and the Producer goes to sleep — **still holding `mutex = 0`**!",
+                "The OS switches to the Consumer to free up a slot. Consumer calls `wait(full)` (`3 -> 2`, succeeds) and then calls `wait(mutex)`. Because `mutex` is already `0`, Consumer drops `mutex` to `-1` and goes to sleep too!",
+                "Neither can wake the other: Producer waits for Consumer to call `signal(empty)`, while Consumer waits for Producer to call `signal(mutex)`. Permanent deadlock!"
+              ],
+              "answer": "Instant deadlock: Producer sleeps holding `mutex`, blocking Consumer from ever freeing an empty slot.",
+              "takeaway": "Always acquire counting/condition semaphores (`empty`, `full`) **outside** the binary `mutex` lock — swapping the `signal()` calls does not deadlock, only swapping `wait()` does!"
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "In Producer-Consumer, swapping `signal(mutex)` and `signal(full)` is safe (it just adds tiny extra waiting). Swapping `wait(empty)` and `wait(mutex)` is **fatal** (deadlock!)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A counting semaphore starts at $S_0 = 10$. Processes perform `15 P()` operations and `3 V()` operations. (a) What is `S` and how many processes are blocked? (b) If `4` more `V()` operations then run, what is `S` and how many remain blocked?",
+              "hint": "Just track $S_0 - n_P + n_V$ step by step, remembering that negative `S` equals the blocked queue length.",
+              "solution": "(a) $S = 10 - 15 + 3 = -2$, so **2 processes are blocked** (and 0 free permits). (b) Adding `4` more `V()` ops: $S = -2 + 4 = +2$. The first 2 `V()` ops wake the 2 blocked processes, and the remaining 2 leave **2 free permits** with **0 processes blocked**."
+            }
+          ],
+          "how_gate_asks_it": "Process Synchronization is the single most-tested OS topic! Expect code snippets asking which of the 3 CS rules fail (usually *Progress* on strict alternation or *Bounded Waiting* on `TestAndSet`), counting-semaphore arithmetic (`S` final value / max processes simultaneously in CS), swapped `wait()` deadlock traps, and minimum/maximum final values of an unprotected shared counter."
+        },
+        {
+          "topic_id": "deadlocks_rag_bankers",
+          "number": "4",
+          "title": "Deadlocks: Conditions, RAG, Banker's Algorithm & Recovery",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Coffman 4 conditions, deadlock-free min resources, RAG single vs multi-instance cycles, safe vs unsafe state, Banker's Algorithm, detection & recovery",
+          "big_idea": "A deadlock is a traffic gridlock where every process holds something another process needs and refuses to budge — you beat it either by breaking one of four conditions, staying in a safe state with Banker's Algorithm, or detecting and breaking cycles after they form.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "What deadlock is and the four Coffman conditions",
+              "body": "Picture two cars meeting nose-to-nose on a narrow one-lane bridge. Neither can move forward because the other occupies the space it needs, and neither reverses. In an OS, processes freeze permanently in the exact same way when waiting for resources held by each other.\n\nDeadlock can occur **only if all four Coffman conditions hold at the same time**: (1) **Mutual Exclusion** (a resource can't be shared, like a printer), (2) **Hold and Wait** (a process clings to resources it already has while asking for more), (3) **No Preemption** (the OS cannot forcibly yank a resource away), and (4) **Circular Wait** (a closed ring $P_1 \\to P_2 \\to \\dots \\to P_k \\to P_1$ exists).\n\nDeadlock prevention simply guarantees at least one of those four rules can never happen. The easiest practical rule to break is Circular Wait: number every resource type and force processes to request them strictly in increasing numeric order (for example, always grab lock #1 before lock #2)."
+            },
+            {
+              "type": "table",
+              "heading": "The Four Ways Operating Systems Handle Deadlocks",
+              "headers": [
+                "Strategy",
+                "Core Idea",
+                "Examples",
+                "Main Trade-off"
+              ],
+              "rows": [
+                [
+                  "Prevention",
+                  "Break at least 1 Coffman condition",
+                  "Global resource ordering, request all upfront",
+                  "Lower resource utilization"
+                ],
+                [
+                  "Avoidance",
+                  "Check before granting each request",
+                  "Banker's Algorithm, RAG check",
+                  "Needs max resource claims declared in advance"
+                ],
+                [
+                  "Detection & Recovery",
+                  "Let deadlocks happen, find cycles, fix",
+                  "Wait-For Graph, kill victim / rollback",
+                  "Extra detection cost + lost work on rollback"
+                ],
+                [
+                  "Ignorance (Ostrich)",
+                  "Pretend deadlocks never happen",
+                  "Most desktop OSes (Linux/Windows)",
+                  "Simple & fast; user restarts rare hung apps"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Minimum deadlock-free resources and Resource Allocation Graphs",
+              "body": "Suppose $n$ processes share identical copies of one resource (like tape drives), and process $P_i$ needs at most $k_i$ copies to finish. What is the **worst possible moment** right before deadlock? Give every process $k_i - 1$ copies — now everyone is stuck just **one unit short**! Add just **$+1$ extra unit** and at least one process can finish, release all its copies, and unblock everyone else.\n\nThat gives the famous formula $R_{\\min} = \\sum_{i=1}^n (k_i - 1) + 1$. When every process has the same peak need $k$, this simplifies to $R \\ge n(k - 1) + 1$, or flipped around: $n_{\\max} = \\lfloor (R - 1)/(k - 1) \\rfloor$.\n\nA Resource Allocation Graph (RAG) draws processes as circles, resource types as boxes (dots inside show how many copies exist), request edges $P \\to R$, and assignment edges $R \\to P$. If every resource has **only 1 instance**, a cycle is BOTH necessary and sufficient for deadlock. If resources have **multiple instances**, a cycle is necessary but NOT sufficient — an unblocked process outside the cycle might finish and donate a free dot!"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Deadlock-Free Resource Threshold (Both Directions)",
+              "problem": "(a) Three processes need at most `3`, `4`, and `5` identical printers respectively. What is the minimum number of printers that guarantees zero deadlock? (b) If a system has `13` identical printers and every process needs at most `4`, how many processes can safely run at once?",
+              "walkthrough": [
+                "For (a), push the system to the brink of deadlock by giving each process one less than its maximum: `P1` holds `2`, `P2` holds `3`, `P3` holds `4`. That uses $2 + 3 + 4 = 9$ printers and everybody is frozen!",
+                "Add just `1` more printer: $R_{\\min} = 9 + 1 = 10$. Whichever process gets that 10th printer finishes and releases its whole pile, allowing the other two to finish.",
+                "For (b), plug $R = 13$ and $k = 4$ into $n_{\\max} = \\lfloor (R - 1)/(k - 1) \\rfloor = \\lfloor 12 / 3 \\rfloor = 4$. Check: with 4 processes, max stuck sum is $4(3) = 12 < 13$ (safe!). With 5 processes, $5(3) = 15 \\ge 13$ (can deadlock!)."
+              ],
+              "answer": "(a) **10 printers**; (b) **4 processes**.",
+              "takeaway": "Always derive from \"give everyone $k_i - 1$, then add 1\" — it takes 3 seconds and stops off-by-one slips!"
+            },
+            {
+              "type": "explain",
+              "heading": "Safe vs unsafe states and Banker's Algorithm",
+              "body": "A state is **safe** if the OS can find at least one ordering of processes (a safe sequence) where every process can receive its remaining needed resources, finish, and return what it held to the available pool for the next process. Banker's Algorithm refuses to grant any request that would leave the system outside a safe state.\n\nTo check safety with `Alloc`, `Max`, and `Avail`: first compute `Need[i][j] = Max[i][j] - Alloc[i][j]`. Copy `Avail` into `Work`. Repeatedly pick any unfinished process whose `Need <= Work` (for every resource type!), add its `Alloc` back into `Work`, and mark it finished. If all $n$ finish, the state is **safe** (complexity $O(m n^2)$).\n\nWhen a process `P_i` asks for `Req`, Banker's checks three things: (1) `Req <= Need[i]` (don't exceed your declared max!), (2) `Req <= Avail` (enough free units right now?), and (3) *pretend* to grant it and run the safety check. Grant permanently only if the new state is safe!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "An **unsafe state is NOT the same as a deadlocked state**! Safe guarantees zero deadlock. Unsafe only means the OS *cannot guarantee* freedom from deadlock if everyone asks for their full `Max` at the worst time — processes might still finish happily. Also, in a multi-instance RAG, a cycle does NOT automatically prove deadlock."
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — Full Banker's Algorithm Safety & Request Test",
+              "problem": "A system has 3 resource types with totals `A=10, B=5, C=7` and 5 processes: `P0` (`Alloc 0,1,0`, `Max 7,4,3`), `P1` (`2,0,0` / `3,2,2`), `P2` (`3,0,3` / `9,0,3`), `P3` (`2,1,1` / `2,2,2`), `P4` (`0,0,2` / `4,3,3`). (a) Is the state safe? (b) Should the OS immediately grant a request from `P1` for `(1,0,1)`? (c) What about `P0` requesting `(0,2,0)`?",
+              "walkthrough": [
+                "Sum `Alloc`: `A = 0+2+3+2+0 = 7`, `B = 1+0+0+1+0 = 2`, `C = 0+0+3+1+2 = 6`. So `Avail = Total - SumAlloc = (3, 3, 1)`.",
+                "Compute `Need = Max - Alloc`: `P0=(7,3,3)`, `P1=(1,2,2)`, `P2=(6,0,0)`, `P3=(0,1,1)`, `P4=(4,3,1)`.",
+                "**Part (a) Safety check** starting with `Work = (3,3,1)`: Run `P3` (`0,1,1 <= 3,3,1`) -> `Work = (5,4,2)`. Run `P4` (`4,3,1 <= 5,4,2`) -> `Work = (5,4,4)`. Run `P1` (`1,2,2 <= 5,4,4`) -> `Work = (7,4,4)`. Run `P2` (`6,0,0 <= 7,4,4`) -> `Work = (10,4,7)`. Run `P0` (`7,3,3 <= 10,4,7`) -> `Work = (10,5,7)` (matches Total!). So **SAFE** with sequence `<P3, P4, P1, P2, P0>`.",
+                "**Part (b) Request `P1:(1,0,1)`**: `<= Need[1]=(1,2,2)` (yes!) and `<= Avail=(3,3,1)` (yes!). Pretend to grant: `NewAvail = (2,3,0)`. Check every process's `Need` against `C=0`: `P0(3)`, `P1(1)`, `P3(1)`, `P4(1)` ALL need `C >= 1`, and `P2(6,0,0)` needs `A = 6 > 2`! **Zero processes can finish!** The new state is **UNSAFE**, so **DENY / make `P1` wait**.",
+                "**Part (c) Request `P0:(0,2,0)`**: `<= Need[0]=(7,3,3)` and `<= Avail=(3,3,1)`. Pretend to grant: `NewAvail = (3,1,1)`, `P0` now has `Alloc=(0,3,0)` and `Need=(7,1,3)`. Now run `P3` -> `(5,2,2)`, `P1` -> `(7,2,2)`, `P2` -> `(10,2,5)`, `P0` (`Need 7,1,3 <= 10,2,5`) -> `(10,5,5)`, and `P4` -> `(10,5,7)`. **SAFE**, so **GRANT**!"
+              ],
+              "answer": "(a) **Safe** (`<P3, P4, P1, P2, P0>`); (b) **Deny** `P1:(1,0,1)` (leads to unsafe state); (c) **Grant** `P0:(0,2,0)` (safe sequence `<P3, P1, P2, P0, P4>`).",
+              "takeaway": "Notice `P1:(1,0,1)` looked harmless because it passed `<= Avail`, yet stealing the last `C` unit left nobody able to finish! Always test the pretend state."
+            },
+            {
+              "type": "explain",
+              "heading": "Deadlock detection and recovery",
+              "body": "If an OS skips Banker's Algorithm, it can periodically run a detection algorithm. For single-instance resources, simplify the RAG into a **Wait-For Graph** (drop the resource boxes and draw `P_i -> P_j` whenever `P_i` waits for a resource held by `P_j`). A cycle in the Wait-For Graph means deadlock. For multi-instance resources, run an algorithm almost identical to Banker's safety check using current `Request` instead of `Need`.\n\nOnce deadlock is detected, the OS recovers in one of two ways: **process termination** (abort all deadlocked processes, or abort one victim at a time choosing lowest priority / least progress) or **resource preemption** (steal a resource back, roll the victim process back to an earlier checkpoint, and guard against starving the same victim repeatedly)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Three processes need max `2`, `5`, and `4` units of resource `R`. What is $R_{\\min}$ for deadlock-free execution? (b) Two resource types have `Avail = (1, 1)`. Processes have `Alloc/Max`: `P0` (`1,0`/`3,2`), `P1` (`1,2`/`2,3`), `P2` (`2,1`/`4,2`). Is this state safe? If so, give a safe sequence.",
+              "hint": "For (b), subtract `Alloc` from `Max` first to get `Need`, then look for a process whose `Need <= (1, 1)`.",
+              "solution": "(a) $R_{\\min} = (2-1)+(5-1)+(4-1)+1 = 1+4+3+1 = 9$ units. (b) `Need`: `P0=(2,2)`, `P1=(1,1)`, `P2=(2,1)`. Start with `Work=(1,1)`: only `P1` fits -> `Work` becomes `(1,1)+(1,2)=(2,3)`. Now `P2` fits (`2,1 <= 2,3`) -> `Work=(4,4)`. Finally `P0` fits -> `Work=(5,4)`. **Safe**, sequence `<P1, P2, P0>`."
+            }
+          ],
+          "how_gate_asks_it": "Expect at least one quick minimum-resource question ($n(k-1)+1$ or its floor inverse) and one concept trap asking whether *unsafe = deadlocked* or whether *cycle in a multi-instance RAG = deadlock*. When Banker's matrices appear, carefully check whether `Need` is already given or whether you must compute `Max - Alloc`, and verify `sum(Alloc) + Avail = Total` before starting!"
+        },
+        {
+          "topic_id": "contiguous_memory_basic_paging",
+          "number": "5",
+          "title": "Contiguous Memory Allocation & Basic Paging",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "First/Next/Best/Worst Fit, internal vs external fragmentation, compaction, basic paging, logical-to-physical split, PTE bits, optimal page size",
+          "big_idea": "Contiguous allocation tries to fit whole processes into single unbroken holes of RAM (leaving scattered slivers), whereas paging slices both programs and RAM into equal fixed-size blocks so any free block fits anywhere.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Contiguous allocation and the four Fit strategies",
+              "body": "Early memory managers gave each process one solid, unbroken chunk of physical RAM, protected by a base register (where it starts) and a limit register (how long it is). As processes load and exit, RAM turns into a checkerboard of free holes of different sizes.\n\nWhen a new process arrives needing $S$ KB, the OS picks a hole using one of four rules: **First Fit** picks the first big-enough hole from the start (fast!), **Next Fit** resumes searching from where it stopped last time, **Best Fit** scans all holes to pick the tightest fit (minimizes waste right now, but often leaves tiny unusable slivers), and **Worst Fit** picks the biggest hole (hoping the leftover piece stays big enough to reuse)."
+            },
+            {
+              "type": "table",
+              "heading": "Internal vs External Fragmentation & Fit Strategies",
+              "headers": [
+                "Concept / Strategy",
+                "Where Waste Lives",
+                "Speed",
+                "Key Trade-off"
+              ],
+              "rows": [
+                [
+                  "Internal Fragmentation",
+                  "Unused space *inside* an allocated block",
+                  "N/A",
+                  "Happens in paging & fixed partitions (avg $P/2$ per process)"
+                ],
+                [
+                  "External Fragmentation",
+                  "Scattered free holes *between* blocks",
+                  "N/A",
+                  "Total free RAM is enough, just not contiguous; fix with compaction"
+                ],
+                [
+                  "First Fit",
+                  "External (usually near front)",
+                  "Fast",
+                  "Often best practical speed + utilization"
+                ],
+                [
+                  "Best Fit",
+                  "External (many tiny slivers)",
+                  "Slow (full scan)",
+                  "Can fit awkward large requests better in some traces"
+                ],
+                [
+                  "Worst Fit",
+                  "External (larger remnants)",
+                  "Slow (full scan)",
+                  "Destroys the biggest holes early"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — First Fit vs Best Fit vs Worst Fit",
+              "problem": "Free memory holes in order are `[100, 500, 200, 300, 600]` KB. Processes arrive requesting `212 KB`, `417 KB`, `112 KB`, and `426 KB`. Trace which requests succeed under First Fit, Best Fit, and Worst Fit.",
+              "walkthrough": [
+                "**First Fit:** `212` takes the `500` hole (leaves `288`). `417` takes `600` (leaves `183`). `112` takes `288` (leaves `176`). Holes left: `[100, 176, 200, 300, 183]`. Request `426` **must wait** — even though total free RAM is 959 KB, no single hole is $\\ge 426$! (Pure external fragmentation!)",
+                "**Best Fit:** `212` takes `300` (leaves `88`). `417` takes `500` (leaves `83`). `112` takes `200` (leaves `88`). Holes left: `[100, 83, 88, 88, 600]`. Request `426` **fits nicely in `600`** (leaves `174`)!",
+                "**Worst Fit:** `212` takes `600` (leaves `388`). `417` takes `500` (leaves `83`). `112` takes `388` (leaves `276`). Holes left: `[100, 83, 200, 300, 276]`. Request `426` **must wait**."
+              ],
+              "answer": "Only **Best Fit** places all four requests; both First Fit and Worst Fit stall on `426 KB`.",
+              "takeaway": "Notice external fragmentation is visual: plenty of total free bytes, yet a big request cannot squeeze into any single hole."
+            },
+            {
+              "type": "explain",
+              "heading": "How basic paging eliminates external fragmentation",
+              "body": "Paging solves external fragmentation cleanly. The OS cuts each process's logical (virtual) address space into fixed-size **pages** of size $P$ bytes, and cuts physical RAM into **frames** of the exact same size $P$. Now a process's pages can be scattered across ANY free frames — no contiguous hole needed!\n\nEvery CPU-generated logical address is split into two bit fields: the **Virtual Page Number (`VPN`)** on the left and the **Offset (`d`)** on the right, where $d = \\log_2(P)$. To translate the address, hardware looks up `VPN` inside the process's **Page Table** to read the **Physical Frame Number (`PFN`)**, and pastes the exact same offset `d` right after it.\n\nEach row of the table — called a Page Table Entry (PTE) — stores `PFN` bits (length $= PA - d$, where $PA = \\log_2(\\text{RAM})$) plus small control bits: Valid/Invalid (is this page in RAM?), Dirty/Modified (was it written to?), Reference (was it used recently?), and Read/Write/Execute protection bits. Note that `VPN` is **NOT** stored inside a normal PTE — it is just the array index!"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "During address translation, **offset bits $d$ never change**! Paging only swaps the page number on the left for a frame number on the left. Total single-level page table size $= (\\text{number of virtual pages}) \\times \\text{PTE size} = 2^{VA - d} \\times \\text{PTE}$."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Address Bit Split, Page Table Size & Translation",
+              "problem": "A byte-addressable machine has a `32-bit` virtual address, `1 GB` ($2^{30}$ B) of physical RAM, and `4 KB` pages. Each PTE stores the frame number plus `6` control bits (rounded up to whole bytes). (a) Find the bit widths of `VPN`, `PFN`, and `d`. (b) Find the single-level page table size per process. (c) If page `3` maps to frame `9`, translate logical address `0x00003A1C` to physical.",
+              "walkthrough": [
+                "Page size $P = 4\\text{ KB} = 2^{12}$ B, so offset width $d = 12$ bits. That gives $VPN = 32 - 12 = 20$ bits ($2^{20} = 1,048,576$ pages).",
+                "Physical RAM $= 2^{30}$ B, so $PA = 30$ bits, giving $PFN = 30 - 12 = 18$ bits ($2^{18} = 262,144$ frames).",
+                "Each PTE holds $18 + 6 = 24$ bits $= 3$ bytes exact! So page table size $= 2^{20} \\times 3\\text{ B} = 3\\text{ MB}$ per process (if hardware pads PTEs to 4-byte words, it becomes $4\\text{ MB}$).",
+                "To translate `0x00003A1C`: since $d = 12$ bits equals exactly **3 hex digits** ($3 \\times 4 = 12$), split off the last 3 hex digits as offset `0xA1C` and the front as page `0x00003` (page 3). Replace page `3` with frame `9` -> physical address `0x00009A1C`!"
+              ],
+              "answer": "(a) `VPN = 20`, `PFN = 18`, `d = 12` bits; (b) `3 MB` (or `4 MB` if word-aligned to 4 B); (c) `0x00009A1C`.",
+              "takeaway": "With $4\\text{ KB}$ pages ($d = 12$), translating in hex is effortless: peel off the last 3 hex digits as the unchanged offset and swap the prefix!"
+            },
+            {
+              "type": "explain",
+              "heading": "Internal fragmentation and the optimal page size",
+              "body": "Paging gets rid of external fragmentation completely, but it leaves a small amount of **internal fragmentation** inside the very last page of each process (on average, half a page: $P / 2$). So tiny pages waste less memory inside the last page — yet tiny pages create **huge page tables**!\n\nBalancing those two costs gives a clean calculus sweet spot for a process of size $S$ bytes and PTE size $e$ bytes: total overhead is $\\frac{P}{2} + \\frac{S \\cdot e}{P}$. Setting the derivative to zero yields the optimal page size $P^* = \\sqrt{2 S e}$. For example, if $S = 1\\text{ MB}$ and $e = 4\\text{ B}$, $P^* = \\sqrt{2 \\times 2^{20} \\times 4} \\approx 2896\\text{ B}$ — right between `2 KB` and `4 KB` (both give `3072 B` total overhead!).\n\nOne subtle check: always verify whether memory is **byte-addressable** (default) or **word-addressable**. If word-addressable with 4-byte words, divide bytes by 4 to count addresses (and therefore pages/offsets in words, not bytes)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A byte-addressable system has a `28-bit` virtual address, `256 MB` RAM, `8 KB` pages, and `4-byte` PTEs. (a) How big is a single-level page table? (b) If page `2` is placed in frame `7`, what physical address corresponds to logical address `0x04120`?",
+              "hint": "$8\\text{ KB} = 2^{13} = \\text{0x2000}$. Divide `0x04120` by `0x2000` (or convert to binary) to peel off the 13-bit offset!",
+              "solution": "(a) $d = \\log_2(8\\text{ KB}) = 13$ bits, so $VPN = 28 - 13 = 15$ bits. Entries $= 2^{15} = 32,768$. Table size $= 2^{15} \\times 4\\text{ B} = 2^{17}\\text{ B} = 128\\text{ KB}$. (b) `0x04120` $= 2 \\times \\text{0x2000} + \\text{0x120}$, so page $= 2$, offset $= \\text{0x120}$. Frame `7` starts at $7 \\times \\text{0x2000} = \\text{0x0E000}$. Physical address $= \\text{0x0E120}$."
+            }
+          ],
+          "how_gate_asks_it": "Contiguous-fit questions give a list of holes and requests and ask which algorithm leaves a job waiting or leaves the biggest unused hole. Paging basics test two traps relentlessly: forgetting that `PFN` bits come from *physical* RAM width (not virtual address width!), and forgetting to convert `KB/MB/GB` into exact powers of 2 ($2^{10}, 2^{20}, 2^{30}$)."
+        },
+        {
+          "topic_id": "multilevel_inverted_paging_tlb",
+          "number": "6",
+          "title": "Multilevel Paging, Inverted Page Tables & TLB",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Multilevel paging bit split, minimum levels, sparse process overhead, Inverted Page Table size, TLB hit/miss, serial vs parallel EMAT",
+          "big_idea": "Single-level page tables grow gigantic for big virtual addresses and require an extra RAM hop every time — multilevel and inverted tables shrink the table footprint, while the TLB caches hot translations so memory stays fast.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why we page the page table (Multilevel Paging)",
+              "body": "In Example 5.2, a `32-bit` process needed a `3–4 MB` page table *even if it only used 10 KB of code and stack*! With 100 running apps, that wastes 400 MB just on empty table rows — and worse, the page table itself must fit contiguously in physical RAM if it isn't split up.\n\nMultilevel paging fixes this by splitting the `VPN` into chunks, creating a tree of small page tables where **each inner table fits inside exactly one frame** of size $P$. One frame can hold $n_p = P / \\text{PTE}$ entries, so each inner level consumes $p_k = \\log_2(P / \\text{PTE})$ address bits.\n\nTo find the minimum number of levels $L$ so the outermost table also fits in a single frame, divide the remaining `VPN` bits by $p_k$ and round up: $L = \\lceil (VA - d) / p_k \\rceil$. The leftmost (outer) field gets whatever leftover bits remain: $p_1 = (VA - d) - (L - 1)p_k$."
+            },
+            {
+              "type": "callout",
+              "label": "Analogy",
+              "body": "Think of multilevel paging like a big encyclopedia's index. Instead of printing a billion blank lines for subjects that don't exist in your essay, you print one tiny **volume directory** (outer table) and only print the inner index pages for the volumes you actually use!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Bit Split & Savings of 4-Level Paging",
+              "problem": "A byte-addressable CPU uses a `42-bit` virtual address, `4 KB` pages, and `8-byte` PTEs. (a) How many page-table levels are needed so the outer table fits in one frame? (b) Give the exact bit split, outer table size, and minimum page-table memory for a tiny process that uses only `1` data page.",
+              "walkthrough": [
+                "Offset bits $d = \\log_2(4096) = 12$. Remaining `VPN` bits $= 42 - 12 = 30$.",
+                "Entries per table frame: $n_p = 4096 / 8 = 512 = 2^9$, so each inner level uses $p_k = 9$ bits.",
+                "Number of levels: $L = \\lceil 30 / 9 \\rceil = \\lceil 3.33 \\rceil = 4$ levels! Inner levels grab $9 + 9 + 9 = 27$ bits, leaving $p_1 = 30 - 27 = 3$ bits for the outer table.",
+                "Bit split: `3 | 9 | 9 | 9 | 12`. Outer table has only $2^3 = 8$ entries $\\times 8\\text{ B} = 64\\text{ B}$ (easily fits inside one `4 KB` frame!).",
+                "For a process using just 1 page, we only allocate **one table per level** (4 frames total $= 16\\text{ KB}$, instead of $2^{30} \\times 8\\text{ B} = 8\\text{ GB}$ for a flat single-level table!)."
+              ],
+              "answer": "`4` levels, split `3 | 9 | 9 | 9 | 12`; outer table $= 64\\text{ B}$; sparse process uses `4` table frames (`16 KB`) vs `8 GB` flat!",
+              "takeaway": "Whenever a problem says \"outermost table fits in one page\", compute $p_k = \\log_2(P/\\text{PTE})$ first, take $\\lceil (VA-d)/p_k \\rceil$, and dump the remainder into $p_1$."
+            },
+            {
+              "type": "explain",
+              "heading": "Inverted Page Tables: flipping the table upside down",
+              "body": "Even multilevel paging struggles with giant `64-bit` virtual addresses if memory is spread thinly across many regions. An **Inverted Page Table (IPT)** flips the entire idea upside down: instead of one table *per process* indexed by virtual page, the OS keeps **one single shared table** indexed by **physical frame number (`PFN`)**.\n\nBecause the OS searches by frame, each IPT entry must store `(PID, VPN, flags)` (plus a hash-chain pointer so lookup doesn't linearly scan millions of frames). The magical payoff: **IPT size depends ONLY on installed RAM, completely independent of virtual address width** — and you NEVER multiply it by the number of running processes!"
+            },
+            {
+              "type": "table",
+              "heading": "Single-Level vs Multilevel vs Inverted Page Table",
+              "headers": [
+                "Table Design",
+                "Tables in OS",
+                "Depends on VA Width?",
+                "Memory Refs per Lookup (No TLB)"
+              ],
+              "rows": [
+                [
+                  "Single-Level PT",
+                  "1 per process",
+                  "Yes ($2^{VA-d}$ entries)",
+                  "1 PT + 1 data = 2"
+                ],
+                [
+                  "$k$-Level PT",
+                  "1 tree per process",
+                  "Yes (only used branches allocated)",
+                  "$k$ PT + 1 data = $k + 1$"
+                ],
+                [
+                  "Inverted PT",
+                  "1 shared table total",
+                  "No! Only RAM / Page Size",
+                  "Hash + chain search + 1 data"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Sizing an Inverted Page Table on a 64-bit Machine",
+              "problem": "A `64-bit` server has `8 GB` ($2^{33}$ B) of physical RAM, `4 KB` pages, and `16-byte` Inverted Page Table entries. Compare the total IPT size for 200 active processes against a single-level page table for just 1 process (at `8 B` per PTE).",
+              "walkthrough": [
+                "Ignore the `64-bit` VA width for IPT! Count physical frames: $\\text{Frames} = 8\\text{ GB} / 4\\text{ KB} = 2^{33} / 2^{12} = 2^{21} = 2,097,152$ frames.",
+                "Multiply by entry size: $\\text{IPT} = 2^{21} \\times 16\\text{ B} = 2^{25}\\text{ B} = 32\\text{ MB}$. Because all 200 processes share **one** table, total OS overhead stays `32 MB`!",
+                "A flat `64-bit` single-level table would need $2^{64-12} \\times 8\\text{ B} = 2^{55}\\text{ B} = 32\\text{ PB}$ (petabytes!) **for every single process** — utterly impossible."
+              ],
+              "answer": "Total IPT $= 32\\text{ MB}$ across all 200 processes (vs $32\\text{ PB}$ per process flat).",
+              "takeaway": "If you spot a `64-bit` VA in a page-table size question and the word *inverted*, ignore the `64` completely and divide RAM by page size!"
+            },
+            {
+              "type": "explain",
+              "heading": "Speeding everything up with the TLB (and EMAT math)",
+              "body": "With 4-level paging, reading one byte of data would cost 4 page-table reads + 1 data read = **5 RAM accesses** — five times slower! To avoid that penalty, the CPU keeps a tiny, ultra-fast associative cache right next to the MMU called the **Translation Lookaside Buffer (TLB)** holding recent `VPN -> PFN` mappings.\n\nOn a **TLB hit** (probability $h$, usually 95%+), we skip all $k$ page-table levels and fetch data directly from RAM. On a **TLB miss** (probability $1 - h$), we walk all $k$ page-table levels in RAM and then fetch data. Under the standard **serial** model (check TLB first, then RAM), Effective Memory Access Time is:\n\n$$EMAT_{\\text{serial}} = h(t + m) + (1 - h)\\big(t + (k + 1)m\\big) = t + m + (1 - h)k m$$\n\nIf a question *explicitly* states that the TLB and RAM are searched in **parallel** (simultaneously, with $t \\le m$), a hit takes just $m$ and a miss takes $(k+1)m$, giving $EMAT_{\\parallel} = h m + (1 - h)(k + 1)m$. Note that on a context switch, the OS either flushes the TLB or tags entries with an **ASID** (Address Space ID) so one process doesn't accidentally reuse another's mapping!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.3 — 2-Level Paging TLB EMAT & Reverse Hit-Ratio Question",
+              "problem": "A `2-level` paging system has TLB lookup time $t = 10\\text{ ns}$, RAM access time $m = 100\\text{ ns}$, and TLB hit ratio $h = 90\\%$. (a) Find the serial EMAT. (b) Compare with parallel lookup. (c) What minimum hit ratio $h$ keeps the serial EMAT $\\le 125\\text{ ns}$?",
+              "walkthrough": [
+                "For (a) (serial, $k = 2$), plug into the shortcut: $EMAT = t + m + (1 - h)km = 10 + 100 + (0.10)(2)(100) = 110 + 20 = 130\\text{ ns}$.",
+                "Verify the long way: hit cost $= 10 + 100 = 110\\text{ ns}$; miss cost $= 10 + 3(100) = 310\\text{ ns}$; $0.9(110) + 0.1(310) = 99 + 31 = 130\\text{ ns}$. Exact match!",
+                "For (b) (parallel, $t \\le m$ completely overlapped): $EMAT_{\\parallel} = 0.9(100) + 0.1(300) = 90 + 30 = 120\\text{ ns}$.",
+                "For (c), solve $10 + 100 + (1 - h)(2)(100) \\le 125 \\implies 200(1 - h) \\le 15 \\implies 1 - h \\le 0.075 \\implies h \\ge 0.925$ (`92.5%`)."
+              ],
+              "answer": "(a) `130 ns` serial; (b) `120 ns` parallel; (c) minimum $h = 92.5\\%$.",
+              "takeaway": "Always default to the serial formula $t + m + (1-h)km$ unless the problem specifically tells you TLB lookup happens in parallel with RAM."
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "Memorize the simplified serial formula $EMAT = t + m + (1 - h)km$! You pay $t + m$ *every* time, and you only pay the $k$ extra page-table reads on a miss ($1 - h$)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A `32-bit` byte-addressable CPU uses `4 KB` pages and `4-byte` PTEs. (a) Find the number of levels and bit split so the outer table fits in one frame. (b) If TLB lookup is `20 ns`, RAM is `80 ns`, and TLB hit ratio is `80%`, find the serial EMAT.",
+              "hint": "Entries per page $= 4096 / 4 = 1024 = 2^{10}$, so each level uses 10 bits. Plug $k$ directly into $t + m + (1-h)km$.",
+              "solution": "(a) $d = 12$, `VPN` $= 20$, $p_k = \\log_2(4096/4) = 10$. So $L = 20 / 10 = 2$ levels with split `10 | 10 | 12` (the classic x86 32-bit split!). (b) $EMAT = 20 + 80 + (1 - 0.80)(2)(80) = 100 + 32 = 132\\text{ ns}$."
+            }
+          ],
+          "how_gate_asks_it": "GATE mixes multilevel paging and TLB into one multi-step numerical: first figure out $k$ levels from page size and PTE size, then drop $k$ straight into the TLB EMAT formula! Double-check whether *parallel* vs *serial* is stated, and whether the question counts **page-table accesses on a TLB miss** vs **TLB + page-table + data** (don't forget the final $+1$ data access!)."
+        },
+        {
+          "topic_id": "virtual_memory_page_replacement",
+          "number": "7",
+          "title": "Virtual Memory, Demand Paging & Page Replacement",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Demand paging, page fault EMAT with dirty bit, FIFO & Belady's anomaly, Optimal (OPT), LRU, Second-Chance/Clock, MRU, stack algorithms, thrashing, working set, Copy-on-Write",
+          "big_idea": "Virtual memory lets a program act like it owns way more RAM than physically exists by loading pages only when touched — the trick is evicting the smartest page when RAM fills up, because even a tiny spike in disk faults grinds the CPU to a halt.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Demand paging and the true cost of a page fault",
+              "body": "Most programs never touch 90% of their code (error handlers, rare menus) during a normal run. **Demand paging** loads a page from disk into RAM only at the exact moment an instruction actually tries to read or execute it — like opening only the chapter of a textbook you need today.\n\nIf the page's Valid bit is `0` (not in RAM), the hardware triggers a **page fault** trap. The OS pauses the process, finds a free frame (or evicts a victim page — writing it back to disk first if its **Dirty/Modified bit = 1**), loads the needed page from disk, updates the page table, and restarts the trapped instruction.\n\nBecause disk I/O runs in **milliseconds** ($10^6\\text{ ns}$) while RAM runs in **nanoseconds**, demand-paging Effective Memory Access Time is $EMAT = (1 - p)m + p \\cdot T_{pf}$, where $p$ is the fault probability and $T_{pf} = T_{\\text{overhead}} + (1 - d)T_{\\text{swap-in}} + d(T_{\\text{swap-out}} + T_{\\text{swap-in}})$ when fraction $d$ of victims are dirty."
+            },
+            {
+              "type": "example",
+              "title": "Example 7.1 — How Tiny Must the Page-Fault Rate Be?",
+              "problem": "RAM access time is $m = 100\\text{ ns}$. Handling a page fault has $0.5\\text{ ms}$ OS overhead, swap-in takes $3.5\\text{ ms}$, swap-out takes $3.5\\text{ ms}$, and $60\\%$ of replaced pages are dirty ($d = 0.6$). (a) Compute $T_{pf}$. (b) Find the maximum fault rate $p$ to keep $EMAT \\le 200\\text{ ns}$ (at most 2x slowdown).",
+              "walkthrough": [
+                "First convert EVERYTHING to nanoseconds (`1 ms = 1,000,000 ns`): $T_{\\text{ov}} = 0.5\\text{ ms}$, $T_{\\text{in}} = 3.5\\text{ ms}$, $T_{\\text{out}} = 3.5\\text{ ms}$.",
+                "Dirty pages pay *both* swap-out and swap-in ($7.0\\text{ ms}$); clean pages pay only swap-in ($3.5\\text{ ms}$). So $T_{pf} = 0.5 + 0.4(3.5) + 0.6(7.0) = 0.5 + 1.4 + 4.2 = 6.10\\text{ ms} = 6,100,000\\text{ ns}$.",
+                "Set $(1 - p)(100) + p(6,100,000) \\le 200 \\implies p(6,099,900) \\le 100 \\implies p \\le \\frac{100}{6,099,900} \\approx 1.64 \\times 10^{-5}$.",
+                "That's **less than 1 page fault in every 61,000 memory accesses**! Even a seemingly tiny $0.1\\%$ fault rate ($p = 10^{-3}$) pushes EMAT to `6,200 ns` — a 62x slowdown!"
+              ],
+              "answer": "(a) $T_{pf} = 6.10\\text{ ms}$; (b) $p \\le 1.64 \\times 10^{-5}$ (~1 fault per 61,000 accesses).",
+              "takeaway": "Always convert `ms` to `ns` (multiply by $10^6$) before solving `EMAT` — unit mismatches account for half the wrong answers here."
+            },
+            {
+              "type": "explain",
+              "heading": "Page replacement policies and the Stack Property",
+              "body": "When RAM is full and a page fault hits, the OS must pick a victim page to kick out. **FIFO** kicks out the oldest loaded page (super simple queue, ignores how popular it is). **Optimal (OPT / Belady's)** peeks into the future and kicks out the page not needed for the longest time (gives the theoretical minimum faults, impossible to build, great benchmark). **LRU** (Least Recently Used) looks backward and kicks out the page untouched for the longest time.\n\nIntuitively, giving a process *more* frames should always cause fewer (or equal) page faults. Surprisingly, **FIFO can break that rule** — a glitch called **Belady's Anomaly**! Why? Because FIFO lacks the **stack property**: the set of pages kept in $k$ frames is NOT always a subset of the pages kept in $k + 1$ frames.\n\nAlgorithms that obey the inclusion/stack property $M(k) \\subseteq M(k+1)$ — including **LRU, OPT, LFU, and MRU** — are mathematically **immune** to Belady's anomaly!"
+            },
+            {
+              "type": "table",
+              "heading": "Page Replacement Policies Compared",
+              "headers": [
+                "Policy",
+                "Eviction Rule",
+                "Stack Algorithm?",
+                "Belady's Anomaly?",
+                "Notes"
+              ],
+              "rows": [
+                [
+                  "FIFO",
+                  "Oldest loaded page",
+                  "No",
+                  "Yes!",
+                  "Cheap queue; ignores usage frequency"
+                ],
+                [
+                  "Optimal (OPT)",
+                  "Farthest next use in future",
+                  "Yes",
+                  "No",
+                  "Theoretical minimum faults benchmark"
+                ],
+                [
+                  "LRU",
+                  "Longest time since last use",
+                  "Yes",
+                  "No",
+                  "Great locality; costly exact hardware"
+                ],
+                [
+                  "MRU",
+                  "Most recently used page",
+                  "Yes",
+                  "No",
+                  "Best for cyclic sequential loops bigger than RAM!"
+                ],
+                [
+                  "Second-Chance / Clock",
+                  "Circular FIFO skipping `R=1`",
+                  "No",
+                  "Yes (possible)",
+                  "Cheap practical approximation of LRU"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 7.2 — Belady's Anomaly Proof: FIFO(3) vs FIFO(4), LRU & OPT",
+              "problem": "Trace the classic reference string `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` (all frames start empty). Count page faults for **FIFO (3 frames)**, **FIFO (4 frames)**, **LRU (3 frames)**, and **OPT (3 frames)**.",
+              "walkthrough": [
+                "**FIFO (3 frames)** — oldest at left (`F` = fault, `H` = hit): `1:[1]F, 2:[1,2]F, 3:[1,2,3]F, 4:[2,3,4]F, 1:[3,4,1]F, 2:[4,1,2]F, 5:[1,2,5]F, 1:H, 2:H, 3:[2,5,3]F, 4:[5,3,4]F, 5:H`. Total = **9 faults** (3 hits).",
+                "**FIFO (4 frames)** — `1:[1]F, 2:[1,2]F, 3:[1,2,3]F, 4:[1,2,3,4]F, 1:H, 2:H, 5:[2,3,4,5]F, 1:[3,4,5,1]F, 2:[4,5,1,2]F, 3:[5,1,2,3]F, 4:[1,2,3,4]F, 5:[2,3,4,5]F`. Total = **10 faults** (only 2 hits)! **More frames caused MORE faults — Belady's anomaly in action!**",
+                "**LRU (3 frames)** — LRU at left, MRU at right: `1:[1]F, 2:[1,2]F, 3:[1,2,3]F, 4:[2,3,4]F, 1:[3,4,1]F, 2:[4,1,2]F, 5:[1,2,5]F, 1:[2,5,1]H, 2:[5,1,2]H, 3:[1,2,3]F, 4:[2,3,4]F, 5:[3,4,5]F`. Total = **10 faults** (`LRU(4)` drops to 8 — no anomaly!).",
+                "**OPT (3 frames)** — look ahead! `1:[1]F, 2:[1,2]F, 3:[1,2,3]F, 4:[1,2,4]F` (evict `3`, farthest!), `1:H, 2:H, 5:[1,2,5]F` (evict `4`), `1:H, 2:H, 3:[3,2,5]F` (evict `1`, never used again), `4:[4,2,5]F` (evict `3`), `5:H`. Total = **7 faults** (minimum possible with 3 frames!)."
+              ],
+              "answer": "FIFO(3) = `9`, **FIFO(4) = `10` (Belady's anomaly!)**, LRU(3) = `10`, OPT(3) = `7`.",
+              "takeaway": "If you ever get stuck deciding a victim on OPT, ask: \"Which loaded page won't appear again for the longest distance to the right?\" If a page never appears again, kick it immediately."
+            },
+            {
+              "type": "explain",
+              "heading": "Second-Chance (Clock), thrashing, working set, and Copy-on-Write",
+              "body": "Because true LRU is expensive to maintain on every memory read, real OSes approximate it with the **Second-Chance (Clock)** algorithm. Frames sit in a circle with a clock hand and a hardware **Reference bit `R`** (set to `1` on every read/write). On a fault, check the hand's frame: if `R = 0`, evict it and load the new page (`R = 1`); if `R = 1`, clear `R = 0` (giving it one more lap!) and advance the hand.\n\nWhen too many active processes fight over too few frames, every process keeps faulting on pages it *just* lost. Disk I/O saturates, the CPU sits nearly idle, and the OS mistakenly loads *even more* jobs — this death spiral is called **thrashing**.\n\nTo stop thrashing, the **Working-Set Model** defines $WS_i(\\Delta)$ as the set of distinct pages process $i$ touched in the last $\\Delta$ references. If total demand $D = \\sum |WS_i(\\Delta)|$ exceeds total physical frames $m$, the medium-term scheduler suspends a process until memory recovers. Finally, **Copy-on-Write (CoW)** makes `fork()` nearly instant: parent and child share the exact same read-only frames until one actually writes to a page, faulting and duplicating only *that* single page!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Don't guess on MRU! Students think \"most recently used\" sounds awful, yet on a repeating loop of size `k+1` running in `k` frames (`1,2,3,4,1,2,3,4...` in 3 frames), LRU hits **0%** while MRU saves `k-1` hits per pass! And remember: **MRU IS a stack algorithm**, while **Clock is NOT**."
+            },
+            {
+              "type": "example",
+              "title": "Example 7.3 — Clock (Second-Chance) Trace & Working Set Window",
+              "problem": "(a) Run **Clock** on `3` frames (initially empty, hand at slot `0`) for reference string `1, 2, 3, 2, 4, 1, 5, 2`. Count faults. (b) For window $\\Delta = 5$ on `2, 6, 1, 5, 7, 7, 7, 7, 5, 1, 6, 2`, find the working set after the 5th and 9th references.",
+              "walkthrough": [
+                "**Part (a) Clock** (`slot:(page,R)`, hand shown as `h`): `ref 1` (F): `[(1,1), -, -]`, `h=1`. `ref 2` (F): `[(1,1), (2,1), -]`, `h=2`. `ref 3` (F): `[(1,1), (2,1), (3,1)]`, `h=0`.",
+                "`ref 2` (H): already in slot 1 (`R` stays `1`), `h=0`. `ref 4` (F): hand scans slot 0 (`R=1->0`), slot 1 (`R=1->0`), slot 2 (`R=1->0`), wraps to slot 0 (`R=0` -> **evict `1`**, load `4` with `R=1`), `h=1`. State: `[(4,1), (2,0), (3,0)]`.",
+                "`ref 1` (F): slot 1 has `R=0` -> evict `2`, load `1`, `h=2`. State: `[(4,1), (1,1), (3,0)]`. `ref 5` (F): slot 2 has `R=0` -> evict `3`, load `5`, `h=0`. State: `[(4,1), (1,1), (5,1)]`.",
+                "`ref 2` (F): sweeps all three `R=1->0`, wraps to slot 0, evicts `4`, loads `2`, `h=1`. State: `[(2,1), (1,0), (5,0)]`. Total = **7 faults** (1 hit).",
+                "**Part (b) Working Set ($\\Delta = 5$):** After ref #5, last 5 refs are `[2,6,1,5,7]` -> `WS = {1,2,5,6,7}` (size `5`). After ref #9, last 5 refs (positions 5..9) are `[7,7,7,7,5]` -> `WS = {5,7}` (size `2` — locality shifted!)."
+              ],
+              "answer": "(a) `7` page faults; (b) `WS(5) = {1,2,5,6,7}` (size 5), `WS(9) = {5,7}` (size 2).",
+              "takeaway": "On a Clock **hit**, set `R = 1` and do **NOT** move the clock hand — the hand only sweeps forward during a page fault!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "For the reference string `7, 0, 1, 2, 0, 3, 0, 4, 2, 3` with `3` initially empty frames, count the total page faults under (a) **FIFO** and (b) **LRU**.",
+              "hint": "Carefully watch reference #5 (`0` is a HIT!) — in FIFO, `0` keeps its old arrival rank, whereas in LRU, `0` moves to the Most Recently Used end!",
+              "solution": "(a) **FIFO(3)**: `7:[7]F, 0:[7,0]F, 1:[7,0,1]F, 2:[0,1,2]F, 0:H, 3:[1,2,3]F, 0:[2,3,0]F, 4:[3,0,4]F, 2:[0,4,2]F, 3:[4,2,3]F` = **9 faults** (only 1 hit). (b) **LRU(3)**: `7:[7]F, 0:[7,0]F, 1:[7,0,1]F, 2:[0,1,2]F, 0:[1,2,0]H, 3:[2,0,3]F, 0:[2,3,0]H, 4:[3,0,4]F, 2:[0,4,2]F, 3:[4,2,3]F` = **8 faults** (2 hits; OPT gives 6)."
+            }
+          ],
+          "how_gate_asks_it": "Expect a page-replacement trace comparing FIFO, LRU, and OPT (often asking \"how many more faults does FIFO have than OPT?\"), plus conceptual MCQs on which policies are stack algorithms (never Belady's anomaly!). Demand-paging numericals almost always test converting `ms` to `ns` and adding dirty-page writeback time carefully."
+        },
+        {
+          "topic_id": "disk_structure_access_scheduling",
+          "number": "8",
+          "title": "Disk Structure, Access Time & Disk Scheduling",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Platters/surfaces/cylinders/sectors (CHS), seek time, rotational latency, transfer time, sequential reads, FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK",
+          "big_idea": "Reading a spinning hard disk means paying three mechanical waits — moving the arm, waiting for the platter to spin around, and streaming bytes off — so disk-scheduling algorithms reorder pending cylinder requests to cut wasted arm travel.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Inside a spinning hard disk (CHS geometry)",
+              "body": "A traditional hard disk drive (HDD) stacks several circular metal **platters** on a central spindle. Usually both sides of each platter store data, so $p$ double-sided platters give $2p$ **surfaces** (and $2p$ read/write heads moving together on one comb-like arm).\n\nEach surface is divided into concentric circles called **tracks**, and the stack of tracks at the exact same radius across all surfaces forms a **cylinder** (so moving the arm once lets you read all heads without another seek!). Each track is chopped into fixed-size arcs called **sectors** (typically `512 B` or `4 KB`).\n\nTotal capacity is simply the product: $\\text{Capacity} = \\text{Surfaces} \\times \\text{Tracks/Surface} \\times \\text{Sectors/Track} \\times \\text{Bytes/Sector}$."
+            },
+            {
+              "type": "explain",
+              "heading": "The three parts of disk access time",
+              "body": "Every random disk read pays three delays in sequence. First is **seek time** ($T_{\\text{seek}}$): moving the arm radially to the target cylinder. Second is **rotational latency** ($T_{\\text{rot}}$): waiting for the right sector to spin underneath the head. One full rotation takes $60000 / \\text{RPM}$ milliseconds, so on *average* you wait **half a rotation**: $T_{\\text{rot,avg}} = \\frac{30000}{\\text{RPM}}\\text{ ms}$.\n\nThird is **transfer time** ($T_{\\text{xfer}}$): actually streaming bytes as the disk spins past the head. One full track streams past in one revolution, so $\\text{Transfer Rate} = \\frac{\\text{RPM}}{60} \\times \\text{Bytes/Track}$ bytes/sec, and $T_{\\text{xfer}} = \\frac{\\text{Data Bytes}}{\\text{Transfer Rate}}$.\n\nWhen reading $k$ **contiguous sectors on the same track**, you pay seek time and rotational latency **only ONCE** — then you just stream all $k$ sectors back-to-back!"
+            },
+            {
+              "type": "example",
+              "title": "Example 8.1 — Capacity, Transfer Rate & Sequential Read Time",
+              "problem": "A hard disk has `4` double-sided platters (`8` surfaces), `16,384` tracks/surface, `512` sectors/track, and `512 B`/sector. It spins at `7200 RPM` with an average seek time of `6 ms`. Find: (a) total capacity (binary GB/GiB), (b) transfer rate, (c) average time to read `1` sector, and (d) `64` sequential sectors (`32 KB`) on one track.",
+              "walkthrough": [
+                "**(a) Capacity:** $8 \\times 16,384 \\times 512 \\times 512 = 2^3 \\times 2^{14} \\times 2^9 \\times 2^9 = 2^{35}\\text{ B} = 32\\text{ GiB}$ (binary GB, using $1\\text{ GB} = 2^{30}\\text{ B}$).",
+                "**(b) Transfer rate:** Bytes/track $= 512 \\times 512 = 2^{18}\\text{ B} = 256\\text{ KB}$. Revolutions/sec $= 7200 / 60 = 120\\text{ rev/s}$. Rate $= 120 \\times 256\\text{ KB/s} = 30,720\\text{ KB/s} = 30.0\\text{ MiB/s}$ ($31,457,280\\text{ B/s}$).",
+                "**(c) 1 sector:** Avg rotational latency $= 30000 / 7200 = 4.1667\\text{ ms}$. Transfer time $= (512 / 31,457,280) \\times 1000 = 0.0163\\text{ ms}$. Total $= 6 + 4.1667 + 0.0163 \\approx 10.18\\text{ ms}$.",
+                "**(d) 64 sequential sectors (same track):** Only ONE seek + ONE avg rotation! Transfer $= 64 \\times 0.016276 = 1.0417\\text{ ms}$. Total $= 6 + 4.1667 + 1.0417 \\approx 11.21\\text{ ms}$ (almost as fast as 1 sector!)."
+              ],
+              "answer": "(a) `32 GiB`; (b) `30.0 MiB/s`; (c) `10.18 ms`; (d) `11.21 ms`.",
+              "takeaway": "Sequential reads are wildly faster per KB than random reads because you skip paying seek + rotational delay for sectors 2 through 64!"
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "Memorize these four average rotational latencies ($30000/\\text{RPM}$): **6000 RPM** $\\to 5\\text{ ms}$, **7200 RPM** $\\to 4.17\\text{ ms}$, **10000 RPM** $\\to 3\\text{ ms}$, **15000 RPM** $\\to 2\\text{ ms}$. Never forget to divide the full rotation by **2**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Disk arm scheduling: FCFS, SSTF, SCAN, C-SCAN, LOOK & C-LOOK",
+              "body": "When several disk requests wait in a queue, the arm can reorder them to minimize total cylinder movement (which dominates seek time). **FCFS** serves requests in arrival order (fair, zero starvation, wild back-and-forth jumps). **SSTF** (Shortest Seek Time First) always jumps to the nearest waiting cylinder (short local travel, but can starve far-away cylinders forever!).\n\n**SCAN** (the Elevator algorithm) sweeps in one direction all the way to the **physical boundary** (`0` or `max`), servicing requests on the way, then reverses and sweeps back. **LOOK** is smarter: it only walks as far as the **last pending request** in that direction before turning around — skipping the wasted trip to the empty edge!\n\n**C-SCAN** (Circular SCAN) and **C-LOOK** provide more uniform waiting times by servicing requests in **one direction only**: after reaching the high boundary (C-SCAN) or highest request (C-LOOK), the arm jumps straight back to `0` (or the lowest request) without servicing anything on the return trip, then sweeps upward again."
+            },
+            {
+              "type": "table",
+              "heading": "All Six Disk Scheduling Algorithms Compared",
+              "headers": [
+                "Algorithm",
+                "Hits Physical End?",
+                "Services Both Ways?",
+                "Starvation?",
+                "Wait-Time Fairness"
+              ],
+              "rows": [
+                [
+                  "FCFS",
+                  "No",
+                  "N/A (arrival order)",
+                  "No",
+                  "Poor seek time, fair order"
+                ],
+                [
+                  "SSTF",
+                  "No",
+                  "Picks closest next",
+                  "Yes (outer tracks)",
+                  "Unfair to edge cylinders"
+                ],
+                [
+                  "SCAN",
+                  "Yes (`0` or `max`)",
+                  "Yes",
+                  "No",
+                  "Middle tracks wait less"
+                ],
+                [
+                  "C-SCAN",
+                  "Yes (both ends)",
+                  "One way only",
+                  "No",
+                  "Very uniform wait time"
+                ],
+                [
+                  "LOOK",
+                  "No (stops at req)",
+                  "Yes",
+                  "No",
+                  "Faster than SCAN"
+                ],
+                [
+                  "C-LOOK",
+                  "No (stops at req)",
+                  "One way only",
+                  "No",
+                  "Uniform & skips empty ends"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 8.2 — Comparing Total Head Movement Across All 6 Policies",
+              "problem": "A disk has `200` cylinders (`0..199`). The head starts at cylinder `50` **moving toward higher cylinders** (`199`). Pending queue: `82, 170, 43, 140, 24, 16, 190`. Compute total head movement for **FCFS, SSTF, SCAN, C-SCAN, LOOK, and C-LOOK**.",
+              "walkthrough": [
+                "**FCFS:** `50 -> 82 -> 170 -> 43 -> 140 -> 24 -> 16 -> 190`. Moves: $32 + 88 + 127 + 97 + 116 + 8 + 174 = 642$ cylinders.",
+                "**SSTF** (always nearest, ignores initial direction!): `50 -> 43 (7) -> 24 (19) -> 16 (8) -> 82 (66) -> 140 (58) -> 170 (30) -> 190 (20)`. Total $= (50-16) + (190-16) = 34 + 174 = 208$ cylinders!",
+                "**SCAN** (right to boundary `199`, then reverse): `50 -> 82 -> 140 -> 170 -> 190 -> 199 -> 43 -> 24 -> 16`. Telescope the legs: $(199 - 50) + (199 - 16) = 149 + 183 = 332$ cylinders.",
+                "**C-SCAN** (right to `199`, jump to `0`, climb up): `50 -> ... -> 199 -> 0 -> 16 -> 24 -> 43`. Counting the return jump (standard GATE default unless stated ignored): $(199 - 50) + (199 - 0) + (43 - 0) = 149 + 199 + 43 = 391$ cylinders (or `192` if return jump is excluded).",
+                "**LOOK** (right to max request `190`, reverse): `50 -> 82 -> 140 -> 170 -> 190 -> 43 -> 24 -> 16`. Total $= (190 - 50) + (190 - 16) = 140 + 174 = 314$ cylinders.",
+                "**C-LOOK** (right to `190`, jump to min request `16`, climb up): `50 -> ... -> 190 -> 16 -> 24 -> 43`. Counting return jump: $(190 - 50) + (190 - 16) + (43 - 16) = 140 + 174 + 27 = 341$ cylinders (or `167` if return jump is excluded)."
+              ],
+              "answer": "FCFS = `642`, SSTF = `208`, SCAN = `332`, C-SCAN = `391` (`192` w/o return), LOOK = `314`, C-LOOK = `341` (`167` w/o return).",
+              "takeaway": "Telescoping monotonic legs (`end - start`) saves tons of time and stops addition mistakes — never sum every tiny hop in SCAN/LOOK!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Always underline three things in a disk-scheduling prompt: (1) **initial direction** (toward `0` or toward `max`), (2) **SCAN/C-SCAN vs LOOK/C-LOOK** (do we touch the boundary `0`/`199`?), and (3) whether return jumps in C-SCAN/C-LOOK are **counted** or **ignored**."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Disk cylinders are `0..199`. The head starts at `120` **moving toward `0` (left)**. Queue: `150, 35, 180, 90, 20`. Find total head movement for (a) **SCAN** and (b) **LOOK**.",
+              "hint": "Sort requests below `120` descending (`90, 35, 20`) and above `120` ascending (`150, 180`). Only SCAN adds the stop at `0`!",
+              "solution": "(a) **SCAN**: `120 -> 90 -> 35 -> 20 -> 0 -> 150 -> 180`. Total $= (120 - 0) + (180 - 0) = 120 + 180 = 300$ cylinders. (b) **LOOK**: `120 -> 90 -> 35 -> 20 -> 150 -> 180`. Total $= (120 - 20) + (180 - 20) = 100 + 160 = 260$ cylinders (saves $2 \\times 20 = 40$ cylinders!)."
+            }
+          ],
+          "how_gate_asks_it": "Disk access-time questions test power-of-2 capacity math and forgetting to halve rotation time for average latency. Disk scheduling questions are easy marks as long as you don't confuse SCAN with LOOK, notice the starting direction, and telescope monotonic sweeps cleanly."
+        },
+        {
+          "topic_id": "file_systems_inodes_io_protection",
+          "number": "9",
+          "title": "File Systems, Allocation Methods, Inodes, I/O & Protection",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "Contiguous/Linked/Indexed allocation, FAT, UNIX multi-level inode max file size & disk reads, free-space bitmap, RAID 0/1/5/6, Polling vs Interrupts vs DMA, Dual-Mode & OS protection",
+          "big_idea": "File systems organize raw disk blocks into files using index trees like UNIX inodes, DMA frees the CPU from babysitting every single byte of I/O, and dual-mode hardware stops user programs from wrecking the kernel or other apps.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Three ways to store a file's blocks on disk",
+              "body": "A disk is just a flat array of numbered blocks, so the file system needs a map saying which blocks belong to `notes.pdf`. **Contiguous allocation** stores a file in consecutive blocks (tiny metadata: just start + length; lightning-fast sequential AND random reads!), but suffers **external fragmentation** and makes growing a file painful.\n\n**Linked allocation** scatters blocks anywhere and stores a pointer inside each block pointing to the next. Zero external fragmentation and easy growth — yet random access to the $k$-th block forces you to chase $k$ disk reads! (A **FAT**, or File Allocation Table, pulls all those pointers into one cached RAM table so chasing pointers becomes fast.) **Indexed allocation** puts all of a file's block addresses into a dedicated **index block**, giving fast random access without external fragmentation, at the cost of extra index-block space."
+            },
+            {
+              "type": "table",
+              "heading": "File Allocation Methods Compared",
+              "headers": [
+                "Method",
+                "Random Access to Block $k$",
+                "External Frag?",
+                "Can File Grow Easily?",
+                "Metadata Overhead"
+              ],
+              "rows": [
+                [
+                  "Contiguous",
+                  "1 disk read (direct math)",
+                  "Yes!",
+                  "No (may need copy)",
+                  "Tiny (start, length)"
+                ],
+                [
+                  "Linked (on disk)",
+                  "$k$ disk reads ($O(n)$)",
+                  "No",
+                  "Yes",
+                  "1 pointer per data block"
+                ],
+                [
+                  "Indexed",
+                  "2 reads (index + data)",
+                  "No",
+                  "Yes (up to index size)",
+                  "1+ index blocks per file"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Inside a UNIX inode and free-space bitmaps",
+              "body": "Tiny files shouldn't waste a huge index block, yet giant videos need millions of pointers. The classic **UNIX inode** solves both with a clever tree: metadata (owner, permissions, size, timestamps) plus **12 direct pointers** (straight to data blocks — instant for small files!), **1 single-indirect pointer** (points to a block full of data-block pointers), **1 double-indirect pointer** (2 levels of pointer blocks), and **1 triple-indirect pointer** (3 levels!).\n\nIf each disk block has size $B$ bytes and each block pointer takes $P$ bytes, one index block holds $n_p = \\lfloor B / P \\rfloor$ pointers (the fanout). Multiply total addressable blocks by $B$ to get the maximum file size: $S_{\\max} = (D + n_p + n_p^2 + n_p^3) \\times B$. Notice that a sparse file hole (unwritten region) just stores a null pointer and consumes **0 data blocks** on disk!\n\nTo track which disk blocks are free, the simplest map is a **free-space bitmap** (1 bit per disk block: `1` = free, `0` = allocated). For reliability across multiple disks, **RAID** adds striping or redundancy: **RAID 0** (pure striping, 0 fault tolerance), **RAID 1** (mirroring, 50% usable capacity), **RAID 5** (distributed single parity, $(N-1)S$ usable, survives 1 disk failure), and **RAID 6** (double parity, $(N-2)S$ usable, survives 2 failures)."
+            },
+            {
+              "type": "example",
+              "title": "Example 9.1 — UNIX Inode Maximum File Size & Disk Block Reads",
+              "problem": "A UNIX-like file system has block size $B = 4\\text{ KB}$, block pointer size $P = 4\\text{ B}$, and an inode containing `12` direct, `1` single-indirect, `1` double-indirect, and `1` triple-indirect pointer. (a) Find the maximum file size. (b) Assuming the inode is already cached in RAM, how many disk block reads fetch the byte at offset `10 MB` ($10 \\times 2^{20}$ B)?",
+              "walkthrough": [
+                "Fanout per index block: $n_p = B / P = 4096 / 4 = 1024 = 2^{10}$ pointers.",
+                "Count blocks & capacity at each tier: Direct $= 12$ blocks (`48 KB`); Single $= 2^{10} = 1,024$ blocks (`4 MB`); Double $= 2^{20} = 1,048,576$ blocks (`4 GB`); Triple $= 2^{30} = 1,073,741,824$ blocks (`4 TB`).",
+                "Total max file size $= 48\\text{ KB} + 4\\text{ MB} + 4\\text{ GB} + 4\\text{ TB} = 1,074,791,436$ blocks $\\approx 4.0039\\text{ TB}$. (Check addressable cap: a 32-bit pointer addresses $2^{32} \\times 4\\text{ KB} = 16\\text{ TB}$, which is larger than `4.004 TB`, so nothing caps it!)",
+                "For (b), convert byte offset `10 MB` into a 0-indexed block number: $\\text{block} = (10 \\times 2^{20}) / 2^{12} = 10 \\times 256 = 2560$. Check ranges: Direct `0..11`, Single `12..1035`, Double `1036..1,049,611`.",
+                "Block `#2560` lives inside the **double-indirect** tier! Since the inode is cached in RAM, we read: `1` L1 index block + `1` L2 index block + `1` data block $= 3$ disk reads (if the inode weren't cached, add `+1` = `4` reads!)."
+              ],
+              "answer": "(a) $\\approx 4.0039\\text{ TB}$ (`1,074,791,436` blocks); (b) `3` disk reads (double-indirect tier, inode cached).",
+              "takeaway": "Always check whether a question says \"inode already in memory\" (`1, 2, 3, 4` reads for direct/single/double/triple) or \"inode on disk\" (`+1` read!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 9.2 — Free-Space Bitmap Size & RAID 5 Capacity",
+              "problem": "(a) How much memory holds the free-space bitmap for a `512 GB` ($512 \\times 2^{30}$ B) disk formatted with `4 KB` blocks? (b) A **RAID 5** array holds `5` disks of `2 TB` each. What is its usable storage capacity and how many failed disks can it survive?",
+              "walkthrough": [
+                "For (a), count disk blocks: $(512 \\times 2^{30}) / 2^{12} = 2^9 \\times 2^{18} = 2^{27}$ blocks ($134,217,728$ blocks).",
+                "Since each block needs `1` **bit**, divide by `8` ($2^3$) to convert bits to bytes: $2^{27} / 2^3 = 2^{24}\\text{ B} = 16\\text{ MB}$!",
+                "For (b), RAID 5 spreads 1 disk's worth of parity across all drives: usable $= (N - 1)S = (5 - 1) \\times 2\\text{ TB} = 8\\text{ TB}$, surviving **1 simultaneous disk failure**."
+              ],
+              "answer": "(a) `16 MB` bitmap; (b) `8 TB` usable, tolerates `1` disk failure.",
+              "takeaway": "Don't forget to divide block count by **8** when converting bitmap bits into bytes!"
+            },
+            {
+              "type": "explain",
+              "heading": "I/O handling (Polling, Interrupts, DMA) and Dual-Mode Protection",
+              "body": "Disks and network cards are thousands of times slower than the CPU. With **Polling (Programmed I/O)**, the CPU loops endlessly asking \"ready yet?\" — wasting huge CPU time. **Interrupt-Driven I/O** lets the CPU do other work until the device raises a hardware interrupt signal saying one byte/buffer is ready. For big bulk transfers, **DMA (Direct Memory Access)** goes further: the CPU tells a DMA controller \"copy this 4 KB block from disk straight into RAM\" and goes away; DMA borrows a few bus cycles (*cycle stealing*) and interrupts the CPU **only once** when the entire block finishes!\n\nFinally, OS protection hinges on **Dual-Mode Operation**: a hardware **mode bit** marks whether the CPU is in **User Mode (`1`)** or **Kernel/Supervisor Mode (`0`)**. Dangerous operations — called **privileged instructions** (halting the CPU, disabling interrupts, changing the page-table base register, modifying timers, or directly accessing I/O ports) — can run **only** in Kernel Mode. The only safe doors into Kernel Mode are hardware **interrupts**, CPU **exceptions/faults** (like divide-by-zero or page fault), and deliberate **traps** (system calls)."
+            },
+            {
+              "type": "table",
+              "heading": "I/O Mechanisms & Instruction Privileges",
+              "headers": [
+                "Topic",
+                "Option",
+                "CPU Involvement",
+                "Best Used For / Rule"
+              ],
+              "rows": [
+                [
+                  "I/O",
+                  "Polling (Programmed I/O)",
+                  "CPU checks status in tight loop",
+                  "Tiny ultra-fast devices"
+                ],
+                [
+                  "I/O",
+                  "Interrupt-Driven I/O",
+                  "1 interrupt per byte/small buffer",
+                  "Keyboards, mice, slow serial devices"
+                ],
+                [
+                  "I/O",
+                  "DMA (Cycle Stealing)",
+                  "1 interrupt per entire block",
+                  "Disks, GPUs, high-speed NICs"
+                ],
+                [
+                  "Mode",
+                  "Privileged Instructions",
+                  "Kernel Mode (`0`) ONLY",
+                  "`CLI/STI`, `HALT`, change PTBR, set mode bit, I/O"
+                ],
+                [
+                  "Mode",
+                  "Non-Privileged",
+                  "Allowed in User Mode (`1`)",
+                  "Math, reading system clock, executing `trap`/syscall"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 9.3 — Interrupt-Driven I/O vs DMA CPU Overhead",
+              "problem": "A device streams data at `8 MB/s` (decimal: $8 \\times 10^6$ B/s) into a `2 GHz` CPU ($2 \\times 10^9$ cycles/s). Compare the percentage of CPU time burned by interrupt handling under: (a) Interrupt-driven I/O (`16 B` per interrupt, `400` cycles/interrupt) and (b) DMA (`4000 B` block per interrupt, `1000` cycles setup + completion per block).",
+              "walkthrough": [
+                "**(a) Interrupt-driven:** Interrupts per second $= 8,000,000 / 16 = 500,000\\text{ ints/s}$. CPU cycles used $= 500,000 \\times 400 = 200,000,000\\text{ cyc/s}$. Fraction $= (2 \\times 10^8) / (2 \\times 10^9) = 0.10 = 10.0\\%$ of the entire CPU!",
+                "**(b) DMA:** Interrupts per second $= 8,000,000 / 4000 = 2,000\\text{ ints/s}$. CPU cycles used $= 2,000 \\times 1000 = 2,000,000\\text{ cyc/s}$. Fraction $= (2 \\times 10^6) / (2 \\times 10^9) = 0.001 = 0.10\\%$ of the CPU!",
+                "DMA cuts interrupt CPU overhead by **100x**!"
+              ],
+              "answer": "Interrupt-driven = **`10.0%` CPU** vs DMA = **`0.10%` CPU** (100x reduction).",
+              "takeaway": "DMA overhead math is just `(data rate / transfer unit) × (cycles per interrupt) ÷ (CPU clock Hz)` — check decimal vs binary MB carefully!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Classic OS Protection trap: **switching from Kernel Mode to User Mode** IS privileged (only the OS should decide when to drop privileges). **Triggering a `trap` instruction** (making a system call) is **NOT privileged** — user apps must be allowed to ask the OS for help, and the hardware safely jumps to a fixed kernel entry point!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A simplified UNIX inode has block size $B = 2\\text{ KB}$, pointer size $P = 8\\text{ B}$, `10` direct pointers, `1` single-indirect pointer, and `1` double-indirect pointer (no triple). (a) Find the maximum file size. (b) Which pointer tier holds 0-indexed logical block `#300`?",
+              "hint": "Compute $n_p = B/P = 2048/8 = 256$, then map out the exact block-number ranges for Direct, Single, and Double.",
+              "solution": "(a) Fanout $n_p = 2048 / 8 = 256 = 2^8$. Direct: `10` blocks (`20 KB`). Single: `256` blocks (`512 KB`). Double: $256^2 = 65,536$ blocks (`128 MB`). Total $= 65,802$ blocks $= 131,604\\text{ KB} \\approx 128.52\\text{ MB}$. (b) Ranges: Direct `0..9`, Single `10..265` (`10+256-1`), Double `266..65,801`. So block `#300` is in the **double-indirect** tier!"
+            }
+          ],
+          "how_gate_asks_it": "File-system numericals almost always hit UNIX inode max file size or \"how many disk accesses to read byte X?\". Keep `B/P` exact, check whether the block pointer width caps addressable disk space, and watch for the bitmap `/ 8` conversion. Protection MCQs love handing you a list of 4 instructions (like *clear memory*, *read timer*, *set timer*, *trap*) and asking which are privileged!"
         }
       ]
     }

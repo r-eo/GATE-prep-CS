@@ -513,6 +513,1053 @@
             "Stable states = 0..9 => Mod-10 (Decade) counter."
           ]
         }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "dl_number_systems_signed_arithmetic",
+          "number": "1",
+          "title": "Number Systems, Radix Conversions, Fixed-Point & Signed Arithmetic",
+          "difficulty": "Foundational",
+          "est_minutes": 14,
+          "pyq_focus": "Base-r conversions, unknown radix equations, fixed-point fractions, 1's/2's complement range & negation, overflow detection, Booth's algorithm, Gray code & endianness",
+          "big_idea": "Computers store every number as a row of 0s and 1s, and a small set of place-value and sign rules lets us turn those bits into exact integers, fractions, negative values, and fast multiplications.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Place Value, Base-r Conversions, and Fixed-Point Fractions",
+              "body": "Every positional number system works like an odometer with $r$ symbols, from $0$ up to $r - 1$. The value of any number with base (radix) $r$ simply multiplies each digit by its power of $r$: positive powers to the left of the point, and negative powers to the right. For example, $(101.1)_2 = 1\\cdot 2^2 + 0\\cdot 2^1 + 1\\cdot 2^0 + 1\\cdot 2^{-1} = 5.5_{10}$.\n\nTo convert from decimal (base 10) into base $r$, handle the two halves separately. Keep dividing the **integer part** by $r$ and read the remainders from **bottom to top**. Keep multiplying the **fractional part** by $r$, pull off the whole-number part each time, and read those digits from **top to bottom**.\n\nWhen converting between binary, octal ($8 = 2^3$), and hexadecimal ($16 = 2^4$), skip decimal completely! Just group bits from the radix point outward in clumps of **3** for octal or **4** for hex, padding outer ends with zeros. In **fixed-point** binary, we fix the point's location ahead of time (for example, 4 integer bits and 4 fraction bits), so the smallest step between adjacent values is simply $2^{-f}$, where $f$ is the number of fraction bits."
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "Smallest valid base $r$ for any digit string is always $(\\text{largest digit shown}) + 1$. For instance, $(24A)_r$ cannot use base $10$ because digit $A$ stands for $10$, so $r \\ge 11$ immediately."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — Decimal Fraction to Base 2/8/16 and Unknown Radix",
+              "problem": "(a) Convert $(34.625)_{10}$ into binary, octal, and hexadecimal. (b) Find the valid base $r$ if $(132)_r = (42)_{10}$ and check $\\sqrt{(41)_r} = 5$.",
+              "walkthrough": [
+                "For $(a)$, divide the integer part $34$ by $2$ repeatedly: $34 \\div 2 = 17$ rem $0$, $17 \\div 2 = 8$ rem $1$, $8 \\div 2 = 4$ rem $0$, $4 \\div 2 = 2$ rem $0$, $2 \\div 2 = 1$ rem $0$, $1 \\div 2 = 0$ rem $1$. Reading remainders bottom to top gives $(100010)_2$.",
+                "Multiply the fractional part $0.625$ by $2$: $0.625 \\times 2 = 1.25$ (digit $1$), $0.25 \\times 2 = 0.50$ (digit $0$), $0.50 \\times 2 = 1.00$ (digit $1$, stop!). Reading top to bottom gives $(.101)_2$. So $(34.625)_{10} = (100010.101)_2$.",
+                "Now group bits outward from the dot. In 3-bit groups for octal: $100\\,010\\,.\\,101 = (42.5)_8$. In 4-bit groups for hex (pad left with two $0$s and right with one $0$): $0010\\,0010\\,.\\,1010 = (22.\\text{A})_{16}$.",
+                "For $(b)$, expand $(132)_r = 42$ as a polynomial: $1\\cdot r^2 + 3r + 2 = 42 \\implies r^2 + 3r - 40 = 0 \\implies (r + 8)(r - 5) = 0$. Since a base must be positive and larger than the biggest digit ($3$), we get $r = 5$.",
+                "For $\\sqrt{(41)_r} = 5$, square both sides: $4r + 1 = 25 \\implies 4r = 24 \\implies r = 6$. Check digit validity: the largest digit in $41$ and $5$ is $5$, and $5 < 6$, so $r = 6$ is valid."
+              ],
+              "answer": "$(34.625)_{10} = (100010.101)_2 = (42.5)_8 = (22.\\text{A})_{16}$; unknown radices are $r = 5$ and $r = 6$.",
+              "takeaway": "Always check that every digit in the original equation is strictly less than the base $r$ you solve for — GATE often hides an invalid root as a trap option."
+            },
+            {
+              "type": "explain",
+              "heading": "Signed Integers: 1's Complement, 2's Complement, and Overflow",
+              "body": "To represent negative integers with $n$ bits, three schemes appear in GATE. **Sign-Magnitude (SM)** uses the leftmost bit (MSB) as a sign flag ($0$ for plus, $1$ for minus) and the rest as plain size. **1's complement** negates a number by flipping every bit. **2's complement** flips every bit and adds $1$ — which is what nearly every real CPU uses because it has only **one zero** and lets one adder circuit handle both addition and subtraction.\n\nThink of 2's complement like giving the leftmost bit a **negative price tag** of $-2^{n-1}$, while all other bits keep their normal positive weights ($2^{n-2}, \\dots, 2^1, 2^0$). That single weight explains why the range is slightly lopsided: from $-2^{n-1}$ up to $2^{n-1} - 1$. To widen an $n$-bit signed 2's complement number to $m$ bits (**sign extension**), just copy its sign bit into all new leftmost slots — the value stays unchanged.\n\nA **fast negation trick** for 2's complement avoids adding $1$ by hand: start at the rightmost bit (LSB), copy all trailing $0$s and the **very first $1$**, then flip every bit to the left of that $1$. And remember **signed overflow**: it happens only when two same-sign numbers produce an answer of the opposite sign — adding a positive and a negative number can **never** overflow!"
+            },
+            {
+              "type": "table",
+              "heading": "Comparing $n$-Bit Integer Representations",
+              "headers": [
+                "Representation",
+                "Range ($n$ bits)",
+                "4-Bit Example Range",
+                "Number of Zeros",
+                "How to Negate"
+              ],
+              "rows": [
+                [
+                  "Unsigned",
+                  "$0$ to $2^n - 1$",
+                  "$0$ to $15$",
+                  "1 (`0000`)",
+                  "Not applicable"
+                ],
+                [
+                  "Sign-Magnitude",
+                  "$-(2^{n-1}-1)$ to $+(2^{n-1}-1)$",
+                  "$-7$ to $+7$",
+                  "2 (`+0`, `-0`)",
+                  "Flip only the MSB"
+                ],
+                [
+                  "1's Complement",
+                  "$-(2^{n-1}-1)$ to $+(2^{n-1}-1)$",
+                  "$-7$ to $+7$",
+                  "2 (`0000`, `1111`)",
+                  "Flip all $n$ bits"
+                ],
+                [
+                  "2's Complement",
+                  "$-2^{n-1}$ to $+(2^{n-1}-1)$",
+                  "$-8$ to $+7$",
+                  "1 (`0000`)",
+                  "Flip all bits and add 1"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Carry-out $C_{\\text{out}}$ flags **unsigned** overflow only! For signed 2's complement arithmetic, overflow is $V = C_{\\text{in,MSB}} \\oplus C_{\\text{out,MSB}}$ (the carry going *into* the sign bit differs from the carry leaving it). Also, negating the most negative value $-2^{n-1}$ in $n$-bit 2's complement wraps right back to $-2^{n-1}$ and triggers overflow."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — 8-Bit 2's Complement Addition, Subtraction, and Overflow",
+              "problem": "Perform these operations in 8-bit signed 2's complement (range $-128$ to $+127$) and report $C_{\\text{in,MSB}}$, $C_{\\text{out,MSB}}$, and overflow $V$: (a) $(+75) + (+62)$, (b) $(-90) + (-50)$, (c) $(-45) + (+80)$, (d) $0 - (-128)$.",
+              "walkthrough": [
+                "(a) $+75 = 01001011_2$ and $+62 = 00111110_2$. Adding bit by bit gives $10001001_2$ (which reads as $-119$ in signed 8-bit!). Bit 6 produced a carry into the MSB ($C_{\\text{in,MSB}} = 1$), while the MSB gave $C_{\\text{out,MSB}} = 0$. Since $1 \\oplus 0 = 1$, **overflow occurred** (true sum $+137 > +127$).",
+                "(b) $-90 = 10100110_2$ and $-50 = 11001110_2$. Their sum is $(1)\\,01110100_2$ (which reads as $+116$). Here $C_{\\text{in,MSB}} = 0$ and $C_{\\text{out,MSB}} = 1$, so $V = 0 \\oplus 1 = 1$: **overflow occurred** (true sum $-140 < -128$).",
+                "(c) $-45 = 11010011_2$ and $+80 = 01010000_2$. Adding gives $(1)\\,00100011_2 = +35$. Both $C_{\\text{in,MSB}} = 1$ and $C_{\\text{out,MSB}} = 1$, so $V = 1 \\oplus 1 = 0$: **no overflow**, and we simply discard the extra carry-out bit.",
+                "(d) Subtracting $-128$ (`10000000`) computes $00000000_2 + \\overline{10000000_2} + 1 = 00000000_2 + 01111111_2 + 1 = 10000000_2 = -128$! Here $C_{\\text{in,MSB}} = 1$ and $C_{\\text{out,MSB}} = 0$, giving $V = 1$ — because $+128$ does not fit in 8 bits."
+              ],
+              "answer": "(a) `10001001` (overflow), (b) `01110100` (overflow), (c) `00100011` = $+35$ (no overflow), (d) `10000000` = $-128$ (overflow).",
+              "takeaway": "Opposite signs never overflow, and discarding $C_{\\text{out}}$ is completely normal whenever $C_{\\text{in,MSB}} = C_{\\text{out,MSB}}$."
+            },
+            {
+              "type": "explain",
+              "heading": "Booth's Multiplication Intuition, Gray Code, and Byte Order",
+              "body": "Standard binary multiplication adds the multiplicand $M$ once for every $1$ in the multiplier $Q$. **Booth's algorithm** works directly on signed 2's complement numbers and takes a clever shortcut on streaks of consecutive $1$s. Think about base 10: multiplying by $999$ is easier as $1000 - 1$ than adding nine times three rows! In binary, a block of $1$s from bit $j$ up to bit $k$ equals $2^{k+1} - 2^j$, so we only need **one subtraction** at the start of the block and **one addition** at the end.\n\nTo automate that rule, append a helper bit $Q_{-1} = 0$ on the right of the multiplier $Q$ and inspect each adjacent pair $(q_i, q_{i-1})$: **`10`** means start of a $1$s block ($A \\leftarrow A - M$), **`01`** means end of a $1$s block ($A \\leftarrow A + M$), and **`00` or `11`** means skip the ALU op and just perform an **arithmetic right shift (ASR)** of $(A, Q, Q_{-1})$ (keeping $A$'s sign bit intact!).\n\nTwo quick bonus codes show up regularly in PYQs. **Gray code** orders numbers so adjacent entries differ by only **one bit** — convert binary to Gray by keeping the MSB and XORing neighboring binary bits ($G_i = B_{i+1} \\oplus B_i$). And **endianness** describes multi-byte memory order: **big-endian** puts the most significant byte at the lowest address (how humans read `0x12345678`), while **little-endian** puts the least significant byte (`0x78`) at the lowest address."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.3 — Booth's Operation Count and Full 4-Bit Trace",
+              "problem": "(a) How many add/subtract operations does Booth's algorithm perform for 8-bit multipliers `00011110` ($30$), `10110010` ($-78$), and `01010101` ($85$)? (b) Trace Booth's algorithm for 4-bit signed $M = +6$ (`0110`) and $Q = -5$ (`1011`).",
+              "walkthrough": [
+                "For $(a)$, append $Q_{-1} = 0$ and count transitions `01` or `10`: `00011110[0]` has only two changes — bit $1$ (`10`, sub $M$) and bit $5$ (`01`, add $M$) — so **2 ALU ops** instead of 4 additions! (Check: $32M - 2M = 30M$.)",
+                "`10110010[0]` has changes at bit $1$ (`10`), bit $2$ (`01`), bit $4$ (`10`), bit $6$ (`01`), and bit $7$ (`10`) = **5 ALU ops**. Alternating `01010101[0]` changes at every single bit position = **8 ALU ops** (worst case for 8-bit Booth).",
+                "For $(b)$, start with $A = 0000$, $Q = 1011$, $Q_{-1} = 0$, $M = 0110$, and $-M = 1010$. Run 4 steps (always inspect $(Q_0, Q_{-1})$, operate if needed, then ASR $(A, Q, Q_{-1})$):",
+                "Step 1: pair `10` $\\to A = 0000 + 1010 = 1010$. ASR $(1010, 1011, 0) \\to A=1101,\\ Q=0101,\\ Q_{-1}=1$. Step 2: pair `11` $\\to$ no op. ASR $\\to A=1110,\\ Q=1010,\\ Q_{-1}=1$.",
+                "Step 3: pair `01` $\\to A = 1110 + 0110 = 0100$ (drop carry). ASR $\\to A=0010,\\ Q=0101,\\ Q_{-1}=0$. Step 4: pair `10` $\\to A = 0010 + 1010 = 1100$. ASR $\\to A=1110,\\ Q=0010,\\ Q_{-1}=1$.",
+                "Read the 8-bit product $(A, Q) = 11100010_2$. Flip and add 1 to find its magnitude: $00011101 + 1 = 00011110_2 = 30$, so the signed product is **$-30$** ($= 6 \\times (-5)$)!"
+              ],
+              "answer": "(a) 2 ops, 5 ops, and 8 ops; (b) `11100010` $= -30$ using 3 ALU ops.",
+              "takeaway": "Booth shines when the multiplier has long runs of 1s or 0s, but performs worse than naive add-shift on alternating `0101...` patterns."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Convert $(23.2)_4$ directly into octal (base 8). Then, in 3-bit Gray code, write the Gray code for decimal $5$ (`101`).",
+              "hint": "Convert base 4 into base 2 first (2 bits per base-4 digit), then re-group in 3s around the radix point! For Gray code, keep the MSB and XOR adjacent bits.",
+              "solution": "Each base-4 digit maps to 2 bits: $2 \\to 10$, $3 \\to 11$, $.2 \\to .10$, giving $(1011.10)_2$. Drop the trailing zero and group in 3s around the dot: $001\\,011\\,.\\,100 = (13.4)_8$. (Double check in decimal: $2\\cdot 4 + 3 + 2/4 = 11.5_{10} = 8 + 3 + 4/8$.) For decimal $5$ (`101`): $G_2 = 1$, $G_1 = 1 \\oplus 0 = 1$, $G_0 = 0 \\oplus 1 = 1$, so Gray code is **`111`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves fast number-system questions: solving a short quadratic for an unknown base $r$, spotting signed 2's complement overflow without falling for $C_{\\text{out}}$, or counting Booth `01`/`10` transitions on an 8-bit constant. Always verify digit validity ($d < r$) and double-check whether the prompt says unsigned, 1's complement, or 2's complement before picking the range."
+        },
+        {
+          "topic_id": "dl_ieee754_floating_point",
+          "number": "2",
+          "title": "IEEE-754 Floating-Point Representation",
+          "difficulty": "Core Exam",
+          "est_minutes": 12,
+          "pyq_focus": "32-bit Single & 64-bit Double format, implicit leading 1, biased exponent, subnormals, infinity/NaN, rounding to nearest even, step size (ULP), custom (1, e, m) floats",
+          "big_idea": "IEEE-754 packs binary scientific notation into 32 or 64 bits so computers can represent both atoms-small fractions and galaxy-huge numbers while still comparing them cleanly.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Binary Scientific Notation, Hidden Bit, and Biased Exponents",
+              "body": "Fixed-point numbers hit a wall fast: if you reserve 16 bits for the fraction, you cannot store the distance to the Sun. **IEEE-754 floating-point** fixes this using binary scientific notation: rewrite any non-zero binary number so **exactly one `1`** sits to the left of the point, like $1.10101_2 \\times 2^4$.\n\nBecause every normal binary number starts with `1.`, IEEE-754 does **not waste a bit storing that `1`** — it is an **implicit (hidden) leading `1`**, giving you 24 bits of effective precision for the price of 23 stored mantissa bits $M$ in Single Precision (32-bit), and 53 bits of precision from 52 stored bits in Double Precision (64-bit).\n\nInstead of storing the true exponent $e$ in 2's complement, IEEE-754 adds a positive **bias** $B = 2^{e_{\\text{bits}} - 1} - 1$ ($B = 127$ for Single, $B = 1023$ for Double) and stores $E = e + B$ as an unsigned integer. Why? Because keeping $E$ unsigned means hardware can compare two positive floats using an ordinary integer comparator — bigger bit pattern means bigger number!"
+            },
+            {
+              "type": "callout",
+              "label": "Analogy",
+              "body": "Think of the bias like setting a thermometer scale so $-126^\\circ$ reads as `1` and $+127^\\circ$ reads as `254`. You avoid negative exponent codes entirely, leaving `0` and `255` reserved as special signal flags."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Converting Between Decimal and 32-Bit IEEE-754 Hex",
+              "problem": "(a) Encode $-26.625$ in 32-bit IEEE-754 single-precision hexadecimal. (b) Decode the 32-bit IEEE-754 hex word `0x41B40000` into decimal. (c) Encode $-6.5$ in 64-bit double-precision hex.",
+              "walkthrough": [
+                "For $(a)$, the number is negative, so sign bit $S = 1$. Convert the magnitude: $26 = 16 + 8 + 2 = 11010_2$ and $0.625 = 0.5 + 0.125 = .101_2$, giving $11010.101_2$.",
+                "Normalize by moving the point 4 places left: $1.1010101_2 \\times 2^4$. Biased exponent is $E = 4 + 127 = 131 = 10000011_2$. Drop the hidden `1.` and pad to 23 bits: $M = 10101010000000000000000$.",
+                "Join $(S, E, M)$ and split into 4-bit nibbles: `1100 0001 1101 0101 0000 0000 0000 0000` = **`0xC1D50000`**.",
+                "For $(b)$, expand `0x41B40000` into binary: `0 10000011 01101000000000000000000`. Here $S = 0$ (positive), $E = 128 + 2 + 1 = 131 \\implies e = 131 - 127 = 4$, and $1.M = 1.01101_2$. Multiply by $2^4$: $10110.1_2 = 16 + 4 + 2 + 0.5 =$ **$+22.5$**.",
+                "For $(c)$ (Double: 1-11-52, $B = 1023$), $S = 1$, $6.5 = 110.1_2 = 1.101_2 \\times 2^2$. Biased exponent $E = 2 + 1023 = 1025 = 10000000001_2$. Mantissa starts with `101` followed by 49 zeros. Grouping into hex gives `1100 0000 0001 1010` followed by twelve zeros = **`0xC01A000000000000`**."
+              ],
+              "answer": "(a) `0xC1D50000`; (b) $+22.5$; (c) `0xC01A000000000000`.",
+              "takeaway": "Always write out the 32 bits in 4-bit groups carefully — the single MSB of $M$ belongs to the *same* hex nibble as the LSB of $E$, which is where careless conversions drop a bit."
+            },
+            {
+              "type": "explain",
+              "heading": "Special Values: Zero, Subnormals, Infinity, and NaN",
+              "body": "IEEE-754 reserves the two extreme exponent patterns — all zeros ($E = 0$) and all ones ($E = 2^e - 1$) — for special jobs. When $E = 0$ and $M = 0$, the number is **zero** ($+0$ or $-0$, depending on $S$). When $E$ is all ones and $M = 0$, it means **$\\pm\\infty$** (like dividing $1.0 / 0.0$); when $E$ is all ones and $M \\ne 0$, it means **NaN** (Not a Number, like $\\sqrt{-1}$ or $0.0 / 0.0$).\n\nThe cleverest case is **subnormal (denormalized)** numbers: $E = 0$ and $M \\ne 0$. They fill the tiny gap between $0$ and the smallest normal number ($2^{-126}$) smoothly so subtracting two nearly equal tiny numbers does not suddenly slam to zero (called *gradual underflow*). Crucially, subnormals **drop the hidden `1.`** and use a fixed exponent of $1 - B$ ($-126$ in single precision, **not** $-127$!).\n\nThe exact same bias and subnormal rules work for **any custom** $(1, e, m)$ floating-point format invented in a GATE problem: just plug in $B = 2^{e-1} - 1$, normal range $1 \\le E \\le 2^e - 2$, and subnormal exponent $1 - B$."
+            },
+            {
+              "type": "table",
+              "heading": "IEEE-754 Encoding Regions (Single 32-Bit & Double 64-Bit)",
+              "headers": [
+                "Category",
+                "Biased Exp $E$",
+                "Mantissa $M$",
+                "Value Formula",
+                "Single Extreme / Note"
+              ],
+              "rows": [
+                [
+                  "Zero",
+                  "$0$",
+                  "$0$",
+                  "$(-1)^S \\cdot 0$",
+                  "`0x00000000` ($+0$), `0x80000000` ($-0$)"
+                ],
+                [
+                  "Subnormal",
+                  "$0$",
+                  "$\\neq 0$",
+                  "$(-1)^S (0.M)_2 \\cdot 2^{1-B}$",
+                  "Min pos: $2^{-149}$ (Double: $2^{-1074}$)"
+                ],
+                [
+                  "Normal",
+                  "$1 \\le E \\le 2^e - 2$",
+                  "Any",
+                  "$(-1)^S (1.M)_2 \\cdot 2^{E-B}$",
+                  "Min: $2^{-126}$; Max: $(2 - 2^{-23})\\cdot 2^{127}$"
+                ],
+                [
+                  "Infinity",
+                  "$2^e - 1$",
+                  "$0$",
+                  "$(-1)^S \\infty$",
+                  "`0x7F800000` ($+\\infty$), `0xFF800000` ($-\\infty$)"
+                ],
+                [
+                  "NaN",
+                  "$2^e - 1$",
+                  "$\\neq 0$",
+                  "Not a Number",
+                  "e.g., `0x7FC00000` (quiet NaN)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Decoding a Subnormal and Designing a Custom 8-Bit Float",
+              "problem": "(a) What exact value does the 32-bit IEEE-754 word `0x00200000` represent? (b) A custom 8-bit IEEE-style float uses 1 sign bit, 4 exponent bits, and 3 mantissa bits. Find its bias, smallest positive subnormal, smallest positive normal, and largest finite value.",
+              "walkthrough": [
+                "For $(a)$, expand `0x00200000`: $S = 0$, $E = 00000000_2 = 0$, and $M = 01000000000000000000000_2$ (only the second fractional bit, weight $2^{-2}$, is $1$).",
+                "Because $E = 0$ and $M \\ne 0$, this is a **subnormal**: no hidden `1.`, and exponent is $1 - 127 = -126$. So value $= (0.01)_2 \\times 2^{-126} = 2^{-2} \\times 2^{-126} = \\mathbf{2^{-128}}$.",
+                "For $(b)$, with $e = 4$ and $m = 3$, bias is $B = 2^{4-1} - 1 = 7$. Special exponents are $E = 0$ and $E = 15$, so normal exponents run from $E = 1$ to $E = 14$ (unbiased $-6$ to $+7$).",
+                "Smallest positive subnormal uses $E = 0, M = 001_2$: $(0.001)_2 \\times 2^{1 - 7} = 2^{-3} \\times 2^{-6} = 2^{-9} = 1/512$.",
+                "Smallest positive normal uses $E = 1, M = 000_2$: $(1.000)_2 \\times 2^{1 - 7} = 2^{-6} = 1/64$.",
+                "Largest finite value uses $E = 14, M = 111_2$: $(1.111)_2 \\times 2^{14 - 7} = \\frac{15}{8} \\times 128 = \\mathbf{240}$."
+              ],
+              "answer": "(a) $2^{-128}$; (b) Bias $= 7$, min subnormal $= 2^{-9} = 1/512$, min normal $= 2^{-6} = 1/64$, max finite $= 240$.",
+              "takeaway": "Remember the subnormal rule: `E = 0, M != 0` drops the hidden `1.` and uses exponent `1 - B`, NOT `-B`."
+            },
+            {
+              "type": "explain",
+              "heading": "Step Size (ULP) and Round-to-Nearest-Even",
+              "body": "Floating-point numbers are **not evenly spaced** along the number line! Inside any power-of-two interval $[2^k, 2^{k+1})$, single precision shares $2^{23}$ evenly spaced slots, so the gap between two neighboring floats — called **step size** or **1 ULP** (unit in the last place) — is $2^{k - 23}$ (and $2^{k - 52}$ in double precision). Every time the number doubles, the gap between representable values doubles too!\n\nWhen a real number has more than 23 fraction bits, IEEE-754 defaults to **round-to-nearest-even** (banker's rounding). Pick whichever representable neighbor is closer. If the number sits *dead halfway* between two neighbors, break the tie by choosing the one whose **last mantissa bit is `0`** (even) — that way rounding errors do not bias sums upward over millions of operations."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.3 — Gap Between Consecutive Floats and Rounding Beyond $2^{24}$",
+              "problem": "(a) What is the gap between consecutive 32-bit IEEE-754 floats inside the interval $[16, 32)$? (b) What integer values are actually stored when you assign $16{,}777{,}217$ ($2^{24} + 1$) and $16{,}777{,}219$ ($2^{24} + 3$) to a 32-bit `float`?",
+              "walkthrough": [
+                "For $(a)$, rewrite $[16, 32)$ as $[2^4, 2^5)$, so $k = 4$. The step size (1 ULP) is $2^{k - 23} = 2^{4 - 23} = 2^{-19}$ (which equals adding `1` to the LSB of `0x41800000`, giving `0x41800001`).",
+                "For $(b)$, notice $2^{24} = 16{,}777{,}216$ sits inside $[2^{24}, 2^{25})$, where $k = 24$. So the gap between consecutive `float` values is $2^{24 - 23} = 2^1 = \\mathbf{2}$! Only **even** integers are exact here: $2^{24}$, $2^{24}+2$, $2^{24}+4$, ...",
+                "Now apply round-to-nearest-even: $2^{24} + 1$ sits halfway between $2^{24}$ (LSB = `0`, even) and $2^{24} + 2$ (LSB = `1`, odd), so it rounds **down** to $16{,}777{,}216$.",
+                "$2^{24} + 3$ sits halfway between $2^{24} + 2$ (LSB = `1`, odd) and $2^{24} + 4$ (LSB = `0`, even), so it rounds **up** to $16{,}777{,}220$!"
+              ],
+              "answer": "(a) $2^{-19}$; (b) `16777217` stores as `16777216`, and `16777219` stores as `16777220`.",
+              "takeaway": "Single-precision floats represent every integer exactly only up to $\\pm 2^{24}$; beyond that, spacing jumps to $2, 4, 8, \\dots$ and odd integers vanish."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Decode the 32-bit IEEE-754 single-precision word `0x41480000` into decimal. Then find the step size between consecutive 32-bit floats inside $[8, 16)$.",
+              "hint": "Convert `4148` to 16 bits, peel off 1 sign bit, 8 exponent bits, and the first 7 mantissa bits. For step size, write $8 = 2^k$ and compute $2^{k - 23}$.",
+              "solution": "`0x41480000` = `0 10000010 10010000000000000000000`. Here $S = 0$, $E = 128 + 2 = 130 \\implies e = 130 - 127 = 3$, and $1.M = 1.1001_2$. Shift point 3 places right: $1100.1_2 =$ **`12.5`**. In $[8, 16) = [2^3, 2^4)$, $k = 3$, so the step size is $2^{3 - 23} = \\mathbf{2^{-20}}$."
+            }
+          ],
+          "how_gate_asks_it": "GATE either hands you a 32-bit hex constant to convert to decimal (often sneaking in $E = 0$ subnormal or a negative sign), asks for the exact minimum/maximum of a custom $(1, e, m)$ format, or tests precision loss around $2^k$. Always isolate `(S, E, M)` first and check `E == 0` or `E == max` before adding the hidden `1.`."
+        },
+        {
+          "topic_id": "dl_boolean_algebra_canonical_counts",
+          "number": "3",
+          "title": "Boolean Algebra, Duality, Self-Dual Functions & Canonical Forms",
+          "difficulty": "Core Exam",
+          "est_minutes": 12,
+          "pyq_focus": "Boolean identities, consensus theorem, dual vs complement, chained XOR/XNOR parity, canonical SOP/POS (minterms/maxterms), Shannon expansion, counting total/self-dual/neutral/monotone/symmetric functions",
+          "big_idea": "Boolean algebra gives us the exact rules to rewrite messy logic expressions into shorter equivalent ones, express any truth table uniquely as a formula, and count whole families of functions without listing them.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Core Laws, Consensus, Duality vs Complement, and XOR Parity",
+              "body": "Boolean algebra obeys familiar ideas like commutative and associative rules, plus a few surprises that feel weird compared to high-school algebra: **idempotence** ($A + A = A$, $AA = A$), **absorption** ($A + AB = A$ and $A + A'B = A + B$), and a **second distributive law**: $A + BC = (A + B)(A + C)$!\n\nThe **Consensus Theorem** says $AB + A'C + BC = AB + A'C$. Here is the everyday intuition: suppose $BC = 1$ (so both $B$ and $C$ are $1$). No matter what $A$ happens to be — if $A = 1$, $AB$ already turns the output on; if $A = 0$, $A'C$ already turns it on! So the term $BC$ can never trigger anything on its own and drops out safely.\n\nDo not confuse **Dual** with **Complement**! To take the **dual**, swap `+` with `·` and `0` with `1`, leaving every variable's prime mark untouched. To take the **complement** (De Morgan's rule), do both swaps **and** flip every literal ($A \\leftrightarrow A'$). Also watch **chained XOR vs XNOR**: for an **odd** number of variables (like 3 inputs), $A \\oplus B \\oplus C$ equals $A \\odot B \\odot C$! Only for an **even** count are they complements of each other."
+            },
+            {
+              "type": "table",
+              "heading": "High-Yield Boolean Laws and Their Duals",
+              "headers": [
+                "Law Name",
+                "SOP / OR Form",
+                "Dual (POS / AND Form)"
+              ],
+              "rows": [
+                [
+                  "Absorption",
+                  "$A + AB = A$",
+                  "$A(A + B) = A$"
+                ],
+                [
+                  "Redundant Literal",
+                  "$A + A'B = A + B$",
+                  "$A(A' + B) = AB$"
+                ],
+                [
+                  "Distributive (2nd)",
+                  "$A + BC = (A + B)(A + C)$",
+                  "$A(B + C) = AB + AC$"
+                ],
+                [
+                  "Consensus",
+                  "$AB + A'C + BC = AB + A'C$",
+                  "$(A + B)(A' + C)(B + C) = (A + B)(A' + C)$"
+                ],
+                [
+                  "De Morgan",
+                  "$(A + B)' = A'B'$",
+                  "$(AB)' = A' + B'$"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Consensus Reduction, Dual vs Complement, and XOR Parity",
+              "problem": "(a) Simplify $F = AB + A'C + BC + BCD$. (b) Find both the **dual** and the **complement** of $G = (A + B'C)(A' + 0)$. (c) Compare $X \\oplus Y \\oplus Z$ with $X \\odot Y \\odot Z$ at $(1, 0, 1)$ and $(0, 0, 0)$.",
+              "walkthrough": [
+                "For $(a)$, first absorb $BCD$ into $BC$ since $BC + BCD = BC(1 + D) = BC$. That leaves $AB + A'C + BC$.",
+                "Now spot the opposite literals $A$ and $A'$ inside $AB$ and $A'C$: their consensus term is $BC$, which is redundant! Drop it to get $F = AB + A'C$.",
+                "For $(b)$, to form the **dual** of $G = (A + B'C)(A' + 0)$, swap `+` $\\leftrightarrow$ `·` and `0` $\\leftrightarrow$ `1` while keeping literals unchanged: $G^D = A(B' + C) + A'\\cdot 1 = A' + A(B' + C) = A' + B' + C$ (by redundant literal law!).",
+                "To form the **complement** $G'$, swap AND flip every literal (first note $G = (A + B'C)A' = A'B'C$): $G' = (A'B'C)' = A + B + C'$. Notice $G^D \\neq G'$!",
+                "For $(c)$, $n = 3$ is **odd**. At $(1, 0, 1)$: $1 \\oplus 0 \\oplus 1 = 0$, and $1 \\odot 0 \\odot 1 = (1 \\odot 0) \\odot 1 = 0 \\odot 1 = 0$. At $(0, 0, 0)$: $0 \\oplus 0 \\oplus 0 = 0$, and $(0 \\odot 0) \\odot 0 = 1 \\odot 0 = 0$. They match on all 8 rows!"
+              ],
+              "answer": "(a) $AB + A'C$; (b) Dual $= A' + B' + C$, Complement $= A + B + C'$; (c) Equal on all 8 inputs (both output `0` on both test points).",
+              "takeaway": "Always check whether a question asks for the *dual* (keep primes!) or the *complement* (flip primes!) — both answers almost always appear in the MCQ choices."
+            },
+            {
+              "type": "explain",
+              "heading": "Canonical SOP/POS Forms and Shannon Expansion",
+              "body": "A **minterm** $m_i$ is a full product term that outputs `1` on **exactly one** row of the truth table (row $i$, where a `0` gets a prime and a `1` stays unprimed). Putting all `1`-rows together with OR gives the unique **Canonical SOP** (Sum of Minterms), written $\\sum m(\\dots)$. A **maxterm** $M_i$ is the flip side: a full sum term outputting `0` on row $i$ (so a `1` gets a prime and a `0` stays unprimed!). ANDing all `0`-rows gives the **Canonical POS** (Product of Maxterms), written $\\prod M(\\dots)$.\n\nConverting between canonical SOP and POS is instant: every row index belongs to either the `1` list or the `0` list, never both! So for $n$ variables, $\\sum m(S) = \\prod M(\\{0,\\dots,2^n - 1\\} \\setminus S)$.\n\n**Shannon's Expansion Theorem** splits any Boolean function around one chosen variable $x$: $f(x, \\mathbf{y}) = x\\,f(1, \\mathbf{y}) + x'\\,f(0, \\mathbf{y})$. In plain words: pretend $x = 1$ to see the first half, pretend $x = 0$ to see the second half, and stitch them back with $x$ and $x'$. This one line is the secret behind implementing any function with a multiplexer!"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Canonical Conversion and Shannon Expansion",
+              "problem": "(a) Convert $F(A, B, C) = \\sum m(1, 3, 5, 6)$ to canonical POS and write maxterm $M_2$. (b) Expand $G(A, B, C) = AB + B'C + AC'$ around variable $A$, and separately around variable $B$.",
+              "walkthrough": [
+                "For $(a)$, 3 variables have indices $\\{0, 1, 2, 3, 4, 5, 6, 7\\}$. Removing $\\{1, 3, 5, 6\\}$ leaves $\\{0, 2, 4, 7\\}$, so $F = \\prod M(0, 2, 4, 7)$.",
+                "For maxterm $M_2$, write $2 = 010_2$ ($A=0, B=1, C=0$). In a maxterm, `0` stays unprimed and `1` gets primed so the term vanishes at $010$: $M_2 = A + B' + C$.",
+                "For $(b)$ around $A$: plug $A = 1$ into $G$ to get $G(1,B,C) = B + B'C + C' = B + C + C' = 1$. Plug $A = 0$ to get $G(0,B,C) = B'C$. Combine: $G = A(1) + A'(B'C) = A + A'B'C$.",
+                "Around $B$: plug $B = 1$ to get $G(A,1,C) = A + AC' = A$. Plug $B = 0$ to get $G(A,0,C) = C + AC' = A + C$. Combine: $G = BA + B'(A + C)$."
+              ],
+              "answer": "(a) $\\prod M(0, 2, 4, 7)$ with $M_2 = A + B' + C$; (b) Around $A$: $A + A'B'C$, around $B$: $BA + B'(A + C)$.",
+              "takeaway": "If you ever forget which literal gets primed in a maxterm, just plug in the row's bits and confirm the sum evaluates to `0`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Counting Functions: Total, Neutral, Self-Dual, Monotone, and Symmetric",
+              "body": "With $n$ variables, a truth table has $2^n$ rows, and each row can independently output `0` or `1` — giving **$2^{2^n}$ total Boolean functions**. A **neutral (balanced)** function has equally many `1`s and `0`s (exact half, $2^{n-1}$ ones), so there are $\\binom{2^n}{2^{n-1}}$ neutral functions.\n\nA function is **self-dual** if $f^D = f$, meaning flipping all inputs always flips the output: $f(\\bar{x}_1,\\dots,\\bar{x}_n) = \\overline{f(x_1,\\dots,x_n)}$. This pairs up rows $(m,\\ 2^n - 1 - m)$ into $2^{n-1}$ complementary pairs! Once you pick the output for one row in a pair, its twin is forced to the opposite value — leaving **$2^{2^{n-1}}$ self-dual functions**. Every self-dual function is automatically neutral, though not every neutral function is self-dual for $n \\ge 2$.\n\nTwo more favorites: **symmetric functions** care only about *how many* inputs are `1` (from $0$ to $n$ — that is $n + 1$ counts, so **$2^{n+1}$** symmetric functions, like XOR and majority). **Monotone (positive unate)** functions never drop from `1` back to `0` when you flip an input from `0` to `1` — they are famous Dedekind numbers ($3, 6, 20, 168$ for $n = 1, 2, 3, 4$)."
+            },
+            {
+              "type": "table",
+              "heading": "Boolean Function Counts for $n = 1, 2, 3, 4$",
+              "headers": [
+                "Family",
+                "Formula",
+                "$n = 1$",
+                "$n = 2$",
+                "$n = 3$",
+                "$n = 4$"
+              ],
+              "rows": [
+                [
+                  "Total",
+                  "$2^{2^n}$",
+                  "4",
+                  "16",
+                  "256",
+                  "65,536"
+                ],
+                [
+                  "Self-Dual",
+                  "$2^{2^{n-1}}$",
+                  "2",
+                  "4",
+                  "16",
+                  "256"
+                ],
+                [
+                  "Neutral (Balanced)",
+                  "$\\binom{2^n}{2^{n-1}}$",
+                  "2",
+                  "6",
+                  "70",
+                  "12,870"
+                ],
+                [
+                  "Symmetric",
+                  "$2^{n+1}$",
+                  "4",
+                  "8",
+                  "16",
+                  "32"
+                ],
+                [
+                  "Monotone",
+                  "Dedekind $M(n)$",
+                  "3",
+                  "6",
+                  "20",
+                  "168"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.3 — Testing Self-Duality and Counting Constrained Self-Duals",
+              "problem": "(a) Which of these 3-variable functions are self-dual: $F_1 = \\sum m(0, 1, 2, 4)$, $F_2 = \\sum m(0, 1, 2, 5)$, $F_3 = \\sum m(3, 5, 6, 7)$? (b) How many 3-variable self-dual functions satisfy $f(0, 0, 0) = 1$ and $f(0, 0, 1) = 1$?",
+              "walkthrough": [
+                "For $n = 3$, $2^n - 1 = 7$, so the 4 complementary pairs are $(0, 7)$, $(1, 6)$, $(2, 5)$, and $(3, 4)$. A minterm list is self-dual iff it has **4 minterms** and picks **exactly one** member from each pair.",
+                "Check $F_1 = \\{0, 1, 2, 4\\}$: has 4 minterms; pairs are 0 (no 7), 1 (no 6), 2 (no 5), 4 (no 3). **Self-dual!** (It is the complement of majority.)",
+                "Check $F_2 = \\{0, 1, 2, 5\\}$: contains **both** `2` and `5` ($2 + 5 = 7$)! Fails immediately — **not self-dual**.",
+                "Check $F_3 = \\{3, 5, 6, 7\\}$: has 4 minterms; 3 (no 4), 5 (no 2), 6 (no 1), 7 (no 0). **Self-dual!** (This is the 3-input majority gate.)",
+                "For $(b)$, setting $f(m_0) = 1$ forces $f(m_7) = 0$. Setting $f(m_1) = 1$ forces $f(m_6) = 0$. Only the 2 remaining pairs $(2, 5)$ and $(3, 4)$ are free, each with 2 choices, so there are $2^2 =$ **4** such functions."
+              ],
+              "answer": "(a) $F_1$ and $F_3$ are self-dual; $F_2$ is not. (b) **4** functions.",
+              "takeaway": "Fastest self-duality test: verify count $= 2^{n-1}$, then check that no two minterms in the list add up to $2^n - 1$."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Test whether $F(A, B, C) = \\sum m(0, 2, 4, 6)$ and $G(A, B, C) = \\sum m(0, 3, 4, 7)$ are self-dual. Also evaluate $A \\oplus B \\oplus C$ when $A \\odot B \\odot C = 1$.",
+              "hint": "Check if any two minterms sum to $7$. For the parity question, remember whether $n = 3$ is odd or even!",
+              "solution": "For $F = \\{0, 2, 4, 6\\}$: count is 4, and no two elements sum to 7 (pairs split as 0, 2, 4, 6) — **yes, self-dual!** (In fact $F = C'$, and any single literal or its complement is self-dual.) For $G = \\{0, 3, 4, 7\\}$: $0 + 7 = 7$ (and $3 + 4 = 7$), so **no, not self-dual**. Since $n = 3$ is odd, $A \\oplus B \\oplus C = A \\odot B \\odot C = \\mathbf{1}$."
+            }
+          ],
+          "how_gate_asks_it": "PYQs test Boolean algebra through fast identities (consensus cancellation, dual-vs-complement wordplay, odd-vs-even XOR/XNOR chains) and counting MCQs for self-dual, neutral, or symmetric functions. Knowing the exact complementary-pair test $(m, 2^n - 1 - m)$ turns 2-minute truth-table slogging into a 10-second check."
+        },
+        {
+          "topic_id": "dl_functional_completeness_gates_hazards",
+          "number": "4",
+          "title": "Functional Completeness & Logic Gates",
+          "difficulty": "Core Exam",
+          "est_minutes": 11,
+          "pyq_focus": "NAND/NOR universality, minimum 2-input NAND/NOR gate counts, bubble pushing, Post's theorem completeness check, propagation delay, static-1 and static-0 hazards",
+          "big_idea": "Almost any digital circuit can be built from just one kind of universal gate like NAND or NOR — and knowing both Post's closure rules and timing glitches tells you *when* a gate set can build everything and *when* signals race.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Universal Gates, Bubble Pushing, and Minimum NAND/NOR Counts",
+              "body": "A gate set is called **functionally complete (universal)** if you can wire copies of those gates together to build *every* possible Boolean function. **NAND** alone and **NOR** alone are each universal because tying their inputs together makes a NOT gate, and inverting their output gives AND or OR — completing `{AND, OR, NOT}`.\n\nTo convert any two-level **SOP** circuit directly into **all-NAND** gates without algebra, use **bubble pushing**: put two tiny inversion bubbles on every wire between the AND layer and the final OR layer (two bubbles cancel!). Each AND + bubble becomes a NAND, and by De Morgan, a bubble-input OR gate (`A' + B' = (AB)'`) is **also a NAND**! For a **POS** circuit, push bubbles the same way to turn every gate into **NOR**.\n\nWatch the classic minimum **2-input NAND** count for XOR: building `A'B + AB'` literally takes 5 NANDs, yet a clever shared gate `g1 = NAND(A, B)` drops it to **4** NANDs (`NAND(NAND(A, g1), NAND(B, g1))`). Adding one more inverter makes XNOR take **5** NANDs. By duality, swap AND$\\leftrightarrow$OR and XOR$\\leftrightarrow$XNOR for 2-input NOR!"
+            },
+            {
+              "type": "table",
+              "heading": "Minimum 2-Input NAND vs NOR Gate Counts",
+              "headers": [
+                "Target Function",
+                "Min 2-Input NAND",
+                "Min 2-Input NOR",
+                "Key Wiring Trick"
+              ],
+              "rows": [
+                [
+                  "NOT ($A'$)",
+                  "1",
+                  "1",
+                  "Tie both inputs together"
+                ],
+                [
+                  "AND ($AB$)",
+                  "2",
+                  "3",
+                  "NOR needs inverted inputs"
+                ],
+                [
+                  "OR ($A + B$)",
+                  "3",
+                  "2",
+                  "NAND needs inverted inputs"
+                ],
+                [
+                  "XOR ($A \\oplus B$)",
+                  "**4**",
+                  "**5**",
+                  "NAND shares `g1 = (AB)'`"
+                ],
+                [
+                  "XNOR ($A \\odot B$)",
+                  "**5**",
+                  "**4**",
+                  "NOR shares `h1 = (A+B)'`"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Minimum 2-Input NAND Realization of Expressions",
+              "problem": "Find the minimum number of 2-input NAND gates needed for: (a) $F = AB + CD$, (b) $G = A + BC$, (c) $H = A \\oplus B$ (assuming only uncomplemented inputs $A, B, C, D$ are available).",
+              "walkthrough": [
+                "For $(a)$, write $F = AB + CD = ((AB)' \\cdot (CD)')'$. That is literally `NAND(NAND(A, B), NAND(C, D))` — just **3** 2-input NAND gates!",
+                "For $(b)$, write $G = A + BC = (A' \\cdot (BC)')'$. First make $A' = \\text{NAND}(A, A)$ (1 gate), then $(BC)' = \\text{NAND}(B, C)$ (1 gate), then combine with $\\text{NAND}(A', (BC)')$ (1 gate) = **3** gates total.",
+                "For $(c)$, prove the 4-gate XOR trick: let $g_1 = (AB)'$. Then $g_2 = (A\\cdot g_1)' = A' + AB = A' + B$, and $g_3 = (B\\cdot g_1)' = B' + A$. Finally $g_4 = (g_2 \\cdot g_3)' = ((A' + B)(B' + A))' = AB' + A'B = A \\oplus B$! Count: **4** gates."
+              ],
+              "answer": "(a) 3 NAND gates, (b) 3 NAND gates, (c) 4 NAND gates.",
+              "takeaway": "Whenever a single literal like $A$ sits at the top level of an SOP feeding the final NAND, it costs 1 inverter gate unless complemented inputs ($A'$) are already provided free!"
+            },
+            {
+              "type": "explain",
+              "heading": "Post's Theorem Intuition: Why Some Gate Sets Get Trapped",
+              "body": "How do you prove a weird gate set like `{XOR, AND}` is **not** functionally complete? Use **Post's Theorem**! Imagine five locked rooms (five closure properties). If *every* gate in your toolbox lives inside the **same** room, then no matter how cleverly you wire them together, your circuit can never escape that room — so it cannot build all Boolean functions.\n\nHere are the 5 rooms in plain English: **$T_0$ (0-preserving)**: outputs `0` when all inputs are `0`. **$T_1$ (1-preserving)**: outputs `1` when all inputs are `1`. **$S$ (Self-dual)**: flipping all inputs always flips the output. **$M$ (Monotone)**: turning any input from `0` to `1` never pulls the output down from `1` to `0`. **$L$ (Linear / Affine)**: can be written using only XORs and constant `1` (no AND/OR curvature!).\n\nA finite gate set is **functionally complete if and only if** it escapes all 5 rooms — meaning for *each* of the 5 classes, at least one gate in your set says **No**! Notice how clean that makes `{AND, OR}` (trapped in $T_0, T_1, M$), `{XOR, NOT}` (trapped in $L$), and even the sneaky `{2:1 MUX}` without power rails (trapped in $T_0$ and $T_1$ until you allow constants `0` and `1`!)."
+            },
+            {
+              "type": "table",
+              "heading": "Post's 5 Closure Classes (`Y` = trapped inside, `N` = escapes!)",
+              "headers": [
+                "Gate / Constant",
+                "$T_0$ (keeps 0)",
+                "$T_1$ (keeps 1)",
+                "$S$ (self-dual)",
+                "$M$ (monotone)",
+                "$L$ (linear)"
+              ],
+              "rows": [
+                [
+                  "`AND`, `OR`",
+                  "Y",
+                  "Y",
+                  "N",
+                  "Y",
+                  "N"
+                ],
+                [
+                  "`NOT`",
+                  "N",
+                  "N",
+                  "Y",
+                  "N",
+                  "Y"
+                ],
+                [
+                  "`NAND`, `NOR`",
+                  "**N**",
+                  "**N**",
+                  "**N**",
+                  "**N**",
+                  "**N**"
+                ],
+                [
+                  "`XOR`",
+                  "Y",
+                  "N",
+                  "N",
+                  "N",
+                  "Y"
+                ],
+                [
+                  "`XNOR`",
+                  "N",
+                  "Y",
+                  "N",
+                  "N",
+                  "Y"
+                ],
+                [
+                  "Const `0`",
+                  "Y",
+                  "N",
+                  "N",
+                  "Y",
+                  "Y"
+                ],
+                [
+                  "Const `1`",
+                  "N",
+                  "Y",
+                  "N",
+                  "Y",
+                  "Y"
+                ],
+                [
+                  "Inhibit ($x'y$)",
+                  "Y",
+                  "N",
+                  "N",
+                  "N",
+                  "N"
+                ],
+                [
+                  "Imply ($x \\to y = x' + y$)",
+                  "N",
+                  "Y",
+                  "N",
+                  "N",
+                  "N"
+                ],
+                [
+                  "`2:1 MUX` (alone)",
+                  "Y",
+                  "Y",
+                  "N",
+                  "N",
+                  "N"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — Checking Functional Completeness via Post's Table",
+              "problem": "Decide whether each gate set is functionally complete (assuming constants `0`/`1` are NOT free unless listed): (a) `{XOR, AND, 1}`, (b) `{XOR, AND}`, (c) `{Inhibit (x'y), 1}`, (d) `{Imply (x' + y), 0}`, (e) `{2:1 MUX, 0, 1}`.",
+              "walkthrough": [
+                "(a) `{XOR, AND, 1}`: `Const 1` breaks $T_0$, `XOR` breaks $T_1, S, M$, and `AND` breaks $L$. Every column has at least one `N` $\\implies$ **Complete!** (Check directly: `XOR(x, 1) = x'`, so you get `{AND, NOT}`.)",
+                "(b) `{XOR, AND}`: check column $T_0$ — both `XOR` and `AND` output `0` on all-zero inputs (`Y`, `Y`)! You can never produce a constant `1` or NOT gate $\\implies$ **Incomplete**.",
+                "(c) `{Inhibit (x'y), 1}`: `x'y` alone already breaks $T_1, S, M, L$; adding `1` breaks $T_0$ $\\implies$ **Complete!** (Directly: `inhibit(x, 1) = x'`, and `inhibit(x', y) = xy`.)",
+                "(d) `{Imply (x' + y), 0}`: `x' + y` breaks $T_0, S, M, L$; adding `0` breaks $T_1$ $\\implies$ **Complete!** (Directly: `imply(x, 0) = x'`, and `imply(x', y) = x + y`.)",
+                "(e) `{2:1 MUX, 0, 1}`: `2:1 MUX` breaks $S, M, L$; `0` breaks $T_1$; `1` breaks $T_0$ $\\implies$ **Complete!** (That is why textbooks call a 2:1 MUX universal — on a real board, GND=`0` and VCC=`1` are always available.)"
+              ],
+              "answer": "(a), (c), (d), (e) are **complete**; (b) is **incomplete** (trapped in $T_0$).",
+              "takeaway": "If you cannot remember the wiring trick during the exam, scan Post's 5 columns — finding a single column of all `Y`s proves incompleteness instantly!"
+            },
+            {
+              "type": "explain",
+              "heading": "Propagation Delay and Static-1 / Static-0 Hazards",
+              "body": "Real gates do not switch instantaneously. The **propagation delay** $t_{pd}$ is the time from an input changing until the output settles, and a circuit's overall speed is governed by its **critical path** — the *longest* delay path from any primary input to the output.\n\nBecause different paths finish at slightly different times, a single input flip can create a brief unwanted spike called a **static hazard**. In a 2-level **SOP** circuit, a **static-1 hazard** occurs when the output is *supposed* to stay at `1`, yet momentarily dips `1 -> 0 -> 1`. On a K-map, spot it instantly: two adjacent `1` cells sit inside **different** prime implicant loops with no single loop bridging them!\n\nThe fix is wonderfully simple: add the **redundant consensus term** (bridge loop) spanning both adjacent `1`s. Even though it changes zero rows of the truth table, it holds the output steadily at `1` while the other two terms hand off! A **static-0 hazard** is the exact dual in a 2-level POS circuit (brief `0 -> 1 -> 0` spike across disjoint adjacent `0` loops)."
+            },
+            {
+              "type": "example",
+              "title": "Example 4.3 — Critical Path Delay and Fixing a Static-1 Hazard",
+              "problem": "(a) Find the worst-case delay of $F = (A + B)' + CD$ if $t_{\\text{OR}} = 2\\text{ ns}$, $t_{\\text{NOT}} = 1\\text{ ns}$, and $t_{\\text{AND}} = 3\\text{ ns}$. (b) Check $G(A, B, C) = AB + A'C$ for a static-1 hazard and remove it.",
+              "walkthrough": [
+                "For $(a)$, trace every path to the final OR gate in parallel. Upper path: $A, B \\to \\text{OR (2 ns)} \\to \\text{NOT (1 ns)} = 3\\text{ ns}$. Lower path: $C, D \\to \\text{AND (3 ns)} = 3\\text{ ns}$.",
+                "Both inputs reach the final OR at $3\\text{ ns}$. Adding the final OR gate delay ($2\\text{ ns}$) gives total worst-case delay $= \\max(3, 3) + 2 = \\mathbf{5\\text{ ns}}$.",
+                "For $(b)$, hold $B = 1, C = 1$ and flip $A$ from $1 \\to 0$. Ideally $G$ stays $1$ (since $1\\cdot 1 + 0 = 1$ and $0 + 1\\cdot 1 = 1$).",
+                "Look at the K-map: `m7 = 111` sits in loop $AB$, while `m3 = 011` sits in loop $A'C$. If the inverter generating $A'$ is slow, $AB$ turns `0` *before* $A'C$ turns `1`, causing a **`1 -> 0 -> 1` static-1 glitch**!",
+                "Add the consensus bridge term $BC$: $G_{\\text{hf}} = AB + A'C + BC$. When $B = C = 1$, $BC$ stays locked at `1` throughout the flip, eliminating the hazard."
+              ],
+              "answer": "(a) $5\\text{ ns}$; (b) Static-1 hazard at $B = C = 1$ as $A$ toggles — fix by adding $BC$: $G = AB + A'C + BC$.",
+              "takeaway": "Redundant consensus terms are useless for logic minimization, but essential for glitch-free hazard elimination!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Is the gate set `{XOR, NOT}` functionally complete? Also, how many minimum 2-input NOR gates are needed to build $A \\oplus B$?",
+              "hint": "Check the $L$ (linear/affine) column of Post's table! For NOR-XOR, remember the dual rule from the table above.",
+              "solution": "Both `XOR` and `NOT` live inside the linear class $L$ (every circuit built from them can only compute parity plus an optional `1`, never an `AND`!), so `{XOR, NOT}` is **NOT functionally complete**. To build $A \\oplus B$ with 2-input NOR gates takes **5** gates (4 NOR gates build XNOR, plus 1 NOR inverter to flip it into XOR)."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests this topic in three fast styles: counting minimum 2-input NAND/NOR gates for XOR/XNOR or a tiny SOP, spotting which of four gate sets is functionally complete (watch out for missing constants `0`/`1`!), and identifying which consensus term removes a static-1 hazard in a 2-level circuit."
+        },
+        {
+          "topic_id": "dl_kmaps_implicants_simplification",
+          "number": "5",
+          "title": "Karnaugh Maps (K-Maps): 2/3/4/5-Variable Simplification & Implicants",
+          "difficulty": "High-Scoring",
+          "est_minutes": 13,
+          "pyq_focus": "Gray code adjacency, 2/3/4/5-variable K-maps, PI/EPI/redundant PI definitions, don't-care rules, cyclic K-maps, SOP vs POS grouping",
+          "big_idea": "A K-map rearranges a truth table into a wrap-around grid so terms that differ by just one bit sit side by side — letting your eyes spot simplifications that algebra can easily miss.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Gray Code Adjacency and 2/3/4-Variable Map Layouts",
+              "body": "Why do K-map headers read **`00, 01, 11, 10`** instead of counting `00, 01, 10, 11`? That ordering is **Gray code**: every neighbor changes **only 1 bit**. Whenever two `1`s differ by 1 bit, the changing variable cancels out ($XY + XY' = X$). Better yet, the map wraps around like a donut (torus) — the top row touches the bottom row, the left column touches the right column, and all **4 corners** form one valid group of 4!\n\nYou may only group cells in rectangles of **power-of-two size**: $1, 2, 4, 8, 16$. Every doubling drops **1 variable**: in an $n$-variable map, a group of size $2^r$ always simplifies to a product term with **$n - r$ literals**. For example, in a 4-variable map, a pair has 3 literals, a quad has 2, and an octet has just 1.\n\nA **2-variable** map is just a $2 \\times 2$ square (`A` rows, `B` columns). A **3-variable** map is $2 \\times 4$ (`A` rows, `BC` columns `00, 01, 11, 10`). A **4-variable** map is $4 \\times 4$ (`AB` rows, `CD` columns) — memorize the minterm positions below so you can populate a map in 5 seconds flat!"
+            },
+            {
+              "type": "table",
+              "heading": "4-Variable K-Map Minterm Index Grid ($AB$ rows, $CD$ columns)",
+              "headers": [
+                "$AB \\backslash CD$",
+                "00 ($C'D'$)",
+                "01 ($C'D$)",
+                "11 ($CD$)",
+                "10 ($CD'$)"
+              ],
+              "rows": [
+                [
+                  "00 ($A'B'$)",
+                  "`m0`",
+                  "`m1`",
+                  "`m3`",
+                  "`m2`"
+                ],
+                [
+                  "01 ($A'B$)",
+                  "`m4`",
+                  "`m5`",
+                  "`m7`",
+                  "`m6`"
+                ],
+                [
+                  "11 ($AB$)",
+                  "`m12`",
+                  "`m13`",
+                  "`m15`",
+                  "`m14`"
+                ],
+                [
+                  "10 ($AB'$)",
+                  "`m8`",
+                  "`m9`",
+                  "`m11`",
+                  "`m10`"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Watch the **row jump** and **column jump**! Index 2 sits in column 4 (not 3), and row `10` (`m8..m11`) sits at the *bottom* below row `11` (`m12..m15`). Never skip labeling the axes `00, 01, 11, 10` during an exam."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — 4-Variable K-Map with Don't Cares: PIs, EPIs & Minimal SOP",
+              "problem": "For $F(A, B, C, D) = \\sum m(0, 1, 2, 5, 6, 7, 8, 9, 14) + d(10, 13)$, find ALL Prime Implicants (PIs), ALL Essential Prime Implicants (EPIs), and the minimal SOP.",
+              "walkthrough": [
+                "Plot the `1`s and `d`s on the 4-var grid. Remember the don't-care rule: treat `d` as `1` **only** to grow a group that contains at least one real `1`, and never try to cover `d`s by themselves.",
+                "Find every **maximal** valid rectangle containing at least one real `1` (these are the **PIs**): (1) 4-corner quad `{0, 2, 8, d10}` = $B'D'$; (2) wrap top-bottom quad `{0, 1, 8, 9}` = $B'C'$; (3) right-edge wrap quad `{2, 6, d10, 14}` = $CD'$; (4) column-`01` quad `{1, 5, 9, d13}` = $C'D$; (5) pair `{5, 7}` = $A'BD$; (6) pair `{6, 7}` = $A'BC$. Total = **6 PIs**.",
+                "Now check which **real `1`** minterms are covered by only **one** PI to find the **EPIs**: `m0` (in $B'C', B'D'$), `m1` (in $B'C', C'D$), `m2` (in $B'D', CD'$), `m5` (in $C'D, A'BD$), `m6` (in $CD', A'BC$), `m7` (in $A'BD, A'BC$), `m8` (in $B'C', B'D'$), `m9` (in $B'C', C'D$), **`m14`** (ONLY in $CD'$!).",
+                "So there is only **1 EPI**: $CD'$, which covers real minterms `{2, 6, 14}`. Remaining uncovered real `1`s are `{0, 1, 5, 7, 8, 9}`.",
+                "Cover those 6 remaining `1`s with the fewest/smallest-literal PIs: pick $B'C'$ (covers `{0, 1, 8, 9}`) and $A'BD$ (covers `{5, 7}`). Every remaining PI ($B'D'$, $C'D$, $A'BC$) is now unused (**redundant** in this minimal cover!). Verify: $CD' + B'C' + A'BD$ covers `{2,6,14} \\cup {0,1,8,9} \\cup {5,7} = {0,1,2,5,6,7,8,9,14}` and hits zero `0`-cells."
+              ],
+              "answer": "6 PIs, 1 EPI ($CD'$), minimal SOP $= CD' + B'C' + A'BD$ (3 terms, 7 literals).",
+              "takeaway": "Always check coverage on **real `1`s only** — don't cares `d10` and `d13` help enlarge loops, never force an EPI or demand to be covered."
+            },
+            {
+              "type": "explain",
+              "heading": "Implicant Definitions and 5-Variable K-Maps",
+              "body": "Keep four terms crystal clear because GATE asks for their exact counts. An **implicant** is *any* valid power-of-two group of `1`s (even a single `1`!). A **Prime Implicant (PI)** is a group you **cannot expand any further** without hitting a `0`. An **Essential Prime Implicant (EPI)** is a PI that is the *sole* PI covering at least one real `1` minterm. A **Redundant PI** is one whose `1`s are all already covered by the other PIs you selected — dropping it leaves the logic completely unchanged.\n\nFor a **5-variable K-map** $F(A, B, C, D, E)$, do not draw a messy flat grid — picture **two 4-variable K-maps stacked like two floors of a building**: Floor 0 is $A = 0$ (minterms `0..15`), and Floor 1 is $A = 1$ (minterms `16..31`), both indexed by $BC$ rows and $DE$ columns.\n\nTwo cells at the **exact same $(BC, DE)$ spot** on both floors differ only in $A$ (their index differs by $16$!), so they are adjacent! Whenever a valid group on Floor 0 sits directly beneath an identical group on Floor 1, stack them into a single **3D group** of double the size and drop variable $A$."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — 5-Variable K-Map with Stacked Groups",
+              "problem": "Minimize $F(A, B, C, D, E) = \\sum m(0, 2, 5, 7, 8, 10, 15, 16, 18, 21, 23, 24, 26)$.",
+              "walkthrough": [
+                "Split the minterms onto two stacked 4-var maps ($BC$ rows, $DE$ columns). **Floor 0 ($A = 0$)**: `{0, 2, 5, 7, 8, 10, 15}`. **Floor 1 ($A = 1$)**: subtract $16$ from each index `16..31` to locate its coordinates — `{16, 18, 21, 23, 24, 26}` sit at coordinates `{0, 2, 5, 7, 8, 10}`!",
+                "Look for matching 4-corners: Floor 0 has `{0, 2, 8, 10}` ($A'C'E'$) and Floor 1 has the exact matching `{16, 18, 24, 26}` ($AC'E'$). Stack them into an **8-cell octet** — variable $A$ drops out, leaving **$C'E'$**!",
+                "Look at `{5, 7}` on Floor 0 ($A'B'CE$) and matching `{21, 23}` directly above it on Floor 1 ($AB'CE$). Stack them into a **4-cell quad** — variable $A$ drops out, leaving **$B'CE$**!",
+                "Only minterm **`15`** on Floor 0 remains (`01111`). Floor 1 does NOT have `31` (`11111`), so `15` can only pair with `7` (`00111`) inside Floor 0: that gives **$A'CDE$**.",
+                "Check EPIs: `m0` needs $C'E'$, `m5` needs $B'CE$, `m15` needs $A'CDE$. All 3 PIs are essential!"
+              ],
+              "answer": "$F = C'E' + B'CE + A'CDE$ (3 PIs, 3 EPIs).",
+              "takeaway": "In a 5-variable map, subtract 16 from indices 16–31 to test instantly whether a Floor-1 cell sits right above a Floor-0 cell!"
+            },
+            {
+              "type": "explain",
+              "heading": "Minimal POS (Grouping Zeros) and Cyclic K-Maps",
+              "body": "To read a **Minimal Product-of-Sums (POS)** directly without doing De Morgan algebra, simply **group the `0`s** (plus any helpful `d`s) just like you grouped `1`s! The only twist is reading off each group as a **sum term with inverted polarity**: a variable fixed at **`0` stays unprimed ($X$)**, and a variable fixed at **`1` gets primed ($X'$)**. Why? Because that sum term must evaluate to `0` on those cells!\n\nAlso beware **cyclic K-maps**, where the `1`s form a closed ring of overlapping pairs with no larger quad. Every minterm belongs to **2 different PIs**, so **EPI count is literally zero**, and there are two (or more) equally minimal SOP answers — meaning the minimal SOP is **not unique**."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.3 — Minimal POS by Grouping Zeros & Spotting Redundant PI",
+              "problem": "Find the minimal **POS** expression for $F(A, B, C, D) = \\sum m(1, 3, 4, 5, 6, 7, 9, 11, 12, 13)$ and identify any redundant PI among the `0`-groups.",
+              "walkthrough": [
+                "List the `0`-cells (maxterms) — every index from $0$ to $15$ not in the SOP list: `{0, 2, 8, 10, 14, 15}`.",
+                "Find all maximal groups (PIs of $F'$): (1) 4 corners `{0, 2, 8, 10}` have $B = 0, D = 0$ $\\to$ SOP term $B'D'$, POS sum term **$(B + D)$**; (2) pair `{14, 15}` has $A = 1, B = 1, C = 1$ $\\to$ POS sum term **$(A' + B' + C')$**; (3) pair `{10, 14}` has $A = 1, C = 1, D = 0$ $\\to$ POS sum term **$(A' + C' + D)$**.",
+                "Check essentiality on the `0`s: `0, 2, 8` are covered *only* by `{0, 2, 8, 10}` (EPI), and `15` is covered *only* by `{14, 15}` (EPI). Together they cover `{0, 2, 8, 10, 14, 15}` — **every single `0`!**",
+                "So pair `{10, 14}` (`A' + C' + D`) is a **redundant PI** and must be left out of the minimal POS! Double check a sample `0` (`m14 = 1110`): $(1 + 0)(0 + 0 + 0) = 0$. Sample `1` (`m12 = 1100`): $(1 + 0)(0 + 0 + 1) = 1$. Matches!"
+              ],
+              "answer": "Minimal POS $= (B + D)(A' + B' + C')$; redundant PI of $F'$ is `{10, 14}` (`A' + C' + D`).",
+              "takeaway": "In POS K-maps, `0` writes as $X$ and `1` writes as $X'$ — the exact opposite of SOP — and redundant PIs disappear once EPIs already cover every `0`."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Consider the 3-variable cyclic K-map $F(A, B, C) = \\sum m(0, 2, 3, 4, 5, 7)$. How many PIs and EPIs does it have, and write **both** minimal SOP forms.",
+              "hint": "Draw the $2 \\times 4$ map and check if any quad exists. Every `1` can pair in two directions — count all pairs around the ring!",
+              "solution": "No quad exists; the six `1`s form a ring of 6 pairs: `{0,2}`=$A'C'$, `{2,3}`=$A'B$, `{3,7}`=$BC$, `{7,5}`=$AC$, `{5,4}`=$AB'$, `{4,0}`=$B'C'$. So **PIs = 6** and **EPIs = 0** (every minterm sits in 2 pairs). Picking every *other* pair around the ring gives two equally minimal SOPs (3 terms / 6 literals each): **`A'C' + BC + AB'`** OR **`B'C' + A'B + AC`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves asking exact integer counts of PIs and EPIs (especially with don't cares or cyclic maps), switching silently from SOP to POS mid-question, or stacking a 5-variable map where indices differ by 16. Always write every single maximal group first before crossing off redundant ones."
+        },
+        {
+          "topic_id": "dl_combinational_adders_mux_decoders",
+          "number": "6",
+          "title": "Combinational Circuits: Adders, Subtractors, MUX, Demux, Decoders & Encoders",
+          "difficulty": "High-Scoring",
+          "est_minutes": 13,
+          "pyq_focus": "Half/full adder & subtractor, Ripple-Carry vs Carry-Lookahead delay & gate count, MUX trees, implementing Boolean functions with 2^n:1 and 2^{n-1}:1 MUX, demux, decoders & priority encoders",
+          "big_idea": "Instead of wiring random logic gates from scratch, combinational building blocks like adders, multiplexers, and decoders let us add fast and implement any truth table cleanly in one chip.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Adders, Subtractors, Ripple-Carry vs Carry-Lookahead Delay",
+              "body": "A **Half Adder** adds two bits ($S = A \\oplus B$, $C = AB$). A **Full Adder** adds three bits including incoming carry ($S = A \\oplus B \\oplus C_{\\text{in}}$, $C_{\\text{out}} = AB + C_{\\text{in}}(A \\oplus B)$). A **Full Subtractor** is almost identical: difference $D = A \\oplus B \\oplus B_{\\text{in}}$, and borrow-out $B_{\\text{out}} = A'B + B_{\\text{in}}(A \\oplus B)'$. Best of all, wiring an XOR gate on every $B_i$ input controlled by mode $M$ turns an $n$-bit adder into an **adder-subtractor** ($M = 0$ adds; $M = 1$ flips $B$ and sets $C_0 = 1$ for 2's complement subtraction!).\n\nIn a **Ripple-Carry Adder (RCA)**, stage $i$ must wait for stage $i - 1$'s carry before finishing its own carry — like passing a baton down a line of $n$ runners. So delay grows linearly: $T_{\\text{RCA}} = (n - 1)t_c + \\max(t_c, t_s)$.\n\nA **Carry-Lookahead Adder (CLA)** breaks that waiting line! Define two signals computed **simultaneously** for every bit at $t = 0$: **generate** $G_i = A_i B_i$ (creates a carry no matter what) and **propagate** $P_i = A_i \\oplus B_i$ (passes an incoming carry straight through). Expanding $C_{i+1} = G_i + P_i C_i$ expresses every carry directly from $C_0$ in **just 2 gate levels** (AND then OR), making ideal CLA delay a constant **4 gate levels** ($t_{\\text{XOR}} + t_{\\text{AND}} + t_{\\text{OR}} + t_{\\text{XOR}}$)!"
+            },
+            {
+              "type": "table",
+              "heading": "Ripple-Carry Adder (RCA) vs Ideal $n$-Bit Carry-Lookahead Adder (CLA)",
+              "headers": [
+                "Metric",
+                "$n$-Bit RCA",
+                "Ideal $n$-Bit CLA (Unlimited Fan-In)"
+              ],
+              "rows": [
+                [
+                  "Carry recurrence",
+                  "$C_{i+1} = G_i + P_i C_i$ (serial)",
+                  "$C_2 = G_1 + P_1 G_0 + P_1 P_0 C_0$ (parallel)"
+                ],
+                [
+                  "Delay scaling",
+                  "$O(n)$: $(n-1)t_c + \\max(t_c, t_s)$",
+                  "$O(1)$: $2 t_{\\text{XOR}} + t_{\\text{AND}} + t_{\\text{OR}}$"
+                ],
+                [
+                  "Carry-block AND gates",
+                  "$n$ (or $2n$ in FA)",
+                  "$\\frac{n(n+1)}{2}$ (e.g., 10 for 4-bit)"
+                ],
+                [
+                  "Carry-block OR gates",
+                  "$n$",
+                  "$n$"
+                ],
+                [
+                  "Maximum gate fan-in",
+                  "2 or 3 (constant)",
+                  "$n + 1$ (grows — why real CPUs chain 4-bit CLAs!)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Delay, Gate Count, and Cascaded 4-Bit CLA vs 16-Bit RCA",
+              "problem": "(a) A full adder has carry delay $t_c = 10\\text{ ns}$ and sum delay $t_s = 12\\text{ ns}$. Find the worst-case delay of a 16-bit RCA. (b) Compare gate-level delay ($t_{\\text{AND}} = t_{\\text{OR}} = 1\\text{ ns}$, $t_{\\text{XOR}} = 2\\text{ ns}$) of a 16-bit RCA, an ideal 16-bit CLA (plus its AND/OR gate count & max fan-in), and four cascaded 4-bit CLA blocks.",
+              "walkthrough": [
+                "For $(a)$, plug $n = 16, t_c = 10, t_s = 12$ into $T_{\\text{RCA}} = (n - 1)t_c + \\max(t_c, t_s) = 15(10) + \\max(10, 12) = 150 + 12 = \\mathbf{162\\text{ ns}}$ (sum $S_{15}$ arrives 2 ns after carry $C_{16}$).",
+                "For $(b)$ RCA at gate level: all $P_i = A_i \\oplus B_i$ finish at $t = 2\\text{ ns}$ (and $G_i = A_i B_i$ at $1\\text{ ns}$). Each carry $C_{i+1} = G_i + P_i C_i$ adds $1 + 1 = 2\\text{ ns}$: $C_1$ at $4$, $C_2$ at $6$, $\\dots$, $C_{15}$ at $32$, $C_{16}$ at $34\\text{ ns}$. Sum $S_{15} = P_{15} \\oplus C_{15}$ finishes at $32 + 2 = \\mathbf{34\\text{ ns}}$.",
+                "For ideal 16-bit CLA: $P_i, G_i$ at $t = 2$, all carries finish 2 levels later at $t = 2 + 1 + 1 = 4$, and all sums finish at $4 + 2 = \\mathbf{6\\text{ ns}}$! Cost: $\\#\\text{AND} = 16\\cdot 17 / 2 = \\mathbf{136}$, $\\#\\text{OR} = \\mathbf{16}$, max fan-in $= 16 + 1 = \\mathbf{17}$ (huge!).",
+                "For 4 cascaded 4-bit CLA blocks (group-carry ripples between blocks): all $P_i, G_i$ finish at $t = 2$. $C_4$ finishes at $4$, $C_8$ at $6$, $C_{12}$ at $8$. Inside block 4, $C_{15}$ arrives at $8 + 2 = 10$, and $S_{15}$ finishes at $10 + 2 = \\mathbf{12\\text{ ns}}$ — almost 3x faster than RCA with tiny fan-in 5!"
+              ],
+              "answer": "(a) $162\\text{ ns}$; (b) RCA $= 34\\text{ ns}$, Ideal CLA $= 6\\text{ ns}$ (136 AND, 16 OR, fan-in 17), Cascaded 4-bit CLAs $= 12\\text{ ns}$.",
+              "takeaway": "Watch which signal arrives last — $S_{n-1}$ uses $C_{n-1}$ plus $t_{\\text{XOR}}$, which may tie or beat $C_n$ depending on $t_c$ vs $t_s$!"
+            },
+            {
+              "type": "explain",
+              "heading": "Multiplexers: Tree Sizing, Universality, and Shannon Folding",
+              "body": "A **Multiplexer (MUX)** is a digital railroad switch: a $2^s$-to-1 MUX has $s$ select lines that pick **which one** of its $2^s$ data inputs passes straight to the single output. To build a giant $M$-to-1 MUX from smaller $k$-to-1 MUXes, divide and round up stage by stage until you reach 1: $N = \\sum \\lceil M / k^j \\rceil$. When $M$ is an exact power of $k$ ($M = k^t$), this collapses to the super-fast formula **$(M - 1)/(k - 1)$**.\n\nA MUX is also a ready-made truth table! With a **$2^n$-to-1 MUX**, wire all $n$ variables to the select lines and feed `0` or `1` directly to each data input. Even better, a **$2^{n-1}$-to-1 MUX** can implement **any $n$-variable function** with zero extra gates! Connect $n - 1$ variables to the select lines, then use Shannon expansion for the single remaining variable $x$ — every data input simply becomes one of **`0`, `1`, `x`, or `x'`**."
+            },
+            {
+              "type": "table",
+              "heading": "Building Any 2-Input Gate Using One 2:1 MUX (Select $S = A$)",
+              "headers": [
+                "Gate",
+                "Formula",
+                "Data Input `I0` ($A=0$)",
+                "Data Input `I1` ($A=1$)"
+              ],
+              "rows": [
+                [
+                  "NOT ($A'$)",
+                  "$A'\\cdot 1 + A\\cdot 0$",
+                  "`1`",
+                  "`0`"
+                ],
+                [
+                  "AND ($AB$)",
+                  "$A'\\cdot 0 + A\\cdot B$",
+                  "`0`",
+                  "`B`"
+                ],
+                [
+                  "OR ($A + B$)",
+                  "$A'\\cdot B + A\\cdot 1$",
+                  "`B`",
+                  "`1`"
+                ],
+                [
+                  "XOR ($A \\oplus B$)",
+                  "$A'\\cdot B + A\\cdot B'$",
+                  "`B`",
+                  "`B'`"
+                ],
+                [
+                  "XNOR ($A \\odot B$)",
+                  "$A'\\cdot B' + A\\cdot B$",
+                  "`B'`",
+                  "`B`"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Non-Power MUX Tree & Arbitrary Select Lines",
+              "problem": "(a) Find the minimum number of 4:1 MUXes needed to build a 20:1 MUX (and compare with a 64:1 MUX). (b) Implement $F(A, B, C, D) = \\sum m(1, 3, 4, 5, 10, 11, 14)$ on an 8:1 MUX with $(S_2, S_1, S_0) = (A, B, C)$. (c) Implement $G(A, B, C) = \\sum m(0, 2, 3, 5, 7)$ on a 4:1 MUX with **non-consecutive selects** $S_1 = A, S_0 = C$.",
+              "walkthrough": [
+                "For $(a)$, 20 is NOT a power of 4 — never use $(20-1)/3$! Stage 1: $\\lceil 20/4 \\rceil = 5$ MUXes. Stage 2: $\\lceil 5/4 \\rceil = 2$ MUXes. Stage 3: $\\lceil 2/4 \\rceil = 1$ MUX. Total $= 5 + 2 + 1 = \\mathbf{8}$. (By contrast, $64 = 4^3$, so shortcut gives $(64 - 1)/(4 - 1) = 63 / 3 = \\mathbf{21}$.)",
+                "For $(b)$, pair consecutive minterms for $D = 0$ (even) and $D = 1$ (odd) under each $ABC$: `I0`(0,1)=`D`, `I1`(2,3)=`D`, `I2`(4,5)=`1`, `I3`(6,7)=`0`, `I4`(8,9)=`0`, `I5`(10,11)=`1`, `I6`(12,13)=`0`, `I7`(14,15)=`D'`.",
+                "For $(c)$, the leftover variable is **$B$**, so write the $(B = 0, B = 1)$ minterm pair for each $(A, C)$! `I0` ($AC=00$): `(m0, m2)` = `(1, 1)` $\\to$ **`1`**. `I1` ($AC=01$): `(m1, m3)` = `(0, 1)` $\\to$ **`B`**. `I2` ($AC=10$): `(m4, m6)` = `(0, 0)` $\\to$ **`0`**. `I3` ($AC=11$): `(m5, m7)` = `(1, 1)` $\\to$ **`1`**."
+              ],
+              "answer": "(a) 8 (for 20:1), 21 (for 64:1); (b) `(D, D, 1, 0, 0, 1, 0, D')`; (c) `(I0, I1, I2, I3) = (1, B, 0, 1)`.",
+              "takeaway": "If the select lines are NOT the leftmost variables, never blindly pair `(0,1), (2,3)` — write the exact `(data=0, data=1)` minterm index for every select code!"
+            },
+            {
+              "type": "explain",
+              "heading": "Demultiplexers, Decoders, and Priority Encoders",
+              "body": "A **Demultiplexer (Demux)** reverses a MUX: it routes **1 data line** out to one of $2^s$ outputs chosen by $s$ select lines. Turn that single data line into an **Enable (`EN`)** pin and you get an **$n$-to-$2^n$ Decoder**: exactly one of the $2^n$ outputs activates to match the $n$-bit input code.\n\nAn **active-high** decoder outputs every **minterm** ($m_0, \\dots, m_{2^n - 1}$), so simply **OR** the required minterm pins to build any SOP function! An **active-low** decoder outputs every **maxterm** ($M_0, \\dots, M_{2^n - 1}$), so **AND** the `0`-row pins for POS — or **NAND** the `1`-row pins (by De Morgan, `NAND(m0', m2') = m0 + m2`!) for SOP. To build a bigger $a$-to-$2^a$ decoder from $b$-to-$2^b$ decoders with `EN`, put $2^{a - b}$ decoders at the output stage and decode the upper $(a - b)$ bits to enable one of them.\n\nAn **Encoder** does the reverse ($2^n$ inputs to $n$ bits), but breaks if two inputs are `1` simultaneously. A **Priority Encoder** solves that cleanly: it encodes the **highest-priority** (usually highest-index) active input and adds a valid bit `V` (`V = 0` tells you all inputs are `0`, so the code `00` is not mistaken for `I0 = 1`!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 6.3 — Decoder Trees, Active-Low Implementation & Priority Encoder",
+              "problem": "(a) How many 3-to-8 decoders (with Enable) build a 6-to-64 decoder? (b) Implement $F(A, B, C) = \\sum m(1, 4, 7)$ using a single active-low 3-to-8 decoder and one gate. (c) In a 4-to-2 priority encoder ($I_3$ highest priority), what are $(Y_1, Y_0, V)$ for input $(I_3, I_2, I_1, I_0) = (0, 1, 0, 1)$?",
+              "walkthrough": [
+                "For $(a)$, here $a = 6, b = 3$. The output layer needs $2^{6 - 3} = 2^3 = \\mathbf{8}$ decoders (all fed the lower 3 bits). To pick which one of the 8 turns on, feed the upper 3 bits into **1 more** 3-to-8 decoder whose 8 outputs drive the 8 `EN` pins! Total $= 8 + 1 = \\mathbf{9}$.",
+                "For $(b)$, an active-low decoder outputs $\\overline{m_1}, \\overline{m_4}, \\overline{m_7}$ at pins 1, 4, and 7. Wire those 3 pins into one **3-input NAND gate**: $(\\overline{m_1} \\cdot \\overline{m_4} \\cdot \\overline{m_7})' = m_1 + m_4 + m_7 = F$! (Equivalently, an AND gate on the other 5 pins works too, though a 3-input NAND is cheaper.)",
+                "For $(c)$, $I_3 = 0$ so check $I_2$: $I_2 = 1$! Even though $I_0$ is also $1$, $I_2$ has higher priority, so $I_0$ is ignored (`X`). Output code for index 2 is $Y_1 Y_0 = 10$, with valid flag $V = 1$."
+              ],
+              "answer": "(a) **9** decoders; (b) 3-input **NAND** on pins `1, 4, 7`; (c) $(Y_1, Y_0, V) = (1, 0, 1)$.",
+              "takeaway": "Active-high decoder + OR = SOP; active-low decoder + NAND = SOP (and active-low + AND = POS)!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Find the minimum number of 4:1 MUXes to build a 35:1 MUX. Also implement $F(A, B, C) = \\sum m(1, 2, 4, 7)$ using a 4:1 MUX with select lines $S_1 = A, S_0 = B$.",
+              "hint": "Compute $\\lceil 35/4 \\rceil$, then round up again until reaching 1. For the 4:1 MUX, check each $(m_{2k}, m_{2k+1})$ pair for $C$.",
+              "solution": "MUX tree: Stage 1 $= \\lceil 35/4 \\rceil = 9$, Stage 2 $= \\lceil 9/4 \\rceil = 3$, Stage 3 $= \\lceil 3/4 \\rceil = 1$. Total $= 9 + 3 + 1 =$ **13** MUXes. For $F(A, B, C) = \\sum m(1, 2, 4, 7)$ with $S_1=A, S_0=B$: `I0`(0,1)=`C`, `I1`(2,3)=`C'`, `I2`(4,5)=`C'`, `I3`(6,7)=`C`. Answer: **`(C, C', C', C)`** (which is actually 3-input XOR!)."
+            }
+          ],
+          "how_gate_asks_it": "This is a goldmine chapter: GATE routinely asks RCA vs CLA delay (careful about gate fan-in and whether $S_{n-1}$ beats $C_n$), non-power-of-$k$ MUX trees, and 4:1/8:1 MUX Shannon problems with scrambled select lines. Double-check active-high vs active-low bubbles on every decoder diagram!"
+        },
+        {
+          "topic_id": "dl_sequential_ff_counters_fsm",
+          "number": "7",
+          "title": "Sequential Circuits: Latches, Flip-Flops, Counters, Shift Registers & FSMs",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "SR/JK/D/T truth, characteristic & excitation tables, FF conversions, setup/hold/skew timing, ripple vs sync Mod-N counters, shift registers, Ring/Johnson counters, Mealy vs Moore FSMs",
+          "big_idea": "Combinational circuits forget the moment inputs change; adding feedback and a clock gives digital systems memory, turning simple switches into registers, counters, and full state machines.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Latches vs Flip-Flops, Race-Around, and the Master FF Table",
+              "body": "A **latch** is **level-sensitive** — like leaving a door propped open the whole time `CLK = 1`, so any input change leaks straight through to the output. A **flip-flop (FF)** is **edge-triggered** — like snapping a camera photo strictly on the rising (`0 -> 1`) or falling (`1 -> 0`) edge of the clock, locking the output steady for the rest of the cycle.\n\nIn a level-sensitive **JK latch**, setting `J = K = 1` creates the **race-around condition**: the output toggles, feeds right back, and toggles over and over during the same `CLK = 1` pulse until the final state is garbage! Switching to **edge-triggered** or **master-slave** JK flip-flops fixes it cleanly because the output changes only once per clock edge.\n\nMemorize **both directions** for all 4 flip-flops: the **characteristic equation** gives next state $Q^+$ from inputs and $Q$, while the **excitation table** flips the question — given the jump $Q \\to Q^+$, what inputs must we feed to make it happen? (That reverse table powers every FF conversion and counter design!)"
+            },
+            {
+              "type": "table",
+              "heading": "Master Flip-Flop Reference: Characteristic & Excitation Tables",
+              "headers": [
+                "Transition $Q \\to Q^+$",
+                "SR (`S, R`)",
+                "JK (`J, K`)",
+                "D (`D`)",
+                "T (`T`)"
+              ],
+              "rows": [
+                [
+                  "`0 -> 0` (reset/hold)",
+                  "`0, X`",
+                  "`0, X`",
+                  "`0`",
+                  "`0`"
+                ],
+                [
+                  "`0 -> 1` (set/toggle)",
+                  "`1, 0`",
+                  "`1, X`",
+                  "`1`",
+                  "`1`"
+                ],
+                [
+                  "`1 -> 0` (reset/toggle)",
+                  "`0, 1`",
+                  "`X, 1`",
+                  "`0`",
+                  "`1`"
+                ],
+                [
+                  "`1 -> 1` (set/hold)",
+                  "`X, 0`",
+                  "`X, 0`",
+                  "`1`",
+                  "`0`"
+                ],
+                [
+                  "**Char. Equation $Q^+$**",
+                  "$S + R'Q$ ($SR=0$)",
+                  "$JQ' + K'Q$",
+                  "$D$",
+                  "$T \\oplus Q$"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 7.1 — Systematic Flip-Flop Conversion (SR→JK, D→JK, T→D)",
+              "problem": "Using the excitation table, design: (a) a JK FF from an SR FF, (b) a JK FF from a D FF, and (c) a D FF from a T FF.",
+              "walkthrough": [
+                "For **any** FF conversion: write the **target** FF's desired $(Q, \\text{inputs}) \\to Q^+$, look up the **available** FF's required inputs for each $Q \\to Q^+$, and simplify with a K-map!",
+                "For $(a)$ **SR $\\to$ JK**: check all 4 JK cases. `0 -> 0` (`J=0, K=X`): SR needs `0, X`. `0 -> 1` (`J=1, K=X`): SR needs `1, 0`. `1 -> 0` (`J=X, K=1`): SR needs `0, 1`. `1 -> 1` (`J=X, K=0`): SR needs `X, 0`. K-map gives **$S = JQ'$** and **$R = KQ$**! (Check the forbidden state: $S\\cdot R = JQ'KQ = 0$ always — safe!)",
+                "For $(b)$ **D $\\to$ JK**: since $D = Q^+$ directly, just copy the JK characteristic equation: **$D = JQ' + K'Q$**!",
+                "For $(c)$ **T $\\to$ D**: since $T = Q \\oplus Q^+$ and we want $Q^+ = D$, we immediately get **$T = D \\oplus Q$** (check: if $D = Q$, $T = 0$ holds; if $D \\neq Q$, $T = 1$ flips!)."
+              ],
+              "answer": "(a) $S = JQ',\\ R = KQ$; (b) $D = JQ' + K'Q$; (c) $T = D \\oplus Q$.",
+              "takeaway": "For D or T targets, skip the full table: $D = Q^+$ and $T = Q \\oplus Q^+$ give the answer in one line!"
+            },
+            {
+              "type": "explain",
+              "heading": "Setup Time, Hold Time, and Clock Skew",
+              "body": "Every edge-triggered flip-flop has a tiny 'do-not-move' photo window around the clock edge: data must arrive and stay steady for **$t_{\\text{setup}}$ before** the edge, and keep staying steady for **$t_{\\text{hold}}$ after** the edge. If data changes inside that window, the FF can go *metastable* (stuck briefly between 0 and 1).\n\nSuppose a launching FF sends data through combinational logic (delay $t_{\\text{comb}}$) to a capturing FF, and the clock reaches the capture FF **$t_{\\text{skew}} = t_{\\text{clk,cap}} - t_{\\text{clk,launch}}$** later. For **setup** (data cannot arrive too *late*), we need $T_{\\text{clk}} \\ge t_{cq,\\max} + t_{\\text{comb},\\max} + t_{\\text{setup}} - t_{\\text{skew}}$. For **hold** (new data cannot race ahead and overwrite old data too *early*), we need $t_{cq,\\min} + t_{\\text{comb},\\min} \\ge t_{\\text{hold}} + t_{\\text{skew}}$.\n\nNotice the classic tradeoff: **positive skew** (capture clock arrives later) gives data extra time, so it **helps setup** (faster $f_{\\max}$!) — but simultaneously **hurts hold**! And notice $T_{\\text{clk}}$ does not even appear in the hold inequality, so **slowing down the clock NEVER fixes a hold violation** (you must add min-path delay buffers instead!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 7.2 — Setup/Hold Timing with Clock Skew & Ripple Counter $f_{\\max}$",
+              "problem": "(a) Flip-flops have $t_{cq} \\in [4, 8]\\text{ ns}$, $t_{\\text{setup}} = 3\\text{ ns}$, $t_{\\text{hold}} = 5\\text{ ns}$, and logic between them has $t_{\\text{comb}} \\in [6, 15]\\text{ ns}$. Find $f_{\\max}$ and hold status when $t_{\\text{skew}} = +2\\text{ ns}$, then again when $t_{\\text{skew}} = -2\\text{ ns}$. (b) A 4-bit ripple counter has $t_{pd,\\text{FF}} = 15\\text{ ns}$ and reset-decode gate delay $t_{\\text{decode}} = 10\\text{ ns}$. Find its $f_{\\max}$.",
+              "walkthrough": [
+                "For $(a)$ with $t_{\\text{skew}} = +2\\text{ ns}$: setup gives $T_{\\text{clk}} \\ge 8 + 15 + 3 - 2 = \\mathbf{24\\text{ ns}}$, so $f_{\\max} = 1000 / 24 \\approx \\mathbf{41.67\\text{ MHz}}$. Hold check: $t_{cq,\\min} + t_{\\text{comb},\\min} = 4 + 6 = 10\\text{ ns}$ vs $t_{\\text{hold}} + t_{\\text{skew}} = 5 + 2 = 7\\text{ ns}$. Since $10 \\ge 7$, hold **PASSES** (margin $3\\text{ ns}$).",
+                "With $t_{\\text{skew}} = -2\\text{ ns}$ (capture clock arrives *early*): setup becomes tighter, $T_{\\text{clk}} \\ge 8 + 15 + 3 - (-2) = \\mathbf{28\\text{ ns}}$, so $f_{\\max} = 1000 / 28 \\approx \\mathbf{35.71\\text{ MHz}}$. Hold becomes easier: $10 \\ge 5 + (-2) = 3\\text{ ns}$, **PASSES** (margin $7\\text{ ns}$).",
+                "For $(b)$, in an asynchronous (ripple) counter, worst case happens when all $n = 4$ FFs toggle in sequence (`1111 -> 0000`), so the minimum clock period is $T_{\\text{clk}} \\ge n\\,t_{pd,\\text{FF}} + t_{\\text{decode}} = 4(15) + 10 = \\mathbf{70\\text{ ns}}$. Thus $f_{\\max} = 1000 / 70 \\approx \\mathbf{14.29\\text{ MHz}}$."
+              ],
+              "answer": "(a) $+2\\text{ ns}$: $41.67\\text{ MHz}$ (hold OK); $-2\\text{ ns}$: $35.71\\text{ MHz}$ (hold OK). (b) $14.29\\text{ MHz}$.",
+              "takeaway": "Always plug **max** delays into setup and **min** delays into hold, and remember `t_skew = t_cap - t_launch`."
+            },
+            {
+              "type": "explain",
+              "heading": "Counters, Shift Registers, Ring/Johnson, and Mealy vs Moore FSMs",
+              "body": "An **asynchronous (ripple) counter** wires one FF's output directly to the next FF's clock: simple hardware, but slow! For UP vs DOWN polarity: **opposite polarity = UP** (`NEG-edge` with `Q -> CLK`, or `POS-edge` with `Q' -> CLK`), while **same polarity = DOWN**. A **synchronous counter** clocks every FF at the same instant — much faster and glitch-free. To build a **Mod-$N$** counter with a reset detector on state $K$: an **asynchronous clear** resets *immediately* (transient `K`, so **Mod-$K$**), whereas a **synchronous clear** waits for the next clock edge (stable `K`, so **Mod-$(K + 1)$**)! Cascading Mod-$M$ and Mod-$N$ divides frequency by $M \\cdot N$.\n\n**Shift registers** slide bits one place per clock in four modes: **SISO** (serial in/out: $n$ clocks to load, $n - 1$ more to shift all out), **SIPO** ($n$ clocks load, parallel read instant), **PISO** (1 clock load, $n - 1$ shifts out), and **PIPO** (1 clock load/read). Feeding $Q_0$ back to $D_{n-1}$ gives a **Ring counter** ($N = n$ states); feeding **$Q_0'$** back gives a **Johnson (twisted-ring) counter** ($N = 2n$ states, decoded with 2-input AND gates!).\n\nFinally, **Finite State Machines (FSMs)** come in two flavors. A **Mealy machine** puts outputs on *arrows* (depends on current state **and** current input) — reacts 1 cycle faster and needs fewer states (**$k$ states** for a length-$k$ sequence detector). A **Moore machine** puts outputs inside *circles* (depends strictly on state) — glitch-free, 1-cycle lag, and needs **$k + 1$ states**."
+            },
+            {
+              "type": "table",
+              "heading": "Quick Comparison: Mealy vs Moore & Ring vs Johnson",
+              "headers": [
+                "Comparison Axis",
+                "Mealy / Ring",
+                "Moore / Johnson"
+              ],
+              "rows": [
+                [
+                  "FSM Output depends on",
+                  "Present state + Present input",
+                  "Present state ONLY"
+                ],
+                [
+                  "Length-$k$ non-trivial sequence detector",
+                  "$k$ states (reacts on last bit)",
+                  "$k + 1$ states (glitch-free)"
+                ],
+                [
+                  "Ring vs Johnson states ($n$ FFs)",
+                  "Ring ($Q_0 \\to D_{n-1}$): **$n$ states**",
+                  "Johnson ($Q_0' \\to D_{n-1}$): **$2n$ states**"
+                ],
+                [
+                  "Johnson unused states (warning)",
+                  "Not self-correcting by default",
+                  "Check for lock-up cycle!"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 7.3 — Counter Cycle Analysis, Lock-Up, and Overlapping `1011` FSM",
+              "problem": "(a) Trace a 3-bit **Johnson counter** ($Q_0' \\to D_2$, right shift) starting from `000` and check what happens to unused states `010` (2) and `101` (5). (b) A 3-bit synchronous JK counter has $J_2 = Q_1 Q_0,\\ K_2 = 1;\\ J_1 = K_1 = Q_0;\\ J_0 = Q_2',\\ K_0 = 1$. Find its modulus and whether it is self-correcting. (c) How many states do overlapping Mealy vs Moore detectors need for `1011`?",
+              "walkthrough": [
+                "For $(a)$, each clock shifts right and inserts $Q_0'$ on the left. From `000`: `000 -> 100 -> 110 -> 111 -> 011 -> 001 -> 000` — **6 states** ($2n = 6$). Now test unused state `010`: $Q_0' = 1 \\to$ `101`. Next clock from `101`: $Q_0' = 0 \\to$ **`010`**! It is trapped in a **lock-up cycle** `2 <-> 5` (NOT self-correcting!).",
+                "For $(b)$, use $Q^+ = JQ' + K'Q$ from `000`: `000` ($J_2K_2=01, J_1K_1=00, J_0K_0=11$) $\\to$ `001`; `001` $\\to$ `010`; `010` $\\to$ `011`; `011` ($J_2=1, K_2=1$) $\\to$ `100`; `100` ($J_0=0, K_0=1$) $\\to$ `000`! Main cycle is `0 -> 1 -> 2 -> 3 -> 4 -> 0` (**Mod-5**).",
+                "Test all 3 unused states for lock-up: `101` $\\to$ `010` (enters main cycle!), `110` $\\to$ `010` (enters!), `111` $\\to$ `000` (enters!). Every unused state returns safely, so the counter **is self-correcting**!",
+                "For $(c)$, pattern `1011` has length $k = 4$. **Mealy** needs **4 states**: `S0` (none), `S1` (`1`), `S2` (`10`), `S3` (`101`, outputs `1` on input `1` and jumps back to `S1` for overlap!). **Moore** needs **5 states**: `S0, S1, S2, S3`, plus `S4` (`1011`, outputs `1`, jumps to `S1` on `1` or `S2` on `0`)."
+              ],
+              "answer": "(a) 6-state cycle with lock-up `2 <-> 5`; (b) Mod-5, self-correcting; (c) Mealy = **4** states, Moore = **5** states.",
+              "takeaway": "When asked if a counter is self-correcting, you must explicitly plug *every* unused state into the next-state equations — never guess!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A 4-bit binary up-counter uses **negative-edge** JK FFs ($J = K = 1$) with `Q` driving the next FF's `CLK`, and has an **asynchronous active-low clear** driven by $\\text{NAND}(Q_3, Q_2)$. Find its modulus and its $f_{\\max}$ if $t_{pd,\\text{FF}} = 15\\text{ ns}$ and $t_{\\text{NAND}} = 10\\text{ ns}$.",
+              "hint": "First check UP/DOWN polarity (neg-edge + `Q` = opposite!). Then find the smallest binary number with both $Q_3 = 1$ and $Q_2 = 1$, and apply the async-reset rule.",
+              "solution": "Opposite polarity (`NEG-edge + Q -> CLK`) confirms it counts **UP**. `NAND(Q3, Q2)` drops LOW the instant the counter reaches `1100` (decimal **12**). Because the clear is **asynchronous**, `12` is only a transient glitch and resets immediately to `0000` — stable states are `0..11`, so it is a **Mod-12 counter**! Worst-case delay $= 4 \\times 15 + 10 = 70\\text{ ns}$, so $f_{\\max} = 1000 / 70 \\approx \\mathbf{14.29\\text{ MHz}}$."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests sequential circuits through timing inequalities with clock skew (watch whether `t_skew` is defined as capture minus launch!), async vs sync reset Mod-$N$ traps, ripple counter UP/DOWN polarity, and tracing one unusual JK/D/T counter or counting Mealy vs Moore states for a sequence detector."
+        }
       ]
     }
   ]

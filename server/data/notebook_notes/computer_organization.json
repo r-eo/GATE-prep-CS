@@ -537,7 +537,7 @@
             "Structural hazard -> duplicate hardware (separate I-Cache & D-Cache).",
             "Data RAW (true) -> forwarding (ALU->ALU = 0 stalls; LW->ALU = 1 stall). WAR/WAW -> register renaming (out-of-order only).",
             "Control (branch) -> branch delay slot, prediction, or resolve earlier in ID instead of EX.",
-            "No forwarding in 5-stage (write in WB cycle 5, read in ID cycle 2): back-to-back RAW = 2 stalls; distance-2 RAW = 1 stall (if no split-cycle regfile; 0 if WB writes 1st half & ID reads 2nd half!)."
+            "No forwarding in 5-stage (write in WB cycle 5, read in ID cycle 2): with split-cycle regfile (WB writes 1st half, ID reads 2nd half), distance-1 RAW = 2 stalls, distance-2 = 1 stall, distance-3 = 0 stalls; without split-cycle regfile, add 1 stall to each (3, 2, 1 stalls)."
           ]
         },
         {
@@ -630,6 +630,972 @@
             "EMAT = 0.90(110) + 0.10(310) = 99 + 31 = 130 ns.",
             "Shortcut: t_tlb + t_m + (1-h)*m*t_m = 10 + 100 + 0.10(2)(100) = 130 ns."
           ]
+        }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "isa_format_expanding_opcodes",
+          "number": "1",
+          "title": "Instruction Set Architecture, Instruction Format & Expanding Opcodes",
+          "difficulty": "Foundational",
+          "est_minutes": 12,
+          "pyq_focus": "Machine Instruction, Instruction Format, CISC RISC Architecture, Instruction Set Architecture, Instruction Execution",
+          "big_idea": "An instruction is simply a packed row of bits telling the CPU what job to do and where to find its inputs — and by borrowing unused opcode bit-patterns, a fixed-size instruction can squeeze in far more commands than you might expect.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "What an Instruction Looks Like (Zero to Three Addresses)",
+              "body": "Think of a machine instruction like a tiny kitchen order ticket. It has two parts: an **opcode** (the action, such as `ADD` or `LOAD`) and zero or more **operand fields** (which registers or memory slots hold the ingredients and where to put the result).\n\nMachines are grouped by how many explicit operand addresses they write in one ALU instruction. A **3-address** machine names both inputs and the destination on one line, a **2-address** machine overwrites one input with the answer, a **1-address** machine quietly uses a built-in **accumulator (`AC`)** register, and a **0-address** machine pops inputs off a hardware **stack** and pushes the answer right back.\n\nNotice the trade-off: fewer addresses per instruction make each instruction shorter, yet the program needs *more* instructions to finish the same formula. Fixed-length instructions keep hardware decoding simple and fast, while variable-length instructions save memory space."
+            },
+            {
+              "type": "table",
+              "heading": "Comparing Zero-, One-, Two-, and Three-Address Formats",
+              "headers": [
+                "Format",
+                "Explicit Operands",
+                "Where ALU Result Goes",
+                "Typical Instruction Size",
+                "Main Trade-Off"
+              ],
+              "rows": [
+                [
+                  "3-Address",
+                  "2 sources + 1 dest",
+                  "Named destination register/slot",
+                  "Longest",
+                  "Fewest instructions; wide instruction word"
+                ],
+                [
+                  "2-Address",
+                  "1 dest/src + 1 src",
+                  "Overwrites first operand",
+                  "Medium-long",
+                  "Destroys one input unless copied first"
+                ],
+                [
+                  "1-Address",
+                  "1 operand + hidden `AC`",
+                  "Accumulator (`AC`)",
+                  "Short",
+                  "Extra `LOAD`/`STORE` traffic through `AC`"
+                ],
+                [
+                  "0-Address",
+                  "None (ALU ops)",
+                  "Top of stack (`TOS`)",
+                  "Shortest ALU ops",
+                  "Highest instruction count; stack-only flow"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "Assembly Comparison — Computing Z = (A + B) * (C + D) Without Changing A, B, C, or D",
+              "code": "; 3-Address (all memory operands, 3 instructions)\nADD  T1, A, B        ; T1 <- A + B\nADD  T2, C, D        ; T2 <- C + D\nMUL  Z,  T1, T2      ; Z  <- T1 * T2\n\n; 2-Address (all memory operands, 5 instructions)\nMOV  Z, A            ; Z <- A\nADD  Z, B            ; Z <- A + B\nMOV  T, C            ; T <- C\nADD  T, D            ; T <- C + D\nMUL  Z, T            ; Z <- (A + B) * (C + D)\n\n; 1-Address (accumulator AC, 7 instructions)\nLOAD A               ; AC <- A\nADD  B               ; AC <- A + B\nSTORE T              ; T  <- A + B\nLOAD C               ; AC <- C\nADD  D               ; AC <- C + D\nMUL  T               ; AC <- (C + D) * (A + B)\nSTORE Z              ; Z  <- AC\n\n; 0-Address (stack machine, 8 instructions)\nPUSH A               ; stack: [A]\nPUSH B               ; stack: [A, B]\nADD                  ; stack: [A+B]\nPUSH C               ; stack: [A+B, C]\nPUSH D               ; stack: [A+B, D]\nADD                  ; stack: [A+B, C+D]\nMUL                  ; stack: [(A+B)*(C+D)]\nPOP  Z               ; Z <- (A+B)*(C+D)"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — Instruction Count vs Total Program Size in Bytes",
+              "problem": "Using the four snippets above for $Z = (A + B) \\times (C + D)$, suppose every opcode takes $1\\text{ byte}$ and every memory address takes $2\\text{ bytes}$. (For the 0-address machine, `PUSH`/`POP` include one memory address while ALU ops have only an opcode.) Which format gives the fewest instructions, and which gives the smallest program in bytes?",
+              "walkthrough": [
+                "Find the size of one instruction in each format by adding opcode + address fields: 3-address = $1 + 3(2) = 7\\text{ B}$; 2-address = $1 + 2(2) = 5\\text{ B}$; 1-address = $1 + 1(2) = 3\\text{ B}$; 0-address = $3\\text{ B}$ for `PUSH`/`POP` and $1\\text{ B}$ for `ADD`/`MUL`.",
+                "Multiply instruction count by size: 3-address $= 3 \\times 7 = 21\\text{ B}$; 2-address $= 5 \\times 5 = 25\\text{ B}$; 1-address $= 7 \\times 3 = 21\\text{ B}$.",
+                "For 0-address, there are 5 `PUSH`/`POP` instructions ($5 \\times 3 = 15\\text{ B}$) and 3 ALU instructions ($3 \\times 1 = 3\\text{ B}$), giving $15 + 3 = 18\\text{ B}$."
+              ],
+              "answer": "Fewest instructions: **3-address** ($3$ instructions). Smallest code size: **0-address** ($18\\text{ bytes}$, vs $21\\text{ B}$, $25\\text{ B}$, and $21\\text{ B}$).",
+              "takeaway": "Short instruction count does not guarantee smaller binary size — always compute bytes per instruction separately when operand fields vary."
+            },
+            {
+              "type": "explain",
+              "heading": "RISC vs CISC: Keep It Simple or Pack It All In?",
+              "body": "CPU designers face two classic philosophies. **CISC** (Complex Instruction Set Computer) packs multi-step tasks — even memory-to-memory string copies — into a single instruction so assembly programs stay short. **RISC** (Reduced Instruction Set Computer) keeps only simple, fixed-length instructions and follows a **load-store design**: only `LOAD` and `STORE` touch memory, while arithmetic works strictly on registers.\n\nWhy do modern high-speed processors favor RISC ideas? When every instruction is the same width and takes roughly the same simple steps, the CPU can overlap them smoothly in a **pipeline** (covered in Topic 4) and use a fast hardwired control unit. The compiler handles the extra work of breaking big operations into clean register steps."
+            },
+            {
+              "type": "table",
+              "heading": "RISC vs CISC at a Glance",
+              "headers": [
+                "Feature",
+                "RISC",
+                "CISC"
+              ],
+              "rows": [
+                [
+                  "Instruction length",
+                  "Fixed (e.g., 32 bits)",
+                  "Variable (e.g., 1 to 15 bytes)"
+                ],
+                [
+                  "Memory access",
+                  "Load-store only",
+                  "ALU ops can access memory directly"
+                ],
+                [
+                  "General-purpose registers",
+                  "Many (often 32+)",
+                  "Fewer (traditionally 8 to 16)"
+                ],
+                [
+                  "Addressing modes",
+                  "Few, simple modes",
+                  "Many complex modes"
+                ],
+                [
+                  "Control unit",
+                  "Usually hardwired (fast)",
+                  "Often microprogrammed (flexible)"
+                ],
+                [
+                  "Design goal",
+                  "Low CPI and clean pipelining",
+                  "High code density, fewer instructions"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Expanding Opcodes: The Escape-Prefix Trick",
+              "body": "Suppose a CPU uses a fixed $n$-bit instruction word and $R$ registers, so each register field takes $b = \\lceil \\log_2 R \\rceil$ bits. In a 3-address format, the opcode gets the leftover $n - 3b$ bits, giving $2^{n-3b}$ possible commands. What if you only need *some* 3-address instructions and also want 2-address, 1-address, and 0-address instructions inside the *same* $n$-bit word?\n\nThink of it like telephone area codes! If you reserve one prefix pattern (called an **escape opcode**) to mean 'keep reading — the next field is actually part of the opcode, not a register', every unused opcode pattern unlocks an entire freed operand field of $b$ bits. That multiplies each unused slot by $2^b$ new instructions at the next lower level:\n\n$$N_{k-1,\\max} = \\left(N_{k,\\text{avail}} - N_{k,\\text{used}}\\right) \\cdot 2^b$$\n\nYou can repeat this exact step moving from 3-address to 2-address, then 2-address to 1-address, and finally 1-address to 0-address. If operand fields have *different* widths (for example, a memory address $a$ bits vs a register $r$ bits), simply multiply by $2^{\\text{bits freed}}$."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Never add unused opcodes across levels without multiplying by $2^b$ each time a field is dropped. Also read carefully whether a GATE question asks for **maximum** lower-arity instructions (use every leftover bit) or **minimum instruction length $n$** (round up with $\\lceil \\log_2 \\text{needed slots} \\rceil$)."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — Multi-Level Expanding Opcodes (3 -> 2 -> 1 -> 0 Address)",
+              "problem": "A processor has fixed $16$-bit instructions and $16$ general-purpose registers. It needs $12$ three-address instructions and $50$ two-address instructions. What is the **maximum** number of one-address instructions it can support? As a bonus check, if it implements $200$ one-address instructions, how many zero-address instructions remain?",
+              "walkthrough": [
+                "Each register specifier takes $b = \\log_2(16) = 4\\text{ bits}$. So 3-address instructions use $3 \\times 4 = 12$ operand bits, leaving $16 - 12 = 4$ opcode bits — giving $2^4 = 16$ total 3-address slots.",
+                "Use $12$ slots for 3-address ops. That leaves $16 - 12 = 4$ escape prefixes. Freeing one $4$-bit register field multiplies each prefix by $2^4 = 16$, creating $4 \\times 16 = 64$ available 2-address slots.",
+                "Use $50$ slots for 2-address ops. That leaves $64 - 50 = 14$ escape prefixes. Freeing the second $4$-bit register field yields $14 \\times 16 = 224$ maximum 1-address instructions.",
+                "Bonus check: using $200$ of those $224$ leaves $224 - 200 = 24$ prefixes. Freeing the last $4$-bit field yields $24 \\times 16 = 384$ zero-address instructions."
+              ],
+              "answer": "Maximum **224** one-address instructions (and **384** zero-address instructions if 200 one-address ops are used).",
+              "takeaway": "Work strictly top-down from the highest number of operands to the lowest: subtract used slots, then multiply by $2^b$."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.3 — Finding the Minimum Fixed Instruction Length",
+              "problem": "A CPU has $32$ registers and uses fixed-width instructions. Its ISA must include $14$ two-address instructions and $50$ one-address instructions (all operands are registers). What is the **smallest** instruction length $n$ (in bits) that can encode them all?",
+              "walkthrough": [
+                "Each register field requires $b = \\log_2(32) = 5\\text{ bits}$. Freeing one register field turns $1$ unused 2-address slot into $2^5 = 32$ one-address slots.",
+                "Find how many 2-address escape slots are needed to hold $50$ one-address instructions: $\\lceil 50 / 32 \\rceil = \\lceil 1.5625 \\rceil = 2$ slots (1 slot only holds 32, which is not enough!).",
+                "Total 2-address slots required $= N_2 + 2 = 14 + 2 = 16$ slots. The opcode field before the two register fields must be at least $\\lceil \\log_2(16) \\rceil = 4\\text{ bits}$.",
+                "Add the two $5$-bit register fields: $n = 4 + 2(5) = 14\\text{ bits}$. Quick sanity check: at $n=13$ only $2^3 = 8 < 14$ slots exist (impossible); at $n=14$, $(16 - 14) \\times 32 = 64 \\ge 50$ one-address ops fit comfortably."
+              ],
+              "answer": "Minimum instruction length $n = \\mathbf{14\\text{ bits}}$.",
+              "takeaway": "When working *bottom-up* for minimum bit-width, always take the ceiling $\\lceil N_{k-1} / 2^b \\rceil$ — fractional slots cannot be allocated."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A machine has fixed $12$-bit instructions and $8$ general-purpose registers. It supports $60$ two-address instructions and $25$ one-address instructions (all operands are registers). What is the **maximum** number of zero-address instructions it can support?",
+              "hint": "First find $b = \\log_2 8$, count total 2-address slots from $12 - 2b$ bits, then cascade twice multiplying by $2^b$.",
+              "solution": "Each register takes $b = 3$ bits. Total 2-address slots $= 2^{12 - 6} = 2^6 = 64$. Using $60$ leaves $64 - 60 = 4$ prefixes, giving $4 \\times 2^3 = 32$ one-address slots. Using $25$ leaves $32 - 25 = 7$ prefixes, giving $7 \\times 2^3 = \\mathbf{56}$ zero-address instructions."
+            }
+          ],
+          "how_gate_asks_it": "GATE almost always tests expanding opcodes as a crisp 1- or 2-mark NAT or MCQ using phrases like 'maximum number of 1-address instructions' or 'minimum instruction size in bits' — watch for unequal operand sizes (e.g., 1 memory address + 1 register) and always check whether the register count is not a power of 2 (use $\\lceil \\log_2 R \\rceil$). For RISC vs CISC, expect quick conceptual MCQs on load-store rules, fixed instruction width, and pipeline friendliness."
+        },
+        {
+          "topic_id": "addressing_modes_effective_address",
+          "number": "2",
+          "title": "Addressing Modes & Effective Address Calculations",
+          "difficulty": "Core Exam",
+          "est_minutes": 12,
+          "pyq_focus": "Addressing Modes, Machine Instruction, Runtime Environment",
+          "big_idea": "An addressing mode is simply the rule that tells the CPU how to turn the bits written inside an instruction into the actual data value — whether that value is sitting right in the ticket, inside a register, or one or two hops away in memory.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "From Immediate to Memory Indirect (Counting Memory Hops)",
+              "body": "Suppose you want to read a number. In **Immediate** mode, the number itself is printed right inside the instruction (like writing '5' on a sticky note) — no extra lookup needed. In **Register Direct** mode, the instruction names a CPU register (`R1`), which is already sitting inside the processor.\n\nOnce data lives in RAM, the CPU computes an **Effective Address (`EA`)** — the exact memory location holding the final operand. **Direct (Absolute)** mode gives `EA` straight in the instruction (`1` RAM read). **Register Indirect** stores `EA` inside a register (`1` RAM read). **Memory Indirect** (`@(addr)`) treats the instruction's address as a *pointer to a pointer* — the CPU reads RAM once to get the real address, then reads RAM a *second* time for the data (`2` RAM reads!)."
+            },
+            {
+              "type": "table",
+              "heading": "Addressing Modes Quick Reference (After 1 Instruction Fetch)",
+              "headers": [
+                "Addressing Mode",
+                "Typical Syntax",
+                "Effective Address (EA)",
+                "Data RAM Reads",
+                "Everyday Use"
+              ],
+              "rows": [
+                [
+                  "Immediate",
+                  "`#45`",
+                  "None (value is in instruction)",
+                  "0",
+                  "Constants, loop increments"
+                ],
+                [
+                  "Register Direct",
+                  "`R1`",
+                  "None (value is in `R1`)",
+                  "0",
+                  "Fast local variables"
+                ],
+                [
+                  "Direct / Absolute",
+                  "`300`",
+                  "`EA = 300`",
+                  "1",
+                  "Global / static variables"
+                ],
+                [
+                  "Register Indirect",
+                  "`(R1)`",
+                  "`EA = R1`",
+                  "1",
+                  "Pointers (`*p`)"
+                ],
+                [
+                  "Memory Indirect",
+                  "`@(300)`",
+                  "`EA = Mem[300]`",
+                  "2",
+                  "Double pointers (`**pp`)"
+                ],
+                [
+                  "Indexed / Base+Offset",
+                  "`X(R1)`",
+                  "`EA = R1 + X`",
+                  "1",
+                  "Arrays (`a[i]`), struct fields"
+                ],
+                [
+                  "PC-Relative",
+                  "`X(PC)`",
+                  "`EA = (PC + L) + X`",
+                  "1 (or 0 for jump)",
+                  "Loops, branches, relocatable code"
+                ],
+                [
+                  "Auto-Increment",
+                  "`(R1)+`",
+                  "`EA = R1`, then `R1 += d`",
+                  "1",
+                  "Walk array forward, stack `POP`"
+                ],
+                [
+                  "Auto-Decrement",
+                  "`-(R1)`",
+                  "`R1 -= d`, then `EA = R1`",
+                  "1",
+                  "Walk backward, stack `PUSH`"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Indexed, Base-Register, PC-Relative & Auto-Inc/Dec Modes",
+              "body": "Programs rarely fetch one lone global variable — they walk through arrays, call functions, and jump around loops. **Indexed** and **Base + Offset** modes add a constant offset to a register (`EA = R + X`), which matches `a[i]` and struct field access effortlessly. In **Base + Index** mode (`(R1, R2)`), two registers are added together.\n\n**PC-Relative** mode adds a signed offset (displacement) to the **Program Counter** (`PC`). Because the CPU increments `PC` to point to the *next* instruction during fetch, the true formula is $EA = (PC + L) + \\text{Disp}$, where $L$ is the current instruction's length. Both **PC-Relative** and **Base-Register** modes produce **position-independent (relocatable) code**: if the OS moves your entire program to a different part of RAM, every internal distance stays identical!\n\nFinally, **Auto-Increment** (read at `R1`, *then* add element size $d$) and **Auto-Decrement** (*first* subtract $d$, *then* access at `R1`) save an extra `ADD`/`SUB` instruction on every loop step and cleanly implement a downward-growing hardware stack (`PUSH` = auto-decrement, `POP` = auto-increment)."
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "Watch the subtle branch rule: for a jump/branch instruction using PC-relative mode, the displacement is stored as a **signed two's complement** number. A negative value jumps backward (perfect for `while`/`for` loops!), and you ALWAYS add it to `PC + L` — the address of the *next* instruction — never the branch's own starting address."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — PC-Relative Branch Targets (Forward & Backward Jumps)",
+              "problem": "A byte-addressable CPU has a $4$-byte branch instruction stored at address $1000$. Compute the target address when: (a) the signed displacement is $+24$, and (b) the $8$-bit signed displacement is `0xF4` in two's complement. Also state the jump range for a $16$-bit signed byte offset.",
+              "walkthrough": [
+                "During fetch of this $4$-byte instruction, `PC` advances to the next sequential instruction: $PC_{\\text{next}} = PC + L = 1000 + 4 = 1004$.",
+                "For part (a), add the forward offset $+24$: $EA = 1004 + 24 = 1028$.",
+                "For part (b), convert `0xF4` ($1111\\,0100_2$) from $8$-bit signed two's complement: $244 - 256 = -12$. Now add it to $PC_{\\text{next}}$: $EA = 1004 + (-12) = 992$.",
+                "A $16$-bit signed offset spans $-2^{15}$ to $+(2^{15}-1)$, i.e., $-32768$ to $+32767$ bytes relative to $PC + L$."
+              ],
+              "answer": "(a) **$1028$**, (b) **$992$**, and $16$-bit signed range is **$-32768$ to $+32767$ bytes** relative to $PC + L$.",
+              "takeaway": "Always check three things in PC-relative questions: instruction length $L$, signed two's complement conversion, and whether units are bytes or words."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Evaluating Eight Addressing Modes on One Memory Snapshot",
+              "problem": "Suppose a byte-addressable machine has $4$-byte words, $R_1 = 200$, $R_2 = 16$, and a $4$-byte `LOAD` instruction at $PC = 500$. Memory holds `Mem[200] = 45`, `Mem[216] = 72`, `Mem[300] = 200`, and `Mem[544] = 99`. Find the operand value loaded into `R0` (and any side effect) for each mode.",
+              "walkthrough": [
+                "**Immediate `#45`**: no memory read needed; `R0 <- 45`. **Register Indirect `(R1)`**: `EA = R1 = 200`, so `R0 <- Mem[200] = 45`.",
+                "**Direct `300`**: `EA = 300`, so `R0 <- Mem[300] = 200`. **Memory Indirect `@(300)`**: first read pointer `Mem[300] = 200`, then read data `Mem[200] = 45` (`2` RAM reads total!).",
+                "**Indexed `16(R1)`** and **Base+Index `(R1, R2)`**: both give `EA = 200 + 16 = 216`, so `R0 <- Mem[216] = 72`.",
+                "**PC-Relative `40(PC)`**: $EA = (500 + 4) + 40 = 544$, so `R0 <- Mem[544] = 99`.",
+                "**Auto-Increment `(R1)+`**: reads `EA = 200` (`R0 <- 45`), then updates `R1 <- 200 + 4 = 204` because each word is $4$ bytes."
+              ],
+              "answer": "`#45 -> 45`; `(R1) -> 45`; `300 -> 200`; `@(300) -> 45`; `16(R1) -> 72`; `(R1,R2) -> 72`; `40(PC) -> 99`; `(R1)+ -> 45` (with `R1` updated to `204`).",
+              "takeaway": "Track every single arrow carefully: Direct stops after one bracket `Mem[X]`, Indirect wraps two brackets `Mem[Mem[X]]`, and Auto-Inc updates the pointer *by the operand byte size*, not always by 1."
+            },
+            {
+              "type": "explain",
+              "heading": "Endianness (Byte Order) & Word Alignment",
+              "body": "In a byte-addressable memory, a $32$-bit integer takes $4$ consecutive bytes — say addresses `2000`, `2001`, `2002`, and `2003`. Which end goes first? **Little-Endian** puts the *least* significant byte (the 'little' end) at the lowest address (`2000`). **Big-Endian** puts the *most* significant byte (the 'big' end, just as we read numbers left to right) at the lowest address (`2000`).\n\nRemember that endianness only orders **bytes inside a multi-byte word** — it never flips the bits inside an individual byte! Also, a $4$-byte word is called **word-aligned** if its starting address is a multiple of $4$ (so it can be fetched cleanly in a single memory cycle)."
+            },
+            {
+              "type": "code",
+              "label": "Assembly Snippet — Summing 10 Words Using Auto-Increment & PC-Relative Branch",
+              "code": "      MOV  R1, #ARRAY    ; R1 points to start of 10-element int array\n      MOV  R2, #10       ; loop counter\n      CLR  R0            ; running sum = 0\nLOOP: ADD  R0, (R1)+     ; add Mem[R1], then R1 <- R1 + 4 (post-increment)\n      DEC  R2            ; R2 <- R2 - 1\n      BNE  LOOP          ; PC-relative backward branch (Disp < 0) if R2 != 0"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.3 — Reading Bytes & Half-Words in Little- vs Big-Endian",
+              "problem": "The $32$-bit hex integer `0x2A4F6B8D` is stored starting at byte address `2000`. (a) List bytes `2000..2003` under both Little-Endian and Big-Endian. (b) What $16$-bit half-word sits at address `2002` in each? (c) If a Big-Endian system writes the word and a Little-Endian system reads it back as a $32$-bit int, what hex value does it see?",
+              "walkthrough": [
+                "Split `0x2A4F6B8D` into four bytes from MSB to LSB: `2A` (MSB), `4F`, `6B`, `8D` (LSB).",
+                "**Little-Endian** stores LSB first: `[2000]=8D`, `[2001]=6B`, `[2002]=4F`, `[2003]=2A`. Reading the half-word at `2002` takes LSB=`4F` and MSB=`2A`, giving `0x2A4F`.",
+                "**Big-Endian** stores MSB first: `[2000]=2A`, `[2001]=4F`, `[2002]=6B`, `[2003]=8D`. Reading the half-word at `2002` takes MSB=`6B` and LSB=`8D`, giving `0x6B8D`.",
+                "If the Little-Endian reader reads Big-Endian memory `[2A, 4F, 6B, 8D]`, it treats `2A` as the LSB and `8D` as the MSB, producing byte-reversed value `0x8D6B4F2A`."
+              ],
+              "answer": "(a) LE: `8D, 6B, 4F, 2A`; BE: `2A, 4F, 6B, 8D`. (b) Half-word at `2002`: LE = `0x2A4F`, BE = `0x6B8D`. (c) Byte-swapped value = **`0x8D6B4F2A`**.",
+              "takeaway": "Write the 4-box memory strip `[2000][2001][2002][2003]` every single time — it takes 3 seconds and prevents silly byte-reversal mistakes."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A $3$-byte PC-relative jump instruction resides at byte address `4020` and carries signed displacement `-15`. What is the jump target address? Also, how many *data* memory accesses (excluding the instruction fetch) does a **Memory Indirect** instruction perform compared to a **Register Indirect** instruction?",
+              "hint": "Remember `PC` advances by $L = 3$ bytes before adding `-15`, and Memory Indirect chases a pointer stored in RAM.",
+              "solution": "Next instruction address is $4020 + 3 = 4023$, so target $EA = 4023 + (-15) = \\mathbf{4008}$. Memory Indirect needs **2** data RAM accesses (first to fetch the pointer, second to fetch the operand), whereas Register Indirect needs only **1** data RAM access."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves pairing addressing modes with a compact code or assembly scenario: finding the target of a PC-relative branch, identifying which modes support relocatable code (PC-Relative and Base-Register), counting memory accesses per mode, or asking what byte sits at `addr + 2` in Little-Endian vs Big-Endian. Remember that in `n`-bit word-addressable systems, `L` and `Disp` are counted in words rather than bytes."
+        },
+        {
+          "topic_id": "datapath_control_cpu_performance",
+          "number": "3",
+          "title": "Datapath, Control Unit & CPU Performance (Amdahl's Law)",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Data Path, Control Unit, Microprogramming, Speedup, Instruction Execution",
+          "big_idea": "The datapath is the kitchen where values move and get computed, the control unit is the head chef calling out which switches to flip each cycle, and the CPU Iron Law plus Amdahl's Law tell us exactly how much faster a design change makes real programs.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Inside the Datapath: Fetch, Decode & Execute",
+              "body": "Every instruction travels through a handful of key registers inside the CPU. `PC` (Program Counter) holds the address of the next instruction, `MAR` holds the memory address currently being read or written, `MDR` holds data moving to or from RAM, and `IR` (Instruction Register) keeps the current instruction while it runs. The **ALU** performs math and logic, storing results in general-purpose registers (`R0..Rn`).\n\nIn a **single-bus datapath**, all registers share one internal highway, so only one value can travel per clock cycle — cheap, but needs extra temporary registers (`Y`, `Z`) and more cycles per instruction. Multi-bus datapaths let the ALU receive *both* inputs at once, trimming cycles per instruction."
+            },
+            {
+              "type": "explain",
+              "heading": "Hardwired vs Microprogrammed Control (& Horizontal vs Vertical)",
+              "body": "The **control unit** turns the opcode in `IR` plus status flags into control signals (like `PCout`, `MARin`, `ADD`). A **Hardwired** control unit builds these signals directly out of logic gates, decoders, and a finite-state machine — blazing fast, ideal for simple RISC sets, but painful to modify because changing an instruction means rewiring gates.\n\nA **Microprogrammed** control unit stores each step's control signals as a word (a **microinstruction**) inside a small internal ROM called the **Control Store (`CS`)**. In **Horizontal** microprogramming, every control signal gets its *own* bit (`1` bit per signal) — wide words, zero decoders, maximum parallelism. In **Vertical** microprogramming, signals that can never fire at the same time (**mutually exclusive groups**) are encoded in binary to shrink the ROM width, at the cost of small decoders and slightly slower execution."
+            },
+            {
+              "type": "table",
+              "heading": "Hardwired vs Microprogrammed Control Unit",
+              "headers": [
+                "Attribute",
+                "Hardwired Control",
+                "Microprogrammed Control"
+              ],
+              "rows": [
+                [
+                  "Implementation",
+                  "Logic gates, flip-flops, decoders",
+                  "Control Store ROM (`uPC` + microinstructions)"
+                ],
+                [
+                  "Speed",
+                  "Faster (pure gate delay)",
+                  "Slower (requires ROM lookup each step)"
+                ],
+                [
+                  "Flexibility",
+                  "Low — requires hardware redesign",
+                  "High — just update microcode in ROM"
+                ],
+                [
+                  "Best suited for",
+                  "RISC / smaller, regular ISAs",
+                  "CISC / complex multi-step instructions"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "heading": "Horizontal vs Vertical Microprogramming",
+              "headers": [
+                "Feature",
+                "Horizontal",
+                "Vertical"
+              ],
+              "rows": [
+                [
+                  "Control word width",
+                  "Wide (1 bit per signal)",
+                  "Narrow (encoded groups)"
+                ],
+                [
+                  "External decoders",
+                  "None needed",
+                  "Required to expand encoded fields"
+                ],
+                [
+                  "Parallelism per cycle",
+                  "High (many signals fire together)",
+                  "Lower (1 signal per group per cycle)"
+                ],
+                [
+                  "Control ROM size",
+                  "Large",
+                  "Compact"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "The classic **+1 trap** in vertical microprogramming! If a mutually exclusive group has $k$ signals, you need $\\lceil \\log_2(k + 1) \\rceil$ bits — NOT $\\lceil \\log_2 k \\rceil$ — because one code must represent **no signal active (NO-OP)**. Watch values like $k = 4, 8, 16$: for $k = 8$, $\\lceil \\log_2 9 \\rceil = 4$ bits, not $3$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Control Word Width & ROM Size (Horizontal vs Vertical)",
+              "problem": "A microprogrammed control unit has a control store of $256$ words. It generates $32$ control signals organized into four mutually exclusive groups of sizes $7$, $8$, $12$, and $5$. Every microinstruction also needs a $1$-bit external condition flag and a next-address field pointing anywhere in the control store. Find the word width and total ROM size (in bytes) for both Horizontal and Vertical designs.",
+              "walkthrough": [
+                "Find shared overhead fields first: condition flag $= 1\\text{ bit}$; next-address field to index $256$ words $= \\log_2(256) = 8\\text{ bits}$. Shared overhead $= 1 + 8 = 9\\text{ bits}$.",
+                "**Horizontal**: $1$ bit per control signal $= 32$ bits. Total width $= 32 + 9 = 41\\text{ bits}$. ROM size $= 256 \\times 41 = 10{,}496\\text{ bits} = 1{,}312\\text{ bytes}$.",
+                "**Vertical**: apply $\\lceil \\log_2(k+1) \\rceil$ to each group: $\\lceil \\log_2 8 \\rceil = 3$, $\\lceil \\log_2 9 \\rceil = 4$, $\\lceil \\log_2 13 \\rceil = 4$, $\\lceil \\log_2 6 \\rceil = 3$. Sum $= 3 + 4 + 4 + 3 = 14\\text{ bits}$.",
+                "Vertical total width $= 14 + 9 = 23\\text{ bits}$. ROM size $= 256 \\times 23 = 5{,}888\\text{ bits} = 736\\text{ bytes}$ — saving $1{,}312 - 736 = 576\\text{ bytes}$!"
+              ],
+              "answer": "Horizontal: **$41$ bits/word ($1{,}312\\text{ B}$)**. Vertical: **$23$ bits/word ($736\\text{ B}$)**, saving $576\\text{ B}$.",
+              "takeaway": "Check every group size individually before adding: if $k$ is a power of 2 ($4, 8, 16$), the $+1$ NO-OP state pushes it up by one whole bit."
+            },
+            {
+              "type": "explain",
+              "heading": "The CPU Iron Law, MIPS Pitfall & Amdahl's Law",
+              "body": "The only honest measure of CPU speed is **total execution time** for the same program. The **Iron Law** ties together instruction count ($I$), average cycles per instruction (**CPI**), and clock frequency ($f_{\\text{clk}}$, with cycle period $\\tau = 1/f_{\\text{clk}}$):\n\n$$T_{\\text{CPU}} = \\frac{I \\cdot \\text{CPI}}{f_{\\text{clk}}} = I \\cdot \\text{CPI} \\cdot \\tau, \\qquad \\text{MIPS} = \\frac{f_{\\text{clk}}}{\\text{CPI} \\times 10^6}$$\n\nBeware of **MIPS** (millions of instructions per second): it ignores instruction count $I$! A machine that executes simple instructions at higher MIPS can still finish *slower* if it takes way more instructions to do the same job.\n\nWhen you optimize only *part* of a program, **Amdahl's Law** tells you the true overall speedup. Imagine a $60$-minute commute with a $50$-minute train ride and a $10$-minute walk: even if you teleport the walk instantly, the trip never drops below $50$ minutes! If fraction $f$ of the **original time** is sped up by factor $s$:\n\n$$S_{\\text{overall}} = \\frac{1}{(1 - f) + \\frac{f}{s}}, \\qquad S_{\\max} = \\frac{1}{1 - f} \\;\\; (s \\to \\infty)$$"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Iron Law vs the MIPS Paradox",
+              "problem": "On Machine A ($2.0\\text{ GHz}$), a benchmark executes $I_A = 10^9$ instructions with mix: $50\\%$ ALU ($1$ cycle), $20\\%$ Load ($4$ cycles), $10\\%$ Store ($3$ cycles), and $20\\%$ Branch ($2$ cycles). Machine B ($2.4\\text{ GHz}$) runs a recompiled version of the same program with $I_B = 1.8 \\times 10^9$ instructions at $\\text{CPI}_B = 1.5$. Compare their execution times and MIPS ratings.",
+              "walkthrough": [
+                "Compute Machine A's weighted average CPI: $\\text{CPI}_A = 0.50(1) + 0.20(4) + 0.10(3) + 0.20(2) = 0.5 + 0.8 + 0.3 + 0.4 = 2.0$.",
+                "Machine A time: $T_A = \\frac{10^9 \\times 2.0}{2.0 \\times 10^9} = 1.000\\text{ s}$. Machine A MIPS $= \\frac{2.0 \\times 10^9}{2.0 \\times 10^6} = 1{,}000\\text{ MIPS}$.",
+                "Machine B time: $T_B = \\frac{1.8 \\times 10^9 \\times 1.5}{2.4 \\times 10^9} = \\frac{2.7}{2.4} = 1.125\\text{ s}$. Machine B MIPS $= \\frac{2.4 \\times 10^9}{1.5 \\times 10^6} = 1{,}600\\text{ MIPS}$.",
+                "Even though Machine B boasts $60\\%$ higher MIPS ($1600$ vs $1000$), Machine A actually finishes the program **$12.5\\%$ faster** ($1.000\\text{ s}$ vs $1.125\\text{ s}$)."
+              ],
+              "answer": "**Machine A is faster** ($T_A = 1.000\\text{ s}$, $1{,}000\\text{ MIPS}$) than Machine B ($T_B = 1.125\\text{ s}$, $1{,}600\\text{ MIPS}$).",
+              "takeaway": "Always compare processors by execution time $T_{\\text{CPU}}$ — never trust raw clock speed or MIPS alone when $I$ or $\\text{CPI}$ differs."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.3 — Amdahl's Law Speedup & Feasibility Ceiling",
+              "problem": "Floating-point instructions account for $40\\%$ of a program's original execution time. An FPU upgrade speeds up floating-point operations by $5\\times$. (a) What is the overall speedup? (b) What is the maximum possible speedup if the FPU became infinitely fast? (c) Can *any* FPU upgrade alone reach a $2\\times$ overall speedup?",
+              "walkthrough": [
+                "Plug $f = 0.40$ and $s = 5$ into Amdahl's Law: $S = \\frac{1}{(1 - 0.40) + 0.40/5} = \\frac{1}{0.60 + 0.08} = \\frac{1}{0.68} = \\frac{25}{17} \\approx 1.47\\times$.",
+                "Set $s \\to \\infty$ to find the hard ceiling: $S_{\\max} = \\frac{1}{1 - 0.40} = \\frac{1}{0.60} = \\frac{5}{3} \\approx 1.67\\times$.",
+                "Because the untouched $60\\%$ of the program alone caps speedup at $1.67\\times < 2.0\\times$, **no** FPU upgrade (even infinite speed!) can achieve $2\\times$ overall speedup."
+              ],
+              "answer": "(a) **$1.47\\times$** ($25/17$); (b) **$1.67\\times$** ($5/3$); (c) **No**, impossible.",
+              "takeaway": "Notice $f$ must be a fraction of **original execution time**, not a fraction of static instruction count — and always check $S_{\\text{target}} < 1/(1-f)$ first."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A hardware optimization affects $50\\%$ of a program's original execution time. What speedup factor $s$ must that part achieve in order to produce an overall program speedup of $1.6\\times$?",
+              "hint": "Set $\\frac{1}{(1-f) + f/s} = 1.6$, invert both sides first, then isolate $f/s$.",
+              "solution": "Inverting gives $0.50 + \\frac{0.50}{s} = \\frac{1}{1.6} = 0.625$. Subtract $0.50$: $\\frac{0.50}{s} = 0.125$, so $s = \\frac{0.50}{0.125} = \\mathbf{4\\times}$."
+            }
+          ],
+          "how_gate_asks_it": "In Microprogramming, GATE almost always tests vertical encoding of mutually exclusive signal groups (`ceil(log2(k+1))`!) plus control store size in bits or bytes. For Performance and Amdahl's Law, expect fast 1- or 2-mark numericals — sometimes giving two independent enhancements $f_1, f_2$ (remember to check they don't overlap!) or asking the *required* speedup $s$ to hit a target overall speedup."
+        },
+        {
+          "topic_id": "instruction_pipelining_speedup",
+          "number": "4",
+          "title": "Instruction Pipelining: Stages, Clock Period & Speedup",
+          "difficulty": "High-Scoring",
+          "est_minutes": 12,
+          "pyq_focus": "Pipelining, Speedup, Instruction Execution",
+          "big_idea": "Pipelining works like a car wash assembly line: it does not make a single instruction finish faster, yet by overlapping multiple instructions across separate stages it finishes far more instructions per second.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The Assembly-Line Idea: Latency vs Throughput",
+              "body": "Imagine doing four loads of laundry where washing takes $30$ min, drying takes $30$ min, and folding takes $30$ min. Without overlapping, one load takes $90$ min and four loads take $360$ min. With overlapping, the second load enters the washer while the first load dries — each single load still takes $90$ min (**latency**), yet a fresh finished load pops out every $30$ min (**throughput** jumps $3\\times$!).\n\nA CPU instruction pipeline splits execution into $k$ stages (such as `IF`, `ID`, `EX`, `MEM`, `WB`) separated by small storage latches called **pipeline registers**. Once the first instruction finishes after $k$ cycles (filling the pipeline), one more instruction finishes every cycle, so $N$ ideal instructions take exactly $k + N - 1$ clock cycles."
+            },
+            {
+              "type": "explain",
+              "heading": "Clock Period, Latch Overhead & Unbalanced Stages",
+              "body": "Every stage in a synchronous pipeline marches to the *same* clock tick. Therefore, the clock period $\\tau$ cannot be faster than the **slowest single stage** plus the time $t_r$ required to save results into the inter-stage latch:\n\n$$\\tau = \\max_i(t_i) + t_r, \\qquad T_{\\text{pipe}} = (k + N - 1)\\,\\tau$$\n\nThis explains why **unbalanced stages** hurt speedup: if one stage takes $12\\text{ ns}$ while four others take $4\\text{ ns}$, all four fast stages sit idle for $8\\text{ ns}$ waiting for the slow stage! Comparing pipelined execution against a non-pipelined baseline ($T_{\\text{np}} = \\sum t_i$) gives:\n\n$$S = \\frac{N \\cdot T_{\\text{np}}}{(k + N - 1)\\,\\tau}, \\qquad S_{\\max} = \\lim_{N \\to \\infty} S = \\frac{T_{\\text{np}}}{\\tau}$$"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "Do **not** add the inter-stage latch delay $t_r$ to the non-pipelined time $T_{\\text{np}}$ unless the problem explicitly states the non-pipelined CPU uses those registers too. And notice: because of unbalanced stages and latch delay, steady-state speedup $S_{\\max}$ is strictly less than the stage count $k$ in real hardware!"
+            },
+            {
+              "type": "table",
+              "heading": "Non-Pipelined vs Pipelined Execution ($k$ Stages, $N$ Instructions)",
+              "headers": [
+                "Metric",
+                "Non-Pipelined",
+                "Ideal Pipelined (No Stalls)"
+              ],
+              "rows": [
+                [
+                  "Time per single instruction (latency)",
+                  "$T_{\\text{np}} = \\sum t_i$",
+                  "$k \\cdot \\tau$ (often slightly *slower*!)"
+                ],
+                [
+                  "Clock period",
+                  "$T_{\\text{np}}$",
+                  "$\\tau = \\max(t_i) + t_r$"
+                ],
+                [
+                  "Total time for $N$ instructions",
+                  "$N \\cdot T_{\\text{np}}$",
+                  "$(k + N - 1)\\,\\tau$"
+                ],
+                [
+                  "Steady-state throughput ($N \\to \\infty$)",
+                  "$1 / T_{\\text{np}}$",
+                  "$1 / \\tau$"
+                ],
+                [
+                  "Pipeline efficiency ($\\eta$)",
+                  "N/A",
+                  "$N / (k + N - 1)$"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Clock Period, Finite-$N$ Speedup & Efficiency",
+              "problem": "A $5$-stage pipeline has stage delays $4, 6, 10, 7, 5\\text{ ns}$ and an inter-stage latch delay $t_r = 1\\text{ ns}$. Compute: (a) non-pipelined time $T_{\\text{np}}$, (b) pipeline clock period $\\tau$ and max frequency, (c) total time, speedup, and efficiency for $N = 100$ instructions, and (d) steady-state speedup as $N \\to \\infty$.",
+              "walkthrough": [
+                "Sum the combinational delays for non-pipelined execution: $T_{\\text{np}} = 4 + 6 + 10 + 7 + 5 = 32\\text{ ns}$.",
+                "Find the bottleneck stage ($\\max = 10\\text{ ns}$) and add latch delay: $\\tau = 10 + 1 = 11\\text{ ns}$. Maximum clock frequency $= \\frac{1}{11\\text{ ns}} = \\frac{1000}{11}\\text{ MHz} \\approx 90.91\\text{ MHz}$.",
+                "For $N = 100$ instructions, cycles $= k + N - 1 = 5 + 100 - 1 = 104$ cycles, so $T_{\\text{pipe}} = 104 \\times 11 = 1{,}144\\text{ ns}$.",
+                "Non-pipelined time for $100$ instructions $= 100 \\times 32 = 3{,}200\\text{ ns}$. Speedup $S = 3200 / 1144 \\approx 2.80\\times$. Efficiency $\\eta = 100 / 104 \\approx 96.15\\%$.",
+                "In steady state ($N \\to \\infty$), fill/drain vanishes: $S_{\\max} = T_{\\text{np}} / \\tau = 32 / 11 \\approx 2.91\\times$."
+              ],
+              "answer": "(a) **$32\\text{ ns}$**; (b) **$\\tau = 11\\text{ ns}$** ($90.91\\text{ MHz}$); (c) **$1{,}144\\text{ ns}$**, **$S \\approx 2.80\\times$**, **$\\eta \\approx 96.15\\%$**; (d) **$S_{\\max} \\approx 2.91\\times$**.",
+              "takeaway": "Notice how $S(100) = 2.80$ sits just below $S_{\\max} = 2.91$ — and both sit far below the naive ideal $k = 5$ because stages are unbalanced and latches add overhead."
+            },
+            {
+              "type": "explain",
+              "heading": "Splitting the Bottleneck Stage (Watch It Shift!)",
+              "body": "A favorite hardware trick — and a classic GATE question — is to slice the slowest stage into two equal halves to increase clock speed. Sounds like halving the bottleneck should double throughput, right? Not so fast! Once the slowest stage drops below the *second*-slowest stage, **that second stage becomes the new bottleneck**.\n\nFormally, splitting $t_{\\max}$ into $m$ equal sub-stages gives:\n\n$$\\tau_{\\text{new}} = \\max\\!\\left(\\frac{t_{\\max}}{m},\\; t_{\\text{2nd\\_max}}\\right) + t_r$$\n\nAnd remember: the old speedup gained purely from frequency is $\\tau_{\\text{old}} / \\tau_{\\text{new}}$ (assuming no extra stalls — though a deeper pipeline can increase branch penalty cycles!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — Splitting the Slowest Stage Shifts the Bottleneck",
+              "problem": "A $4$-stage pipeline has delays $10, 18, 12, 8\\text{ ns}$ with latch delay $t_r = 2\\text{ ns}$. To boost throughput, designers split the $18\\text{ ns}$ stage evenly into two $9\\text{ ns}$ stages (making it a $5$-stage pipeline). Find the old and new clock periods, the steady-state throughput gain, and both steady-state speedups over non-pipelined execution.",
+              "walkthrough": [
+                "Baseline non-pipelined time: $T_{\\text{np}} = 10 + 18 + 12 + 8 = 48\\text{ ns}$.",
+                "Old pipeline clock: $\\tau_{\\text{old}} = \\max(10, 18, 12, 8) + 2 = 20\\text{ ns}$, so $S_{\\text{old}} = 48 / 20 = 2.40\\times$.",
+                "After splitting $18\\text{ ns}$ into $(9, 9)$, the new stage delays are $(10, 9, 9, 12, 8)\\text{ ns}$. Do NOT pick $9$ — the **new maximum is $12\\text{ ns}$**!",
+                "New pipeline clock: $\\tau_{\\text{new}} = 12 + 2 = 14\\text{ ns}$. Steady-state speedup rises to $S_{\\text{new}} = 48 / 14 \\approx 3.43\\times$. Throughput gain $= \\tau_{\\text{old}} / \\tau_{\\text{new}} = 20 / 14 \\approx 1.43\\times$."
+              ],
+              "answer": "$\\tau_{\\text{old}} = \\mathbf{20\\text{ ns}}$ ($S = 2.40\\times$); $\\tau_{\\text{new}} = \\mathbf{14\\text{ ns}}$ ($S \\approx 3.43\\times$); throughput gain **$\\approx 1.43\\times$**.",
+              "takeaway": "Whenever a stage is split, always write out the full new list of stage delays and take `max()` again before adding $t_r$."
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "When a problem throws in an average of $s$ stall cycles per instruction, you only change one piece of the formula: $T_{\\text{pipe}} = (k + N - 1 + N s)\\,\\tau$, so steady-state speedup becomes $S_{\\max} = \\frac{T_{\\text{np}}}{(1 + s)\\,\\tau}$."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A $6$-stage pipeline has stage delays $3, 5, 8, 6, 4, 4\\text{ ns}$ and latch delay $t_r = 1\\text{ ns}$. Find (a) the steady-state speedup over a non-pipelined processor, and (b) the total time required to execute $N = 50$ instructions (with no stalls).",
+              "hint": "Find $T_{\\text{np}}$ as the sum, $\\tau = \\max(t_i) + t_r$, then use $T_{\\text{pipe}} = (k + N - 1)\\tau$.",
+              "solution": "Sum of delays $T_{\\text{np}} = 3+5+8+6+4+4 = 30\\text{ ns}$. Bottleneck $= 8\\text{ ns}$, so $\\tau = 8 + 1 = 9\\text{ ns}$. (a) $S_{\\max} = 30 / 9 \\approx \\mathbf{3.33\\times}$. (b) Total cycles $= 6 + 50 - 1 = 55$, so $T_{\\text{pipe}} = 55 \\times 9 = \\mathbf{495\\text{ ns}}$."
+            }
+          ],
+          "how_gate_asks_it": "Almost every GATE paper contains a pipelining timing problem asking for clock frequency, speedup ratio, or total nanoseconds for $N$ instructions. Watch carefully for two sneaky twists: (1) adding $t_r$ to the non-pipelined machine by accident, and (2) forgetting that splitting the slowest stage shifts the bottleneck to the second-slowest stage. Sometimes GATE also quotes a *balanced* pipeline vs an *unbalanced* one — always take the ratio of their `(1+s)*tau` values!"
+        },
+        {
+          "topic_id": "pipeline_hazards_forwarding",
+          "number": "5",
+          "title": "Pipeline Hazards: Structural, Data & Control",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Hazards, Data Hazards, Data Dependency, Stall, Pipelining",
+          "big_idea": "A hazard is anything that stops the next instruction from entering its next pipeline stage on schedule — forcing us to insert idle bubble cycles (stalls) unless clever hardware like operand forwarding or branch prediction rescues it.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The Three Reasons a Pipeline Stumbles",
+              "body": "Think of an assembly line in a small café. A **Structural Hazard** happens when two jobs fight for the same physical tool — like only having one memory port while one instruction fetches code (`IF`) and an older `LW` reads data (`MEM`). Fix: duplicate the hardware (separate **I-Cache** and **D-Cache**).\n\nA **Data Hazard** happens when an instruction needs a register value that an earlier instruction hasn't finished writing yet (like waiting for chopped onions before sautéing). A **Control Hazard** happens at a branch or jump: the pipeline doesn't yet know which next instruction to fetch, so it may fetch the wrong ones and have to flush them!"
+            },
+            {
+              "type": "table",
+              "heading": "Pipeline Hazards Summary (Classic 5-Stage MIPS: IF-ID-EX-MEM-WB)",
+              "headers": [
+                "Hazard Type",
+                "Root Cause",
+                "Main Fix",
+                "Stalls Left (5-Stage MIPS)"
+              ],
+              "rows": [
+                [
+                  "Structural",
+                  "Two stages need same hardware",
+                  "Duplicate units (Harvard I-Cache/D-Cache)",
+                  "0"
+                ],
+                [
+                  "Data (RAW)",
+                  "Consumer reads before producer writes",
+                  "Operand forwarding (bypassing)",
+                  "0 (ALU->ALU); **1** (Load-Use)"
+                ],
+                [
+                  "Data (WAR / WAW)",
+                  "Name reuse of same register",
+                  "Register renaming (out-of-order)",
+                  "0 in in-order 5-stage"
+                ],
+                [
+                  "Control (Branch)",
+                  "Next `PC` unknown until branch resolves",
+                  "Resolve early, predict, or delay slot",
+                  "$k_{\\text{res}} - 1$ if mispredicted"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "RAW, WAR, WAW & Operand Forwarding (The Load-Use Rule)",
+              "body": "Three data dependencies can exist between earlier instruction $I_1$ and later instruction $I_2$. **RAW (Read After Write)** is a *true* dependency: $I_2$ genuinely needs the new value $I_1$ creates. **WAR (Write After Read)** and **WAW (Write After Write)** are *false (name)* dependencies caused only because two instructions reuse the same register name — an in-order 5-stage pipeline never hits WAR/WAW stalls, and out-of-order CPUs eliminate them completely with **register renaming**.\n\nWhy wait until `WB` (cycle 5) to read a result that the ALU already finished at the end of `EX` (cycle 3)? **Operand Forwarding (Bypassing)** wires the output of `EX/MEM` and `MEM/WB` latches straight back to the ALU inputs! That cuts **ALU→ALU** stalls down to **0**, and **Load→Store** (when the loaded register is the *data* being stored, needed at start of `MEM`) down to **0**. The famous exception is **Load-Use** (`LW` followed immediately by an ALU op using that register): `LW`'s value isn't ready until the end of `MEM`, so the next ALU op's `EX` stage *must* wait **1 stall cycle**!"
+            },
+            {
+              "type": "code",
+              "label": "5-Stage MIPS Forwarding Rules & Cycle Diagram (With Forwarding)",
+              "code": "; 1) ALU -> ALU  : 0 stalls (EX/MEM -> EX bypass)\nADD  R1, R2, R3    ; IF  ID  EX  MEM WB\nSUB  R4, R1, R5    ;     IF  ID [EX] MEM WB   (R1 forwarded from EX->EX)\n\n; 2) Load-Use (LW -> ALU) : 1 MANDATORY stall (MEM/WB -> EX bypass)\nLW   R1, 0(R2)     ; IF  ID  EX  MEM  WB\nADD  R3, R1, R4    ;     IF  ID  --- [EX] MEM WB  (1 bubble between ID and EX!)\n\n; 3) Load -> Store (data reg ONLY) : 0 stalls (MEM/WB -> MEM bypass)\nLW   R1, 0(R2)     ; IF  ID  EX  MEM  WB\nSW   R1, 4(R3)     ;     IF  ID  EX  [MEM] WB     (R1 needed in MEM, NOT EX!)\n;    ^ Careful: SW R4, 0(R1) uses R1 as ADDRESS in EX -> STILL 1 stall!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "When there is **NO forwarding**, check whether the register file is **split-cycle** (WB writes in the 1st half of cycle 5, ID reads in the 2nd half of cycle 5): with split-cycle, distance-1, 2, and 3 RAW hazards cause **2, 1, and 0 stalls**. *Without* split-cycle (cannot read and write the same register in the same cycle), add 1 stall to each: **3, 2, and 1 stalls**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Exact Cycle Count With & Without Forwarding",
+              "problem": "Trace the following 5-instruction snippet on a classic 5-stage MIPS pipeline (`IF-ID-EX-MEM-WB`, separate I-Cache and D-Cache so no structural hazards). Find total cycles and stall bubbles: (a) **with** full operand forwarding, and (b) **without** forwarding, assuming a split-cycle register file (write 1st half, read 2nd half). Also note the answer if the register file is *not* split-cycle.",
+              "walkthrough": [
+                "Program: `I1: LW R1, 0(R2)` | `I2: ADD R3, R1, R4` | `I3: SUB R5, R3, R6` | `I4: OR R7, R8, R9` | `I5: SW R5, 4(R10)`. Identify RAW dependencies: `I1->I2` on `R1` (load-use), `I2->I3` on `R3` (ALU->ALU), and `I3->I5` on `R5` (distance-2).",
+                "**(a) With forwarding**: `I1` finishes `MEM` at end of cycle 4 -> `I2` enters `EX` in cycle 5 (**1 stall**). `I3` gets `R3` from `I2`'s `EX` via forwarding (**0 stalls**, `ID=5, EX=6`). `I4` is independent (**0 stalls**, `ID=6`). `I5` enters `ID=7, EX=8, MEM=9, WB=10` (already after `I3`'s `EX=6`, **0 stalls**). Total = $5 + (5-1) + 1 = \\mathbf{10\\text{ cycles}}$ ($1$ stall).",
+                "**(b) No forwarding (split-cycle)**: `I1` has `WB=5`, so `I2` stalls **2 cycles** to enter `ID=5` (`WB=8`). `I3` depends on `R3` from `I2` (`WB=8`), so `I3` stalls **2 cycles** to enter `ID=8` (`WB=11`). `I4` runs right after at `ID=9` (**0 stalls**). `I5` depends on `R5` from `I3` (`WB=11`), so `I5` cannot enter `ID` at cycle 10 — it stalls **1 cycle** to enter `ID=11` (`WB=14`). Total = **14 cycles** ($2+2+0+1 = 5$ stalls).",
+                "**Check `I5` carefully:** `I4` enters `ID=9`, so `I5` naturally wants `ID=10`; waiting for `I3`'s `WB=11` adds exactly **1 stall** (`14` cycles total). Without split-cycle, every RAW waits for `WB+1`: `I2` waits 3 (`ID=6, WB=9`), `I3` waits 3 (`ID=10, WB=13`), `I4` enters `ID=11`, and `I5` naturally wants `ID=12` so it waits 2 for `ID=14` (`WB=17`), giving **17 cycles** ($3+3+0+2 = 8$ stalls)."
+              ],
+              "answer": "(a) With forwarding: **10 cycles** ($1$ stall). (b) No forwarding (split-cycle): **14 cycles** ($5$ stalls); non-split: **17 cycles** ($8$ stalls).",
+              "takeaway": "Always track every instruction's exact `WB` cycle when forwarding is off — downstream stalls cascade and can either trigger or absorb later distance-2 dependencies!"
+            },
+            {
+              "type": "explain",
+              "heading": "Control Hazards, Branch Penalty & Delayed Branches",
+              "body": "When the CPU fetches a conditional branch (like `BEQ`), it doesn't know whether to keep walking straight or jump elsewhere until the branch resolves in stage $k_{\\text{res}}$. If it guesses wrong (or waits), it wastes $b_{\\text{pen}} = k_{\\text{res}} - 1$ clock cycles: resolving in `ID` (stage 2) costs **$1$ cycle**, resolving in `EX` (stage 3) costs **$2$ cycles**, and resolving in `MEM` (stage 4) costs **$3$ cycles**.\n\nThree ways tame this penalty: **(1) Predict Not-Taken** (keep fetching sequentially; pay the penalty *only* when the branch is actually taken), **(2) Dynamic Branch Prediction** (1-bit or 2-bit predictors remember recent history — loops stay taken almost every time!), and **(3) Delayed Branch** (fill the **branch delay slot** right after the branch with an independent instruction that executes *either way*, hiding the dead cycle for free!). Adding stalls straight into CPI gives:\n\n$$\\text{CPI}_{\\text{pipe}} = 1 + f_{\\text{br}}\\,p_{\\text{mis}}\\,b_{\\text{pen}} + f_{\\text{lu}}\\,s_{\\text{lu}}$$"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Effective CPI With Branch & Load-Use Stalls",
+              "problem": "A 5-stage pipelined CPU uses forwarding and **predict-not-taken**. Branches make up $20\\%$ of dynamic instructions, and $60\\%$ of branches are actually taken. Loads make up $15\\%$ of instructions, and $40\\%$ of loads are followed immediately by a dependent ALU instruction. Find effective CPI if branches resolve in: (a) `EX` stage ($b_{\\text{pen}} = 2$), and (b) `ID` stage ($b_{\\text{pen}} = 1$). Assume no extra data stall for branches.",
+              "walkthrough": [
+                "Compute load-use frequency: $f_{\\text{lu}} = 0.15 \\times 0.40 = 0.06$ (6% of all instructions cause 1 stall cycle each, adding $0.06$ to CPI).",
+                "Under predict-not-taken, we mispredict exactly when the branch *is* taken: $p_{\\text{mis}} = 0.60$.",
+                "Part (a) (`EX`, $b_{\\text{pen}} = 2$): $\\text{CPI} = 1 + 0.20(0.60)(2) + 0.06(1) = 1 + 0.24 + 0.06 = 1.30$.",
+                "Part (b) (`ID`, $b_{\\text{pen}} = 1$): $\\text{CPI} = 1 + 0.20(0.60)(1) + 0.06(1) = 1 + 0.12 + 0.06 = 1.18$ — a speedup of $1.30 / 1.18 \\approx 1.10\\times$ just from resolving branches one stage earlier!"
+              ],
+              "answer": "(a) **`CPI = 1.30`** (resolved in `EX`); (b) **`CPI = 1.18`** (resolved in `ID`, **$1.10\\times$** faster).",
+              "takeaway": "Read carefully whether the question says '% of *all* instructions are load-use' vs '% of *loads* are followed by a dependent op' — the second requires multiplying $f_{\\text{ld}} \\times p_{\\text{dep}}$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.3 — When Forwarding Slows the Clock Period",
+              "problem": "Adding forwarding logic removes stalls but lengthens the critical path in `EX`. Pipeline A (no forwarding) has clock period $\\tau_A = 1.0\\text{ ns}$ and $\\text{CPI}_A = 1.35$. Pipeline B (with forwarding) has $\\tau_B = 1.15\\text{ ns}$ and $\\text{CPI}_B = 1.08$. Which pipeline is actually faster, and by what factor?",
+              "walkthrough": [
+                "Since instruction count $I$ is identical on both pipelines, compare time per instruction ($\\text{CPI} \\times \\tau$): $T_A/I = 1.35 \\times 1.0 = 1.35\\text{ ns}$.",
+                "For Pipeline B: $T_B/I = 1.08 \\times 1.15 = 1.242\\text{ ns}$.",
+                "Speedup of B over A $= 1.35 / 1.242 \\approx 1.087\\times$ — even with a $15\\%$ slower clock, the stall savings still win by $8.7\\%$!"
+              ],
+              "answer": "**Pipeline B (with forwarding) is faster by $\\approx 1.087\\times$** ($8.7\\%$ faster).",
+              "takeaway": "Anytime both CPI and clock period change, compute $\\frac{\\text{CPI}_A \\cdot \\tau_A}{\\text{CPI}_B \\cdot \\tau_B}$ — never judge by CPI alone."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Consider the 4-instruction 5-stage MIPS sequence: `LW R1, 0(R2)`; `ADD R3, R1, R4`; `MUL R5, R3, R1`; `SW R5, 0(R6)`. Find (a) total clock cycles **with** full forwarding, and (b) total clock cycles **without** forwarding (assuming a split-cycle register file).",
+              "hint": "With forwarding, watch `MUL` needing `R3` (from `ADD`) and `SW` needing `R5` as data in `MEM`. Without forwarding, each back-to-back RAW waits for the previous instruction's `WB`!",
+              "solution": "(a) **With forwarding**: `LW`->`ADD` is load-use (**1 stall**); `ADD`->`MUL` (`R3` EX->EX, `R1` already in WB) = **0 stalls**; `MUL`->`SW` (`R5` data EX->MEM) = **0 stalls**. Total $= 5 + (4-1) + 1 = \\mathbf{9\\text{ cycles}}$. (b) **No forwarding (split-cycle)**: every adjacent pair has a RAW dependency (`R1`, `R3`, `R5`), so each pair inserts **2 stalls** ($2+2+2=6$ stalls). Total $= 5 + 3 + 6 = \\mathbf{14\\text{ cycles}}$."
+            }
+          ],
+          "how_gate_asks_it": "Expect either a short 4–6 line assembly snippet asking 'minimum number of clock cycles / stalls with (or without) forwarding' OR a CPI calculation mixing branch penalty with load-use stalls. Always check two clues in the prompt: (1) whether forwarding paths exist, and (2) which stage resolves branches (`ID` vs `EX`). Also watch `SW R1, 0(R2)` — dependency on data `R1` vs address `R2` gives different forwarding stalls!"
+        },
+        {
+          "topic_id": "cache_mapping_write_policies",
+          "number": "6",
+          "title": "Cache Memory Mapping & Write Policies",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Cache Memory, Direct Mapping, Conflict Misses, Bit Vector, Memory Interfacing",
+          "big_idea": "Because RAM is far slower than the CPU, we keep a tiny, ultra-fast copy of recently used memory blocks inside the cache — and splitting a memory address into `Tag | Set | Offset` lets the hardware find any block in a single heartbeat.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why Caches Work: Locality & the `Tag | Set | Offset` Split",
+              "body": "Think of studying at a desk next to a huge library shelf. You don't run to the shelf for every single word — you keep the book you're currently reading right on your desk. Programs behave the exact same way, a pattern called **Locality of Reference**: **Temporal Locality** means 'if I just touched this variable or loop, I'll touch it again very soon', and **Spatial Locality** means 'if I touched byte 100, I'll probably touch bytes 101, 102, 103 next.'\n\nThat's why memory moves into the cache in fixed-size chunks called **blocks** (or **cache lines**) of size $B$. Every $A$-bit memory address splits cleanly into three pieces from right to left: **Block Offset** ($b = \\log_2 B$ bits, picking the exact byte/word inside the block), **Set Index** ($s = \\log_2 S$ bits, picking *which shelf row* to check), and **Tag** ($t = A - s - b$ bits, confirming it's the *exact* memory block we want)."
+            },
+            {
+              "type": "explain",
+              "heading": "Direct-Mapped, Fully Associative & $k$-Way Set-Associative",
+              "body": "Imagine a parking lot with $L = C / B$ total spots (where $C$ is cache data capacity and $B$ is block size). **Direct-Mapped ($k = 1$)** assigns each memory block exactly *one* fixed parking spot (`block_no mod L`) — ultra cheap (just **1 tag comparator**), zero replacement policy needed, yet two active blocks assigned to the same spot keep kicking each other out (**conflict misses**!).\n\n**Fully Associative ($k = L$, so $S = 1$ set)** lets a block park *anywhere* — zero conflict misses, $s = 0$ index bits, but the hardware must search *all* $L$ tags in parallel ($L$ comparators — expensive and power-hungry!). **$k$-Way Set-Associative** is the sweet spot: divide the $L$ lines into $S = \\frac{C}{kB}$ sets of $k$ spots each. A block hashes to one set (`block_no mod S`) and can sit in any of the $k$ slots inside it (needing only **$k$ comparators**)."
+            },
+            {
+              "type": "table",
+              "heading": "Cache Mapping Comparison ($A$-bit Address, Capacity $C$, Block $B$, Lines $L = C/B$)",
+              "headers": [
+                "Mapping",
+                "Associativity ($k$)",
+                "Sets ($S$)",
+                "Index Bits ($s$)",
+                "Tag Bits ($t$)",
+                "Comparators"
+              ],
+              "rows": [
+                [
+                  "Direct-Mapped",
+                  "$1$",
+                  "$L = C/B$",
+                  "$\\log_2(C/B)$",
+                  "$A - s - b$",
+                  "$1$"
+                ],
+                [
+                  "$k$-Way Set-Assoc.",
+                  "$k$",
+                  "$C/(kB)$",
+                  "$\\log_2(C/(kB))$",
+                  "$A - s - b$",
+                  "$k$"
+                ],
+                [
+                  "Fully Associative",
+                  "$L = C/B$",
+                  "$1$",
+                  "$0$",
+                  "$A - b$",
+                  "$L = C/B$"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Always plug the **Physical Address width** $A$ into $t = A - s - b$ unless the question explicitly calls the cache 'virtually tagged'. Also double-check **byte-addressable vs word-addressable**: if memory is word-addressable, both $A$ and $b = \\log_2(\\text{words per block})$ count **words**, not bytes! And remember the total Tag Directory formula: $\\text{Tag RAM} = \\frac{C}{B}(t + v + d)$ bits (usually $v=1$, and $d=1$ only for write-back)."
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Tag/Index/Offset Split & Tag RAM Overhead (DM vs 4-Way vs FA)",
+              "problem": "A byte-addressable system has a $32$-bit physical address and a $32\\text{ KB}$ write-back cache with $64\\text{ B}$ blocks ($1$ valid bit + $1$ dirty bit per line). Find `(t, s, b)`, comparator count, and total Tag Directory size for: (a) Direct-Mapped, (b) $4$-Way Set-Associative, and (c) Fully Associative.",
+              "walkthrough": [
+                "Find the quantities shared by all three designs: block offset $b = \\log_2(64) = 6\\text{ bits}$. Total cache lines $L = \\frac{32\\text{ KB}}{64\\text{ B}} = \\frac{32768}{64} = 512$ lines. Metadata per line $= t + 1 + 1 = t + 2$ bits.",
+                "**(a) Direct-Mapped ($k=1$)**: $S = 512$ sets, $s = \\log_2(512) = 9$, $t = 32 - 9 - 6 = 17$ bits. Comparators $= 1$. Tag RAM $= 512 \\times (17 + 2) = 9{,}728\\text{ bits} = 1{,}216\\text{ B}$ ($1.1875\\text{ KB}$).",
+                "**(b) $4$-Way ($k=4$)**: $S = 512 / 4 = 128$ sets, $s = \\log_2(128) = 7$, $t = 32 - 7 - 6 = 19$ bits. Comparators $= 4$. Tag RAM $= 512 \\times (19 + 2) = 10{,}752\\text{ bits} = 1{,}344\\text{ B}$ ($1.3125\\text{ KB}$). Notice: quadrupling $k$ ($2^2$) shrank $s$ by $2$, grew $t$ by $2$, and added exactly $2 \\times 512 = 1{,}024$ bits!",
+                "**(c) Fully Associative ($k=512$)**: $S = 1$, $s = 0$, $t = 32 - 6 = 26$ bits. Comparators $= 512$. Tag RAM $= 512 \\times (26 + 2) = 14{,}336\\text{ bits} = 1{,}792\\text{ B}$ ($1.75\\text{ KB}$)."
+              ],
+              "answer": "DM: `(17, 9, 6)`, **$9{,}728\\text{ bits}$**; 4-way: `(19, 7, 6)`, **$10{,}752\\text{ bits}$**; FA: `(26, 0, 6)`, **$14{,}336\\text{ bits}$**.",
+              "takeaway": "Fast sanity shortcut: every time you double associativity $k$ (with $C, B, A$ fixed), $s$ drops by $1$, $t$ grows by $1$, and total tag RAM increases by exactly $C/B$ bits!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Word-Addressable Cache & LRU Replacement Bits",
+              "problem": "A **word-addressable** computer has $64\\text{K}$ words of RAM and a $4\\text{K}$-word $4$-way set-associative write-back cache with $16$ words per block ($1$ valid + $1$ dirty bit). Find `(t, s, b)` and the Tag Directory size: (a) without replacement bits, (b) with a $\\lceil \\log_2 k \\rceil$-bit LRU counter per line, and (c) with *exact* permutation-based LRU bits per set.",
+              "walkthrough": [
+                "Because memory is word-addressable, work purely in words: address width $A = \\log_2(64\\text{K}) = 16$ bits; block offset $b = \\log_2(16) = 4$ bits.",
+                "Total lines $L = 4096 / 16 = 256$. Number of sets $S = 256 / 4 = 64$, so $s = \\log_2(64) = 6$ bits. Tag $t = 16 - 6 - 4 = 6$ bits.",
+                "**(a) Base Tag RAM**: $256 \\times (6 + 1 + 1) = 256 \\times 8 = 2{,}048\\text{ bits}$ ($256\\text{ B}$).",
+                "**(b) Per-line LRU counter**: $\\lceil \\log_2 4 \\rceil = 2$ bits per line $\\implies 256 \\times (8 + 2) = 2{,}560\\text{ bits}$ ($320\\text{ B}$).",
+                "**(c) Exact per-set LRU ordering**: there are $4! = 24$ possible recency orders inside each set, needing $\\lceil \\log_2 24 \\rceil = 5$ bits per set $\\implies 2{,}048 + 64 \\times 5 = 2{,}368\\text{ bits}$ ($296\\text{ B}$)."
+              ],
+              "answer": "`(t, s, b) = (6, 6, 4)`. Tag RAM: (a) **$2{,}048\\text{ bits}$**, (b) **$2{,}560\\text{ bits}$** (per-line counter), (c) **$2{,}368\\text{ bits}$** (exact per-set).",
+              "takeaway": "If a word-addressable question mentions '32-bit words', don't multiply by 4 for offset — the word itself is the smallest addressable unit!"
+            },
+            {
+              "type": "explain",
+              "heading": "The 3Cs of Cache Misses, Replacement & Conflict Thrashing",
+              "body": "Every cache miss falls into one of three buckets (**the 3Cs**). **Compulsory (Cold) misses** happen the very first time a block is ever requested — even an infinitely large cache suffers them. **Capacity misses** happen simply because the working set is larger than the entire cache ($C$). **Conflict (Collision) misses** happen when a block is kicked out just because too many blocks hash to the *same set*, even though other sets sit empty!\n\nWhen a set is full, a replacement policy picks the victim: **LRU** (Least Recently Used) replaces the block untouched the longest and never suffers **Belady's anomaly** (adding more space never causes more misses). **FIFO** (First-In, First-Out) is simpler but *can* occasionally suffer more misses with more lines!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.3 — Block Trace: Conflict Thrashing Across DM, 2-Way & FA",
+              "problem": "A tiny $4$-line cache uses **LRU** replacement and starts completely empty. Trace the block-number stream `0, 4, 8, 0, 4, 8, 0, 4` on: (a) Direct-Mapped ($S=4$), (b) $2$-Way Set-Associative ($S=2$), and (c) Fully Associative ($S=1$). Classify every miss as Compulsory or Conflict.",
+              "walkthrough": [
+                "First note there are $3$ unique blocks (`0, 4, 8`), so **all three** caches suffer exactly **$3$ compulsory misses** (the first sight of `0`, `4`, and `8`).",
+                "**(a) Direct-Mapped ($S=4$)**: `0 mod 4 = 0`, `4 mod 4 = 0`, `8 mod 4 = 0` — every single access fights for set 0! Every request evicts the previous one: **0 hits, 8 misses** ($3$ compulsory + $5$ conflict).",
+                "**(b) $2$-Way ($S=2$)**: sneakily, `0, 4, 8` are *all even*, so `mod 2 = 0` for all three! Set 0 holds only $2$ blocks while $3$ cycle in order: `0` -> `[0]`, `4` -> `[0,4]`, `8` evicts `0` -> `[4,8]`, next `0` evicts `4` -> `[8,0]`, and so on! Still **0 hits, 8 misses** ($3$ compulsory + $5$ conflict).",
+                "**(c) Fully Associative ($S=1$, 4 lines)**: all $3$ blocks fit simultaneously! After the first $3$ cold misses (`0, 4, 8`), the remaining $5$ accesses all hit: **5 hits, 3 misses** ($3$ compulsory + $0$ conflict)."
+              ],
+              "answer": "DM: **0 hits / 8 misses** ($3$ comp, $5$ conf); 2-way: **0 hits / 8 misses** ($3$ comp, $5$ conf); FA: **5 hits / 3 misses** ($3$ comp, $0$ conf).",
+              "takeaway": "Don't blindly assume 2-way eliminates thrashing! Always compute `block_no mod S` — if $k+1$ blocks share one set in a cyclic loop under LRU, hit rate stays **0%**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Write Policies: Write-Through vs Write-Back & Write-Allocate",
+              "body": "Reads are easy; writes require a rule for keeping the cache and main memory consistent. **Write-Through** updates *both* the cache and RAM on every single write — simple, RAM is always up to date (no dirty bit needed!), and a small **Write Buffer** hides the slow RAM latency from the CPU, though it generates heavy memory bus traffic.\n\n**Write-Back** updates *only* the cache line and flips a $1$-bit **Dirty (Modified) bit** to `1`. Ten writes to the same variable send **0** bus writes! Only when that dirty line is later evicted does the cache write the modified block back to RAM. On a *write miss*, **Write-Allocate** fetches the block into cache first (paired with Write-Back), while **No-Write-Allocate** writes straight to RAM without loading the line (paired with Write-Through)."
+            },
+            {
+              "type": "table",
+              "heading": "Standard Cache Write-Policy Pairs",
+              "headers": [
+                "Property",
+                "Write-Through + No-Write-Allocate",
+                "Write-Back + Write-Allocate"
+              ],
+              "rows": [
+                [
+                  "Dirty bit per line?",
+                  "No ($d = 0$)",
+                  "Yes ($d = 1$)"
+                ],
+                [
+                  "When is RAM updated?",
+                  "On every write",
+                  "Only when a dirty line is evicted"
+                ],
+                [
+                  "Write-miss action",
+                  "Update RAM only (skip cache)",
+                  "Load block to cache, then write"
+                ],
+                [
+                  "Memory bus traffic",
+                  "High (uses Write Buffer)",
+                  "Low (absorbs repeated writes)"
+                ],
+                [
+                  "RAM consistency",
+                  "Always fresh",
+                  "Stale until eviction"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "A byte-addressable CPU has a $36$-bit physical address and a $128\\text{ KB}$ $8$-way set-associative **write-back** cache with $128\\text{ B}$ blocks ($1$ valid + $1$ dirty bit per line). Find `(t, s, b)`, the number of tag comparators, and the total Tag Directory size in KB. How many bytes shrink if it switches to **write-through**?",
+              "hint": "Find $b = \\log_2(128)$, $L = 128\\text{ KB} / 128\\text{ B}$, $S = L / 8$, then multiply $L \\times (t + v + d)$.",
+              "solution": "Offset $b = 7$ bits; lines $L = 1024$; sets $S = 1024/8 = 128 \\implies s = 7$ bits; tag $t = 36 - 7 - 7 = \\mathbf{22}$ bits. Comparators $= \\mathbf{8}$. Write-back Tag RAM $= 1024 \\times (22 + 1 + 1) = 24{,}576\\text{ bits} = 3{,}072\\text{ B} = \\mathbf{3\\text{ KB}}$. Write-through drops the $1$ dirty bit per line, saving $1024\\text{ bits} = \\mathbf{128\\text{ B}}$ (leaving $2.875\\text{ KB}$)."
+            }
+          ],
+          "how_gate_asks_it": "Cache Memory is the single highest-weight topic in COA (69 PYQs!). Expect Tag/Index/Offset splits, total Tag RAM overhead (check whether valid/dirty/LRU bits are included!), and address-trace hit/miss counts. Always underline three words in the problem statement before calculating: (1) **byte- vs word-addressable**, (2) **physical vs virtual address**, and (3) **write-back vs write-through**."
+        },
+        {
+          "topic_id": "amat_multilevel_dram_disk_io",
+          "number": "7",
+          "title": "AMAT, Multilevel Caches, DRAM/Disk Geometry & I/O",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Average Memory Access Time, Virtual Memory, DRAM, Disk, DMA, Interrupts, IO Handling, Memory Interfacing",
+          "big_idea": "Hardware speed only matters on average: AMAT and EMAT turn cache/TLB hit rates into real nanoseconds, DRAM and disk formulas capture storage overhead, and DMA shows how fast devices move bulk data without hijacking the CPU.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "AMAT: Sequential vs Parallel Access & Local vs Global Miss Rates",
+              "body": "**Average Memory Access Time (`AMAT`)** is the expected wait per memory access across the cache hierarchy. Think of checking your desk (`L1`), then your bookshelf (`L2`), then the warehouse (`DRAM`). In **hierarchical (sequential)** lookup, you check `L1` first (always paying $T_1$); only on an `L1` miss do you check `L2` (paying $T_2$); only on an `L2` miss do you go to `DRAM` ($T_m$):\n\n$$\\text{AMAT}_{\\text{seq}} = T_1 + (1 - h_1)\\big[T_2 + (1 - h_2)\\,T_m\\big]$$\n\nHere $h_2$ is the **local hit rate** of `L2` (hits out of accesses that missed `L1`). Watch out for **global miss rate**: $m_{2,\\text{global}} = (1 - h_1)(1 - h_2)$ — if the question gives that directly, just write $T_1 + (1-h_1)T_2 + m_{2,\\text{global}} T_m$. In **simultaneous (parallel)** access, `L1`, `L2`, and `DRAM` are all probed at once, so you pay *only* the latency of whichever level hits first: $\\text{AMAT}_{\\text{par}} = h_1 T_1 + (1-h_1)h_2 T_2 + (1-h_1)(1-h_2)T_m$."
+            },
+            {
+              "type": "explain",
+              "heading": "Inclusive vs Exclusive Caches, Memory-Stall CPI & TLB EMAT",
+              "body": "In an **inclusive** hierarchy, everything in `L1` is also duplicated in `L2` — simpler for multicore cache coherence, though effective combined capacity is just $C_2$. In an **exclusive** hierarchy, `L1` and `L2` hold *disjoint* blocks, squeezing out full $C_1 + C_2$ unique storage (swapping victims between `L1` and `L2` on a miss).\n\nTo link cache misses back to CPU runtime, add memory stall cycles to ideal CPI: $\\text{CPI}_{\\text{eff}} = \\text{CPI}_{\\text{ideal}} + f_{\\text{mem}}(1 - h)\\,P_{\\text{miss}}$. And for virtual memory with an $m$-level page table in RAM and a **TLB** (translation lookaside buffer), a hit takes $t_{\\text{tlb}} + t_m$ while a miss walks $m$ page-table levels *plus* $1$ final data access: $\\text{EMAT} = t_{\\text{tlb}} + t_m + (1 - h)\\,m\\,t_m$. (Bonus VIPT rule: to search a TLB and $k$-way cache in parallel with zero aliasing, keep $s + b \\le p$, i.e., **max cache size $= k \\times \\text{Page Size}$**!)"
+            },
+            {
+              "type": "example",
+              "title": "Example 7.1 — 2-Level AMAT (Sequential, Parallel & Dirty Write-Back)",
+              "problem": "A 2-level cache has `L1` hit time $2\\text{ ns}$ ($h_1 = 92\\%$), `L2` hit time $12\\text{ ns}$ (local $h_2 = 75\\%$), and `DRAM` access time $100\\text{ ns}$. Find AMAT under: (a) sequential (hierarchical) lookup, (b) simultaneous (parallel) lookup, and (c) sequential lookup if $30\\%$ of `L2` evictions are dirty and add an extra $100\\text{ ns}$ write-back penalty.",
+              "walkthrough": [
+                "First note miss rates: `L1` miss $= 1 - 0.92 = 0.08$. Local `L2` miss $= 1 - 0.75 = 0.25$. Global `L2` miss $= 0.08 \\times 0.25 = 0.02$.",
+                "**(a) Sequential**: penalty per `L1` miss $= 12 + 0.25(100) = 37\\text{ ns}$. So $\\text{AMAT}_{\\text{seq}} = 2 + 0.08(37) = 2 + 2.96 = \\mathbf{4.96\\text{ ns}}$. (Cross-check: $2 + 0.08(12) + 0.02(100) = 4.96\\text{ ns}$.)",
+                "**(b) Parallel**: $\\text{AMAT}_{\\text{par}} = 0.92(2) + (0.08)(0.75)(12) + (0.02)(100) = 1.84 + 0.72 + 2.00 = \\mathbf{4.56\\text{ ns}}$ (saves paying $T_1$ and $T_2$ on lower-level hits!).",
+                "**(c) With dirty write-back**: effective `L2` miss penalty becomes $T_{m,\\text{eff}} = 100 + 0.30(100) = 130\\text{ ns}$. Plugging back in: $2 + 0.08\\big(12 + 0.25(130)\\big) = 2 + 0.08(44.5) = 2 + 3.56 = \\mathbf{5.56\\text{ ns}}$."
+              ],
+              "answer": "(a) **$4.96\\text{ ns}$**; (b) **$4.56\\text{ ns}$**; (c) **$5.56\\text{ ns}$**.",
+              "takeaway": "Always verify whether the prompt gives *local* or *global* L2 miss rate, and whether 'access time' is sequential (probe one after another) or parallel (simultaneous)."
+            },
+            {
+              "type": "example",
+              "title": "Example 7.2 — Split I/D Cache CPI & TLB 2-Level Paging EMAT",
+              "problem": "**Part A:** A CPU has ideal $\\text{CPI} = 1.2$, separate I-cache ($2\\%$ miss rate) and D-cache ($5\\%$ miss rate), $30\\%$ load/store instructions, and a $40$-cycle miss penalty for both caches. Find effective CPI. **Part B:** A system uses $2$-level paging ($m=2$), TLB hit time $5\\text{ ns}$ ($h = 95\\%$), and RAM access $60\\text{ ns}$. Find EMAT (and max VIPT cache size if page size is $4\\text{ KB}$ and cache is $4$-way).",
+              "walkthrough": [
+                "**Part A**: *every* instruction fetches from I-cache ($f_I = 1.0$), while only $30\\%$ of instructions touch D-cache ($f_D = 0.30$). $\\text{CPI}_{\\text{eff}} = 1.2 + 1.0(0.02)(40) + 0.30(0.05)(40) = 1.2 + 0.80 + 0.60 = \\mathbf{2.60}$.",
+                "**Part B**: on a TLB hit ($0.95$): $5 + 60 = 65\\text{ ns}$. On a TLB miss ($0.05$): $5 + (2 + 1)(60) = 185\\text{ ns}$. $\\text{EMAT} = 0.95(65) + 0.05(185) = 61.75 + 9.25 = \\mathbf{71\\text{ ns}}$.",
+                "Shortcut check: $t_{\\text{tlb}} + t_m + (1-h)\\,m\\,t_m = 5 + 60 + 0.05(2)(60) = 71\\text{ ns}$! Max zero-aliasing VIPT cache size $= k \\times \\text{Page Size} = 4 \\times 4\\text{ KB} = \\mathbf{16\\text{ KB}}$."
+              ],
+              "answer": "Part A: **$\\text{CPI}_{\\text{eff}} = 2.60$**. Part B: **$\\text{EMAT} = 71\\text{ ns}$**; max VIPT size = **$16\\text{ KB}$**.",
+              "takeaway": "Don't forget the `+ 1` data access on a TLB miss (`m + 1` RAM reads total!) and notice I-cache applies to 100% of instructions while D-cache applies only to loads/stores."
+            },
+            {
+              "type": "explain",
+              "heading": "DRAM Refresh, Memory Interfacing & Disk/RAID Basics",
+              "body": "Unlike fast **SRAM** (flip-flops, used in caches), **DRAM** (main memory) stores each bit as tiny charge inside a capacitor that leaks over time — so DRAM must be **refreshed row by row** every few milliseconds. Refresh overhead `% = (rows × refresh_time_per_row / refresh_period) × 100%`. When combining small memory chips of size $M_{\\text{chip}} \\times W_{\\text{chip}}$ to build a larger RAM $M_{\\text{total}} \\times W_{\\text{total}}$, you need $\\frac{M_{\\text{total}}}{M_{\\text{chip}}} \\times \\frac{W_{\\text{total}}}{W_{\\text{chip}}}$ chips, wired with decoders generating **Chip Select (`CS`)** lines.\n\nOn a magnetic **hard disk**, average access time adds three parts: **Seek Time** (arm moves to right track) + **Average Rotational Latency** (half a platter spin, $\\frac{1}{2} \\cdot \\frac{60}{\\text{RPM}}$ sec) + **Transfer Time** (read/write bytes passing under the head). And in **RAID** arrays: **RAID 0** stripes data for speed (no redundancy), **RAID 1** mirrors disks ($100\\%$ overhead, survives 1 failure), and **RAID 5** distributes parity across $N$ disks (usable capacity $(N-1)/N$, survives 1 failure)."
+            },
+            {
+              "type": "table",
+              "heading": "I/O Handling Methods: Polling vs Interrupts vs DMA",
+              "headers": [
+                "Method",
+                "Who Transfers Data?",
+                "CPU Behavior",
+                "Best Used For"
+              ],
+              "rows": [
+                [
+                  "Programmed I/O (Polling)",
+                  "CPU loop checks status flag",
+                  "Busy-waits until ready",
+                  "Tiny, simple, ultra-low-latency sensors"
+                ],
+                [
+                  "Interrupt-Driven I/O",
+                  "CPU (inside ISR on doorbell)",
+                  "Runs other work until signaled",
+                  "Keyboards, mouse, moderate-speed I/O"
+                ],
+                [
+                  "DMA (Direct Memory Access)",
+                  "DMA Controller directly to RAM",
+                  "Sets 3 regs, runs freely; tiny bus steal",
+                  "Disks, network cards, large block transfers"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Interrupt Priority & DMA (Cycle Stealing vs Burst Mode)",
+              "body": "Imagine expecting a package. **Polling** is walking to the door every minute to check. **Interrupts** are a doorbell: you keep working until the bell rings! When several devices ring together, **Daisy-Chaining** wires the interrupt-acknowledge (`INTA`) line serially so the device physically *closest* to the CPU wins; **Vectored Interrupts** let the device send its own handler address right away for faster response.\n\n**DMA** hires a courier (the **DMA Controller**, holding `Starting Address`, `Word Count`, and `Status/Control` registers) to drop boxes straight into RAM and ring the CPU *once* when the whole block finishes. In **Cycle Stealing**, the DMA controller borrows **one memory bus cycle** per word so the CPU keeps crawling along (`% stolen = (R_dev / W) * t_bus * 100%`). In **Burst Mode**, DMA locks the bus and halts the CPU for the entire block transfer (`(Block / W) * t_bus`)."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "The #1 DMA blunder is mixing **bits/sec (`Mbps`)** with **Bytes/sec (`MB/s`)**! Always do three tidy steps in order: **(1)** divide bits/sec by `8` to get bytes/sec ($R_{\\text{dev}}$), **(2)** divide by bus width $W$ (bytes per transfer) to get transfers/sec, and **(3)** multiply by `t_bus` (seconds per stolen bus cycle)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 7.3 — DRAM Refresh Overhead & Disk Average Access Time",
+              "problem": "**(a) DRAM:** A DRAM chip has $4{,}096$ rows, takes $100\\text{ ns}$ to refresh each row, and must refresh all rows every $64\\text{ ms}$. What percentage of time is DRAM busy refreshing? **(b) Disk:** A $6{,}000\\text{ RPM}$ hard disk has an average seek time of $6\\text{ ms}$ and $500$ sectors per track. Find the average time to read one random sector.",
+              "walkthrough": [
+                "**(a) DRAM**: total refresh time per period $= 4{,}096 \\times 100\\text{ ns} = 409{,}600\\text{ ns} = 409.6\\;\\mu\\text{s} = 0.4096\\text{ ms}$.",
+                "Overhead percentage $= \\frac{0.4096\\text{ ms}}{64\\text{ ms}} \\times 100\\% = \\mathbf{0.64\\%}$ (tiny, leaving $99.36\\%$ for real memory accesses!).",
+                "**(b) Disk**: one full rotation takes $T_{\\text{rot}} = \\frac{60}{6000}\\text{ s} = 0.01\\text{ s} = 10\\text{ ms}$. Average rotational latency $= \\frac{10}{2} = 5\\text{ ms}$.",
+                "Transfer time for $1$ of $500$ sectors on a track $= \\frac{10\\text{ ms}}{500} = 0.02\\text{ ms}$. Total average access time $= 6 + 5 + 0.02 = \\mathbf{11.02\\text{ ms}}$."
+              ],
+              "answer": "(a) DRAM refresh overhead = **$0.64\\%$**; (b) Average disk access time = **$11.02\\text{ ms}$**.",
+              "takeaway": "Convert every term to the same unit first (`ms` for disks, `ms` or `ns` for DRAM) — and remember average rotational latency is **half** of one full rotation (for $7200\\text{ RPM}$, $T_{\\text{rot}} \\approx 8.33\\text{ ms}$, avg $\\approx 4.17\\text{ ms}$)."
+            },
+            {
+              "type": "example",
+              "title": "Example 7.4 — DMA Cycle Stealing vs Burst Mode (With the Mbps Trap!)",
+              "problem": "A $16\\text{ Mbps}$ ($16 \\times 10^6\\text{ bits/s}$) I/O device transfers data over a $32$-bit ($4$-byte) bus using a memory bus cycle of $200\\text{ ns}$. (a) In **cycle-stealing mode**, what percentage of CPU memory cycles are stolen, and what percentage of normal speed remains (assuming every stolen cycle stalls the CPU)? (b) In **burst mode**, how long is the CPU halted to transfer a $4\\text{ KB}$ ($4{,}096\\text{ B}$) block?",
+              "walkthrough": [
+                "Convert `16 Mbps` to bytes/sec first: $R_{\\text{dev}} = \\frac{16 \\times 10^6}{8} = 2 \\times 10^6\\text{ bytes/s}$.",
+                "Convert bytes/sec to $4$-byte word transfers per second: $\\frac{2 \\times 10^6}{4} = 5 \\times 10^5\\text{ words/s}$.",
+                "**(a) Cycle stealing**: fraction of time stolen $= (5 \\times 10^5) \\times (200 \\times 10^{-9}) = 0.10 = \\mathbf{10\\%}$. Remaining CPU throughput $= 100\\% - 10\\% = \\mathbf{90\\%}$ of normal.",
+                "**(b) Burst mode**: transferring $4{,}096\\text{ B}$ over a $4$-byte bus needs $4{,}096 / 4 = 1{,}024$ bus cycles. Total halt time $= 1{,}024 \\times 200\\text{ ns} = 204{,}800\\text{ ns} = \\mathbf{204.8\\;\\mu\\text{s}}$."
+              ],
+              "answer": "(a) **$10\\%$** stolen (**$90\\%$** CPU speed left); (b) Burst halt time = **$204.8\\;\\mu\\text{s}$**.",
+              "takeaway": "Notice how Cycle Stealing gives smooth slowdowns during continuous I/O, while Burst Mode locks the bus briefly at full memory bandwidth ($4\\text{ B}/200\\text{ ns} = 20\\text{ MB/s}$)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Two quick wins: **(a)** A 2-level sequential cache has `L1` hit time $1\\text{ ns}$ ($h_1 = 90\\%$), `L2` hit time $8\\text{ ns}$, **global** `L2` miss rate $3\\%$, and `DRAM` access time $80\\text{ ns}$. Find AMAT. **(b)** An $8 \\times 10^6\\text{ B/s}$ ($8\\text{ MB/s}$) device transfers over a $4$-byte bus with a $50\\text{ ns}$ bus cycle using DMA cycle stealing. What percentage of CPU bus cycles are stolen?",
+              "hint": "In (a), the global L2 miss rate already includes $(1-h_1)$, so don't multiply it by $0.10$ again! In (b), divide bytes/s by $4$ first.",
+              "solution": "(a) $\\text{AMAT} = T_1 + (1-h_1)T_2 + m_{2,\\text{global}}T_m = 1 + 0.10(8) + 0.03(80) = 1 + 0.8 + 2.4 = \\mathbf{4.2\\text{ ns}}$. (b) Transfers/s $= 8 \\times 10^6 / 4 = 2 \\times 10^6$. Fraction stolen $= 2 \\times 10^6 \\times 50 \\times 10^{-9} = 0.10 = \\mathbf{10\\%}$."
+            }
+          ],
+          "how_gate_asks_it": "In AMAT and EMAT, GATE loves slipping in 'global miss rate' where students expect local, or asking for 'total miss access time' vs 'extra miss penalty'. In DMA questions, `Mbps` vs `MB/s` is the single most common trap. DRAM refresh %, disk seek + half-rotation + transfer, and daisy-chain interrupt priority are quick 1-mark conceptual or formulaic wins!"
         }
       ]
     }

@@ -24,10 +24,26 @@
           "name": "2D Array Row-Major & Column-Major Address",
           "latex": "$$\\text{Addr}_{\\text{RM}}(A[i][j]) = B + \\bigl((i - L_1)(U_2 - L_2 + 1) + (j - L_2)\\bigr) \\cdot w$$",
           "variables": [
-            {"symbol": "$B$", "meaning": "Base address of array A", "constraint": "Usually address of A[L1][L2]"},
-            {"symbol": "$L_1, U_1$", "meaning": "Row index lower and upper bounds", "constraint": "Rows R = U1 - L1 + 1"},
-            {"symbol": "$L_2, U_2$", "meaning": "Column index lower and upper bounds", "constraint": "Cols C = U2 - L2 + 1"},
-            {"symbol": "$w$", "meaning": "sizeof(element type) in bytes", "constraint": "Positive integer (e.g., 4 for int)"}
+            {
+              "symbol": "$B$",
+              "meaning": "Base address of array A",
+              "constraint": "Usually address of A[L1][L2]"
+            },
+            {
+              "symbol": "$L_1, U_1$",
+              "meaning": "Row index lower and upper bounds",
+              "constraint": "Rows R = U1 - L1 + 1"
+            },
+            {
+              "symbol": "$L_2, U_2$",
+              "meaning": "Column index lower and upper bounds",
+              "constraint": "Cols C = U2 - L2 + 1"
+            },
+            {
+              "symbol": "$w$",
+              "meaning": "sizeof(element type) in bytes",
+              "constraint": "Positive integer (e.g., 4 for int)"
+            }
           ],
           "twists": [
             {
@@ -56,7 +72,11 @@
           "name": "Catalan Number (Stack Permutations, Trees & BSTs)",
           "latex": "$$C_n = \\frac{1}{n+1}\\binom{2n}{n} = \\frac{(2n)!}{(n+1)!\\,n!}$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Number of distinct elements / nodes / push-pop pairs", "constraint": "n >= 0; C0 = 1"}
+            {
+              "symbol": "$n$",
+              "meaning": "Number of distinct elements / nodes / push-pop pairs",
+              "constraint": "n >= 0; C0 = 1"
+            }
           ],
           "twists": [
             {
@@ -85,9 +105,21 @@
           "name": "Circular Queue Indices, Count & Capacity",
           "latex": "$$\\text{Count} = (\\text{rear} - \\text{front} + N) \\bmod N \\quad (\\text{next} = (idx + 1) \\bmod N)$$",
           "variables": [
-            {"symbol": "$N$", "meaning": "Underlying array size", "constraint": "N >= 2"},
-            {"symbol": "$\\text{front}$", "meaning": "Index of sentinel slot before first item (or first item)", "constraint": "0 <= front < N"},
-            {"symbol": "$\\text{rear}$", "meaning": "Index of last inserted item (or next free slot)", "constraint": "0 <= rear < N"}
+            {
+              "symbol": "$N$",
+              "meaning": "Underlying array size",
+              "constraint": "N >= 2"
+            },
+            {
+              "symbol": "$\\text{front}$",
+              "meaning": "Index of sentinel slot before first item (or first item)",
+              "constraint": "0 <= front < N"
+            },
+            {
+              "symbol": "$\\text{rear}$",
+              "meaning": "Index of last inserted item (or next free slot)",
+              "constraint": "0 <= rear < N"
+            }
           ],
           "twists": [
             {
@@ -116,10 +148,26 @@
           "name": "Binary Tree & k-ary Tree Leaf-Degree Invariant",
           "latex": "$$n_0 = n_2 + 1 \\quad \\text{(Binary Tree)} \\qquad L = (k - 1)I + 1 \\quad \\text{(Strict } k\\text{-ary)}$$",
           "variables": [
-            {"symbol": "$n_0, L$", "meaning": "Number of degree-0 nodes (leaves)", "constraint": "n0 >= 1 for non-empty tree"},
-            {"symbol": "$n_2$", "meaning": "Number of nodes with exactly 2 children", "constraint": "n2 >= 0"},
-            {"symbol": "$I$", "meaning": "Number of internal nodes (degree k in strict k-ary tree)", "constraint": "Every node has 0 or k children"},
-            {"symbol": "$k$", "meaning": "Branching factor of strict (full) k-ary tree", "constraint": "k >= 2"}
+            {
+              "symbol": "$n_0, L$",
+              "meaning": "Number of degree-0 nodes (leaves)",
+              "constraint": "n0 >= 1 for non-empty tree"
+            },
+            {
+              "symbol": "$n_2$",
+              "meaning": "Number of nodes with exactly 2 children",
+              "constraint": "n2 >= 0"
+            },
+            {
+              "symbol": "$I$",
+              "meaning": "Number of internal nodes (degree k in strict k-ary tree)",
+              "constraint": "Every node has 0 or k children"
+            },
+            {
+              "symbol": "$k$",
+              "meaning": "Branching factor of strict (full) k-ary tree",
+              "constraint": "k >= 2"
+            }
           ],
           "twists": [
             {
@@ -148,8 +196,16 @@
           "name": "Binary Tree Height vs Node Count Bounds",
           "latex": "$$h + 1 \\le n \\le 2^{h+1} - 1 \\qquad \\lceil \\log_2(n + 1) \\rceil - 1 \\le h \\le n - 1$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Total number of nodes in binary tree", "constraint": "n >= 1"},
-            {"symbol": "$h$", "meaning": "Height of tree (edge-count from root to deepest leaf)", "constraint": "Single root node has h = 0"}
+            {
+              "symbol": "$n$",
+              "meaning": "Total number of nodes in binary tree",
+              "constraint": "n >= 1"
+            },
+            {
+              "symbol": "$h$",
+              "meaning": "Height of tree (edge-count from root to deepest leaf)",
+              "constraint": "Single root node has h = 0"
+            }
           ],
           "twists": [
             {
@@ -178,9 +234,21 @@
           "name": "AVL Tree Minimum Nodes & Max Height",
           "latex": "$$N_h = N_{h-1} + N_{h-2} + 1 = F_{h+3} - 1 \\quad (N_0 = 1,\\; N_1 = 2)$$",
           "variables": [
-            {"symbol": "$N_h$", "meaning": "Minimum number of nodes in an AVL tree of height h", "constraint": "Root height = 0; N2=4, N3=7, N4=12, N5=20, N6=33"},
-            {"symbol": "$F_k$", "meaning": "k-th Fibonacci number (F1=1, F2=1, F3=2, F4=3, F5=5)", "constraint": "k = h + 3"},
-            {"symbol": "$h$", "meaning": "Height of AVL tree (root height = 0)", "constraint": "Balance factor BF(x) in {-1, 0, +1}"}
+            {
+              "symbol": "$N_h$",
+              "meaning": "Minimum number of nodes in an AVL tree of height h",
+              "constraint": "Root height = 0; N2=4, N3=7, N4=12, N5=20, N6=33"
+            },
+            {
+              "symbol": "$F_k$",
+              "meaning": "k-th Fibonacci number (F1=1, F2=1, F3=2, F4=3, F5=5)",
+              "constraint": "k = h + 3"
+            },
+            {
+              "symbol": "$h$",
+              "meaning": "Height of AVL tree (root height = 0)",
+              "constraint": "Balance factor BF(x) in {-1, 0, +1}"
+            }
           ],
           "twists": [
             {
@@ -209,8 +277,16 @@
           "name": "Binary Heap Array Mapping & Structural Counts",
           "latex": "$$\\text{Parent}(i) = \\lfloor i/2 \\rfloor, \\quad \\text{Left}(i) = 2i, \\quad \\text{Right}(i) = 2i + 1 \\quad (1\\text{-based})$$",
           "variables": [
-            {"symbol": "$i$", "meaning": "Array index of node in 1-based complete binary tree", "constraint": "1 <= i <= n"},
-            {"symbol": "$n$", "meaning": "Current heap size", "constraint": "n >= 1"}
+            {
+              "symbol": "$i$",
+              "meaning": "Array index of node in 1-based complete binary tree",
+              "constraint": "1 <= i <= n"
+            },
+            {
+              "symbol": "$n$",
+              "meaning": "Current heap size",
+              "constraint": "n >= 1"
+            }
           ],
           "twists": [
             {
@@ -239,8 +315,16 @@
           "name": "Build-Heap Linear-Time Summation (Floyd's Algorithm)",
           "latex": "$$T_{\\text{build}}(n) = \\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil \\cdot O(h) = \\frac{n}{2} \\sum_{h=0}^{\\infty} \\frac{h}{2^h} = O(n)$$",
           "variables": [
-            {"symbol": "$h$", "meaning": "Height of a node above the deepest leaf level", "constraint": "0 <= h <= floor(log2 n)"},
-            {"symbol": "$n$", "meaning": "Number of elements to heapify", "constraint": "n >= 1"}
+            {
+              "symbol": "$h$",
+              "meaning": "Height of a node above the deepest leaf level",
+              "constraint": "0 <= h <= floor(log2 n)"
+            },
+            {
+              "symbol": "$n$",
+              "meaning": "Number of elements to heapify",
+              "constraint": "n >= 1"
+            }
           ],
           "twists": [
             {
@@ -269,9 +353,21 @@
           "name": "Hashing Load Factor & Expected Probes",
           "latex": "$$\\alpha = \\frac{n}{m} \\qquad E_{\\text{chain, unsucc}} = 1 + \\alpha, \\qquad E_{\\text{chain, succ}} = 1 + \\frac{\\alpha}{2}$$",
           "variables": [
-            {"symbol": "$\\alpha$", "meaning": "Load factor (average elements per slot)", "constraint": "0 <= alpha < 1 for open addressing; alpha >= 0 for chaining"},
-            {"symbol": "$n$", "meaning": "Number of stored keys", "constraint": "n >= 0"},
-            {"symbol": "$m$", "meaning": "Number of hash table slots", "constraint": "m >= 1 (choose prime for mod m)"}
+            {
+              "symbol": "$\\alpha$",
+              "meaning": "Load factor (average elements per slot)",
+              "constraint": "0 <= alpha < 1 for open addressing; alpha >= 0 for chaining"
+            },
+            {
+              "symbol": "$n$",
+              "meaning": "Number of stored keys",
+              "constraint": "n >= 0"
+            },
+            {
+              "symbol": "$m$",
+              "meaning": "Number of hash table slots",
+              "constraint": "m >= 1 (choose prime for mod m)"
+            }
           ],
           "twists": [
             {
@@ -300,8 +396,16 @@
           "name": "Infix / Postfix Stack Precedence & Operand Arity",
           "latex": "$$\\text{Valid Postfix Prefix: } \\#\\text{operands} - \\#\\text{binary ops} \\ge 1 \\;\\text{ (ends at } = 1\\text{)}$$",
           "variables": [
-            {"symbol": "$\\#\\text{operands}$", "meaning": "Count of values read left-to-right", "constraint": "Each pushes +1 to stack"},
-            {"symbol": "$\\#\\text{binary ops}$", "meaning": "Count of binary operators read left-to-right", "constraint": "Each pops 2, pushes 1 (net -1)"}
+            {
+              "symbol": "$\\#\\text{operands}$",
+              "meaning": "Count of values read left-to-right",
+              "constraint": "Each pushes +1 to stack"
+            },
+            {
+              "symbol": "$\\#\\text{binary ops}$",
+              "meaning": "Count of binary operators read left-to-right",
+              "constraint": "Each pops 2, pushes 1 (net -1)"
+            }
           ],
           "twists": [
             {
@@ -513,6 +617,690 @@
             "Preorder (Root, L, R): A B D E C F."
           ]
         }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "ds_arrays_address_linked_lists",
+          "number": "1",
+          "title": "Arrays, Address Calculations (Row/Col Major) & Linked Lists",
+          "difficulty": "Foundational",
+          "est_minutes": 15,
+          "pyq_focus": "Abstract Data Type, Array, Linked List, Address Mapping, Triangular Matrices, Floyd Cycle Detection",
+          "big_idea": "Arrays pack items side by side so you can jump to any slot in one arithmetic step, while linked lists chain scattered nodes with pointers so inserts and deletes stay fast without shifting data.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "ADT vs Data Structure, and How Memory Stores Arrays",
+              "body": "First, separate *what* you want from *how* you build it. An **Abstract Data Type (ADT)** is like a car's steering wheel and pedals: it promises operations (like `insert`, `delete`, `get`) without saying how the engine works underneath. A **data structure** (like an array or a linked list) is the actual wiring in memory that fulfills that promise.\n\nAn **array** puts all elements in one unbroken strip of memory, like numbered lockers down a school hallway. Because every locker has the exact same width $w$ bytes, finding element $A[i]$ takes just one addition and one multiplication — $O(1)$ random access — no matter how huge the array is."
+            },
+            {
+              "type": "explain",
+              "heading": "Mapping 2D Arrays to 1D RAM: Row-Major vs Column-Major",
+              "body": "Computer RAM is just a single flat line of byte addresses, so a 2D table $A[L_1 \\dots U_1][L_2 \\dots U_2]$ must be flattened into a line before storing. Think of reading a spreadsheet: in **row-major order** (used by C), you store all of row 0, then all of row 1, and so on. In **column-major order** (used by Fortran and MATLAB), you store all of column 0 from top to bottom, then column 1, and so on.\n\nAlways watch out for custom starting indices! The total number of rows is $R = U_1 - L_1 + 1$, and columns is $C = U_2 - L_2 + 1$. To reach $A[i][j]$ in row-major order, skip $(i - L_1)$ full rows of $C$ items each, then step $(j - L_2)$ slots across the current row, and multiply the total skipped items by element size $w$:\n\n$$\\text{Addr}_{\\text{RM}}(A[i][j]) = B + \\bigl((i - L_1)C + (j - L_2)\\bigr) \\cdot w$$\n\nFor column-major order, simply swap the roles of rows and columns: skip $(j - L_2)$ full columns of $R$ items each, then step $(i - L_1)$ slots down:\n\n$$\\text{Addr}_{\\text{CM}}(A[i][j]) = B + \\bigl((j - L_2)R + (i - L_1)\\bigr) \\cdot w$$"
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "You never need to memorize the 3D array formula separately. For row-major, just count how many elements strictly come *before* your target slot — left-to-right, each index multiplies the product of all inner dimensions to its right! For $A[D_1][D_2][D_3]$ (0-based), elements before $A[i][j][k]$ equal $(i \\cdot D_2 + j) \\cdot D_3 + k$."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — 2D Array with Negative Lower Bounds",
+              "problem": "A 2D array is declared as $A[-3 \\dots 4][2 \\dots 6]$ with base address $B = 1000$ and each element taking $w = 4$ bytes. Find the address of $A[2][5]$ under (a) row-major order and (b) column-major order, plus total bytes used.",
+              "walkthrough": [
+                "First compute the real shape of the grid (never forget the $+1$!). Rows: $R = 4 - (-3) + 1 = 8$. Columns: $C = 6 - 2 + 1 = 5$. Total bytes $= 8 \\times 5 \\times 4 = 160$ bytes.",
+                "Compute the 0-based offsets of target $A[2][5]$: row offset is $2 - (-3) = 5$ (five complete rows sit above it), and column offset is $5 - 2 = 3$ (three items sit to its left).",
+                "Row-major: skip $5$ full rows of $5$ elements, plus $3$ across: $5 \\times 5 + 3 = 28$ elements before $A[2][5]$. Address $= 1000 + 28 \\times 4 = 1112$.",
+                "Column-major: skip $3$ full columns of $8$ elements, plus $5$ down: $3 \\times 8 + 5 = 29$ elements before $A[2][5]$. Address $= 1000 + 29 \\times 4 = 1116$."
+              ],
+              "answer": "Total size = 160 bytes; Row-major = 1112; Column-major = 1116.",
+              "takeaway": "Converting $(i, j)$ to 0-based offsets $(i - L_1, j - L_2)$ immediately eliminates almost every sign mistake with negative bounds."
+            },
+            {
+              "type": "explain",
+              "heading": "Sparse & Triangular Matrices: Skipping Useless Zeros",
+              "body": "When most entries of a matrix are guaranteed to be zero (a **sparse** matrix), storing the whole $n \\times n$ grid wastes memory. In a **lower-triangular matrix**, only entries with $i \\ge j$ can be non-zero: row 0 has 1 useful entry, row 1 has 2, row 2 has 3, up to row $n-1$ with $n$ entries.\n\nSo the total number of stored slots is $1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$. In 0-based row-major packing, before row $i$ there are $1 + 2 + \\dots + i = \\frac{i(i+1)}{2}$ items, so $A[i][j]$ lives at index $\\frac{i(i+1)}{2} + j$. By the same idea, an **upper-triangular matrix** skips empty leading zeros, and a **tridiagonal matrix** (main diagonal plus one above and one below) stores just $3n - 2$ entries."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — Packing a Lower-Triangular Matrix",
+              "problem": "A $6 \\times 6$ lower-triangular matrix $A$ (0-based indexing, non-zero only for $i \\ge j$) stores only its lower triangle in row-major order starting at base address $B = 2000$. Each entry is an 8-byte `double`. Find the total bytes allocated and the address of $A[4][2]$.",
+              "walkthrough": [
+                "Total non-zero slots $= \\frac{6 \\times 7}{2} = 21$ slots. Total bytes $= 21 \\times 8 = 168$ bytes (instead of $36 \\times 8 = 288$ bytes!).",
+                "Count items stored strictly before row $4$: rows $0, 1, 2, 3$ contain $1 + 2 + 3 + 4 = 10$ items (matching $\\frac{4 \\times 5}{2} = 10$).",
+                "Inside row $4$, column $2$ comes after columns $0$ and $1$, so add offset $2$: element index $= 10 + 2 = 12$.",
+                "Multiply by $w = 8$ bytes and add base $2000$: $\\text{Addr}(A[4][2]) = 2000 + 12 \\times 8 = 2096$."
+              ],
+              "answer": "Total = 168 bytes; Addr(A[4][2]) = 2096.",
+              "takeaway": "Checking triangular sums directly ($1+2+3+4$) takes three seconds and protects you from forgetting whether $i$ is 0-based or 1-based."
+            },
+            {
+              "type": "explain",
+              "heading": "Linked Lists: Pointer Chains, Variants & Classic Tricks",
+              "body": "Arrays have one big weakness: inserting or deleting in the middle forces you to shift neighbors, taking $O(n)$ time, and the size is fixed. A **linked list** solves that by letting each element (called a **node**) live anywhere in memory, holding its data plus a pointer (`next`) to the following node — like a treasure hunt where each clue points to the next location.\n\nThe trade-off is that random access disappears: to reach the $k$-th item you must walk from `head` in $O(k)$ time, and every node pays extra bytes for pointer(s). Three variants show up constantly in GATE:\n\nA **Singly Linked List (SLL)** has only `next`, so deleting at the tail is still $O(n)$ even if you keep a `tail` pointer (you cannot step backward to update the second-last node!). A **Doubly Linked List (DLL)** adds a `prev` pointer so deleting any *known* node or tail is $O(1)$. A **Circular SLL** connects the last node back to the first — and keeping just a single `tail` pointer gives you $O(1)$ insert at *both* head and tail plus $O(1)$ delete at head!"
+            },
+            {
+              "type": "table",
+              "heading": "Array vs Linked List Variants — Operation Time Comparison",
+              "headers": [
+                "Operation",
+                "Array",
+                "SLL (head+tail)",
+                "Circular SLL (tail only)",
+                "DLL (head+tail)"
+              ],
+              "rows": [
+                [
+                  "Access index i",
+                  "O(1)",
+                  "O(n)",
+                  "O(n)",
+                  "O(n)"
+                ],
+                [
+                  "Insert at head",
+                  "O(n)",
+                  "O(1)",
+                  "O(1)",
+                  "O(1)"
+                ],
+                [
+                  "Insert at tail",
+                  "O(1)*",
+                  "O(1)",
+                  "O(1)",
+                  "O(1)"
+                ],
+                [
+                  "Delete at head",
+                  "O(n)",
+                  "O(1)",
+                  "O(1)",
+                  "O(1)"
+                ],
+                [
+                  "Delete at tail",
+                  "O(1)",
+                  "O(n)",
+                  "O(n)",
+                  "O(1)"
+                ],
+                [
+                  "Delete given node ptr",
+                  "O(n)",
+                  "O(1) trick**",
+                  "O(1) trick**",
+                  "O(1)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Code — Iterative 3-Pointer Reversal & Floyd Cycle Check",
+              "code": "struct Node { int val; struct Node *next; };\n\nstruct Node *reverse(struct Node *head) {\n    struct Node *prev = NULL, *curr = head, *next = NULL;\n    while (curr != NULL) {\n        next = curr->next;   /* save rest of list */\n        curr->next = prev;   /* flip the arrow */\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}\n\nint has_cycle(struct Node *head) {\n    struct Node *slow = head, *fast = head;\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return 1;\n    }\n    return 0;\n}"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "The famous *headless delete trick* in a singly linked list (copy `node->next->val` into `node` and bypass `node->next`) runs in $O(1)$ time, **except it fails on the tail node** because there is no next node to copy from! Also note in the table: array tail insert is $O(1)$ only when spare capacity remains (otherwise resizing copies $n$ items)."
+            },
+            {
+              "type": "example",
+              "title": "Example 1.3 — Floyd's Tortoise and Hare Cycle Meeting Point",
+              "problem": "A singly linked list has a straight tail of $L = 7$ edges from `head` (node 0) to the cycle entry (node 7), followed by a cycle of length $C = 5$ nodes (nodes 7, 8, 9, 10, 11, where node 11 points back to node 7). Starting both `slow` (+1 step) and `fast` (+2 steps) at node 0, after how many steps do they first meet, and how do we find node 7?",
+              "walkthrough": [
+                "When `slow` takes $L = 7$ steps to reach node 7 (cycle entry), `fast` has taken $2L = 14$ steps — so `fast` is already $7$ steps inside the cycle.",
+                "Because the cycle wraps every $C = 5$ steps, `fast` is $7 \\bmod 5 = 2$ steps ahead of `slow` (at node $7 + 2 = 9$).",
+                "Every extra step closes the gap by $2 - 1 = 1$, so `fast` catches `slow` after $d = (5 - 2) \\bmod 5 = 3$ more steps — meaning total steps $= 7 + 3 = 10$, meeting at node $7 + 3 = 10$ (offset 3 into the cycle).",
+                "Phase 2 (finding entry node 7): reset `slow` to `head` (node 0), keep `fast` at node 10, and move both by 1 step. After $7$ steps, `slow` hits node 7, and `fast` walks $(3 + 7) \\bmod 5 = 0$, also landing right on node 7!"
+              ],
+              "answer": "First meeting after 10 steps at node 10 (offset 3); phase 2 hits entry node 7 after 7 steps.",
+              "takeaway": "At the moment `slow` enters the loop, `fast` is $(L \\bmod C)$ steps ahead, so remaining distance around the loop from the meeting point always equals $L \\bmod C$."
+            },
+            {
+              "type": "try_it",
+              "prompt": "An array is declared as $A[1 \\dots 8][0 \\dots 9]$ with base address $500$ and element size $w = 2$ bytes. Compute the address of $A[5][3]$ in **column-major** order. Also state the worst-case time complexity of inserting at the head, inserting at the tail, and deleting the tail in a Circular SLL that stores only a `tail` pointer.",
+              "hint": "Rows $R = 8$, columns $C = 10$. For column-major, multiply the column offset by $R$ (not $C$!).",
+              "solution": "Offsets: row offset $= 5 - 1 = 4$, col offset $= 3 - 0 = 3$. Number of rows $R = 8 - 1 + 1 = 8$. Column-major index $= 3 \\times 8 + 4 = 28$. Address $= 500 + 28 \\times 2 = 556$. (Compare: row-major would be $500 + (4 \\times 10 + 3) \\times 2 = 586$.) In a Circular SLL with only `tail`: head is `tail->next`, so insert-at-head is $O(1)$ and insert-at-tail is $O(1)$ (just update `tail`), while delete-at-tail is $O(n)$ because finding the node before `tail` requires walking the loop."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves hiding custom lower bounds like `A[-2..5][1..4]` or giving two addresses and asking you to solve for $w$ or row/column-major layout. For linked lists, watch for 3-pointer loop bugs (missing `next = curr->next`), pointer-only circular lists, and `O(1)` vs `O(n)` edge cases like deleting the last node without a `prev` pointer."
+        },
+        {
+          "topic_id": "ds_stacks_queues_expressions",
+          "number": "2",
+          "title": "Stacks, Queues, Circular Queues & Expression Conversion/Evaluation",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "Stack, Queue, Circular Queue, Infix Prefix Postfix, Catalan Numbers, Queue Using 2 Stacks",
+          "big_idea": "Stacks handle the most recent item first (LIFO), queues handle the oldest item first (FIFO), and those two simple rules power recursion, circular buffers, and parenthesis-free expression math.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Stacks (LIFO), Catalan Counts & the Forbidden 231 Pattern",
+              "body": "A **stack** works like a pile of dinner plates: you can only `push` a new plate onto the top or `pop` the top plate off (Last-In, First-Out). Even though that sounds tiny, stacks unlock one of GATE's favorite counting questions: *if you push $1, 2, \\dots, n$ in order and can pop whenever you want, how many output orders can you create?*\n\nThe answer is the **$n$-th Catalan number**:\n\n$$C_n = \\frac{1}{n+1}\\binom{2n}{n} \\qquad (C_0=1,\\; C_1=1,\\; C_2=2,\\; C_3=5,\\; C_4=14,\\; C_5=42,\\; C_6=132)$$\n\nTo test if a *specific* permutation is impossible without tracing every push/pop, check the **3-1-2 rule** (often called the 231-avoiding rule): once a big number $a$ gets popped, any numbers *smaller* than $a$ that come later must still be buried on the stack — so if a smaller number $b$ exits before a medium number $c$ ($b < c < a$), that order is **impossible**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Valid vs Invalid Stack Permutations",
+              "problem": "Input elements `1, 2, 3, 4, 5` are pushed into a single stack in order. (a) How many distinct output permutations are possible in total? (b) Check which of `[3, 2, 5, 4, 1]`, `[4, 2, 3, 1, 5]`, and `[2, 4, 3, 5, 1]` are achievable.",
+              "walkthrough": [
+                "Total valid stack permutations $= C_5 = \\frac{1}{6}\\binom{10}{5} = \\frac{252}{6} = 42$ (out of $5! = 120$ total permutations!).",
+                "Check `[3, 2, 5, 4, 1]`: Push 1,2,3 → pop 3,2. Push 4,5 → pop 5,4. Pop 1. All 5 exit cleanly → **VALID**.",
+                "Check `[4, 2, 3, 1, 5]`: Look at subsequence `4 ... 2 ... 3`. Once 4 is popped, both 2 and 3 are already below it on the stack with 3 sitting *on top* of 2, so 2 can never exit before 3! → **INVALID**.",
+                "Check `[2, 4, 3, 5, 1]`: Push 1,2 → pop 2. Push 3,4 → pop 4,3. Push 5 → pop 5,1. Clean! → **VALID**."
+              ],
+              "answer": "(a) 42 permutations; (b) `[3,2,5,4,1]` and `[2,4,3,5,1]` are valid, `[4,2,3,1,5]` is invalid.",
+              "takeaway": "Whenever a big number appears followed later by (smaller, then medium), eliminate that option instantly — zero stack simulation needed!"
+            },
+            {
+              "type": "explain",
+              "heading": "Circular Queues & Building a Queue from Two Stacks",
+              "body": "A **queue** is a ticket counter line (First-In, First-Out). If you build it in a plain array and just slide `front` forward, you waste empty slots at the start! A **circular queue** bends the array into a ring using modulo arithmetic: `next = (idx + 1) % N`.\n\nHere is the classic ambiguity trap: if `front == rear` means *empty*, what happens when the queue fills all the way around? `front == rear` again! Most implementations sacrifice **one empty sentinel slot** so full is `(rear + 1) % N == front` (giving max capacity $N - 1$), and element count is always `(rear - front + N) % N`. If you keep a separate `size` counter, capacity rises back to $N$.\n\nAnother favorite GATE question builds a queue out of two stacks $S_1$ (inbox) and $S_2$ (outbox). To enqueue, push onto $S_1$. To dequeue, pop from $S_2$ — and only if $S_2$ is empty, pour all of $S_1$ into $S_2$ first (reversing LIFO twice gives FIFO!). One single dequeue can cost $O(n)$, yet every item moves at most 4 times (push $S_1$, pop $S_1$, push $S_2$, pop $S_2$), so the **amortized cost per operation is $O(1)$**."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Circular Queue (1 Reserved Sentinel Slot, Capacity = N - 1)",
+              "code": "#define N 6\nint q[N], front = 0, rear = 0;\n\nint enqueue(int x) {\n    if ((rear + 1) % N == front) return 0; /* full! */\n    rear = (rear + 1) % N;\n    q[rear] = x;\n    return 1;\n}\n\nint dequeue(int *out) {\n    if (front == rear) return 0;           /* empty! */\n    front = (front + 1) % N;\n    *out = q[front];\n    return 1;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Circular Queue Wrap-Around Trace",
+              "problem": "Using the circular queue code above (`N = 6`, initially `front = rear = 0`, capacity $= 5$), execute: `ENQ 10, ENQ 20, ENQ 30, ENQ 40, DEQ, DEQ, ENQ 50, ENQ 60, ENQ 70, ENQ 80`. What are `front`, `rear`, and the item count at the end, and does `ENQ 80` succeed?",
+              "walkthrough": [
+                "First 4 enqueues advance `rear` to `1, 2, 3, 4` storing `10, 20, 30, 40`. Now `front = 0, rear = 4`, count $= 4$.",
+                "Two dequeues advance `front` to `1` (removes 10) and `2` (removes 20). Now `front = 2, rear = 4`, count $= 2$.",
+                "`ENQ 50` puts 50 at `[5]` (`rear = 5`). `ENQ 60` wraps: `(5 + 1) % 6 = 0`, puts 60 at `[0]` (`rear = 0`). `ENQ 70` puts 70 at `[1]` (`rear = 1`).",
+                "Now check `ENQ 80`: `(rear + 1) % 6 = (1 + 1) % 6 = 2 == front`! Queue is **FULL**, so `ENQ 80` fails. Final count $= (1 - 2 + 6) \\bmod 6 = 5$."
+              ],
+              "answer": "ENQ 80 fails (queue full); final front = 2, rear = 1, count = 5.",
+              "takeaway": "Always add $+N$ before taking `% N` when subtracting `rear - front`, because C's `%` operator can return negative remainders."
+            },
+            {
+              "type": "explain",
+              "heading": "Infix, Prefix & Postfix: Precedence, Associativity & Stack Evaluation",
+              "body": "Humans write **infix** (`a + b * c`), which needs parentheses and precedence rules to remove ambiguity. Computers love **postfix** (`a b c * +`, operator after operands) and **prefix** (`+ a * b c`, operator before operands) because neither ever needs parentheses!\n\nTo convert **infix to postfix** with an operator stack: send operands straight to output. When an operator $x$ arrives, pop operators from the stack to output as long as the top has *strictly higher* precedence — OR *equal* precedence and $x$ is **left-associative** (`+`, `-`, `*`, `/`). For **right-associative** exponentiation (`^`), do **not** pop an existing `^` on top of the stack! Push `(` unconditionally, and on `)` pop until `(`.\n\nTo **evaluate postfix** (left-to-right): push numbers; on an operator, pop `op2` *first*, pop `op1` *second*, and push `op1 <op> op2`. To **evaluate prefix** (right-to-left): pop `op1` *first*, pop `op2` *second*, and push `op1 <op> op2`. Remember the stack-depth invariant for postfix: every number does `+1` and every binary operator does `-1` (pops 2, pushes 1), so the running count must stay $\\ge 1$ and end at exactly $1$."
+            },
+            {
+              "type": "table",
+              "heading": "Infix, Prefix & Postfix Evaluation Cheat Sheet",
+              "headers": [
+                "Notation",
+                "Scan Direction",
+                "First Popped",
+                "Second Popped",
+                "Compute"
+              ],
+              "rows": [
+                [
+                  "Postfix (a b -)",
+                  "Left to Right",
+                  "op2 (b)",
+                  "op1 (a)",
+                  "op1 - op2"
+                ],
+                [
+                  "Prefix (- a b)",
+                  "Right to Left",
+                  "op1 (a)",
+                  "op2 (b)",
+                  "op1 - op2"
+                ],
+                [
+                  "Infix (a - b)",
+                  "Use Shunting-Yard",
+                  "—",
+                  "—",
+                  "Needs () & precedence"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 2.3 — Infix to Postfix with Right-Associative `^`",
+              "problem": "Convert the infix expression `a + b * c ^ d ^ e - f / g` to postfix notation.",
+              "walkthrough": [
+                "Read `a` → out: `a`. Push `+` → stack: `[+]`. Read `b` → out: `a b`. Push `*` (beats `+`) → stack: `[+, *]`.",
+                "Read `c` → out: `a b c`. Push first `^` (beats `*`) → stack: `[+, *, ^]`. Read `d` → out: `a b c d`.",
+                "Second `^` arrives! Because `^` is **right-associative**, do NOT pop the first `^` — push it too! Stack: `[+, *, ^, ^]`. Read `e` → out: `a b c d e`.",
+                "`-` arrives (lowest precedence, left-assoc): pop `^`, `^`, `*`, `+` to output, then push `-`. Out: `a b c d e ^ ^ * +`, stack: `[-]`.",
+                "Read `f`, push `/` (beats `-`), read `g`, then flush stack (`/`, `-`). Final output: `a b c d e ^ ^ * + f g / -`."
+              ],
+              "answer": "`a b c d e ^ ^ * + f g / -`",
+              "takeaway": "For `c ^ d ^ e`, right-associativity forces `d ^ e` to finish first, so both `^` operators sit on the stack and pop in reverse order."
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Evaluate the prefix expression `- + * 4 3 / 16 2 5`. (b) Find both the **minimum stack size needed** (max depth) and the final value of the postfix expression `4 2 3 * + 9 3 / 2 ^ - 7 +`.",
+              "hint": "For prefix, scan from right to left and remember first-popped is `op1`. For postfix max depth, track `+1` for each number and `-1` for each operator.",
+              "solution": "(a) Scan right-to-left: push `5, 2, 16`. Hit `/` → pop `op1=16, op2=2`, push `8`. Push `3, 4`. Hit `*` → `4*3=12`, push `12`. Stack bottom-to-top: `[5, 8, 12]`. Hit `+` → `12+8=20`, push `20`. Hit `-` → `20-5=15`. Answer: **15**. (b) Depth trace across tokens: `4(1), 2(2), 3(3), *(2), +(1), 9(2), 3(3), /(2), 2(3), ^(2), -(1), 7(2), +(1)` → max stack size = **3**. Value: `(4 + 2*3) - (9/3)^2 + 7 = 10 - 9 + 7 = 8`."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests stacks via impossible permutation MCQs (using the 3-1-2 rule), Catalan counting, and postfix/prefix evaluation traps with `-`, `/`, or `^`. Queue questions almost always test circular-queue wrap-around expressions or the amortized $O(1)$ cost of implementing a queue using two stacks."
+        },
+        {
+          "topic_id": "ds_binary_trees_properties_traversals",
+          "number": "3",
+          "title": "Binary Trees: Properties, Node/Edge Counting & Traversals",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Binary Tree, Tree Traversal, Tree Reconstruction, k-ary Tree, Height Bounds, Threaded Binary Tree",
+          "big_idea": "Every tree obeys tight counting laws linking nodes, edges, and leaves — and combining Inorder with Preorder or Postorder locks down the exact shape of any binary tree.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why $n_0 = n_2 + 1$ (and How Every k-ary Tree Generalizes It)",
+              "body": "Think of a tree as a family chart with one root at the top and zero loops. Any tree with $n$ nodes always has exactly $E = n - 1$ edges (every node except the root has one incoming arrow from its parent).\n\nIn a binary tree, classify every node by how many children it has: $n_0$ leaves (0 children), $n_1$ single-child nodes, and $n_2$ two-child nodes. Counting nodes gives $n = n_0 + n_1 + n_2$. Counting outgoing edges gives $E = 0 \\cdot n_0 + 1 \\cdot n_1 + 2 \\cdot n_2$. Since $E = n - 1$, subtract the two equations and $n_1$ vanishes completely:\n\n$$n_0 = n_2 + 1$$\n\nThat single trick solves dozens of GATE MCQs! For a general tree with nodes of degree up to $k$, the exact same subtraction gives $n_0 = 1 + \\sum_{i=2}^{k}(i-1)\\,n_i$. And in a **strict (full) $k$-ary tree** where every internal node has *exactly* $k$ children, leaves $L = (k-1)I + 1$ and total nodes $n = kI + 1$. Also, a binary tree with $n$ nodes has $2n$ child pointer fields, of which $n-1$ point to real children, leaving exactly **$n + 1$ NULL pointers**."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Always check the problem's **height convention** before plugging into formulas! In the standard edge-count convention (used by CLRS), a single root node has height **$h = 0$**, giving $h + 1 \\le n \\le 2^{h+1} - 1$. Some Indian textbooks count nodes instead, so a single root has height **$h = 1$**, giving $h \\le n \\le 2^h - 1$."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Counting Leaves in a Mixed-Degree Tree",
+              "problem": "A rooted tree has $4$ nodes with 1 child, $3$ nodes with 2 children, $2$ nodes with 3 children, and $1$ node with 4 children. All remaining nodes are leaves. Find the number of leaves, total nodes, and total edges.",
+              "walkthrough": [
+                "Ignore the $n_1 = 4$ degree-1 nodes when finding leaves — each degree-1 node consumes 1 edge slot and adds 1 child, net change 0!",
+                "Apply the general leaf formula $n_0 = 1 + \\sum_{i=2}^{k}(i - 1)\\,n_i$:\n$n_0 = 1 + (2-1)(3) + (3-1)(2) + (4-1)(1) = 1 + 3 + 4 + 3 = 11$ leaves.",
+                "Total nodes $n = n_0 + n_1 + n_2 + n_3 + n_4 = 11 + 4 + 3 + 2 + 1 = 21$.",
+                "Cross-check via edges: sum of outgoing children $= 4(1) + 3(2) + 2(3) + 1(4) = 4 + 6 + 6 + 4 = 20$. And $n - 1 = 21 - 1 = 20$! Exact match."
+              ],
+              "answer": "11 leaves, 21 total nodes, 20 edges.",
+              "takeaway": "Cross-checking $E = \\sum i \\cdot n_i = n - 1$ takes five seconds and catches any arithmetic slip."
+            },
+            {
+              "type": "explain",
+              "heading": "Tree Vocabulary & The 4 Standard Traversals",
+              "body": "Keep three words straight because questions swap them carefully: a **strict (full)** binary tree allows only 0 or 2 children per node. A **perfect** binary tree fills every level completely ($n = 2^{h+1} - 1$, root $h = 0$). A **complete** binary tree fills every level except possibly the bottom, which fills strictly left-to-right (this is the shape of a binary heap, with exact height $\\lfloor \\log_2 n \\rfloor$).\n\nThe three depth-first traversals differ only in *when* you print the root: **Preorder** (Root, L, R), **Inorder** (L, Root, R), and **Postorder** (L, R, Root). **Level-order** visits top-to-bottom row by row using a queue. A **threaded binary tree** reuses the $n + 1$ wasted `NULL` pointers to point directly to inorder predecessor/successor, letting you traverse inorder in $O(n)$ time with **$O(1)$ extra space** (no stack or recursion!)."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Recursive Traversals & Tree Height (root height = 0)",
+              "code": "struct Node { char data; struct Node *left, *right; };\n\nvoid inorder(struct Node *r) {\n    if (!r) return;\n    inorder(r->left);\n    printf(\"%c \", r->data);\n    inorder(r->right);\n}\n\nint height(struct Node *r) {   /* empty = -1, single leaf = 0 */\n    if (!r) return -1;\n    int lh = height(r->left), rh = height(r->right);\n    return 1 + (lh > rh ? lh : rh);\n}"
+            },
+            {
+              "type": "table",
+              "heading": "Unique Tree Reconstruction Matrix (Which Pair Works?)",
+              "headers": [
+                "Given Traversal(s)",
+                "General Binary Tree",
+                "Strict (Full) Binary Tree",
+                "BST"
+              ],
+              "rows": [
+                [
+                  "Preorder + Inorder",
+                  "YES (unique)",
+                  "YES (unique)",
+                  "YES (unique)"
+                ],
+                [
+                  "Postorder + Inorder",
+                  "YES (unique)",
+                  "YES (unique)",
+                  "YES (unique)"
+                ],
+                [
+                  "Level-order + Inorder",
+                  "YES (unique)",
+                  "YES (unique)",
+                  "YES (unique)"
+                ],
+                [
+                  "Preorder + Postorder",
+                  "NO (ambiguous!)",
+                  "YES (unique!)",
+                  "YES (unique)"
+                ],
+                [
+                  "Pre / Post / Level alone",
+                  "NO",
+                  "NO",
+                  "YES (sort = Inorder!)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Reconstructing Postorder from Inorder + Preorder",
+              "problem": "A binary tree with distinct labels has:\nInorder: `H D I B E A F C G`\nPreorder: `A B D H I E C F G`\nFind its exact **Postorder** traversal.",
+              "walkthrough": [
+                "Preorder always puts the **root first**, so `A` is the root. Find `A` in Inorder to split left and right subtrees: Left `L = [H, D, I, B, E]` (5 nodes), Right `R = [F, C, G]` (3 nodes).",
+                "Take the next 5 items of Preorder for `L`: `[B, D, H, I, E]`. Its first item `B` is left root. In `L`'s Inorder `[H, D, I, B, E]`, `B` splits left `[H, D, I]` and right leaf `E`.",
+                "Take `[D, H, I]` in Preorder: root is `D`, splitting Inorder `[H, D, I]` into left leaf `H` and right leaf `I`. So `L` is built: `D(H, I)` is left child of `B`, `E` is right child of `B`.",
+                "Take the last 3 items of Preorder for `R`: `[C, F, G]`. Root `C` splits Inorder `[F, C, G]` into left leaf `F` and right leaf `G`.",
+                "Read Postorder (Left, Right, Root): left subtree `L` gives `H I D E B`; right subtree `R` gives `F G C`; append root `A` → `H I D E B F G C A`."
+              ],
+              "answer": "`H I D E B F G C A`",
+              "takeaway": "Preorder/Postorder hands you the *root*; Inorder chops the remaining nodes cleanly into *left* and *right*."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.3 — Why Preorder + Postorder Fails (Unless Strict)",
+              "problem": "Suppose a general binary tree has Preorder `A B C` and Postorder `C B A`. How many distinct binary trees match, and why does the ambiguity vanish for a strict binary tree?",
+              "walkthrough": [
+                "Root is `A` (first in Pre, last in Post). Remaining nodes are `B` and `C`, with `B` as root of the single subtree under `A`.",
+                "Because `A` has only 1 child (`B`), Pre+Post cannot tell whether `B` is the **left** child or the **right** child of `A` — 2 choices!",
+                "Similarly, `C` is the single child of `B`, so `C` can be either the left or right child of `B` — 2 more choices!",
+                "Total matching general binary trees $= 2 \\times 2 = 4$ (a chain of 2 single-child edges). If the tree is **strict (0 or 2 children)**, single-child nodes cannot exist, so the next item in Preorder always starts the left child subtree uniquely."
+              ],
+              "answer": "4 distinct binary trees; ambiguity disappears in strict binary trees because no node has just 1 child.",
+              "takeaway": "Every node with only 1 child multiplies the number of Pre+Post-matching trees by $2$ (so $k$ single-child nodes give $2^k$ valid trees!)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) A strict 3-ary tree (every internal node has 0 or 3 children) contains $25$ internal nodes. How many leaves and total nodes does it have? (b) Using the root height $= 0$ convention, what are the **minimum** and **maximum** possible heights of a binary tree with $n = 100$ nodes?",
+              "hint": "For strict $k$-ary: $L = (k-1)I + 1$. For height bounds: find the smallest power-of-2 tree holding $100$ nodes ($2^6 - 1 = 63$, $2^7 - 1 = 127$).",
+              "solution": "(a) $L = (3 - 1) \\times 25 + 1 = 51$ leaves. Total nodes $n = 25 + 51 = 76$ (check: $3 \\times 25 + 1 = 76$). (b) Minimum height $= \\lceil \\log_2(101) \\rceil - 1 = 7 - 1 = 6$ (since height 5 holds at most $63$ nodes, height 6 holds up to $127$). Maximum height (completely skewed chain) $= n - 1 = 99$."
+            }
+          ],
+          "how_gate_asks_it": "This is the #1 highest-volume DS subtopic (53+ PYQs!). Expect degree-leaf word problems with decoy degree-1 nodes, unique-reconstruction true/false statements (Pre+Post trap!), and C recursive functions computing height, leaf count, or diameter."
+        },
+        {
+          "topic_id": "ds_bst_operations_counting",
+          "number": "4",
+          "title": "Binary Search Trees (BST): Search/Insert/Delete & Counting Trees",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Binary Search Tree, BST Deletion, Valid Search Sequence, Counting Unlabelled and Labelled Trees",
+          "big_idea": "A BST sorts keys inside its shape — everything left is smaller and everything right is larger — so its Inorder walk is always sorted, search paths narrow an interval, and Catalan numbers count every possible shape.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The BST Rule, Sorted Inorder & Why One Traversal Is Enough",
+              "body": "In a **Binary Search Tree (BST)**, every node $x$ obeys a global rule (not just a parent-child rule!): *every* key in $x$'s left subtree is strictly smaller than $x$, and *every* key in $x$'s right subtree is strictly larger than $x$ (assuming distinct keys).\n\nThat gives you two immediate superpowers. First, an **Inorder traversal** always prints the keys in strictly ascending sorted order — which means searching for a BST's *unique reconstruction* needs only Preorder, OR only Postorder, OR only Level-order (sorting the given keys automatically recovers Inorder!). Second, every time you compare a search target $X$ against a node $k$ along a search path, the valid range $(lo, hi)$ for all future nodes shrinks forever: if $k > X$ you go left so set $hi = k$; if $k < X$ you go right so set $lo = k$."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Recursive BST Search & Insert",
+              "code": "struct Node { int key; struct Node *left, *right; };\n\nstruct Node *insert(struct Node *root, int key) {\n    if (root == NULL) {\n        struct Node *n = malloc(sizeof(*n));\n        n->key = key; n->left = n->right = NULL;\n        return n;\n    }\n    if (key < root->key)      root->left  = insert(root->left, key);\n    else if (key > root->key) root->right = insert(root->right, key);\n    return root;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Checking Valid BST Search Sequences",
+              "problem": "While searching for key $X = 420$ in a BST containing keys in $[1, 1000]$, check which of these examination sequences are possible:\n(a) `150, 900, 220, 680, 310, 420`\n(b) `150, 900, 220, 680, 910, 420`\n(c) `800, 200, 650, 300, 520, 420`",
+              "walkthrough": [
+                "Start each test with open interval $(lo, hi) = (-\\infty, +\\infty)$. Every visited node must sit strictly inside $(lo, hi)$.",
+                "Test (a): `150` ($<420 \\Rightarrow lo=150$), `900` ($>420 \\Rightarrow hi=900$), `220` in $(150,900) \\Rightarrow lo=220$, `680` in $(220,900) \\Rightarrow hi=680$, `310` in $(220,680) \\Rightarrow lo=310$, `420` in $(310,680)$. Every step valid → **POSSIBLE**.",
+                "Test (b): `150` ($lo=150$), `900` ($hi=900$), `220` ($lo=220$), `680` ($hi=680$). Now the interval is $(220, 680)$. Next key is `910`, which is NOT in $(220, 680)$ (it even exceeds `900`!). → **IMPOSSIBLE**.",
+                "Test (c): `800` ($hi=800$), `200` ($lo=200$), `650` ($hi=650$), `300` ($lo=300$), `520` ($hi=520$), `420` in $(300,520)$. Every step valid → **POSSIBLE**."
+              ],
+              "answer": "(a) and (c) are possible; (b) is impossible because 910 violates (220, 680).",
+              "takeaway": "Do NOT just check whether numbers bounce up and down — keep writing the live $(lo, hi)$ fence after every key."
+            },
+            {
+              "type": "explain",
+              "heading": "BST Deletion (3 Cases) & Counting Trees (Catalan vs Labeled)",
+              "body": "Deleting a key $X$ from a BST splits into three cases. **Case 1 (leaf):** simply unlink it. **Case 2 (1 child):** bypass $X$ and connect its parent directly to that single child. **Case 3 (2 children):** find $X$'s **inorder successor** (the smallest key in $X$'s right subtree — guaranteed to have no left child!) or **inorder predecessor** (largest key in $X$'s left subtree), copy its value into $X$'s node, and delete that successor/predecessor using Case 1 or 2. Note a classic twist: deleting $X$ and immediately re-inserting $X$ does **not** always give back the original tree shape (since the re-inserted $X$ becomes a new leaf!).\n\nNow for the counting formula students mix up all the time:\n\n• **Unlabeled binary trees** on $n$ nodes = **$C_n = \\frac{1}{n+1}\\binom{2n}{n}$** (just counting shapes).\n• **Distinct BSTs** on $n$ distinct keys = **$C_n$** (once you pick a shape, BST sorting forces every key into one exact spot!).\n• **Distinct labeled binary trees** on $n$ distinct keys = **$n! \\cdot C_n$** (any of the $n!$ permutations of labels works in each shape!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — Deleting a 2-Child Root Using Inorder Successor",
+              "problem": "Insert keys `50, 30, 70, 20, 40, 60, 80, 65` in that order into an initially empty BST. Now delete `50` by replacing it with its **inorder successor**. What is the new Preorder traversal?",
+              "walkthrough": [
+                "Initial BST: root `50`, left subtree `30(20, 40)`, right subtree `70(60(_, 65), 80)`. Initial Preorder: `[50, 30, 20, 40, 70, 60, 65, 80]`.",
+                "Find inorder successor of `50`: step right to `70`, then walk left as far as possible → `60`. Notice `60` has no left child, only right child `65`.",
+                "Replace root `50` with `60`, and splice out the old `60` node by connecting `70->left` directly to `65`.",
+                "Read new Preorder (Root, L, R): `60`, then left `[30, 20, 40]`, then right `[70, 65, 80]`. Notice Inorder stays sorted: `[20, 30, 40, 60, 65, 70, 80]`!"
+              ],
+              "answer": "`[60, 30, 20, 40, 70, 65, 80]`",
+              "takeaway": "The inorder successor is *always* the leftmost node of the right subtree — and deleting it simply promotes its right child (if any)."
+            },
+            {
+              "type": "example",
+              "title": "Example 4.3 — Unlabeled vs BST vs Labeled Binary Trees ($n = 4$)",
+              "problem": "How many distinct (a) unlabeled binary trees, (b) BSTs on `{10, 20, 30, 40}`, and (c) labeled binary trees on `{10, 20, 30, 40}` can be formed?",
+              "walkthrough": [
+                "Compute $C_4 = \\frac{1}{5}\\binom{8}{4} = \\frac{70}{5} = 14$. That immediately answers **(a) 14 unlabeled shapes**.",
+                "For **(b) BSTs**, pick any of those 14 shapes; Inorder order forces the smallest key to the leftmost slot, next smallest to the next slot, and so on — only 1 valid labeling per shape! So there are **14 distinct BSTs**.",
+                "For **(c) labeled binary trees**, labels can sit anywhere, so each of the 14 shapes accepts $4! = 24$ permutations: $14 \\times 24 = 336$ trees."
+              ],
+              "answer": "(a) 14 unlabeled; (b) 14 BSTs; (c) 336 labeled binary trees.",
+              "takeaway": "Read the wording twice: 'labeled BST' still equals $C_n$, while 'labeled binary tree' multiplies by $n!$!"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "Insertion order matters for BST height! Sorted input (`1, 2, 3, ..., n`) builds a lopsided chain of height $n - 1$ ($O(n)$ search/insert), while random insertions average $O(\\log n)$ height. Also, if two BST insertion orders differ only in the relative order of independent left/right children, they produce the **exact same BST**."
+            },
+            {
+              "type": "try_it",
+              "prompt": "How many distinct BSTs can be formed from the keys `{10, 20, 30, 40, 50}` such that **`30` is at the root**? And if you know a BST's Preorder traversal is `30, 10, 20, 50, 40`, is its shape uniquely determined (and what is its Postorder)?",
+              "hint": "With `30` as root, `{10, 20}` must go left and `{40, 50}` must go right independently — multiply the Catalan counts!",
+              "solution": "Left subtree has $2$ keys (`{10, 20}`) giving $C_2 = 2$ shapes; right subtree has $2$ keys (`{40, 50}`) giving $C_2 = 2$ shapes. By multiplication, total BSTs with root `30` $= 2 \\times 2 = 4$. Yes, Preorder alone uniquely determines any BST (sorting gives Inorder `10, 20, 30, 40, 50`). Here `10` has right child `20`, and `50` has left child `40`, so Postorder is **`20, 10, 40, 50, 30`**."
+            }
+          ],
+          "how_gate_asks_it": "Expect three classic BST questions: checking impossible search sequences via $(lo, hi)$ narrowing, counting trees ($C_n$ vs $n! C_n$, or BSTs with a fixed root), and comparing worst-case height ($O(n)$) when keys arrive already sorted. Remember also that deleting and reinserting the root does not preserve shape!"
+        },
+        {
+          "topic_id": "ds_avl_balanced_trees",
+          "number": "5",
+          "title": "AVL Trees (Rotations LL/RR/LR/RL & Min Nodes Fibonacci Formula) & Balanced Trees",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 15,
+          "pyq_focus": "AVL Tree, Balance Factor, Rotations, Minimum Nodes Fibonacci Formula, Height-Balanced Trees",
+          "big_idea": "An AVL tree refuses to let any node lean by more than 1 level — fixing tilts immediately with tiny pointer rotations so height stays strictly $O(\\log n)$ even on sorted input.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Balance Factor & the Minimum-Nodes Fibonacci Formula",
+              "body": "A plain BST collapses into a linked list if you feed it `1, 2, 3, ..., n`. An **AVL tree** fixes this by attaching a strict height rule to every single node $x$: define its **balance factor** as\n\n$$BF(x) = h(\\text{left}(x)) - h(\\text{right}(x)) \\in \\{-1,\\; 0,\\; +1\\}$$\n\nWhat is the *skinniest* (minimum-node) valid AVL tree of height $h$? To stay as sparse as possible without breaking $|BF| \\le 1$, build one child of height $h-1$ and the other of height $h-2$, each itself as skinny as possible! Adding the root gives the famous recurrence (using root height $= 0$):\n\n$$N_h = N_{h-1} + N_{h-2} + 1 = F_{h+3} - 1 \\qquad (N_0=1,\\; N_1=2,\\; N_2=4,\\; N_3=7,\\; N_4=12,\\; N_5=20,\\; N_6=33,\\; N_7=54)$$\n\nHere $F_k$ is the standard Fibonacci sequence ($F_1=1, F_2=1, F_3=2, F_4=3, \\dots$). Because Fibonacci grows exponentially, the worst-case height of an $n$-node AVL tree can never exceed $\\approx 1.44 \\log_2(n + 2)$. (Wait — if a question defines a single root's height as $1$, just shift the list right: $N_1=1, N_2=2, N_3=4, N_4=7, \\dots$, i.e., $N_h = F_{h+2} - 1$!)"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Max Height for 50 Nodes (Flipping $N_h$!)",
+              "problem": "Using the edge-height convention (single node has height $0$), what is (a) the minimum number of nodes in an AVL tree of height $5$, and (b) the **maximum possible height** of an AVL tree containing $n = 50$ nodes?",
+              "walkthrough": [
+                "Generate $N_h = N_{h-1} + N_{h-2} + 1$ starting from $N_0 = 1, N_1 = 2$:\n$N_2=4,\\; N_3=7,\\; N_4=12,\\; N_5=20,\\; N_6=33,\\; N_7=54$.",
+                "Read off (a) directly: $N_5 = 20$ nodes (check: $F_{5+3} - 1 = F_8 - 1 = 21 - 1 = 20$!).",
+                "For (b), ask: what is the *largest* $h$ such that $N_h \\le 50$? Since $N_6 = 33 \\le 50 < 54 = N_7$, height $7$ is impossible (it needs at least $54$ nodes!).",
+                "Therefore the maximum height achievable with $50$ nodes is $h = 6$."
+              ],
+              "answer": "(a) 20 nodes; (b) max height = 6 (root height = 0).",
+              "takeaway": "To answer 'max height for $n$ nodes', write down `1, 2, 4, 7, 12, 20, 33, 54, ...` and pick the last number $\\le n$ — takes 10 seconds!"
+            },
+            {
+              "type": "explain",
+              "heading": "The 4 Rotations: Straight Line vs Bent Elbow",
+              "body": "After inserting a new key, walk *upward* from the new leaf to find the **lowest ancestor** whose $|BF|$ hits $2$. Look at the two steps going *down* from that unbalanced node toward the newly inserted key:\n\nThink of a **straight stick** (LL or RR): tilt left-left (`BF=+2`, left child `BF >= 0`) fixes with **1 Right rotation**, pulling the middle node up. Tilt right-right (`BF=-2`, right child `BF <= 0`) fixes with **1 Left rotation**.\n\nThink of a **bent elbow** (LR or RL): left-then-right (`BF=+2`, left child `BF=-1`) or right-then-left (`BF=-2`, right child `BF=+1`). One single rotation would keep it crooked, so you **straighten the elbow first** (rotate the child), then rotate the ancestor — lifting the *middle* key straight to the top! Huge exam fact: an AVL **insertion** needs at most **1** rotation fix (either 1 single OR 1 double rotation) because it restores the subtree's old height! By contrast, an AVL **deletion** can shrink a subtree and trigger up to **$O(\\log n)$** rotations all the way up to the root."
+            },
+            {
+              "type": "table",
+              "heading": "AVL Rotations & Balanced Tree Quick Comparison",
+              "headers": [
+                "Case / Tree",
+                "Trigger (Parent BF, Child BF)",
+                "Fix / Property",
+                "Worst-case Rotations"
+              ],
+              "rows": [
+                [
+                  "LL",
+                  "+2, left child >= 0",
+                  "Single Right rotation on parent",
+                  "1 single (insert)"
+                ],
+                [
+                  "RR",
+                  "-2, right child <= 0",
+                  "Single Left rotation on parent",
+                  "1 single (insert)"
+                ],
+                [
+                  "LR",
+                  "+2, left child = -1",
+                  "Left(left child), then Right(parent)",
+                  "1 double (insert)"
+                ],
+                [
+                  "RL",
+                  "-2, right child = +1",
+                  "Right(right child), then Left(parent)",
+                  "1 double (insert)"
+                ],
+                [
+                  "AVL vs Red-Black",
+                  "AVL: |BF| <= 1",
+                  "RB: height <= 2 log2(n+1), fewer rotations",
+                  "RB insert: <= 2 rotations"
+                ],
+                [
+                  "B-Tree / B+Tree",
+                  "Multi-way disk tree",
+                  "All leaves exact same depth; high fanout",
+                  "Minimizes disk I/O"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Code — AVL Right Rotation (LL Fix)",
+              "code": "struct AVL { int key, h; struct AVL *l, *r; };\nint ht(struct AVL *n) { return n ? n->h : -1; }\nvoid upd(struct AVL *n) {\n    int lh = ht(n->l), rh = ht(n->r);\n    n->h = 1 + (lh > rh ? lh : rh);\n}\n\nstruct AVL *rotate_right(struct AVL *y) {\n    struct AVL *x = y->l, *T2 = x->r;\n    x->r = y;        /* lift x above y */\n    y->l = T2;       /* re-attach middle subtree */\n    upd(y); upd(x);  /* update child height FIRST! */\n    return x;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Full AVL Insertion Trace with Multiple Rotations",
+              "problem": "Insert the sequence `30, 20, 10, 25, 40, 35, 32` one by one into an initially empty AVL tree. Name every rotation that occurs and write the final Preorder traversal.",
+              "walkthrough": [
+                "Insert `30`, `20`, `10`: `30` hits `BF = +2` with left child `20` (`BF = +1`) → **LL case**. Single Right rotation at `30` lifts `20`: tree is `20(10, 30)`.",
+                "Insert `25` (left of `30`) and `40` (right of `30`): check BFs — `30` has `BF = 0`, `20` has `BF = 1 - 2 = -1`. Still balanced!",
+                "Insert `35` (left of `40`): `40` has `BF = +1`, `30` has `BF = 1 - 2 = -1`, **`20` hits `BF = 1 - 3 = -2`** with right child `30` (`BF = -1`) → **RR case at `20`**. Single Left rotation at `20` lifts `30`; `30`'s old left child (`25`) becomes `20`'s right child! Tree Preorder is now `[30, 20, 10, 25, 40, 35]`.",
+                "Insert `32` (left of `35`): `35` has `BF = +1`, **`40` hits `BF = +2`** with left child `35` (`BF = +1`) → **LL case at `40`**. Single Right rotation at `40` lifts `35`: `35(32, 40)`. Root `30` stays balanced (`h(L)=1, h(R)=2, BF=-1`).",
+                "Final Preorder: `[30, 20, 10, 25, 35, 32, 40]`, height = `2`."
+              ],
+              "answer": "Rotations: LL at 30, RR at 20, LL at 40. Final Preorder: `30, 20, 10, 25, 35, 32, 40`.",
+              "takeaway": "Notice when `rotate_left(20)` ran, `25` smoothly slid over to become `20`'s new right child (`T2`) — BST order `[10, 20, 25, 30, 35, 40]` never broke for even a millisecond!"
+            },
+            {
+              "type": "callout",
+              "label": "Analogy",
+              "body": "Don't think AVL forces a tree to be sparse! A **perfect** binary tree has `BF = 0` at *every* node, so it is a 100% valid AVL tree — meaning the **maximum** leaves in an AVL tree of height $h$ (root=0) is still $2^h$."
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Insert `10, 30, 20, 5, 3` into an initially empty AVL tree. Name every rotation and give the final Preorder traversal. (b) What is the maximum possible height (root = 0) of an AVL tree with $n = 15$ nodes?",
+              "hint": "After `10, 30, 20`, notice the path from `10` goes Right then Left (bent elbow!). For (b), check $N_4$ vs $N_5$.",
+              "solution": "(a) `10, 30, 20` triggers **RL at `10`**: Right(`30`), then Left(`10`), lifting `20` to root → `20(10, 30)`. Insert `5` (left of `10`), then `3` (left of `5`): `10` hits `BF = +2` (**LL at `10`**) → Right(`10`) yields `5(3, 10)`. Final tree Preorder: **`20, 5, 3, 10, 30`**. (b) $N_4 = 12 \\le 15 < 20 = N_5$, so max height = **4**."
+            }
+          ],
+          "how_gate_asks_it": "GATE almost always tests AVL trees in one of two ways: Fibonacci minimum-nodes / maximum-height numericals (watch root=0 vs root=1!), or tracing a 4–6 key insertion to ask which rotations ran (single vs double) or what the resulting root/children are. Remember the theory contrast too: insertion needs $\\le 1$ rotation fix, while deletion can need $\\Theta(\\log n)$ rotations."
+        },
+        {
+          "topic_id": "ds_heaps_priority_queues_hashing",
+          "number": "6",
+          "title": "Binary Heaps, Priority Queues & Hashing (Open Addressing, Chaining, Load Factor)",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "Binary Heap, Priority Queue, Build-Heap O(n), Hashing, Uniform Hashing, Load Factor, Clustering",
+          "big_idea": "Heaps pack a complete tree into a flat array so the winner always sits at the top in $O(1)$ (with $O(n)$ bottom-up build!), while hash tables turn keys directly into array slots for average $O(1)$ lookup — as long as you handle collisions smartly.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Binary Heaps & Priority Queues: Complete Trees Without Pointers",
+              "body": "A **Priority Queue** is an ADT where every removal pulls out the *highest-priority* item (not the oldest!). The standard way to build it is a **Binary Heap**: a *complete* binary tree where every parent beats its children (for a **max-heap**, `parent >= child`; for a **min-heap**, `parent <= child`).\n\nBecause a complete tree has zero gaps, you don't need pointers at all — just store levels left-to-right in an array! With **1-based indexing** (CLRS style): `parent(i) = floor(i/2)`, `left(i) = 2i`, `right(i) = 2i + 1`. Internal nodes sit at indices `1 .. floor(n/2)`, and leaves sit at `floor(n/2) + 1 .. n`. (In **0-based C arrays**: `parent = floor((i-1)/2)`, `left = 2i + 1`, `right = 2i + 2`.) For a **$d$-ary heap** (each node has $d$ children), height shrinks to $\\lfloor \\log_d n \\rfloor$, speeding up `insert` to $O(\\log_d n)$ while `extract` compares all $d$ children so it takes $O(d \\log_d n)$."
+            },
+            {
+              "type": "explain",
+              "heading": "Why Bottom-Up Build-Heap Is $O(n)$ (Not $O(n \\log n)$!) & Min/k-th Bounds",
+              "body": "Inserting $n$ items one by one from the top costs $\\Theta(n \\log n)$ because the bottom half (the leaves!) can bubble all the way up $\\log n$ levels. **Floyd's bottom-up Build-Heap** flips the direction: start at the last internal node `floor(n/2)` down to `1`, sifting each node *down* (`max_heapify`).\n\nHalf the nodes are leaves (height 0 → **0 work!**). A quarter sit at height 1 (at most 1 swap). Only the single root can sift down $\\log_2 n$ levels! Summing over all heights gives:\n\n$$T(n) = \\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil \\cdot O(h) = \\frac{n}{2} \\sum_{h=0}^{\\infty} \\frac{h}{2^h} = \\frac{n}{2} \\cdot 2 = O(n)$$\n\nAlso remember the #1 heap trap: finding the **minimum in a max-heap** takes **$\\Theta(n)$** (NOT $O(\\log n)$!) because there is zero ordering between leaves — the minimum could hide in any of the $\\lceil n/2 \\rceil$ leaves! Meanwhile, the 2nd largest in a max-heap is just `max(A[2], A[3])` ($O(1)$), and counting **distinct max-heaps** on $n$ distinct keys uses $T(n) = \\frac{n!}{\\prod \\text{subtree\\_size}(i)}$."
+            },
+            {
+              "type": "code",
+              "label": "C Code — 1-Based Max-Heapify & Bottom-Up Build",
+              "code": "void max_heapify(int a[], int n, int i) {\n    int largest = i, l = 2 * i, r = 2 * i + 1;\n    if (l <= n && a[l] > a[largest]) largest = l;\n    if (r <= n && a[r] > a[largest]) largest = r;\n    if (largest != i) {\n        int tmp = a[i]; a[i] = a[largest]; a[largest] = tmp;\n        max_heapify(a, n, largest);\n    }\n}\n/* Call: for (int i = n/2; i >= 1; i--) max_heapify(a, n, i); */"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Bottom-Up Build-Max-Heap Trace & Comparison Count",
+              "problem": "Given 1-based array `A[1..7] = [4, 1, 3, 2, 16, 9, 10]`, build a max-heap bottom-up using `max_heapify` and count the exact number of element-to-element comparisons and swaps.",
+              "walkthrough": [
+                "Start at $i = \\lfloor 7/2 \\rfloor = 3$ down to $1$ (leaves 4..7 need 0 work).",
+                "`i = 3` (`A[3]=3`, children `A[6]=9, A[7]=10`): compare `9 > 3` (1 comp), `10 > 9` (2 comps). Swap `A[3]` and `A[7]` (1 swap) → `[4, 1, 10, 2, 16, 9, 3]`.",
+                "`i = 2` (`A[2]=1`, children `A[4]=2, A[5]=16`): compare `2 > 1` (3 comps), `16 > 2` (4 comps). Swap `A[2]` and `A[5]` (2 swaps) → `[4, 16, 10, 2, 1, 9, 3]`.",
+                "`i = 1` (`A[1]=4`, children `A[2]=16, A[3]=10`): compare `16 > 4` (5 comps), `10 > 16` false (6 comps). Swap `A[1]` and `A[2]` (3 swaps) → `[16, 4, 10, 2, 1, 9, 3]`.",
+                "Recursive call `max_heapify(2)` on `A[2]=4` (children `A[4]=2, A[5]=1`): compare `2 > 4` false (7 comps), `1 > 4` false (8 comps). No swap — stop!"
+              ],
+              "answer": "Max-heap = `[16, 4, 10, 2, 1, 9, 3]`; 8 element comparisons and 3 swaps.",
+              "takeaway": "Notice the tight worst-case bound for $n = 2^{k+1}-1$: $2n - 2\\log_2(n+1) = 14 - 6 = 8$ comparisons — this example hit the exact worst case!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Counting Distinct Min-Heaps on 6 Keys",
+              "problem": "How many distinct min-heaps (complete binary trees) can be formed from the 6 distinct keys `{1, 2, 3, 4, 5, 6}`?",
+              "walkthrough": [
+                "Draw the unique 6-node complete tree (indices 1..6): index 1 has children 2, 3; index 2 has children 4, 5; index 3 has left child 6.",
+                "Write the **subtree size** (including itself) at every node: `size(1)=6`, `size(2)=3`, `size(3)=2`, `size(4)=1`, `size(5)=1`, `size(6)=1`.",
+                "Every subtree root must hold the minimum of its own keys (prob $1 / \\text{size}$), so multiply all sizes: $6 \\times 3 \\times 2 \\times 1 \\times 1 \\times 1 = 36$.",
+                "Divide $n!$ by the product: $T(6) = \\frac{6!}{36} = \\frac{720}{36} = 20$ distinct min-heaps."
+              ],
+              "answer": "20 distinct min-heaps.",
+              "takeaway": "The same formula counts distinct max-heaps too — you just force the maximum instead of minimum at each subtree root!"
+            },
+            {
+              "type": "explain",
+              "heading": "Hashing: Chaining, Open Addressing, Clustering & Tombstones",
+              "body": "A **hash table** maps a key $k$ directly into a slot `0 .. m-1` using a hash function (commonly $h(k) = k \\bmod m$ with prime $m$). The **load factor** is $\\alpha = n / m$ (average keys per slot). When two keys land in the same slot (a **collision**), you pick one of two families:\n\n**Chaining** hangs a linked list off each bucket, so $\\alpha$ can even exceed $1$ and deletion is easy. **Open addressing** keeps every key directly inside the table ($n \\le m$, so $\\alpha < 1$) and probes backup slots:\n\n• **Linear probing:** $(h(k) + i) \\bmod m$. Fast in CPU cache, but creates long contiguous traffic jams called **primary clustering**.\n• **Quadratic probing:** $(h(k) + i^2) \\bmod m$. Breaks up primary clusters, yet keys with the same initial hash still walk the exact same trail (**secondary clustering**). Insertion is guaranteed if $m$ is prime and $\\alpha < 0.5$.\n• **Double hashing:** $(h_1(k) + i \\cdot h_2(k)) \\bmod m$. Uses a second hash for step size, eliminating both clusters and closely matching ideal **uniform hashing** — as long as $h_2(k) \\neq 0$ and $\\gcd(h_2(k), m) = 1$!"
+            },
+            {
+              "type": "table",
+              "heading": "Expected Probes in Hashing (Load Factor $\\alpha = n/m$)",
+              "headers": [
+                "Scheme",
+                "Unsuccessful Search",
+                "Successful Search",
+                "Max Alpha"
+              ],
+              "rows": [
+                [
+                  "Separate Chaining",
+                  "1 + alpha",
+                  "1 + alpha / 2",
+                  "Can exceed 1"
+                ],
+                [
+                  "Uniform / Double Hashing (CLRS)",
+                  "<= 1 / (1 - alpha)",
+                  "<= (1/alpha) ln(1/(1-alpha))",
+                  "< 1"
+                ],
+                [
+                  "Linear Probing (approx.)",
+                  "0.5 * (1 + 1/(1-alpha)^2)",
+                  "0.5 * (1 + 1/(1-alpha))",
+                  "< 1"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Code — Linear Probing Lookup with Tombstone Handling",
+              "code": "#define EMPTY -1\n#define TOMB  -2   /* deleted slot marker — do NOT stop search! */\n\nint find_linear(int tbl[], int m, int key) {\n    int start = key % m;\n    for (int i = 0; i < m; i++) {\n        int idx = (start + i) % m;\n        if (tbl[idx] == key)   return idx;\n        if (tbl[idx] == EMPTY) return -1;\n    }\n    return -1;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.3 — Comparing Linear, Quadratic & Double Hashing Probes",
+              "problem": "Insert keys `22, 1, 13, 11, 24, 33, 18` into a table of size $m = 11$ with $h_1(k) = k \\bmod 11$ and $h_2(k) = 1 + (k \\bmod 7)$. Trace the final slot of every key under (a) linear probing, (b) quadratic probing ($h_1 + i^2$), and (c) double hashing, and compare total probes.",
+              "walkthrough": [
+                "First three keys have zero collisions in all schemes: `22%11=0` → `[0]`, `1%11=1` → `[1]`, `13%11=2` → `[2]` (3 probes so far).",
+                "**(a) Linear:** `11` (`h1=0`) skips 0,1,2 → `[3]` (4 probes). `24` (`h1=2`) skips 2,3 → `[4]` (3). `33` (`h1=0`) skips 0..4 → `[5]` (6). `18` (`h1=7`) → `[7]` (1). Total = **17 probes**.",
+                "**(b) Quadratic ($+i^2$):** `11` (`h1=0`): 0, 1, `4` → `[4]` (3). `24` (`h1=2`): 2, `3` → `[3]` (2). `33` (`h1=0`): 0, 1, 4, `9` → `[9]` (4). `18` (`h1=7`) → `[7]` (1). Total = **13 probes**.",
+                "**(c) Double hashing:** `11` (`h1=0, h2=5`): 0, `5` → `[5]` (2). `24` (`h1=2, h2=4`): 2, `6` → `[6]` (2). `33` (`h1=0, h2=6`): 0, 6, 1, `7` → `[7]` (4). `18` (`h1=7, h2=5`): 7, 1, 6, 0, 5, `10` → `[10]` (6). Total = **17 probes** (small-sample variance; at high $\\alpha$, double hashing dominates linear!).",
+                "Compare CLRS theoretical averages at $\\alpha = 0.75$: chaining unsuccessful = `1.75`, uniform open-addressing unsuccessful $\\le 1/0.25 = 4.0$, while linear probing spikes to `8.5`!"
+              ],
+              "answer": "Linear: 17 probes; Quadratic: 13 probes; Double hashing: 17 probes (at $\\alpha=0.75$, linear avg unsucc ≈ 8.5 vs uniform ≤ 4.0).",
+              "takeaway": "Always double-check `i = 0, 1, 2, ...` carefully for quadratic/double hashing — one mod slip changes every later key's slot!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) A max-heap has $n = 13$ elements stored in a 1-based array. Give the index of the parent of node `11`, the children of node `5`, and the exact range of leaf indices. (b) At load factor $\\alpha = 0.5$, compute the expected probes for an unsuccessful and successful search under separate chaining vs CLRS uniform open addressing.",
+              "hint": "1-based leaves start at $\\lfloor n/2 \\rfloor + 1$. For uniform open addressing, $\\ln(2) \\approx 0.6931$.",
+              "solution": "(a) `parent(11) = floor(11/2) = 5`. Children of node `5` are `2*5 = 10` and `2*5 + 1 = 11`. Leaves span indices `floor(13/2) + 1 = 7` through `13` (7 leaves total). (b) Chaining: unsucc $= 1 + 0.5 = 1.50$, succ $= 1 + 0.25 = 1.25$. Uniform open addressing: unsucc $\\le 1/(1 - 0.5) = 2.00$, succ $\\le (1/0.5)\\ln(2) = 2 \\times 0.6931 \\approx 1.386$."
+            }
+          ],
+          "how_gate_asks_it": "On heaps, expect $O(n)$ Build-Heap vs $O(n \\log n)$ repeated insert, finding min/k-th largest bounds, or counting distinct max/min-heaps. On hashing, expect a step-by-step slot placement table, tombstone deletion bugs, or plugging $\\alpha$ directly into CLRS probe formulas (especially $\\frac{1}{1-\\alpha}$ vs $1 + \\alpha$)."
+        }
       ]
     },
     {
@@ -531,8 +1319,16 @@
           "name": "Arithmetic Loop Iteration Count",
           "latex": "$$k = \\left\\lfloor \\frac{U - L}{s} \\right\\rfloor + 1 \\quad (\\text{for } i = L;\\; i \\le U;\\; i \\mathrel{+}= s)$$",
           "variables": [
-            {"symbol": "$L, U$", "meaning": "Start value and inclusive upper bound", "constraint": "U >= L, s > 0"},
-            {"symbol": "$s$", "meaning": "Constant positive stride", "constraint": "For strict < U, replace U with U - 1"}
+            {
+              "symbol": "$L, U$",
+              "meaning": "Start value and inclusive upper bound",
+              "constraint": "U >= L, s > 0"
+            },
+            {
+              "symbol": "$s$",
+              "meaning": "Constant positive stride",
+              "constraint": "For strict < U, replace U with U - 1"
+            }
           ],
           "twists": [
             {
@@ -556,8 +1352,16 @@
           "name": "Geometric & Double-Logarithmic Loop Counts",
           "latex": "$$\\text{for } (i = 1;\\; i < n;\\; i \\mathrel{*}= c) \\implies k = \\lceil \\log_c n \\rceil$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Loop limit", "constraint": "n >= 1"},
-            {"symbol": "$c$", "meaning": "Multiplicative step factor", "constraint": "c > 1"}
+            {
+              "symbol": "$n$",
+              "meaning": "Loop limit",
+              "constraint": "n >= 1"
+            },
+            {
+              "symbol": "$c$",
+              "meaning": "Multiplicative step factor",
+              "constraint": "c > 1"
+            }
           ],
           "twists": [
             {
@@ -581,7 +1385,11 @@
           "name": "Short-Circuit Boolean Evaluation Rule",
           "latex": "$$(A \\;\\&\\&\\; B):\\; B \\text{ skipped if } A = 0 \\qquad (A \\;\\|\\|\\; B):\\; B \\text{ skipped if } A \\neq 0$$",
           "variables": [
-            {"symbol": "$A, B$", "meaning": "Left and right operand expressions (possibly with side effects)", "constraint": "&& and || guarantee L->R evaluation & sequence point after A"}
+            {
+              "symbol": "$A, B$",
+              "meaning": "Left and right operand expressions (possibly with side effects)",
+              "constraint": "&& and || guarantee L->R evaluation & sequence point after A"
+            }
           ],
           "twists": [
             {
@@ -605,7 +1413,11 @@
           "name": "Symmetric Tree-Recursion Print Count",
           "latex": "$$f(n):\\; f(n-1);\\; \\text{print}(n);\\; f(n-1) \\implies \\text{Prints} = 2^n - 1,\\; \\text{Stack} = n$$",
           "variables": [
-            {"symbol": "$n$", "meaning": "Positive integer input (base case n <= 0 returns)", "constraint": "n >= 0"}
+            {
+              "symbol": "$n$",
+              "meaning": "Positive integer input (base case n <= 0 returns)",
+              "constraint": "n >= 0"
+            }
           ],
           "twists": [
             {
@@ -629,7 +1441,11 @@
           "name": "Pre-Condition vs Post-Condition Output Check",
           "latex": "$$\\text{while } (x\\text{-}{-}) \\; \\text{runs } x \\text{ times} \\quad \\text{vs} \\quad \\text{while } (-\\text{-}x) \\; \\text{runs } x - 1 \\text{ times } (x \\ge 1)$$",
           "variables": [
-            {"symbol": "$x$", "meaning": "Initial positive integer counter", "constraint": "If x == 0: while(x--) runs 0 times (ends x=-1); while(--x) is signed wrap/infinite loop!"}
+            {
+              "symbol": "$x$",
+              "meaning": "Initial positive integer counter",
+              "constraint": "If x == 0: while(x--) runs 0 times (ends x=-1); while(--x) is signed wrap/infinite loop!"
+            }
           ],
           "twists": [
             {
@@ -648,7 +1464,11 @@
           "name": "Bitwise Output Identities (Fast Mental Check)",
           "latex": "$$x \\;\\&\\; (x - 1) \\text{ clears lowest set bit} \\qquad x \\;\\&\\; (-x) \\text{ isolates lowest set bit}$$",
           "variables": [
-            {"symbol": "$x$", "meaning": "Unsigned or two's-complement positive integer", "constraint": "x > 0 for power-of-2 test"}
+            {
+              "symbol": "$x$",
+              "meaning": "Unsigned or two's-complement positive integer",
+              "constraint": "x > 0 for power-of-2 test"
+            }
           ],
           "twists": [
             {
@@ -778,6 +1598,358 @@
             "13 in binary is 1101. Output: 1101."
           ]
         }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "prog_loops_nested_invariants",
+          "number": "1",
+          "title": "Tracing Loops, Nested Loops & Loop Invariants Step-by-Step",
+          "difficulty": "Foundational",
+          "est_minutes": 14,
+          "pyq_focus": "Output, Loop Invariants, Nested Loops, Dry-Run Table, Iteration Counts, break and continue",
+          "big_idea": "Never eyeball a loop in your head — write a one-line-per-lap state table for every variable, and use a loop invariant to know instantly what is guaranteed true when the loop finishes.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The Dry-Run State Table (Your Zero-Mistake Habit)",
+              "body": "Most wrong answers on GATE output questions are not caused by hard concepts — they happen because your brain tries to hold `i`, `j`, `sum`, and a sneaky `continue` in memory all at once. Think of a **dry-run state table** like a cash-register receipt: one column per variable, one row per iteration, crossing out the old value every time a variable changes.\n\nBefore drawing the first row, run a 3-second trap scan: (1) is there a sneaky semicolon right after `for(...);` or `while(...);` that makes the loop body empty? (2) Does `continue` appear inside a `for` loop (runs the increment step!) or a `while` loop (jumps straight back to the condition — infinite loop if `i++` sits below it!)? (3) Is the loop variable `unsigned` (where `i >= 0` is *always* true because `0 - 1` wraps around)?"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Nested Dependent Loop with `continue` and `break`",
+              "code": "int sum = 0, i, j;\nfor (i = 1; i <= 4; i++) {\n    for (j = 1; j <= i; j++) {\n        if (j == 2) continue;\n        if (i + j >= 6) break;\n        sum += i * j;\n    }\n}\nprintf(\"sum=%d i=%d\\n\", sum, i);"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — Full Dry-Run Table of Nested `continue` & `break`",
+              "problem": "Trace the C snippet above step by step and find the exact printed values of `sum` and `i`.",
+              "walkthrough": [
+                "`i = 1`: `j = 1` → not 2, `1+1=2 < 6` → `sum = 0 + 1*1 = 1`. Next `j = 2 > i`, inner ends.",
+                "`i = 2`: `j = 1` → `sum = 1 + 2*1 = 3`. `j = 2` → hits `continue`, jumps to `j++` (skips `sum +=`), inner ends.",
+                "`i = 3`: `j = 1` → `sum = 3 + 3*1 = 6`. `j = 2` → `continue`! `j = 3` → `3+3=6 >= 6`, hits `break` (exits *inner* loop only, NOT outer!).",
+                "`i = 4`: `j = 1` → `sum = 6 + 4*1 = 10`. `j = 2` → `continue`! (Notice `continue` ran *before* checking `i+j >= 6`!). `j = 3` → `4+3=7 >= 6`, hits `break`.",
+                "Outer loop runs `i++` so `i` becomes **`5`**, which fails `i <= 4`. Prints `sum=10 i=5`."
+              ],
+              "answer": "`sum=10 i=5`",
+              "takeaway": "`break` only exits the *innermost* enclosing loop, and the loop counter always finishes one step past the upper bound (`5`, not `4`)."
+            },
+            {
+              "type": "explain",
+              "heading": "Counting Fast Loops & Post- vs Pre-Decrement Exit Values",
+              "body": "When a loop runs with `n = 16` or `n = 1000`, recognize the loop *shape* before tracing row by row. An outer loop doubling (`i *= 2`) with an inner loop `j = 1..i` does $1 + 2 + 4 + \\dots + n = 2n - 1 = \\Theta(n)$ work — **not** $\\Theta(n \\log n)$! On the other hand, a sieve-style loop (`for i=1..n, for j=i..n step i`) adds $\\lfloor n/1 \\rfloor + \\lfloor n/2 \\rfloor + \\dots + \\lfloor n/n \\rfloor = \\Theta(n \\log n)$.\n\nAlso watch **repeated squaring** (`i = 2; i < n; i = i * i`), which explodes as $2^{2^k}$ and finishes in $\\Theta(\\log \\log n)$ laps — and remember the classic `while(x--)` vs `while(--x)` trap shown below!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Two Famous Loop-Count Patterns & `while(x--)` vs `while(--x)`",
+              "code": "/* Pattern A: Geometric outer + dependent inner */\nint n = 16, cnt1 = 0, cnt2 = 0;\nfor (int i = 1; i <= n; i *= 2)\n    for (int j = 1; j <= i; j++) cnt1++;\n\n/* Pattern B: Harmonic (sieve) inner jump */\nfor (int i = 1; i <= n; i++)\n    for (int j = i; j <= n; j += i) cnt2++;\n\n/* Post- vs Pre-decrement exit values */\nint x = 4, y = 4, cx = 0, cy = 0;\nwhile (x--) cx++;\nwhile (--y) cy++;"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — Exact Counts for Patterns A, B & `while(x--)`",
+              "problem": "Compute the exact final values of `cnt1`, `cnt2`, `cx`, `x`, `cy`, and `y` in the code above.",
+              "walkthrough": [
+                "**Pattern A (`cnt1`):** `i` takes values `1, 2, 4, 8, 16`. Inner runs `i` times each → $1 + 2 + 4 + 8 + 16 = 31$ (notice $2n - 1 = 31$!).",
+                "**Pattern B (`cnt2`):** Each `i` counts multiples of `i` in `1..16`, which is $\\lfloor 16/i \\rfloor$:\n`16+8+5+4+3+2+2+2 + 1*8 = 42 + 8 = 50`.",
+                "**`while (x--)`:** Tests `4` (true, `x->3`, `cx=1`), `3` (`x->2`, `cx=2`), `2` (`x->1`, `cx=3`), `1` (`x->0`, `cx=4`), then tests `0` (FALSE, *still decrements* `x->-1`!). So `cx = 4, x = -1`.",
+                "**`while (--y)`:** Decrements *first*: tests `3` (`cy=1`), `2` (`cy=2`), `1` (`cy=3`), then decrements to `0` and tests `0` (FALSE!). So `cy = 3, y = 0`."
+              ],
+              "answer": "`cnt1 = 31`, `cnt2 = 50`, `cx = 4, x = -1`, `cy = 3, y = 0`.",
+              "takeaway": "For positive $k$, `while(k--)` always runs $k$ times and exits with $k = -1$; `while(--k)` runs $k - 1$ times and exits with $k = 0$."
+            },
+            {
+              "type": "explain",
+              "heading": "Loop Invariants: The Plain-English Secret to Proving Loops Work",
+              "body": "A **loop invariant** is simply a sentence that stays TRUE every single time the loop returns to the top check — like a promise: *'so far, `max` holds the largest value among the items we have already scanned.'* To prove a loop works (CLRS 3-step proof), you check three tiny moments:\n\n1. **Initialization:** It is true *before* the very first lap begins.\n2. **Maintenance:** Assuming it is true at the start of a lap, running the body keeps it true for the next lap.\n3. **Termination:** When the loop condition finally turns false, plugging the exit condition into your invariant proves the exact answer you wanted!"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.3 — Proving Integer Division Using a Loop Invariant",
+              "problem": "Consider computing `a / b` (for integers $a \\ge 0, b > 0$) by repeated subtraction:\n`q = 0; r = a; while (r >= b) { r = r - b; q = q + 1; }`\nState the loop invariant and prove termination plus correctness.",
+              "walkthrough": [
+                "**Invariant:** At the start of every check of `while (r >= b)`, we have $a = q \\cdot b + r$ and $r \\ge 0$.",
+                "**Initialization:** Initially $q = 0$ and $r = a$. Clearly $0 \\cdot b + a = a$ and $r = a \\ge 0$. Holds!",
+                "**Maintenance:** If $r \\ge b$, we set $r' = r - b$ and $q' = q + 1$. Then $q' \\cdot b + r' = (q+1)b + (r-b) = qb + r = a$, and since $r \\ge b$, $r' = r - b \\ge 0$. Holds!",
+                "**Termination:** Since $b > 0$, $r$ strictly decreases every lap, so the loop must stop when $r < b$. Combining the exit rule ($r < b$) with the invariant ($a = qb + r, r \\ge 0$) gives $0 \\le r < b$ and $a = qb + r$ — the exact definition of quotient `q` and remainder `r`!"
+              ],
+              "answer": "Invariant: $a = q \\cdot b + r$ and $r \\ge 0$; at exit, $0 \\le r < b$ proves `q` is quotient and `r` is remainder.",
+              "takeaway": "On GATE 'which loop invariant holds?' MCQs, plug the *entry* values (before lap 1) and *exit* values directly into each option to eliminate fakes fast!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Trace this loop carefully and give the exact printed output:\n`int total = 0, i, j;`\n`for (i = 1; i <= 10; i *= 2) { for (j = i; j > 0; j -= 2) total++; }`\n`printf(\"total=%d i=%d\", total, i);`",
+              "hint": "Outer `i` takes only 4 values: `1, 2, 4, 8`. Count inner laps carefully for `i = 1`!",
+              "solution": "`i = 1`: `j = 1` (1 lap; next `j = -1 <= 0`). `i = 2`: `j = 2` (1 lap; next `j = 0`). `i = 4`: `j = 4, 2` (2 laps). `i = 8`: `j = 8, 6, 4, 2` (4 laps). Total laps $= 1 + 1 + 2 + 4 = 8$. Final `i` doubles from `8` to `16` (fails `<= 10`). Output: **`total=8 i=16`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests loops by mixing dependent inner bounds (`j = 1..i`), sneaky `continue`/`break` placement, `while(x--)` exit values, and asking which of 4 logical statements is a true loop invariant (especially in insertion sort, binary search, or GCD)."
+        },
+        {
+          "topic_id": "prog_recursion_call_stack_trees",
+          "number": "2",
+          "title": "Tracing Recursive Functions, Call Stack Trees & Counting Calls/Outputs",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Recursion, Call Stack Tree, Pre vs Post Order Print, Counting Calls, Binary Representation, Space Complexity",
+          "big_idea": "Every recursive function is just a depth-first walk through a tree of function calls: code *before* the call runs on the way down, and code *after* the call runs on the way back up.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Two Golden Rules: Draw the Call Tree & Respect the Unwind",
+              "body": "When a function calls itself, it does **not** jump backward like a `goto` — it opens a brand-new sticky note (stack frame) with its own private copy of local variables and pauses the old sticky note right where it left off! Once the child hits the base case and returns, the parent resumes right on the line *after* the recursive call.\n\nThat explains why **where you place `printf`** flips everything. Printing *before* the recursive call outputs on the way **down** (pre-order). Printing *after* the recursive call outputs on the way **up** (post-order, reversed!). And putting `printf` *between* two recursive calls prints the classic symmetric **ruler sequence** (like `1 2 1 3 1 2 1` — literally the inorder traversal of a perfect binary tree!)."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Asymmetric Double-Call Recursion (Pre + Mid Prints)",
+              "code": "void f(int n) {\n    if (n <= 0) return;\n    printf(\"%d \", n);     /* before first call: way DOWN */\n    f(n - 1);\n    printf(\"(%d) \", n);   /* between calls: after left finishes */\n    f(n - 2);\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Exact Output of `f(3)` via DFS Tree Trace",
+              "problem": "Trace the call tree of `f(3)` from the code above and write the exact printed output.",
+              "walkthrough": [
+                "Enter `f(3)`: prints **`3`**, then calls `f(2)` (pausing before `(3)` and `f(1)`).",
+                "Enter `f(2)`: prints **`2`**, then calls `f(1)`. Inside `f(1)`: prints **`1`**, calls `f(0)` (returns), prints **`(1)`**, calls `f(-1)` (returns). `f(1)` finishes!",
+                "Resume `f(2)`: prints **`(2)`**, calls `f(0)` (returns). `f(2)` finishes!",
+                "Resume `f(3)`: prints **`(3)`**, calls `f(1)` (right branch!). Inside that fresh `f(1)`: prints **`1`**, `f(0)`, prints **`(1)`**, `f(-1)`. Done!"
+              ],
+              "answer": "`3 2 1 (1) (2) (3) 1 (1)` (with trailing space).",
+              "takeaway": "Always indent each child call or draw boxes on scratch paper and cross off each line *as soon as it executes* so you never skip the right branch!"
+            },
+            {
+              "type": "explain",
+              "heading": "Dividing Recursion ($n/2$) & Counting Total Calls vs Stack Depth",
+              "body": "When a recursive function shrinks `n` by division (`f(n / 2)`), its stack depth is only $\\Theta(\\log n)$ — peeling off binary digits from the bottom up! Print `n % 2` *before* calling `f(n / 2)` and you get binary backwards (LSB → MSB). Print *after* calling `f(n / 2)` and the unwind flips it right-side-up (MSB → LSB).\n\nOne huge distinction saves easy marks: **Total Calls ≠ Stack Space!** A function making $b$ identical recursive calls with `n - 1` generates a call tree with $T(n) = b\\,T(n-1) + 1$ calls — exponential time! — yet because C executes the tree one branch at a time (depth-first), only **one root-to-leaf path** exists on the call stack at once. So `n` levels deep means only **$O(n)$ stack space**!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Binary Printer (Pre vs Post) & Exponential Call Counter",
+              "code": "void pre_bin(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n % 2);\n    pre_bin(n / 2);\n}\nvoid post_bin(int n) {\n    if (n == 0) return;\n    post_bin(n / 2);\n    printf(\"%d\", n % 2);\n}\n\nint g(int n) {\n    if (n <= 0) return 1;\n    return g(n - 1) + g(n - 1);\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Tracing `pre_bin(19)`, `post_bin(19)` & Counting `g(4)` Calls",
+              "problem": "Find (a) the exact outputs of `pre_bin(19)` and `post_bin(19)`, and (b) the return value, total number of calls (including `g(4)` itself), and maximum stack depth for `g(4)`.",
+              "walkthrough": [
+                "Follow `n / 2` chain from `19`: `19 (rem 1) -> 9 (rem 1) -> 4 (rem 0) -> 2 (rem 0) -> 1 (rem 1) -> 0 (base)`.",
+                "`pre_bin(19)` prints remainders going *down*: **`11001`**. `post_bin(19)` prints on unwind coming *up*: **`10011`** (verify: $16 + 2 + 1 = 19$!).",
+                "For `g(n)`: return value doubles every level: $g(0)=1, g(1)=2, g(2)=4, g(3)=8, g(4)=16$.",
+                "Total calls follow $C(0) = 1$ and $C(n) = 2C(n-1) + 1 \\implies C(n) = 2^{n+1} - 1$. Plugging $n=4$: $C(4) = 2^5 - 1 = 31$ calls (16 leaf `g(0)` calls + 15 internal calls).",
+                "Maximum active frames at once (depth): `g(4) -> g(3) -> g(2) -> g(1) -> g(0)` = **5 stack frames** ($O(n)$ space, even though 31 calls happened!)."
+              ],
+              "answer": "`pre_bin(19) = 11001`, `post_bin(19) = 10011`; `g(4)` returns `16`, makes `31` total calls, max depth = `5` frames.",
+              "takeaway": "Watch whether base case `n == 0` counts as a call in the question! Here $C(0)=1$ gives $2^{n+1}-1$ (31), NOT $2^n - 1$ (15)."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Never write `fun(n--)` inside a recursive call! Post-decrement passes the **old unchanged `n`** into the child frame forever, causing infinite recursion and a stack overflow. Always pass `n - 1` or `--n`."
+            },
+            {
+              "type": "try_it",
+              "prompt": "What does `b3(25)` print?\n`void b3(int n) { if (n == 0) return; b3(n / 3); printf(\"%d\", n % 3); }`",
+              "hint": "Follow the `n / 3` quotients until 0, then read the remainders `n % 3` in reverse (bottom-up).",
+              "solution": "`25 / 3 = 8` (rem `1`), `8 / 3 = 2` (rem `2`), `2 / 3 = 0` (rem `2`), `0` returns. Because `printf` is *after* the recursive call, remainders print bottom-up: **`221`** (verify base-3: $2 \\cdot 9 + 2 \\cdot 3 + 1 = 18 + 6 + 1 = 25$!)."
+            }
+          ],
+          "how_gate_asks_it": "GATE frequently asks for exact print order on 2-branch recursion (sometimes mixing `n-1` and `n-2`), the total count of calls or print statements, or spots sneaky base-case differences (`n == 0` vs `n <= 1`). Remember: time can be $O(2^n)$ while stack space stays $O(n)$!"
+        },
+        {
+          "topic_id": "prog_arrays_pointers_strings_tracing",
+          "number": "3",
+          "title": "Arrays + Pointers + Strings Output Tracing Patterns",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Output, Short-Circuit Logic, Bitwise Precedence, Pointer Mutation, String Loops, Return Values",
+          "big_idea": "Combine a variable state table with a numbered memory strip of array boxes — and always parenthesize operator precedence mentally before touching a single value.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Precedence Traps & Short-Circuit Side Effects",
+              "body": "Before tracing arrays or pointers, watch the three sneaky expression rules that break half of all student traces:\n\n1. **Short-circuiting:** In `A && B`, if `A` evaluates to `0`, **`B` is completely skipped** — any `++` or assignment inside `B` never runs! In `A || B`, if `A` is non-zero, `B` is skipped. And `&&` binds *tighter* than `||`!\n2. **Bitwise vs relational trap:** `==` and `!=` have **higher** precedence than `&`, `^`, `|`! So `if (x & 1 == 0)` actually parses as `if (x & (1 == 0))` → `if (x & 0)` → ALWAYS false! Always write `(x & 1) == 0`.\n3. **Return value vs mutation:** A function can modify an array or string *in place* via a pointer AND also return a summary integer. Track the mutated memory strip AND the returned value separately."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Short-Circuiting + `&&` vs `||` + Bitwise Check",
+              "code": "int a = 2, b = 0, c = 3, d;\nd = (a-- && b++) || (++c && (a = 10));\nint e = (a & 1) == 0;\nprintf(\"a=%d b=%d c=%d d=%d e=%d\\n\", a, b, c, d, e);"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Step-by-Step Short-Circuit Evaluation",
+              "problem": "Find the exact values printed for `a, b, c, d, e` in the snippet above.",
+              "walkthrough": [
+                "Evaluate LHS of `||`: `(a-- && b++)`. `a--` returns old value `2` (truthy!), then `a` becomes `1`. Because LHS of `&&` is true, we MUST evaluate `b++`.",
+                "`b++` returns old value `0` (falsy!), then `b` becomes `1`. So `(a-- && b++)` evaluates to `0`.",
+                "Because LHS of `||` is `0`, we MUST evaluate RHS: `(++c && (a = 10))`. First `++c` bumps `c` to `4` (truthy!).",
+                "Must evaluate `(a = 10)`: sets `a = 10` (truthy!). So RHS of `||` is `1`, making `d = 1` (logical operators always yield `0` or `1`!).",
+                "Finally `e = (10 & 1) == 0`: `10 & 1` is `0`, `0 == 0` is `1`. Prints `a=10 b=1 c=4 d=1 e=1`."
+              ],
+              "answer": "`a=10 b=1 c=4 d=1 e=1`",
+              "takeaway": "Wait until you know whether LHS is 0 or 1 before ever glancing at the RHS of `&&` or `||` — side effects only happen if actually reached!"
+            },
+            {
+              "type": "explain",
+              "heading": "The Pointer-Increment Quartet on a Live Array Strip",
+              "body": "When tracing a pointer `p` walking through an array, draw each array slot as a box `[10] [20] [30] [40]` with an arrow labeled `p` pointing straight underneath the current box. Every expression in the famous pointer-increment quartet either **moves the arrow** or **edits the number inside the box** (never guess which!):\n\n• `*p++` ≡ `*(p++)`: reads the current box, **then slides `p` right** by 1 box (postfix beats `*`).\n• `(*p)++`: reads the current box, **then adds 1 inside the box** (`p` stays put!).\n• `*++p` ≡ `*(++p)`: **slides `p` right first**, then reads the new box.\n• `++*p` ≡ `++(*p)`: **adds 1 inside the box first**, then yields the new value (`p` stays put!).\n\nFor **C strings**, the exact same box strip works — just add one extra box at the end holding `'\\0'` (ASCII `0`) and stop your loop the moment `*s == '\\0'`!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Pointer Quartet & In-Place String Transformation",
+              "code": "/* Snippet A: Array + Pointer Quartet */\nint arr[] = {10, 20, 30, 40};\nint *p = arr;\nint x = *p++;\nint y = (*p)++;\nint z = *++p;\nint w = ++*p;\nprintf(\"%d %d %d %d | %d %d %d %d\\n\",\n       x, y, z, w, arr[0], arr[1], arr[2], arr[3]);\n\n/* Snippet B: String Walk + Return Value */\nint transform(char *s) {\n    int cnt = 0;\n    while (*s != '\\0') {\n        if (*s >= 'a' && *s <= 'z') {\n            *s = *s - ('a' - 'A');\n            cnt++;\n        }\n        s++;\n    }\n    return cnt;\n}\n/* Called with: char word[] = \"GaTe27\"; int n = transform(word); */"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Tracing Both Pointer Mutation & String Walk",
+              "problem": "Trace Snippet A and Snippet B completely, giving both the returned values and final contents of `arr` and `word`.",
+              "walkthrough": [
+                "**Snippet A** starts with `arr = [10, 20, 30, 40]` and `p -> arr[0]`.",
+                "`x = *p++`: reads `arr[0]` (`10`), then moves `p -> arr[1]`. So `x = 10`.",
+                "`y = (*p)++`: reads `arr[1]` (`20`), then increments `arr[1]` to `21`. `p` stays at `arr[1]`. So `y = 20`.",
+                "`z = *++p`: moves `p -> arr[2]` *first*, then reads `arr[2]` (`30`). So `z = 30`.",
+                "`w = ++*p`: increments `arr[2]` from `30` to `31`, then reads `31`. `p` stays at `arr[2]`. So `w = 31`. Array is now `[10, 21, 31, 40]`.",
+                "**Snippet B** walks `\"GaTe27\\0\"`: `'G'` unchanged; `'a'`→`'A'` (`cnt=1`); `'T'` unchanged; `'e'`→`'E'` (`cnt=2`); `'2'`, `'7'` unchanged; stops at `'\\0'`. Mutates `word` to `\"GATE27\"` and returns `2`."
+              ],
+              "answer": "Snippet A: `10 20 30 31 | 10 21 31 40`; Snippet B: `GATE27 2`.",
+              "takeaway": "Always notice *who* moved: `s++` inside `transform` only shifts the local copy of `s` — `word` in `main` still points to index 0!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "In Snippet B, `char word[] = \"GaTe27\";` creates a **mutable** copy on the stack, so `*s = ...` works cleanly. If the caller had passed `char *word = \"GaTe27\";` (a string literal!), mutating `*s` would crash at runtime because string literals live in read-only memory!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Trace this snippet carefully — `p` only advances when `a[i]` is even!\n`int a[] = {3, 4, 7, 8, 5};`\n`int *p = a, s = 0;`\n`for (int i = 0; i < 5; i++) { if ((a[i] & 1) == 0) s += *p++; }`\n`printf(\"s=%d diff=%d\", s, (int)(p - a));`",
+              "hint": "Keep `i` and `p`'s position in separate columns! Notice `(a[i] & 1) == 0` checks whether `a[i]` is even, NOT `*p`.",
+              "solution": "Start: `p` at index `0`, `s = 0`.\n• `i = 0`: `a[0] = 3` (odd) → skip.\n• `i = 1`: `a[1] = 4` (even!) → `s += *p++` adds `a[0] = 3` (`s = 3`), moves `p` to index `1`.\n• `i = 2`: `a[2] = 7` (odd) → skip.\n• `i = 3`: `a[3] = 8` (even!) → `s += *p++` adds `a[1] = 4` (`s = 7`), moves `p` to index `2`.\n• `i = 4`: `a[4] = 5` (odd) → skip.\nFinal pointer difference `p - a = 2` (elements, not bytes!). Output: **`s=7 diff=2`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE output problems blend 2–3 mechanics at once: a loop over an array, a side effect inside `&&`/`||`, and `*p++` vs `(*p)++` inside the body. Drawing the array boxes and updating the arrow for `p` step by step prevents the sneaky shifting-index mistake."
+        },
+        {
+          "topic_id": "prog_spot_logic_reverse_engineer",
+          "number": "4",
+          "title": "Spot-the-Logic & \"What Does This Function Compute?\" Strategy",
+          "difficulty": "High-Scoring",
+          "est_minutes": 14,
+          "pyq_focus": "Identify Function, Bitwise Identities, Binary Exponentiation, Popcount, Floor vs Ceil log2, Array Scan Patterns",
+          "big_idea": "Don't stare at mystery GATE code trying to translate it algebraically — plug 4 or 5 tiny inputs into a table and let the output sequence shout the formula right back at you.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The 4-Step Reverse-Engineering Playbook",
+              "body": "When a question asks *'What does the following function compute?'*, reading line-by-line algebraically is slow and easy to mess up. Use this 4-step exam playbook instead:\n\n1. **Plug tiny inputs first:** Test `n = 0, 1, 2, 3, 4` — and always include **one power of 2 and one neighbor** (like `7, 8, 9`) because that immediately splits `floor(log2 n)` from `ceil(log2 n)`!\n2. **Spot the idiom signature:** Look at *how* the variable shrinks — `n /= 2` shouts binary/logarithm; `x &= (x - 1)` shouts set-bits; `n % 10, n /= 10` shouts base-10 digits; `a ^= x` shouts cancelling duplicates.\n3. **Test one edge case** (like `n = 0`, `n = 1`, or a decreasing array) to break ties between two similar options.\n4. **Eliminate options directly** against your tiny table instead of trying to prove everything from scratch."
+            },
+            {
+              "type": "table",
+              "heading": "10 Classic GATE Mystery-Function Fingerprints",
+              "headers": [
+                "Code Signature",
+                "What It Really Computes",
+                "Quick Test Fingerprint"
+              ],
+              "rows": [
+                [
+                  "while (x) { x &= x - 1; c++; }",
+                  "Number of 1-bits (popcount)",
+                  "13(1101)->3, 16->1"
+                ],
+                [
+                  "x > 0 && (x & (x-1)) == 0",
+                  "Is x a power of 2?",
+                  "1,2,4,8->1; 0,6->0"
+                ],
+                [
+                  "r ^= a[i] for all i",
+                  "Lone odd-frequency element",
+                  "[7,3,5,3,7,9,5]->9"
+                ],
+                [
+                  "while (n > 1) { n /= 2; c++; }",
+                  "floor(log2(n))",
+                  "n=4->2, n=5..7->2, n=8->3"
+                ],
+                [
+                  "p=1; while (p < n) { p*=2; c++; }",
+                  "ceil(log2(n))",
+                  "n=4->2, n=5..8->3, n=9->4"
+                ],
+                [
+                  "while (b) { t=a%b; a=b; b=t; }",
+                  "gcd(a, b) (Euclid)",
+                  "(18,12)->6"
+                ],
+                [
+                  "if (n&1) r*=x; x*=x; n>>=1;",
+                  "x^n (binary exponentiation)",
+                  "(2,5)->32, (3,4)->81"
+                ],
+                [
+                  "while (n) { r=r*10+n%10; n/=10; }",
+                  "Reverse decimal digits",
+                  "1234->4321"
+                ],
+                [
+                  "s = max(x, s+x); best = max(best, s)",
+                  "Max subarray sum (Kadane)",
+                  "[-2,1,-3,4,-1,2,1]->6"
+                ],
+                [
+                  "f(n-1) + f(n-2) or 2*f(n/2)+n",
+                  "Fibonacci / Merge-sort cost",
+                  "n=1,2,3,4->1,1,2,3 / O(n log n)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Code — Mystery Function #1 (Bitwise Loop on Two Inputs)",
+              "code": "int mystery(int x, int n) {\n    int res = 1;\n    while (n > 0) {\n        if (n & 1) res = res * x;\n        x = x * x;\n        n = n >> 1;\n    }\n    return res;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Decoding Binary Exponentiation",
+              "problem": "Without looking at the table, figure out what `mystery(x, n)` above computes (for $n \\ge 0$) and its time complexity.",
+              "walkthrough": [
+                "Plug tiny `n` with `x = 2`: `n = 0` skips loop → returns `1` ($2^0$).",
+                "Plug `x = 2, n = 5` (binary `101`): lap 1 (`n=5` odd): `res=2`, `x=4`, `n=2`. Lap 2 (`n=2` even): `res=2`, `x=16`, `n=1`. Lap 3 (`n=1` odd): `res=2*16=32`, `x=256`, `n=0`. Returns **`32 = 2^5`**!",
+                "Confirm with a different base `x = 3, n = 4` (binary `100`): lap 1 (`n=4`): `x=9, n=2`; lap 2 (`n=2`): `x=81, n=1`; lap 3 (`n=1`): `res=81, n=0`. Returns **`81 = 3^4`**!",
+                "Check `x = 5, n = 3`: `5 * 25 = 125 = 5^3`. Every lap shifts `n` right by 1 bit (`n >>= 1`), so it runs only $\\Theta(\\log n)$ laps — **binary exponentiation** computing $x^n$!"
+              ],
+              "answer": "Computes $x^n$ in $\\Theta(\\log n)$ multiplications (binary exponentiation).",
+              "takeaway": "Reading `n` bit by bit (`n & 1` and `n >> 1`) while squaring `x` turns $O(n)$ repeated multiplication into $O(\\log n)$!"
+            },
+            {
+              "type": "explain",
+              "heading": "Two Classic Tie-Breakers: `x & (x-1)` and `floor` vs `ceil` of $\\log_2 n$",
+              "body": "The two sneakiest 'Identify Function' traps in GATE are (1) bitwise masks and (2) off-by-one boundary values between $\\lfloor \\log_2 n \\rfloor$ and $\\lceil \\log_2 n \\rceil$.\n\nSubtracting `1` from a binary number flips its *rightmost `1`-bit* to `0` and turns all trailing `0`s into `1`s. So `x & (x - 1)` **erases exactly the lowest `1`-bit**! Counting how many erasures reach `0` counts set bits in $O(\\#\\text{1-bits})$ steps (Brian Kernighan's trick). Meanwhile, `floor(log2 n)` and `ceil(log2 n)` give the *exact same* output for every power of 2 (`1, 2, 4, 8, ...`) — so if you only test `n = 2, 4, 8`, you will guess blind! Always test `n = 3, 5, 6, 7` or `9`."
+            },
+            {
+              "type": "code",
+              "label": "C Code — `f1`, `f2` (Bit Tricks) & `f_floor` vs `f_ceil`",
+              "code": "int f1(unsigned int x) { int c=0; while (x) { x &= (x-1); c++; } return c; }\nint f2(int a[], int n) { int r=0; for (int i=0; i<n; i++) r ^= a[i]; return r; }\nint f_floor(int n) { int c=0; while (n > 1) { n /= 2; c++; } return c; }\nint f_ceil(int n)  { int c=0, p=1; while (p < n) { p *= 2; c++; } return c; }"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — Testing Edge Values to Separate Similar Functions",
+              "problem": "Evaluate `f1(13)`, `f1(16)`, `f1(29)`, `f2([7,3,5,3,7,9,5], 7)`, and build a table of `f_floor(n)` vs `f_ceil(n)` for `n = 1..9`.",
+              "walkthrough": [
+                "`f1(13)`: `13 = 1101` → `1100` → `1000` → `0` (3 iterations = 3 one-bits). `f1(16)` (`10000`) = 1. `f1(29)` (`11101`) = 4.",
+                "`f2`: XOR cancels every pair (`7^7=0, 3^3=0, 5^5=0`), leaving `0 ^ 9 = 9` (the lone element appearing an odd number of times!).",
+                "`f_floor` vs `f_ceil` table:\n`n=1: (0,0)  n=2: (1,1)  n=3: (1,2)  n=4: (2,2)  n=5: (2,3)  n=6: (2,3)  n=7: (2,3)  n=8: (3,3)  n=9: (3,4)`.",
+                "Notice every non-power-of-2 separates them by exactly `1` — `f_ceil(5) = 3` while `f_floor(5) = 2`!"
+              ],
+              "answer": "`f1(13)=3, f1(16)=1, f1(29)=4`; `f2=9`; `f_floor` computes $\\lfloor \\log_2 n \\rfloor$, `f_ceil` computes $\\lceil \\log_2 n \\rceil$.",
+              "takeaway": "One single non-power-of-2 test (`n = 5` or `n = 6`) breaks ties between floor, ceiling, and `+1` variants instantly."
+            },
+            {
+              "type": "try_it",
+              "prompt": "What does this function compute for an array of $n \\ge 2$ integers? Test it on `a = {7, 1, 5, 3, 6}` first!\n`int mystery(int a[], int n) {`\n`    int best = a[1] - a[0], mn = a[0];`\n`    for (int i = 1; i < n; i++) {`\n`        if (a[i] - mn > best) best = a[i] - mn;`\n`        if (a[i] < mn) mn = a[i];`\n`    } return best; }`",
+              "hint": "Notice `mn` only remembers values from indices *strictly before* `i` — think buying and selling a stock once!",
+              "solution": "Trace `a = {7, 1, 5, 3, 6}`: start `best = 1 - 7 = -6, mn = 7`.\n`i=1 (1)`: `1-7=-6`, `mn` becomes `1`. `i=2 (5)`: `5-1=4 > -6` → `best=4`. `i=3 (3)`: `3-1=2`. `i=4 (6)`: `6-1=5 > 4` → `best=5`. Returns **`5`**. It computes the **maximum difference `a[j] - a[i]` with `j > i`** (best single buy-then-sell profit, even returning a negative value if strictly decreasing!)."
+            }
+          ],
+          "how_gate_asks_it": "Reverse-engineering questions show up as 'The following C function computes:' with 4 look-alike mathematical formulas (like `floor(log2 n)` vs `ceil(log2 n)` vs `floor(log2 n) + 1`, or GCD vs LCM vs remainder). Plugging 3–4 strategic small inputs eliminates 3 wrong options in under 30 seconds!"
+        }
       ]
     },
     {
@@ -799,9 +1971,21 @@
           "name": "Pointer Addition & Subtraction Scaling",
           "latex": "$$\\text{addr}(p + k) = \\text{addr}(p) + k \\cdot \\text{sizeof}(*p) \\qquad q - p = \\frac{\\text{addr}(q) - \\text{addr}(p)}{\\text{sizeof}(*p)}$$",
           "variables": [
-            {"symbol": "$p, q$", "meaning": "Pointers to same type T (elements of same array or one-past-end)", "constraint": "Pointer addition p + q is ILLEGAL in C!"},
-            {"symbol": "$k$", "meaning": "Signed integer offset", "constraint": "Result stays within array or 1-past-end"},
-            {"symbol": "$\\text{sizeof}(*p)$", "meaning": "Size of pointed-to type T in bytes", "constraint": "Scaling factor (NOT sizeof(p)!)"}
+            {
+              "symbol": "$p, q$",
+              "meaning": "Pointers to same type T (elements of same array or one-past-end)",
+              "constraint": "Pointer addition p + q is ILLEGAL in C!"
+            },
+            {
+              "symbol": "$k$",
+              "meaning": "Signed integer offset",
+              "constraint": "Result stays within array or 1-past-end"
+            },
+            {
+              "symbol": "$\\text{sizeof}(*p)$",
+              "meaning": "Size of pointed-to type T in bytes",
+              "constraint": "Scaling factor (NOT sizeof(p)!)"
+            }
           ],
           "twists": [
             {
@@ -830,8 +2014,16 @@
           "name": "sizeof() Behavior with Arrays, Decay & Pointers",
           "latex": "$$\\text{sizeof}(a) = N \\cdot \\text{sizeof}(T) \\quad (\\text{scope of decl}) \\qquad \\text{sizeof}(\\text{param } a) = \\text{sizeof}(T^*)$$",
           "variables": [
-            {"symbol": "$a$", "meaning": "Declared as T a[N] in current scope vs function parameter", "constraint": "Inside void f(int a[100]), a DECAYS to int*!"},
-            {"symbol": "$\\text{sizeof}(T^*)$", "meaning": "Pointer width of architecture", "constraint": "4 bytes (32-bit) or 8 bytes (64-bit)"}
+            {
+              "symbol": "$a$",
+              "meaning": "Declared as T a[N] in current scope vs function parameter",
+              "constraint": "Inside void f(int a[100]), a DECAYS to int*!"
+            },
+            {
+              "symbol": "$\\text{sizeof}(T^*)$",
+              "meaning": "Pointer width of architecture",
+              "constraint": "4 bytes (32-bit) or 8 bytes (64-bit)"
+            }
           ],
           "twists": [
             {
@@ -846,7 +2038,7 @@
             },
             {
               "label": "sizeof Is Compile-Time (No Side Effects!)",
-              "derived_latex": "$$\\text{sizeof}(i\\text{++}) \\implies i \\text{ is NOT incremented!}$$" ,
+              "derived_latex": "$$\\text{sizeof}(i\\text{++}) \\implies i \\text{ is NOT incremented!}$$",
               "when_used": "GATE trap: operand of sizeof is NOT evaluated at runtime (except C99 VLAs)"
             }
           ],
@@ -860,7 +2052,11 @@
           "name": "Pointer-Increment Precedence Quartet",
           "latex": "$$\\text{Postfix } (\\text{++},\\; \\text{-}{-},\\; [],\\; ()) \\;>\\; \\text{Prefix } (*,\\; \\text{\\&},\\; \\text{++},\\; \\text{-}{-}) \\;(\\text{R}\\to\\text{L})$$",
           "variables": [
-            {"symbol": "$p$", "meaning": "Valid non-const pointer to mutable T", "constraint": "Assume p points to arr[i]"}
+            {
+              "symbol": "$p$",
+              "meaning": "Valid non-const pointer to mutable T",
+              "constraint": "Assume p points to arr[i]"
+            }
           ],
           "twists": [
             {
@@ -889,8 +2085,16 @@
           "name": "2D & Multi-Level Pointer Address Formula",
           "latex": "$$a[i][j] \\equiv *(*(a + i) + j) \\qquad \\text{addr}(a[i] + j) = \\text{base} + i \\cdot C \\cdot w + j \\cdot w$$",
           "variables": [
-            {"symbol": "$a$", "meaning": "Declared as T a[R][C] (decays to pointer-to-row T (*)[C])", "constraint": "Row stride = C * sizeof(T)"},
-            {"symbol": "$a[i]$", "meaning": "Type T[C] (decays to T*)", "constraint": "Element stride = sizeof(T)"}
+            {
+              "symbol": "$a$",
+              "meaning": "Declared as T a[R][C] (decays to pointer-to-row T (*)[C])",
+              "constraint": "Row stride = C * sizeof(T)"
+            },
+            {
+              "symbol": "$a[i]$",
+              "meaning": "Type T[C] (decays to T*)",
+              "constraint": "Element stride = sizeof(T)"
+            }
           ],
           "twists": [
             {
@@ -914,8 +2118,16 @@
           "name": "C Struct Padding & Alignment Formula",
           "latex": "$$\\text{offset}(m_i) \\equiv 0 \\pmod{\\alpha_i}, \\qquad \\text{sizeof}(\\text{struct}) \\equiv 0 \\pmod{\\max_i \\alpha_i}$$",
           "variables": [
-            {"symbol": "$\\alpha_i$", "meaning": "Natural alignment of member m_i (usually sizeof(m_i) for scalar)", "constraint": "For nested struct/array, use alignment of its LARGEST scalar member!"},
-            {"symbol": "$\\max_i \\alpha_i$", "meaning": "Overall struct alignment requirement", "constraint": "Trailing padding added so arrays of structs keep every element aligned"}
+            {
+              "symbol": "$\\alpha_i$",
+              "meaning": "Natural alignment of member m_i (usually sizeof(m_i) for scalar)",
+              "constraint": "For nested struct/array, use alignment of its LARGEST scalar member!"
+            },
+            {
+              "symbol": "$\\max_i \\alpha_i$",
+              "meaning": "Overall struct alignment requirement",
+              "constraint": "Trailing padding added so arrays of structs keep every element aligned"
+            }
           ],
           "twists": [
             {
@@ -939,7 +2151,11 @@
           "name": "Static Variable in Recursion (Shared State)",
           "latex": "$$\\text{static int } s = k; \\implies \\text{initialized ONCE (Data segment, } 0 \\text{ if omitted)}$$",
           "variables": [
-            {"symbol": "$s$", "meaning": "Static local variable", "constraint": "Scope = local block; Lifetime = entire program execution"}
+            {
+              "symbol": "$s$",
+              "meaning": "Static local variable",
+              "constraint": "Scope = local block; Lifetime = entire program execution"
+            }
           ],
           "twists": [
             {
@@ -963,7 +2179,11 @@
           "name": "Parameter Passing Modes Value Comparison",
           "latex": "$$\\text{swap}(a,\\; a[i]) \\implies \\text{CBR swaps correctly? Check aliasing!}$$",
           "variables": [
-            {"symbol": "$a, b$", "meaning": "Actual arguments (possibly aliased or array expressions)", "constraint": "C ONLY supports Call-by-Value (pointers simulate CBR)"}
+            {
+              "symbol": "$a, b$",
+              "meaning": "Actual arguments (possibly aliased or array expressions)",
+              "constraint": "C ONLY supports Call-by-Value (pointers simulate CBR)"
+            }
           ],
           "twists": [
             {
@@ -987,7 +2207,11 @@
           "name": "Function Pointer & Spiral Rule Decoding",
           "latex": "$$\\text{ret\\_type } (*fp)(\\text{arg\\_types}) = \\text{func}; \\qquad (*fp)(x) \\equiv fp(x)$$",
           "variables": [
-            {"symbol": "$fp$", "meaning": "Pointer storing entry address of function in Text segment", "constraint": "Parentheses around (*fp) are mandatory!"}
+            {
+              "symbol": "$fp$",
+              "meaning": "Pointer storing entry address of function in Text segment",
+              "constraint": "Parentheses around (*fp) are mandatory!"
+            }
           ],
           "twists": [
             {
@@ -1011,7 +2235,11 @@
           "name": "Activation Record & Stack Space Complexity",
           "latex": "$$\\text{Aux Space} = O(\\text{max call-stack depth}) \\cdot \\text{frame size}$$",
           "variables": [
-            {"symbol": "$\\text{frame size}$", "meaning": "Params + return address + saved FP + local vars", "constraint": "Pushed per active call; popped on return"}
+            {
+              "symbol": "$\\text{frame size}$",
+              "meaning": "Params + return address + saved FP + local vars",
+              "constraint": "Pushed per active call; popped on return"
+            }
           ],
           "twists": [
             {
@@ -1035,7 +2263,11 @@
           "name": "Triple-Pointer & Pointer-to-String-Array Indexing",
           "latex": "$$\\text{char } *c[] = \\{\"\\text{A}\",\"\\text{B}\",\"\\text{C}\"\\};\\; \\text{char } **cp[] = \\{c+2, c+1, c\\};\\; \\text{char } ***cpp = cp;$$",
           "variables": [
-            {"symbol": "$cpp$", "meaning": "Points to cp[0] (whose value is c+2)", "constraint": "Draw 3 columns of boxes with addresses before evaluating!"}
+            {
+              "symbol": "$cpp$",
+              "meaning": "Points to cp[0] (whose value is c+2)",
+              "constraint": "Draw 3 columns of boxes with addresses before evaluating!"
+            }
           ],
           "twists": [
             {
@@ -1250,6 +2482,538 @@
             "3) *cpp[-2]+3: cp[0](c+3) -> \"Quiz\"+3 => \"z\".",
             "4) cpp[-1][-1]+1: *(cp[1]-1) = *(c+1) = \"GATE\"+1 => \"ATE\". (cpp stayed at cp[2]!)"
           ]
+        }
+      ],
+      "textbook_topics": [
+        {
+          "topic_id": "c_types_operators_control_flow",
+          "number": "1",
+          "title": "Data Types, Operators, Precedence, Short-Circuiting & Control Flow",
+          "difficulty": "Foundational",
+          "est_minutes": 15,
+          "pyq_focus": "Programming In C, Programming Paradigms, Programming Constructs, Switch Case, Goto, Precedence, UB",
+          "big_idea": "C gives you direct control over raw numbers and jumps, which means small rules — unsigned promotions, switch fall-through, and operator precedence — quietly flip results if you assume Python-like behavior.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "C's Paradigm, Types & Silent Signed-to-Unsigned Traps",
+              "body": "C is an **imperative, structured (procedural) programming language** — you tell the computer *step-by-step how* to mutate memory using the three classic structured building blocks: **sequence**, **selection** (`if`, `switch`), and **iteration** (`for`, `while`, `do-while`), plus functions.\n\nUnlike math, C integers have fixed widths (`char` 1B, `int` typically 4B, `double` 8B). Two silent rules cause countless GATE mistakes: first, integer division truncates toward zero (`5 / 2 == 2`, `-5 / 2 == -2`). Second, whenever you compare a **signed** `int` against an **unsigned** integer, C promotes the signed number to unsigned — turning `-1` into a giant positive number! Since `sizeof(...)` returns `size_t` (which is **unsigned**), `-1 < sizeof(int)` evaluates to **FALSE (`0`)**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Precedence Surprises, Sequence Points & Undefined Behavior",
+              "body": "Most precedence rules match grade-school math, except for **three huge C traps**:\n\n• Relational ops (`==`, `!=`, `<`, `>`) bind **tighter** than bitwise ops (`&`, `^`, `|`), so `4 & 1 == 0` means `4 & (1 == 0)` = `0`!\n• **Comma `,`** has the **lowest precedence of ALL operators** — lower than `=`! So `a = 1, 2, 3;` assigns `a = 1` (it parses as `(a = 1), 2, 3`), whereas `b = (1, 2, 3);` evaluates left-to-right and assigns the rightmost value `3`.\n• A **sequence point** (`;`, `&&`, `||`, `?:`, comma `,`) is a checkpoint where all previous side effects must finish. Modifying a variable twice without a sequence point in between — like `i = i++ + 1;` or `printf(\"%d %d\", i, i++);` — is **Undefined Behavior (UB)**: different compilers legally produce different outputs!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Precedence, Comma & Signed/Unsigned Promotion",
+              "code": "int a, b;\na = 1, 2, 3;                 /* parses as (a = 1), 2, 3 */\nb = (1, 2, 3);               /* comma yields rightmost: 3 */\nint neg = (-1 < sizeof(int)); /* sizeof is UNSIGNED size_t! */\nint bit_trap = (4 & 1 == 0); /* 4 & (1 == 0) = 4 & 0 = 0 */\nint bit_fix  = ((4 & 1) == 0);\nprintf(\"a=%d b=%d neg=%d trap=%d fix=%d\\n\", a, b, neg, bit_trap, bit_fix);"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.1 — Evaluating All 5 C Precedence & Type Traps",
+              "problem": "Predict the exact output of the C snippet above (compiled on GCC, `sizeof(int) == 4`).",
+              "walkthrough": [
+                "`a = 1, 2, 3;`: `=` beats `,`, so `a` gets **`1`**; the `2` and `3` are evaluated and thrown away.",
+                "`b = (1, 2, 3);`: parentheses force comma first, which evaluates left-to-right and returns **`3`**, so `b = 3`.",
+                "`-1 < sizeof(int)`: `sizeof(int)` is `4u` (unsigned `size_t`). Signed `-1` promotes to `UINT_MAX` (`4294967295` on 32-bit), which is *not* less than `4`! So `neg = 0`.",
+                "`4 & 1 == 0`: `==` beats `&` → `4 & (1 == 0)` = `4 & 0` = **`0`**. With parens `(4 & 1) == 0`: `0 == 0` = **`1`**."
+              ],
+              "answer": "`a=1 b=3 neg=0 trap=0 fix=1`",
+              "takeaway": "Always parenthesize bitwise checks `(x & mask) == val`, and watch for `sizeof` turning signed comparisons upside down!"
+            },
+            {
+              "type": "explain",
+              "heading": "Control Flow Quirks: `switch` Fall-Through, Dangling `else` & `goto`",
+              "body": "Three control-flow constructs show up repeatedly in C output questions:\n\n**`switch-case`:** Works like a jump table for integer/char constants (never `float` or strings!). Once execution jumps to the matching `case`, it **falls straight through** every subsequent case until it hits `break` or `}`. Even if `default:` is placed at the *top*, C only jumps to `default` when no `case` matches — and then falls downward!\n\n**Dangling `else`:** Indentation means nothing to the compiler — an `else` always pairs with the **closest unmatched `if`**.\n\n**`goto`:** Jumps straight to a label *inside the same function only* (cannot jump across functions!). Its one clean classic use in C is breaking out of deeply nested loops in a single step — while overuse creates hard-to-read 'spaghetti code'."
+            },
+            {
+              "type": "code",
+              "label": "C Code — `switch` with `default` on Top & `goto` Nested-Loop Exit",
+              "code": "/* Part A: default placed BEFORE matching and non-matching cases */\nint x = 0, y = 0;\nswitch (5) {\n    default: x += 10;\n    case 1:  x += 2;\n    case 2:  x += 3; break;\n    case 5:  x += 1;\n    case 6:  x += 4;\n}\nswitch (9) {\n    default: y += 10;\n    case 1:  y += 2;\n    case 2:  y += 3; break;\n}\n\n/* Part B: goto jumps out of BOTH loops at once */\nint hit = 0;\nfor (int i = 0; i < 4; i++) {\n    for (int j = 0; j < 4; j++) {\n        hit++;\n        if (i == 1 && j == 2) goto done;\n    }\n}\ndone: printf(\"x=%d y=%d hit=%d\\n\", x, y, hit);"
+            },
+            {
+              "type": "example",
+              "title": "Example 1.2 — Tracing `switch` Fall-Through & `goto` Exit",
+              "problem": "Find the exact values of `x`, `y`, and `hit` printed by the snippet above.",
+              "walkthrough": [
+                "`switch (5)`: matches `case 5` directly (ignores `default` completely!). Executes `x += 1` (`x=1`), no `break`, falls into `case 6`: `x += 4` (`x=5`), exits `switch`.",
+                "`switch (9)`: no case matches `9`, so jumps to `default`: `y += 10`. No `break`! Falls straight into `case 1` (`y=12`) and `case 2` (`y=15`), then hits `break`!",
+                "`goto` loops: row `i = 0` runs `j = 0, 1, 2, 3` (`hit = 4`). Row `i = 1` runs `j = 0` (`hit = 5`), `j = 1` (`hit = 6`), `j = 2` (`hit = 7`) → hits `goto done`, exiting **both** loops immediately!"
+              ],
+              "answer": "`x=5 y=15 hit=7`",
+              "takeaway": "A `switch` executes `default` only when zero `case` labels match — regardless of whether `default` sits at the top, middle, or bottom."
+            },
+            {
+              "type": "try_it",
+              "prompt": "What is printed by this `switch` inside a `for` loop? Notice the sneaky `continue`!\n`int s = 0;`\n`for (int i = 0; i < 4; i++) {`\n`    switch (i) {`\n`        case 0: s += 1;`\n`        case 1: s += 2; continue;`\n`        case 2: s += 4;`\n`        default: s += 8;`\n`    }`\n`    s += 100;`\n`}`\n`printf(\"s=%d\", s);`",
+              "hint": "`continue` always belongs to the enclosing **`for` loop**, NOT the `switch`! So it skips `s += 100`.",
+              "solution": "• `i = 0`: `case 0` (`s=1`), falls into `case 1` (`s=3`), `continue` skips `s += 100`!\n• `i = 1`: `case 1` (`s=5`), `continue` skips `s += 100`!\n• `i = 2`: `case 2` (`s=9`), falls into `default` (`s=17`), then runs `s += 100` (`s=117`).\n• `i = 3`: `default` (`s=125`), then runs `s += 100` (`s=225`).\nOutput: **`s=225`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE checks whether you really know C's quirks: missing `break` in `switch`, `default` above cases, `continue` jumping over code to the `for` increment, comma vs `=` precedence, and `sizeof` returning unsigned `size_t`. Never confuse Undefined Behavior expressions with deterministic output!"
+        },
+        {
+          "topic_id": "c_functions_scope_storage_classes",
+          "number": "2",
+          "title": "Functions, Scope, Storage Classes (static, extern, auto, register) & Lifetime",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Functions, Storage Classes, Static Variable, Scope, Lifetime, Linkage, Memory Segments, Dangling Pointer",
+          "big_idea": "Every C variable has two independent badges: **scope** (where its name is visible in code) and **lifetime** (how long its box stays alive in RAM) — and storage classes decide both!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "C's 5 Memory Segments (Where Every Variable Physically Lives)",
+              "body": "Picture a running C program's RAM divided into 5 stacked floors:\n\n• **Text / rodata (bottom, read-only):** compiled machine code and string literals like `\"GATE\"`. Writing here crashes!\n• **Data:** initialized global and `static` variables (`static int x = 10;`). Alive for the entire program!\n• **BSS:** *uninitialized* global and `static` variables — the OS guarantees they start at **`0`** before `main()` runs.\n• **Heap (grows upward):** memory from `malloc`/`calloc`, alive until you call `free()`.\n• **Stack (top, grows downward):** local `auto` variables, function parameters, and return addresses. Created on call, destroyed on return — uninitialized locals hold **garbage**!"
+            },
+            {
+              "type": "table",
+              "heading": "The 4 C Storage Classes Side by Side",
+              "headers": [
+                "Storage Class",
+                "Memory Location",
+                "Default Init",
+                "Scope",
+                "Lifetime",
+                "Key Rule / Trap"
+              ],
+              "rows": [
+                [
+                  "auto (default local)",
+                  "Stack",
+                  "Garbage",
+                  "Block",
+                  "Function call",
+                  "Dies when block/function exits"
+                ],
+                [
+                  "register",
+                  "CPU register (hint)",
+                  "Garbage",
+                  "Block",
+                  "Function call",
+                  "CANNOT apply &x (no RAM address!)"
+                ],
+                [
+                  "static (local)",
+                  "Data / BSS",
+                  "0",
+                  "Block",
+                  "Entire program",
+                  "Initialized ONCE (const expr only!)"
+                ],
+                [
+                  "static (global)",
+                  "Data / BSS",
+                  "0",
+                  "File only",
+                  "Entire program",
+                  "Internal linkage (hidden from other .c files)"
+                ],
+                [
+                  "extern",
+                  "Defined elsewhere",
+                  "0 (if global)",
+                  "Global / Block",
+                  "Entire program",
+                  "Declaration only — allocates NO new memory"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Scope Shadowing & Why `static` Only Initializes Once",
+              "body": "Suppose a global variable `int x = 100;` exists, and inside a `{ ... }` block you write `int x = 5;`. That inner `x` **shadows** (hides) the global `x` inside those braces without modifying the global copy — once the `}` closes, the global `x` is still `100`!\n\nMeanwhile, `static int s = 10;` inside a function is the trickiest keyword in C: its **scope** is still just that function (outside code cannot write `s`), yet its **lifetime** is the entire program (it sits in the Data segment, not the Stack!). So `s = 10` happens **only once** before the program runs — later calls remember whatever value `s` had last time! Also, C requires static/global initializers to be **compile-time constants** (writing `static int s = foo();` is a compile error in C)."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Shadowing + `static` vs `auto` + `static` Loop Counter",
+              "code": "int x = 100;\n\nint step(int k) {\n    static int s = 10;   /* Data segment: runs ONCE! */\n    auto int a = 1;      /* Stack: fresh every call */\n    s += k;\n    a += k;\n    { int x = 5; s += x; } /* shadows global x */\n    return s + a;\n}\n\nint counter(void) {\n    static int i;        /* BSS segment: auto-zeroed to 0! */\n    for (; i < 3; i++) printf(\"%d \", i);\n    return i;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Tracing `step(2)`, `step(3)` & Global `x`",
+              "problem": "In `main()`, call `r1 = step(2); r2 = step(3);` and print `r1`, `r2`, and global `x`.",
+              "walkthrough": [
+                "**Call `step(2)`:** `s` starts at `10`, `a` starts at `1`. `s += 2` → `12`; `a += 2` → `3`. Inside block, inner `x = 5` shadows global `x`: `s += 5` → `17` (global `x` untouched at `100`!). Returns `17 + 3 = 20`.",
+                "**Call `step(3)`:** `s` is **still `17`** (NOT reset to 10!). `a` starts fresh at `1`! `s += 3` → `20`; `a += 3` → `4`. Inner `x = 5`: `s += 5` → `25`. Returns `25 + 4 = 29`.",
+                "Global `x` was never modified → prints **`r1=20 r2=29 global_x=100`**."
+              ],
+              "answer": "`r1=20 r2=29 global_x=100`",
+              "takeaway": "Always draw a separate boxed strip labeled `DATA/BSS` for globals and `static` locals so you never accidentally reset them on the next call!"
+            },
+            {
+              "type": "explain",
+              "heading": "`extern`, `register` & Why Returning a Local's Address Breaks",
+              "body": "The other two storage classes cover linking across files and CPU speed hints. **`extern int count;`** is a *declaration*, not a definition — it allocates **zero new bytes** and simply tells the compiler, *'`count` is defined somewhere else (another `.c` file or later in this file); the linker will connect it!'* Meanwhile, **`register int i;`** hints that `i` should live inside a CPU register for fast looping — so applying **`&i` is a compile error** in C because registers have no RAM address.\n\nAlso keep **lifetime** front of mind whenever a function returns a pointer: an `auto` local dies the instant its function returns, leaving the caller holding a **dangling stack pointer**! Only `static` variables (Data/BSS) or `malloc` blocks (Heap) survive after `return`."
+            },
+            {
+              "type": "code",
+              "label": "C Code — `register` Trap & Returning a Safe Address",
+              "code": "/* int *bad(void) { int v = 5; return &v; }  <-- DANGLING! v dies on return! */\nint *good(void) {\n    static int v = 5;   /* Data segment: stays alive after return */\n    return &v;\n}\n/* register int r = 0;  int *p = &r;  <-- COMPILE ERROR in C! */"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — `counter()` Called Twice with Uninitialized `static int i`",
+              "problem": "Call `a = counter(); b = counter();` and print what is displayed plus `a` and `b`.",
+              "walkthrough": [
+                "`static int i;` has no initializer, so BSS guarantees **`i = 0`** at program startup.",
+                "First call `counter()`: loop runs for `i = 0, 1, 2`, printing `0 1 2 `, exits with `i = 3`, returns **`a = 3`**.",
+                "Second call `counter()`: `i` is **still `3`**! Condition `i < 3` is immediately FALSE, so loop prints nothing, returns **`b = 3`**."
+              ],
+              "answer": "`0 1 2 | a=3 b=3`",
+              "takeaway": "Even an uninitialized `static` variable never holds garbage — only stack (`auto`) and `malloc` hold garbage."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "**Dangling stack pointer trap:** `int *bad() { int v = 5; return &v; }` returns the address of a dead stack variable! Dereferencing it in `main` is UB because the next function call overwrites that slot. Fix it by either declaring `static int v = 5;` (Data segment!) or allocating with `malloc` (Heap!)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Predict the exact output:\n`int bump(int n) { static int total = 4; total += n; return total; }`\n`main(): printf(\"%d %d %d\", bump(3), bump(5), bump(-2));` (Assume calls run in assignment order `x=bump(3); y=bump(5); z=bump(-2);`!)",
+              "hint": "Remember `total` is initialized to `4` once, then updated across all 3 calls — and note why assigning `x, y, z` first avoids unspecified function-arg evaluation order!",
+              "solution": "`x = bump(3)`: `total = 4 + 3 = 7`, returns `7`. `y = bump(5)`: `total = 7 + 5 = 12`, returns `12`. `z = bump(-2)`: `total = 12 - 2 = 10`, returns `10`. Output: **`7 12 10`**."
+            }
+          ],
+          "how_gate_asks_it": "Expect questions pairing `static` locals with repeated function calls (or recursion), asking which variable lives in Data vs BSS vs Stack, spotting `&x` on a `register` variable (compile error!), or identifying dangling pointers returned from local `auto` variables."
+        },
+        {
+          "topic_id": "c_parameter_passing_macros",
+          "number": "3",
+          "title": "Parameter Passing (Call by Value, Pointer Simulation & Macros vs Functions)",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Parameter Passing, Call by Value, Call by Reference, Value-Result, Call by Name, Macros",
+          "big_idea": "C strictly uses **call-by-value** (copying values — or addresses! — into the callee), while textbook modes like value-result and call-by-name only show their differences when arguments **alias** or contain expressions like `a[i]`!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The 4 Parameter-Passing Modes (Plain-English Comparison)",
+              "body": "When `caller` passes an argument to `callee(param)`, programming languages handle that handoff in 4 classic ways:\n\n• **Call-by-Value (CBV):** Copies the argument's value into a fresh local box. Changes inside `callee` never touch `caller`. (**C uses ONLY Call-by-Value** — to change a caller variable in C, you pass its *address* `&x` by value and dereference `*p`!)\n• **Call-by-Reference (CBR):** Passes the *actual memory address* — formal and actual become two nicknames (**aliases**) for the exact same box! Writing to one immediately updates the other.\n• **Call-by-Value-Result (CBVR, copy-in copy-out):** Copies values *in* at call time, runs the body on private local copies, and copies final values *back out* on return. Gives the exact same result as CBR **unless aliasing exists** (e.g., `f(x, x)` or modifying a global also passed by parameter)!\n• **Call-by-Name (CBN):** Pastes the raw argument *expression* everywhere the parameter appears (re-evaluating it every single time!)."
+            },
+            {
+              "type": "table",
+              "heading": "Parameter Passing Modes — When Do They Disagree?",
+              "headers": [
+                "Mode",
+                "Caller Changed?",
+                "Aliasing f(x, x)",
+                "swap(i, a[i]) Safe?"
+              ],
+              "rows": [
+                [
+                  "Call-by-Value (C default)",
+                  "No (unless via ptr)",
+                  "Caller unchanged",
+                  "No (swaps copies only)"
+                ],
+                [
+                  "Call-by-Reference",
+                  "Yes (immediately)",
+                  "Both names share 1 box",
+                  "Yes (binds &a[old_i] once)"
+                ],
+                [
+                  "Call-by-Value-Result",
+                  "Yes (only on return)",
+                  "Copies out last — overwrites!",
+                  "Yes (binds target once)"
+                ],
+                [
+                  "Call-by-Name",
+                  "Yes (re-evaluates expr)",
+                  "Shares expression",
+                  "NO! Re-evaluates a[new_i]!"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Comparing CBV, CBR & CBVR on Aliased `f(x, x)`",
+              "problem": "Consider `void f(int a, int b) { a = a + 3; b = b + a; }`. Suppose initially `x = 2`, and we call `f(x, x)`. Find the final value of `x` under (a) Call-by-Value, (b) Call-by-Reference, and (c) Call-by-Value-Result (left-to-right copy-out).",
+              "walkthrough": [
+                "**(a) CBV:** `a` and `b` are independent local copies (`2, 2`). They become `5` and `7`, then vanish on return. Caller **`x = 2`**.",
+                "**(b) CBR:** Both `a` and `b` are aliases for the *same* box `x`. Line 1: `x = 2 + 3 = 5`. Line 2: `x = x + x = 5 + 5 = 10`. Final **`x = 10`**.",
+                "**(c) CBVR:** Copy-in sets local `a = 2, b = 2`. Line 1: `a = 5`. Line 2: `b = 2 + 5 = 7`. Copy-out left-to-right first writes `a -> x` (`5`), then overwrites `b -> x` (`7`). Final **`x = 7`**! (Note: right-to-left copy-out would leave `x = 5`.)"
+              ],
+              "answer": "CBV: `x = 2`; CBR: `x = 10`; CBVR (L→R copy-out): `x = 7`.",
+              "takeaway": "Three modes, three completely different numbers (`2`, `10`, `7`)! Whenever you see `f(x, x)`, test every mode carefully on paper."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — The Famous `swap(i, a[i])` Trap (CBR vs CBN)",
+              "problem": "Given `swap(x, y) { t = x; x = y; y = t; }`, start with `i = 0` and `a = [2, 5, 9]`. Trace `swap(i, a[i])` under (a) Call-by-Reference and (b) Call-by-Name.",
+              "walkthrough": [
+                "**(a) CBR:** Addresses are bound *once* at call entry: `x` binds to `i`, `y` binds to `a[0]`. `t = 0; i = 2; a[0] = 0`. Result: **`i = 2, a = [0, 5, 9]`** (clean swap!).",
+                "**(b) CBN:** Replace every `x` with `i` and every `y` with `a[i]` *textually*: `t = i; i = a[i]; a[i] = t;`.",
+                "Run line by line: `t = 0`. Next `i = a[0]` → **`i` becomes `2`**! Next `a[i] = t` re-evaluates `a[i]` with the *new* `i = 2`, writing `a[2] = 0` instead of `a[0]`! Result: **`i = 2, a = [2, 5, 0]`** — corrupted!"
+              ],
+              "answer": "CBR: `i=2, a=[0, 5, 9]`; CBN: `i=2, a=[2, 5, 0]`.",
+              "takeaway": "Call-by-name is famously unable to write a universal `swap(x, y)` function — re-evaluating the index expression breaks `swap(i, a[i])`!"
+            },
+            {
+              "type": "explain",
+              "heading": "C `#define` Macros vs Functions: Blind Find-and-Replace!",
+              "body": "A C preprocessor macro (`#define`) runs **before** the compiler even sees types — it is literally blind text copy-paste (almost like call-by-name!). Macros avoid function-call overhead, yet they cause two infamous bugs:\n\n1. **Missing parentheses bug:** `#define SQ(x) x * x` expands `SQ(2 + 3)` to `2 + 3 * 2 + 3 = 11` (NOT `25`!). Always wrap every parameter *and* the whole macro: `#define GOOD_SQ(x) ((x) * (x))`.\n2. **Double-evaluation side-effect bug:** Even *with* full parentheses, `#define MAX(a, b) ((a) > (b) ? (a) : (b))` pastes the winning argument **twice**, so passing `m++` or `n++` increments the winner **twice**!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Macro Precedence & Double-Evaluation Bugs",
+              "code": "#define SQ(x) x * x\n#define GOOD_SQ(x) ((x) * (x))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nint m = 3, n = 5;\nint r1 = SQ(2 + 3);       /* 2 + 3 * 2 + 3 = 11! */\nint r2 = GOOD_SQ(2 + 3);  /* ((2+3) * (2+3)) = 25 */\nint r3 = MAX(m++, n++);   /* expands n++ TWICE! */\nprintf(\"r1=%d r2=%d r3=%d m=%d n=%d\\n\", r1, r2, r3, m, n);"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.3 — Exact Expansion of `MAX(m++, n++)`",
+              "problem": "Predict `r1, r2, r3, m, n` printed by the macro snippet above.",
+              "walkthrough": [
+                "`r1 = 2 + 3 * 2 + 3 = 2 + 6 + 3 = 11`. `r2 = (5) * (5) = 25`.",
+                "Expand `MAX(m++, n++)` literally: `((m++) > (n++) ? (m++) : (n++))`.",
+                "Check condition: `m++` yields `3` (then `m = 4`), `n++` yields `5` (then `n = 6`). Since `3 > 5` is FALSE, take the *false branch* `(n++)`!",
+                "Notice the ternary `?:` has a sequence point after the condition, so this is completely well-defined: `(n++)` yields **`6`** (`r3 = 6`), and bumps `n` a **second time** to **`7`**!"
+              ],
+              "answer": "`r1=11 r2=25 r3=6 m=4 n=7`",
+              "takeaway": "Always physically rewrite the macro call via literal text copy-paste before evaluating — never treat a macro like a normal function!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) What does `CUBE(1 + 2)` print for `#define CUBE(x) (x * x * x)`?\n(b) Given `void g(int a, int b) { a = a * 2; b = b + 5; }`, call `g(x, x)` with `x = 4`. Find final `x` under CBV, CBR, and CBVR (L→R copy-out).",
+              "hint": "Outer parens around `(x * x * x)` do NOT protect individual `x` terms from `*` beating `+`!",
+              "solution": "(a) Expands literally to `(1 + 2 * 1 + 2 * 1 + 2) = 1 + 2 + 2 + 2 = 7` (NOT `27`!). (b) CBV: `x` stays **`4`**. CBR: `a` and `b` alias `x` → `x = 4 * 2 = 8`, then `x = 8 + 5 = 13` → **`13`**. CBVR: local `a = 4, b = 4` → `a = 8`, `b = 9` → L→R copy-out writes `a(8)` then overwrites `b(9)` → **`9`**."
+            }
+          ],
+          "how_gate_asks_it": "Parameter passing is a 12-PYQ staple: expect `f(x, x)` or a function reading/writing a global alongside a parameter to split CBR from CBVR, or `swap(i, a[i])` to expose CBN. Macro questions always rely on literal text paste missing inner parentheses or double-incrementing `x++`."
+        },
+        {
+          "topic_id": "c_pointers_arithmetic_2d_arrays",
+          "number": "4",
+          "title": "Pointers, Pointer Arithmetic, Double Pointers, Array Decay & 2D Arrays",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "Pointers, Array, Pointer Arithmetic, Array Decay, 2D Arrays, Triple Pointers, Function Pointers",
+          "big_idea": "Every pointer stores a byte address *plus* a type tag telling C how far `+ 1` jumps — once you draw boxes with synthetic addresses (`100, 104, 108`), even triple pointers become completely mechanical.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Pointer Scaling, Array Decay & The Only 3 Exceptions",
+              "body": "Adding `k` to a pointer `p` of type `T*` moves it by **`k * sizeof(T)` bytes** — NOT `k` bytes! Subtracting two pointers `p - q` pointing into the same array divides the byte gap by `sizeof(T)`, returning the **element count** (`ptrdiff_t`). To get raw byte distance, cast both to `(char*)` since `sizeof(char) == 1`. (Adding two pointers `p + q` is a compile error!)\n\nIn almost every expression, an array name `a` **decays** (auto-converts) into a pointer to its first element `&a[0]`. That is why `a[i]` is identical to `*(a + i)` — and even `2[a]` compiles cleanly! There are **only 3 contexts** where array decay does NOT happen: (1) operand of `sizeof(a)`, (2) operand of unary `&a` (giving type `T (*)[N]`, pointer to the *whole array*!), and (3) initializing a `char` array with a string literal. Also remember `sizeof(i++)` is evaluated at **compile time** — `i` is **never incremented**!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — `sizeof`, Array Decay, `&a + 1` & Pointer Subtraction",
+              "code": "void check(int arr[5]) {             /* arr DECAYS to int*! */\n    printf(\"param=%u\\n\", (unsigned)sizeof(arr));\n}\nint main(void) {\n    int a[5] = {10, 20, 30, 40, 50};\n    int *p = &a[4], *q = &a[1], i = 7;\n    size_t sz = sizeof(i++);         /* i++ NOT evaluated! */\n    printf(\"len=%d diff=%d bdiff=%d sz_i=%u i=%d third=%d\\n\",\n           (int)(*(&a + 1) - a), (int)(p - q),\n           (int)((char*)p - (char*)q), (unsigned)sz, i, 2[a]);\n    printf(\"sizeof_a=%u sizeof_amp_a=%u sizeof_star_a=%u \",\n           (unsigned)sizeof(a), (unsigned)sizeof(&a), (unsigned)sizeof(*a));\n    check(a);\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.1 — Decoding Every Number (32-Bit Machine: `int=4B, ptr=4B`)",
+              "problem": "Find the exact output of the program above on a 32-bit machine (and note which values double on 64-bit).",
+              "walkthrough": [
+                "`*(&a + 1) - a`: `&a` is `int (*)[5]`, so `&a + 1` jumps past **all 5 ints** (+20 bytes). Dereferencing gives `int[5]` which decays to `int*` at one-past-end; subtracting `a` divides 20 bytes by `sizeof(int)=4` → **`len = 5`** (classic array-length idiom!).",
+                "`p - q`: `&a[4] - &a[1]` = **`3` elements** (NOT 12!). `(char*)p - (char*)q` divides by `1` → **`12` bytes**.",
+                "`sizeof(i++)`: compile-time size of `int` = **`4`**, and **`i` stays `7`**! `2[a]` = `*(2 + a)` = `a[2]` = **`30`**.",
+                "`sizeof(a)` = `5 * 4 = 20` (no decay!). `sizeof(&a)` = **`4`** (8 on 64-bit). `sizeof(*a)` = **`4`** (`sizeof(int)`). Inside `check(int arr[5])`, `arr` decayed to `int*`, so `sizeof(arr)` = **`4`** (8 on 64-bit)!"
+              ],
+              "answer": "`len=5 diff=3 bdiff=12 sz_i=4 i=7 third=30` and `sizeof_a=20 sizeof_amp_a=4 sizeof_star_a=4 param=4` (pointer sizes are 8 on 64-bit).",
+              "takeaway": "Wait before answering `sizeof(a)`: check whether `a` was declared *inside the current block* (full size) or *in the parameter list* (pointer size!)."
+            },
+            {
+              "type": "explain",
+              "heading": "2D Arrays (`int (*)[C]`, Never `int**`!) & Function Pointers",
+              "body": "For `int a[3][4]`, C lays out 12 consecutive ints in row-major order — **not** pointers to rows! So `a` decays to `int (*)[4]` (pointer to a 4-int row: `a + 1` jumps **16 bytes**). `*a` (same as `a[0]`) decays to `int*` (`*a + 1` jumps **4 bytes**). `&a` has type `int (*)[3][4]` (`&a + 1` jumps **48 bytes**). All three share the exact same starting address, yet jump completely different distances! That is also why passing a 2D array to `void f(int **p)` is a type mismatch — you must write `void f(int a[][4])` or `void f(int (*a)[4])`.\n\nAlso learn two quick declaration tricks (the **spiral rule**: start at name, move right for `[]`/`()`, then left for `*`): `const int *p` = pointer to read-only int (`p++` ok, `*p=5` error); `int * const p` = locked pointer to mutable int (`*p=5` ok, `p++` error). And `int (*ops[2])(int, int);` = array of 2 pointers to functions taking `(int, int)` returning `int`!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — 2D Array Pointer Jumps & Array of Function Pointers",
+              "code": "int a[3][4] = {{1,2,3,4}, {5,6,7,8}, {9,10,11,12}};\nprintf(\"%d %d %d\\n\", *(*(a + 1) + 2), *(a[2] + 1), a[0][3]);\nprintf(\"row_jump=%d elem_jump=%d whole_jump=%d\\n\",\n       (int)((char*)(a + 1) - (char*)a),\n       (int)((char*)(*a + 1) - (char*)(*a)),\n       (int)((char*)(&a + 1) - (char*)&a));\n\n/* Function pointers: callback + array of 2 fn ptrs */\nint add(int x, int y) { return x + y; }\nint mul(int x, int y) { return x * y; }\nint apply(int (*op)(int, int), int x, int y) { return op(x, y); }\n/* int (*ops[2])(int, int) = {add, mul}; -> apply(ops[0],3,4)=7, ops[1]=12 */"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.2 — 2D Pointer Dereferencing & Byte Jumps",
+              "problem": "Evaluate every printed value in the 2D array snippet above (assuming `sizeof(int) = 4`).",
+              "walkthrough": [
+                "`*(*(a + 1) + 2)`: `a + 1` points to row 1 `{5,6,7,8}`; `*(a + 1)` decays to `&a[1][0]`; `+ 2` moves to `&a[1][2]`; deref = **`7`**.",
+                "`*(a[2] + 1)` = `a[2][1]` = **`10`**. `a[0][3]` = **`4`**.",
+                "Byte jumps: `a + 1` skips 1 row of 4 ints = **`16`** bytes; `*a + 1` skips 1 int = **`4`** bytes; `&a + 1` skips all 12 ints = **`48`** bytes."
+              ],
+              "answer": "`7 10 4` and `row_jump=16 elem_jump=4 whole_jump=48`.",
+              "takeaway": "A 2D array name and `*a` print the exact same numeric address, yet `a + 1` and `*a + 1` differ by a factor of `C` (number of columns)!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Classic Triple-Pointer String Puzzle",
+              "code": "char *s[]   = {\"CODE\", \"DATA\", \"HEAP\", \"NODE\"};\nchar **sp[] = {s + 3, s + 2, s + 1, s};\nchar ***spp = sp;\n\nprintf(\"%s \", **++spp);\nprintf(\"%s \", *--*++spp + 2);\nprintf(\"%s \", *spp[-2] + 1);\nprintf(\"%s\\n\", spp[-1][-1] + 1);"
+            },
+            {
+              "type": "example",
+              "title": "Example 4.3 — Box-by-Box Trace of the Triple-Pointer Puzzle",
+              "problem": "Trace all 4 `printf` calls in the triple-pointer puzzle above — remembering every side effect sticks!",
+              "walkthrough": [
+                "Draw 3 rows: `s[0..3] = [\"CODE\", \"DATA\", \"HEAP\", \"NODE\"]`; `sp[0..3] = [s+3, s+2, s+1, s+0]`; `spp` starts at `&sp[0]`.",
+                "1) `**++spp`: `++spp` moves `spp` to `&sp[1]`. `*spp` = `sp[1]` (`s+2`). `**spp` = `s[2]` = **`\"HEAP\"`**.",
+                "2) `*--*++spp + 2`: unary ops run right-to-left! `++spp` moves `spp` to `&sp[2]`; `*spp` is `sp[2]` (holding `s+1`); `--(*spp)` **mutates `sp[2]` in place to `s+0`**! Deref gives `s[0] = \"CODE\"`, then `+ 2` skips `\"CO\"` → **`\"DE\"`**.",
+                "3) `*spp[-2] + 1`: `spp` is still `&sp[2]`, so `spp[-2]` = `sp[0]` (`s+3`). `*sp[0]` = `\"NODE\"`, `+ 1` skips `'N'` → **`\"ODE\"`**.",
+                "4) `spp[-1][-1] + 1`: `spp[-1]` = `sp[1]` (`s+2`). `(s+2)[-1]` = `s[1]` (`\"DATA\"`), `+ 1` skips `'D'` → **`\"ATA\"`**."
+              ],
+              "answer": "`HEAP DE ODE ATA`",
+              "takeaway": "Triple-pointer puzzles are impossible in your head and trivial on paper: keep `sp[]` boxes drawn explicitly so you notice `--*++spp` mutates `sp[2]` itself!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Trace this double-pointer snippet:\n`int a[] = {5, 10, 15, 20};`\n`int *p = a + 1, **pp = &p;`\n`int x = *(*pp)++;`\n`int y = ++**pp;`\n`printf(\"x=%d y=%d a0=%d a1=%d a2=%d\", x, y, a[0], a[1], a[2]);`",
+              "hint": "`(*pp)` *is* `p`! So `(*pp)++` advances `p` to `a + 2` *after* reading the old `p`.",
+              "solution": "Start: `p -> a[1]` (`10`), `pp -> p`. `x = *(*pp)++`: postfix `++` applies to `(*pp)` (which is `p`!), so it reads old `p` (`a[1] = 10` → **`x = 10`**) and advances `p` to **`a[2]` (`15`)**! `y = ++**pp`: `**pp` is now `a[2]` (`15`), incremented in place to **`16`** → **`y = 16`**. Output: **`x=10 y=16 a0=5 a1=10 a2=16`**."
+            }
+          ],
+          "how_gate_asks_it": "Pointers + Arrays combine for 28+ PYQs! Expect `sizeof(a)` vs `sizeof(&a)` vs `sizeof(param)`, `a+1` vs `*a+1` vs `&a+1` on 2D arrays, pointer subtraction `p - q` vs `(char*)p - (char*)q`, and one multi-line double/triple-pointer string puzzle. Always draw boxes!"
+        },
+        {
+          "topic_id": "c_strings_dynmem_structs_unions",
+          "number": "5",
+          "title": "Strings, Dynamic Memory (malloc/calloc/free), Structures, Unions, Padding & Aliasing",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Strings, Dynamic Memory, Structure, Padding Alignment, Union, Aliasing, Memory Leak, Dangling Pointer",
+          "big_idea": "C strings end with an invisible `'\\0'` byte, heap blocks live until `free()`, structs silently insert empty padding bytes for CPU alignment, and unions overlap every field right at byte offset `0`.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "C Strings & Heap Memory Lifecycle (`malloc`, `calloc`, `free`)",
+              "body": "A C string is just a `char` array terminated by `'\\0'` (ASCII zero). Watch the difference between `char s1[] = \"GATE\";` (a **mutable** 5-byte copy on the Stack — `sizeof(s1) == 5`, `strlen(s1) == 4`, `s1[0] = 'D'` is legal!) and `char *s2 = \"GATE\";` (a pointer to a **read-only** literal in rodata — `sizeof(s2)` is pointer size 4 or 8, and writing `s2[0] = 'D'` crashes with UB!). Even `\"\\0\"` has `strlen == 0` and `sizeof == 2` (two null bytes!).\n\nOn the **Heap**, `malloc(bytes)` returns uninitialized (garbage) memory, while `calloc(n, size)` zeroes every byte! `free(NULL)` is a safe no-op, whereas **forgetting `free()`** (losing the pointer) causes a **memory leak**, **dereferencing after `free()`** gives a **dangling pointer**, and calling `free(p)` twice is UB. (A **wild pointer** is an uninitialized local pointer holding a random address.) Best practice: `free(p); p = NULL;`!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — `strcpy` Idiom, Dynamic 2D Grid & Struct Padding vs Union",
+              "code": "void my_copy(char *d, const char *s) {\n    while ((*d++ = *s++) != '\\0') ;  /* copies '\\0' too, then stops! */\n}\n\nstruct Bad  { char a; int b; char c; double d; };\nstruct Good { double d; int b; char a; char c; };\nunion Packet { char bytes[5]; int num; };\n\n/* Dynamic R x C int matrix: (R + 1) malloc calls! */\n/* Total bytes = R * sizeof(int*) + R * C * sizeof(int) */"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Byte-by-Byte Struct Padding & Reordering Savings",
+              "problem": "Assuming `char = 1B`, `int = 4B`, `double = 8B` (each aligned to its own size), compute the exact offset of every member and total `sizeof` for `struct Bad` and `struct Good` above.",
+              "walkthrough": [
+                "**Rule 1:** Every member's starting offset must be a multiple of its own alignment $\\alpha_i$ (for an array `T arr[k]`, use alignment of `T`, NOT `k * sizeof(T)`!).\n**Rule 2:** Total `sizeof(struct)` rounds **up** to a multiple of $\\max_i \\alpha_i$ (trailing padding keeps arrays of structs aligned!).",
+                "**`struct Bad`:** `a` at `0` (1B) → pad `1..3` (3B) so `b` aligns on 4 → `b` at `4..7` (4B) → `c` at `8` (1B) → pad `9..15` (7B) so `d` aligns on 8 → `d` at `16..23` (8B). Total = **`24` bytes** (10 wasted padding bytes!).",
+                "**`struct Good`** (sorted largest alignment first!): `d` at `0..7` → `b` at `8..11` → `a` at `12` → `c` at `13` → trailing pad `14..15` (2B) to hit a multiple of 8. Total = **`16` bytes** — saves 8 bytes (33%) for free!"
+              ],
+              "answer": "`sizeof(struct Bad) = 24` bytes; `sizeof(struct Good) = 16` bytes.",
+              "takeaway": "Always remember **trailing padding** at the end of a struct — `struct { int a; char b; }` is `8` bytes, not `5`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Union Size, Endianness & String Mutability",
+              "problem": "Given `union Packet { char bytes[5]; int num; };` (`char=1, int=4`, natural alignment), find `sizeof(union Packet)`, and if `u.num = 0x12345678;` on a little-endian machine, what is `(unsigned char)u.bytes[0]`? Also evaluate `sizeof(s1)`, `strlen(s2)`, and `sizeof(\"GATE\")` for `char s1[] = \"GATE\"; char *s2 = \"GATE\";`.",
+              "walkthrough": [
+                "All union members start at offset `0`. Largest member size is `5` (`char[5]`); largest scalar alignment is `4` (`int`). Round `5` up to the next multiple of `4` → **`sizeof(union Packet) = 8` bytes**!",
+                "Little-endian stores the **least-significant byte** at the lowest address (`bytes[0]`), so `0x78` sits at `bytes[0]` (and `0x12` at `bytes[3]`).",
+                "For strings: `s1[]` holds `{'G','A','T','E','\\0'}` → `sizeof(s1) = 5`. `strlen(s2)` counts chars before `'\\0'` → **`4`**. `sizeof(\"GATE\")` counts the array literal including `'\\0'` → **`5`**."
+              ],
+              "answer": "`sizeof(union Packet) = 8`; `u.bytes[0] = 0x78`; `sz1 = 5`, `len = 4`, `sz_lit = 5`.",
+              "takeaway": "Union size is NOT just `max(sizeof(m))` — you must round that maximum UP to a multiple of the largest member's alignment!"
+            },
+            {
+              "type": "explain",
+              "heading": "Pointer Aliasing: When Two Pointers Secretly Point to the Same Box",
+              "body": "**Aliasing** happens when two pointer parameters `p` and `q` point to the **exact same memory address** (for example calling `update(&x, &x)`). A reader who assumes `p` and `q` are separate variables will get completely fooled because every write through `*p` silently alters `*q` too! That is also why compilers cannot freely reorder writes through pointers unless promised no aliasing (via C99's `restrict` keyword)."
+            },
+            {
+              "type": "code",
+              "label": "C Code — Pointer Aliasing Demo (`update(&a, &b)` vs `update(&x, &x)`)",
+              "code": "void update(int *p, int *q) {\n    *p = *p + 5;\n    *q = *q * 2;\n    *p = *p + *q;\n}\nint a = 3, b = 4, x = 3;\nupdate(&a, &b);   /* distinct boxes */\nupdate(&x, &x);   /* ALIASED! p == q == &x */\nprintf(\"a=%d b=%d x=%d\\n\", a, b, x);"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.3 — Distinct vs Aliased Pointer Trace",
+              "problem": "Trace `update(&a, &b)` and `update(&x, &x)` above and print `a, b, x`.",
+              "walkthrough": [
+                "**`update(&a, &b)`** (distinct): `a = 3 + 5 = 8`; `b = 4 * 2 = 8`; `a = 8 + 8 = 16`. Leaves **`a = 16, b = 8`**.",
+                "**`update(&x, &x)`** (aliased — both `*p` and `*q` ARE `x`!): Line 1: `x = 3 + 5 = 8`. Line 2: `x = 8 * 2 = 16`. Line 3: `x = 16 + 16 = 32`! Leaves **`x = 32`** (double of 16, NOT 16!)."
+              ],
+              "answer": "`a=16 b=8 x=32`",
+              "takeaway": "Always check call sites for repeated addresses (`f(&x, &x)`) or overlapping array slots (`f(&a[i], &a[j])` when `i == j`)!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Compute `sizeof(struct TryIt)` (with `char=1, int=4, double=8`, natural alignment) for:\n`struct TryIt { char c[3]; int i; char d; double e; };`\n(b) Trace this string/pointer snippet:\n`char buf[] = \"HELLO\"; char *p = buf + 1; p[2] = 'X'; printf(\"%s len=%u sz=%u\", buf, (unsigned)strlen(p), (unsigned)sizeof(buf));`",
+              "hint": "`char c[3]` has alignment `1` (not 3!), occupying offsets `0, 1, 2`. Watch where `int i` must start!",
+              "solution": "(a) `c[3]` takes `0..2` (3B), pad `3` (1B), `i` takes `4..7` (4B), `d` takes `8` (1B), pad `9..15` (7B) so `e` aligns on 8, `e` takes `16..23` (8B). Total `sizeof(struct TryIt)` = **`24` bytes**. (b) `p` points to `'E'` (`buf[1]`), so `p[2]` is `buf[3]` (the second `'L'`), replaced by `'X'` → `buf` becomes `\"HELXO\"`. `strlen(p)` counts `\"ELXO\"` = **`4`**. `sizeof(buf)` includes `'\\0'` = **`6`**. Output: **`HELXO len=4 sz=6`**."
+            }
+          ],
+          "how_gate_asks_it": "Expect struct/union padding numericals (often with nested structs or `char` arrays), `strlen` vs `sizeof` on strings (watch `\"\\0\"` and mutating literals), counting `malloc` bytes/calls, and sneaky aliasing calls like `f(&x, &x)`."
+        },
+        {
+          "topic_id": "c_recursion_frames_scoping_types",
+          "number": "6",
+          "title": "Recursion Stack Frames, Activation Records, Static vs Dynamic Scoping & Type Checking",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 16,
+          "pyq_focus": "Recursion, Static Variable in Recursion, Runtime Environment, Variable Binding, Type Checking, Static vs Dynamic Scoping",
+          "big_idea": "Each live function call owns an activation record on the stack — `static` variables escape that stack into shared Data memory, and scoping decides whether an unresolved name looks up in source code (static) or up the live call stack (dynamic).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Activation Records, Tail Recursion & Stack Space",
+              "body": "Every time a function is called, the runtime pushes one **activation record (stack frame)** onto the call stack. Think of it as a self-contained folder holding: (1) incoming **parameters**, (2) **local `auto` variables**, (3) **return address** (which line in the caller to jump back to), and (4) **saved frame pointer / dynamic link** (pointing to the caller's folder underneath; languages with nested functions also add a **static/access link**).\n\nWhen a recursive call is the **very last operation** with zero pending work (`return fact_tail(n - 1, n * acc);`), it is **tail-recursive** — smart compilers reuse the *same* stack frame (**$O(1)$ space!**). By contrast, `return n * fact(n - 1);` is *not* tail-recursive because multiplying by `n` is still waiting after the call returns ($O(n)$ stack space!). And watch local arrays inside recursion: a `int buf[n]` local array at depth $n$ multiplies frame size by $n$, blowing total stack space up to **$O(n^2)$**!"
+            },
+            {
+              "type": "code",
+              "label": "C Code — Tail-Recursive Factorial vs `static` Variable in Recursion",
+              "code": "/* Tail-recursive: 0 pending ops after recursive call (O(1) stack with TCE) */\nint fact_tail(int n, int acc) {\n    if (n <= 1) return acc;\n    return fact_tail(n - 1, n * acc);\n}\n\n/* Shared static variable lives in Data segment, NOT inside frames! */\nint rec(int n) {\n    static int k = 1;\n    if (n <= 0) return k;\n    k += n;\n    int val = rec(n - 1);   /* guarantees rec finishes before reading k! */\n    return val + k;\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Tracing `rec(3)` with Shared `static` State",
+              "problem": "Trace `rec(3)` above and notice why separating `int val = rec(n - 1);` avoids ambiguity.",
+              "walkthrough": [
+                "Put **`static k = 1`** in a single boxed strip outside the call stack. Every frame shares that ONE box!",
+                "Going **down**: `rec(3)` sets `k = 1+3 = 4`, calls `rec(2)` → sets `k = 4+2 = 6`, calls `rec(1)` → sets `k = 6+1 = 7`, calls `rec(0)`.",
+                "Base case `rec(0)` reads the shared `k` and returns **`7`**. (Notice `k` is now frozen at **`7`** for the entire unwind!)",
+                "Going **up**:\n• `rec(1)`: `val = 7`, returns `7 + 7 = 14`.\n• `rec(2)`: `val = 14`, returns `14 + 7 = 21`.\n• `rec(3)`: `val = 21`, returns **`21 + 7 = 28`**.",
+                "(Writing `return rec(n - 1) + k;` directly in C risks unspecified evaluation order of `+` operands — putting `val = rec(n - 1);` first makes the trace 100% deterministic!)"
+              ],
+              "answer": "`rec(3) = 28`",
+              "takeaway": "In recursion + `static`, mutating the static variable *before* the call means **every unwinding frame reads the final value**, not its old snapshot!"
+            },
+            {
+              "type": "explain",
+              "heading": "Static vs Dynamic Scoping, Variable Binding & Type Checking",
+              "body": "When a function uses a variable name `x` it did not declare locally, **scoping** decides where to look:\n\n• **Static (lexical) scoping** (used by C, Python, Java): look in the enclosing block/function written in the **source text** (compile-time decision). Easy to read and fast!\n• **Dynamic scoping** (classic Lisp/Bash style — used in hypothetical GATE questions!): walk UP the **live runtime call stack** and grab the first caller frame that declares `x`!\n\nTwo related exam terms sit right next to scoping: **variable binding** is connecting a name to its type, value, or address (static binding happens before runtime; dynamic binding happens during execution). **Static type checking** catches type mismatches at compile time (like C checking function arguments — though C is *weakly* typed because implicit casts like `int`-to-`float`, `signed`-to-`unsigned`, and `void*` conversions slip through!), whereas **dynamic type checking** (Python/JavaScript) tags values and checks types at runtime."
+            },
+            {
+              "type": "code",
+              "label": "Hypothetical Pseudo-C — Comparing Static (Lexical) vs Dynamic Scoping",
+              "code": "int x = 10, y = 50;          /* global scope */\nint r(void) { return x + y; }\nint q(void) { int y = 2; return r(); }\nint p(void) { int x = 3; return q(); }\n/* main() prints p() — compare Static vs Dynamic scoping! */"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — 3-Function Call Chain Under Static vs Dynamic Scoping",
+              "problem": "Find what `p()` returns in the pseudo-C snippet above under (a) static scoping (real C) and (b) dynamic scoping.",
+              "walkthrough": [
+                "**(a) Static (lexical) scoping:** Inside `r()`, neither `x` nor `y` is local. Look at where `r()` is *written* in source code — directly at top level, where only globals `x = 10, y = 50` exist! (Ignore `p()` and `q()`!) Returns `10 + 50 = 60`.",
+                "**(b) Dynamic scoping:** Trace the live call stack when `r()` runs: bottom `main` → `p (x=3)` → `q (y=2)` → top `r()`. Search *downward* from `r()` through active callers: `y` is found first in `q` (`y = 2`); `x` is not in `q`, so keep walking down to `p` (`x = 3`)! Returns `3 + 2 = 5`."
+              ],
+              "answer": "Static scoping: `60`; Dynamic scoping: `5`.",
+              "takeaway": "Static = read the *page layout* (nested braces/global); Dynamic = walk the *live call stack* from callee back toward `main`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.3 — Peak Stack Frames & Bytes with a Local Array Buffer",
+              "problem": "Suppose a recursive function `void solve(int n)` allocates a local array `int buf[100]` (`int = 4B`), plus `40` bytes of control overhead (params, return addr, saved FP) per frame. If `solve(n)` calls `solve(n - 1)` when `n > 0` (stopping at `n == 0`), how many frames and bytes are alive at peak depth for `solve(5)`?",
+              "walkthrough": [
+                "Active chain at deepest point: `solve(5) -> solve(4) -> solve(3) -> solve(2) -> solve(1) -> solve(0)` = **6 active frames** (don't forget `solve(0)`!).",
+                "Size of 1 frame $= 100 \\times 4 + 40 = 440$ bytes.",
+                "Total peak stack space $= 6 \\times 440 = 2640$ bytes (plus `main`'s own frame beneath it)."
+              ],
+              "answer": "6 active frames; 2640 bytes (for `solve` frames alone).",
+              "takeaway": "For tree recursion like `fib(n)`, count peak depth (one root-to-leaf path), *not* total calls — only simultaneous frames share RAM!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Trace `h(5)`:\n`int h(int n) { static int c = 0; if (n <= 1) return 2; c += 2; int prev = h(n - 2); return prev + c; }`\n(b) Under static vs dynamic scoping, what does `g()` return?\n`int v = 100; int f() { return v * 2; } int g() { int v = 7; return f() + v; }`",
+              "hint": "In (a), `h(5)` calls `h(3)` which calls `h(1)`, bumping `c` twice before unwinding! In (b), `g()`'s own `+ v` always sees local `v = 7`.",
+              "solution": "(a) `h(5)`: `c` becomes `2`, calls `h(3)`. `h(3)`: `c` becomes `4`, calls `h(1)`. `h(1)` returns `2`. Unwind `h(3)`: `2 + 4 = 6`. Unwind `h(5)`: `6 + 4 = 10`. Output: **`10`**! (b) Static scoping: `f()` sees global `v = 100` → `200`, plus `g()`'s local `7` = **`207`**. Dynamic scoping: `f()` walks up to caller `g()`, sees `v = 7` → `14`, plus `g()`'s local `7` = **`21`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE's classic capstone C questions mix recursion with a `static` counter (remember: all unwinding frames share the final value!), ask static vs dynamic scoping outputs on a 2–3 function snippet, or test activation-record concepts (tail recursion, stack frame contents, and static vs dynamic type checking)."
         }
       ]
     }

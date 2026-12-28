@@ -289,6 +289,48 @@ def _index_notebook_notes(chunks: list[dict[str, Any]]) -> None:
                     "text": f"Subject: {sub_name}\nChapter: {ch_title}\n\n" + "\n\n".join(ex_lines),
                 })
 
+            for t_idx, topic in enumerate(ch.get("textbook_topics") or []):
+                if not isinstance(topic, dict):
+                    continue
+                t_title = _stringify_value(topic.get("title")) or f"Topic {t_idx + 1}"
+                t_parts = [f"Subject: {sub_name}", f"Chapter: {ch_title}", f"Topic: {t_title}"]
+                big_idea = _stringify_value(topic.get("big_idea"))
+                if big_idea:
+                    t_parts.append(f"Big Idea: {big_idea}")
+                for blk in topic.get("blocks") or []:
+                    if not isinstance(blk, dict):
+                        continue
+                    b_type = str(blk.get("type") or "").lower()
+                    if b_type in ("explain", "callout"):
+                        h = _stringify_value(blk.get("heading") or blk.get("label"))
+                        body = _stringify_value(blk.get("body"))
+                        if body:
+                            t_parts.append(f"{h}: {body}" if h else body)
+                    elif b_type == "example":
+                        et = _stringify_value(blk.get("title"))
+                        ep = _stringify_value(blk.get("problem"))
+                        ea = _stringify_value(blk.get("answer"))
+                        es = _stringify_value(blk.get("walkthrough"))
+                        t_parts.append(f"{et}\nProblem: {ep}\nSteps: {es}\nAnswer: {ea}")
+                    elif b_type == "try_it":
+                        tp = _stringify_value(blk.get("prompt"))
+                        ts = _stringify_value(blk.get("solution"))
+                        if tp:
+                            t_parts.append(f"Try It: {tp}\nSolution: {ts}")
+                gate_bridge = _stringify_value(topic.get("how_gate_asks_it"))
+                if gate_bridge:
+                    t_parts.append(f"How GATE Asks This: {gate_bridge}")
+                chunks.append({
+                    "id": f"nb_{sub_id}_{ch_id}_tb_{t_idx}",
+                    "source": "Textbook Study Guide",
+                    "subject_id": sub_id,
+                    "subject_name": sub_name,
+                    "chapter_id": ch_id,
+                    "chapter_title": ch_title,
+                    "title": f"{sub_name}: {t_title}",
+                    "text": "\n\n".join(t_parts),
+                })
+
 
 def _index_question_dir(
     directory: Path,
