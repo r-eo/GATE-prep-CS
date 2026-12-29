@@ -1300,6 +1300,129 @@
             }
           ],
           "how_gate_asks_it": "On heaps, expect $O(n)$ Build-Heap vs $O(n \\log n)$ repeated insert, finding min/k-th largest bounds, or counting distinct max/min-heaps. On hashing, expect a step-by-step slot placement table, tombstone deletion bugs, or plugging $\\alpha$ directly into CLRS probe formulas (especially $\\frac{1}{1-\\alpha}$ vs $1 + \\alpha$)."
+        },
+        {
+          "topic_id": "ds_graphs_representations_traversals",
+          "number": "17",
+          "title": "Graphs: Data Structure Representations & Basic Traversals",
+          "difficulty": "Core Exam",
+          "est_minutes": 12,
+          "textbook_ref": "Cormen, Leiserson, Rivest & Stein (CLRS 3rd Ed.), Ch. 22.1 (Representations of Graphs, pp. 589-593) & Ch. 22.2 (BFS, pp. 594-597)",
+          "pyq_focus": "Graphs, Adjacency Matrix, Adjacency List, Space Complexity, BFS Queue, DFS Stack, Degree Queries",
+          "big_idea": "A graph is just dots (vertices) connected by lines (edges) with no parent-child rules; picking between an adjacency matrix and an adjacency list decides whether your program uses megabytes or gigabytes and whether checking an edge takes O(1) or O(deg).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Two classic ways to store a graph in C",
+              "body": "Unlike trees, graphs can contain cycles, disconnected islands, and many paths between two nodes. Before running BFS, DFS, or shortest paths, you have to store the graph in memory.\n\nAn **adjacency matrix** is a $V \\times V$ 2D array `A[u][v]`: cell `(u, v)` stores `1` (or the edge weight) if edge $(u, v)$ exists, and `0` (or $\\infty$) otherwise. An **adjacency list** is an array of $V$ linked lists (or dynamic arrays), where `adj[u]` stores only the actual neighbors of vertex `u`."
+            },
+            {
+              "type": "formula",
+              "title": "Graph Representation Space & Total List Nodes",
+              "latex": "$$\\text{Matrix: } \\Theta(V^2), \\qquad \\text{List: } \\Theta(V + E), \\qquad \\sum_{u \\in V} |\\text{adj}[u]| = \\begin{cases} E & \\text{directed} \\\\ 2E & \\text{undirected} \\end{cases}$$",
+              "meaning": "A matrix always pays for every possible pair of vertices even if most entries are zero (wasteful on sparse graphs!). An adjacency list pays only for the vertices and actual edges present — storing each undirected edge twice (once at each endpoint).",
+              "variables": [
+                {
+                  "symbol": "$V$",
+                  "meaning": "Number of vertices `|V|`"
+                },
+                {
+                  "symbol": "$E$",
+                  "meaning": "Number of edges `|E|` (sparse when $E = O(V)$; dense when $E = \\Theta(V^2)$)"
+                },
+                {
+                  "symbol": "$\\text{deg}(u)$",
+                  "meaning": "Number of neighbors scanned inside `adj[u]`"
+                }
+              ],
+              "tip": "Rule of thumb: use a **matrix** for dense graphs or frequent `isEdge(u, v)` lookups; use a **list** for sparse graphs, BFS, DFS, and Dijkstra."
+            },
+            {
+              "type": "table",
+              "heading": "Adjacency Matrix vs Adjacency List Operations",
+              "headers": [
+                "Operation",
+                "Adjacency Matrix",
+                "Adjacency List"
+              ],
+              "rows": [
+                [
+                  "Space used",
+                  "$\\Theta(V^2)$",
+                  "$\\Theta(V + E)$"
+                ],
+                [
+                  "Check if edge `(u, v)` exists",
+                  "$O(1)$",
+                  "$O(\\text{deg}(u))$"
+                ],
+                [
+                  "List all neighbors of `u`",
+                  "$\\Theta(V)$ (scans whole row)",
+                  "$\\Theta(\\text{deg}(u))$"
+                ],
+                [
+                  "Find out-degree of `u`",
+                  "$\\Theta(V)$",
+                  "$\\Theta(\\text{deg}(u))$ (or $O(1)$ if cached)"
+                ],
+                [
+                  "Find in-degree of `u` (directed)",
+                  "$\\Theta(V)$ (scan column `u`)",
+                  "$\\Theta(V + E)$ (scan all lists)"
+                ],
+                [
+                  "BFS / DFS total time",
+                  "$\\Theta(V^2)$",
+                  "$\\Theta(V + E)$"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Struct — Adjacency List Node & Graph Header",
+              "code": "typedef struct Node {\n    int v;\n    struct Node *next;\n} Node;\n\ntypedef struct Graph {\n    int V;\n    Node **adj;   /* array of V head pointers */\n} Graph;"
+            },
+            {
+              "type": "example",
+              "title": "Example — Exact Memory Footprint (Sparse Directed Graph)",
+              "problem": "A directed road graph has $V = 1000$ intersections and $E = 2000$ one-way edges. Each `int` takes `4 B` and each pointer takes `8 B`. Compare the bytes needed by an adjacency matrix (`int A[V][V]`) vs an adjacency list (`Node*` array + linked list nodes with no struct padding).",
+              "walkthrough": [
+                "Adjacency matrix: `1000 × 1000` integers × `4 B` = **`4,000,000 B`** (`≈ 3.81 MiB`). Almost every cell (`998,000` out of `1,000,000`) is just `0`!",
+                "Adjacency list: `1000` head pointers (`1000 × 8 = 8,000 B`) plus `E = 2000` list nodes (each holds 1 `int` + 1 pointer = `12 B`), so `2000 × 12 = 24,000 B`.",
+                "Total directed adjacency list size: `8,000 + 24,000 = 32,000 B` (`125×` smaller than the matrix!).",
+                "Bonus check: if the graph were **undirected** with 2000 edges, each edge appears in both endpoints' lists (`2E = 4000` nodes), giving `8,000 + 48,000 = 56,000 B`."
+              ],
+              "answer": "Matrix: `4,000,000 B` | Directed list: `32,000 B` | Undirected list: `56,000 B`.",
+              "takeaway": "Always double-check whether the graph is **directed** (`E` list nodes) or **undirected** (`2E` list nodes) before multiplying."
+            },
+            {
+              "type": "explain",
+              "heading": "Connecting Graphs to Queues (BFS) and Stacks (DFS)",
+              "body": "Notice why graphs live right at the end of Data Structures: **Breadth-First Search (BFS)** is just a graph walk powered by a **Queue** (FIFO), visiting all distance-1 neighbors before distance-2 neighbors. **Depth-First Search (DFS)** is powered by a **Stack** (explicit or the C recursion call stack), diving as deep as possible before backtracking.\n\nBoth algorithms keep a `visited[V]` boolean array so cycles never cause an infinite loop! When backed by an adjacency list, each vertex enters the queue/stack once and each list entry is inspected once (twice for undirected), yielding $\\Theta(V + E)$."
+            },
+            {
+              "type": "example",
+              "title": "Example — BFS Queue Trace on an Undirected Graph",
+              "problem": "An undirected graph on vertices `{0, 1, 2, 3, 4}` has edges `(0,1), (0,2), (1,3), (2,3), (3,4)`. Neighbors are stored in ascending order. Trace the BFS queue starting at vertex `0`.",
+              "walkthrough": [
+                "Start: mark `0` visited, enqueue `0`. Queue = `[0]`.",
+                "Dequeue `0` -> visit **`0`**. Unvisited neighbors `1, 2`: mark visited, enqueue both. Queue = `[1, 2]`.",
+                "Dequeue `1` -> visit **`1`**. Unvisited neighbor `3`: mark visited, enqueue `3`. Queue = `[2, 3]`.",
+                "Dequeue `2` -> visit **`2`**. Neighbor `3` is **already marked visited** when enqueued by `1`, so do NOT enqueue `3` a second time! Queue = `[3]`.",
+                "Dequeue `3` -> visit **`3`**. Enqueue `4`. Dequeue `4` -> visit **`4`**. Queue empty — done!"
+              ],
+              "answer": "BFS visit order: `0, 1, 2, 3, 4` (shortest hop counts from `0`: `0, 1, 1, 2, 3`).",
+              "takeaway": "Mark vertices visited **when you enqueue them**, never when you dequeue them — otherwise nodes like `3` get pushed multiple times and waste time and memory."
+            },
+            {
+              "type": "try_it",
+              "prompt": "An undirected simple graph has $V = 6$ vertices and $E = 7$ edges. How many total linked-list nodes exist in its adjacency list, and how many `0` entries appear in its $6 \\times 6$ adjacency matrix?",
+              "hint": "Each undirected edge adds 2 entries to the adjacency list and 2 ones (symmetric `(u,v)` and `(v,u)`) to the matrix.",
+              "solution": "Adjacency list nodes = $2E = 2 \\times 7 = \\mathbf{14}$ nodes. The $6 \\times 6$ matrix has $36$ cells, of which $2E = 14$ are `1` (self-loops are absent in a simple graph), leaving $36 - 14 = \\mathbf{22}$ zero entries."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests graph data structures with space-comparison questions (matrix vs list on sparse graphs), worst-case running times of degree/edge queries, BFS/DFS traversal complexity using a matrix ($\\Theta(V^2)$) vs a list ($\\Theta(V+E)$), and which auxiliary structure runs each traversal (Queue for BFS, Stack/Recursion for DFS). *(See Algorithms Module 7 for MST, topological sort, SCC, and shortest paths.)*"
         }
       ]
     },

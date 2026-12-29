@@ -184,12 +184,13 @@
     {
       "module_id": "mod-3",
       "number": 3,
-      "title": "AVL Trees, Binary Heaps & Hashing",
-      "summary": "Balance AVL trees with LL/RR/LR/RL rotations, use Fibonacci min-node bounds, count distinct heaps, and trace open-addressing probes.",
+      "title": "AVL Trees, Binary Heaps, Hashing & Graphs",
+      "summary": "Balance AVL trees, use Fibonacci bounds, trace heaps and hash probing, and represent graphs with adjacency matrices and lists.",
       "syllabus_items": [
         "AVL rotations & min-node Fibonacci bound",
         "Binary heaps, Build-Heap O(n) & k-th bounds",
-        "Hashing load factor, probing & tombstones"
+        "Hashing load factor, probing & tombstones",
+        "Graphs: adjacency matrix/list & BFS/DFS driver"
       ],
       "source_chapter_ids": [
         "programming_data_structures_ch03_programming_and_ds_data_structures"
@@ -202,6 +203,10 @@
         {
           "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
           "topic_id": "ds_heaps_priority_queues_hashing"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_graphs_representations_traversals"
         }
       ],
       "formulas": [

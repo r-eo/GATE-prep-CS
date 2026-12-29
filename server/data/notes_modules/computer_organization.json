@@ -99,12 +99,13 @@
     {
       "module_id": "mod-3",
       "number": 3,
-      "title": "Datapath, Control Unit & CPU Performance",
+      "title": "ALU Design, Datapath, Control Unit & Performance",
       "summary": "Apply the Iron Law of CPU time, Amdahl's Law, and horizontal vs vertical microprogramming control-word sizing.",
       "syllabus_items": [
         "CPU Time = IC x CPI x Clock Cycle",
         "Amdahl's Law speedup & ceilings",
-        "Hardwired vs microprogrammed control (+1 trap)"
+        "Hardwired vs microprogrammed control (+1 trap)",
+        "ALU design: flags, adder-subtractor, barrel shifter"
       ],
       "source_chapter_ids": [
         "computer_organization_ch01_co_architecture"
@@ -121,6 +122,10 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "iron_law_mips_mflops_amdahl"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "coa_alu_design_flags_shifters_mul"
         }
       ],
       "formulas": [

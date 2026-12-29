@@ -785,12 +785,13 @@
     {
       "module_id": "mod-7",
       "number": 7,
-      "title": "Functions & Algebraic Structures (Groups)",
+      "title": "Functions, Monoids & Algebraic Structures (Groups)",
       "summary": "Count injective/surjective/bijective functions, test group axioms, find cyclic generators and element orders, and apply Lagrange & Vieta.",
       "syllabus_items": [
         "Functions, inverses & composition counts",
         "Groups, subgroups, cyclic Z_n* & Lagrange",
-        "Homomorphisms, induction & Vieta polynomials"
+        "Homomorphisms, induction & Vieta polynomials",
+        "Semigroups, monoids & free monoid (Sigma*)"
       ],
       "source_chapter_ids": [
         "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra"
@@ -803,6 +804,10 @@
         {
           "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
           "topic_id": "dm_set_06_groups_subgroups_cyclic_lagrange_rings_induction"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_semigroups_monoids_algebraic_hierarchy"
         }
       ],
       "formulas": [

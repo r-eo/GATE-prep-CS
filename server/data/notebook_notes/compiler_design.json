@@ -3050,6 +3050,114 @@
               "solution": "(a) `inner` is at static nesting depth $n_p = 3$ and `x` is declared in `outer` at depth $n_d = 2$: follow $n_p - n_d = 3 - 2 =$ **`1` access link**! (Every recursive `inner` frame points its access link directly to `outer`, NOT to the previous `inner`!) (b) `d-e = 2`, `c + (d-e) = max(1, 2) = 2`, `a+b = 2`, root `* = 2 + 1` = **`3` registers**; inside `c + (d-e)`, evaluate **`d-e` FIRST** (heavier child!)."
             }
           ]
+        },
+        {
+          "topic_id": "cd_local_opt_constant_prop_cse",
+          "number": "22",
+          "title": "Local Optimization, Constant Propagation & Common Subexpression Elimination",
+          "difficulty": "High-Scoring",
+          "est_minutes": 14,
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed.), Ch. 8.5 (Optimization of Basic Blocks, pp. 533-537), Ch. 9.2.6 (Available Expressions, pp. 610-613) & Ch. 9.4 (Constant Propagation, pp. 623, 632)",
+          "pyq_focus": "Local Optimisation, Constant Propagation, Constant Folding, Common Subexpression Elimination (CSE), Available Expressions",
+          "big_idea": "After splitting code into basic blocks, a compiler saves huge work without changing output: inside one block it runs local cleanups (value numbering, constant folding, algebraic tricks), and across blocks it runs data-flow analyses like Constant Propagation and Available Expressions for Global CSE.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Local Optimization inside a single basic block",
+              "body": "**Local optimization** looks strictly inside one straight-line basic block (no jumps in, no jumps out). Because control always flows from line 1 to the last line, you can safely apply four high-value rewrites:\n\n- **Constant folding:** evaluate constant math at compile time (`t1 = 2 * 3` becomes `t1 = 6`).\n- **Algebraic identities & strength reduction:** `x + 0 -> x`, `x * 1 -> x`, `x * 2 -> x + x` (or `x << 1`).\n- **Copy propagation:** after `x = y`, replace later reads of `x` with `y` until either is reassigned.\n- **Local Common Subexpression Elimination (CSE):** if `a + b` was already computed and neither `a` nor `b` changed, reuse its temporary instead of recomputing!"
+            },
+            {
+              "type": "formula",
+              "title": "Constant Propagation Lattice & Meet Operator",
+              "latex": "$$\\text{UNDEF} \\sqcap c = c, \\qquad c \\sqcap c = c, \\qquad c_1 \\sqcap c_2 = \\text{NAC} \\; (c_1 \\neq c_2), \\qquad \\text{NAC} \\sqcap x = \\text{NAC}$$",
+              "meaning": "In global **Constant Propagation**, each variable at each program point holds one lattice value: `UNDEF` (not yet seen), a specific constant $c$, or `NAC` (*Not A Constant* — could hold two different values on different paths). When paths merge, combine their values with the meet operator $\\sqcap$.",
+              "variables": [
+                {
+                  "symbol": "$\\text{UNDEF}$",
+                  "meaning": "Top element — no path has assigned a value yet"
+                },
+                {
+                  "symbol": "$c$",
+                  "meaning": "Guaranteed single constant value along every arriving path"
+                },
+                {
+                  "symbol": "$\\text{NAC}$",
+                  "meaning": "Bottom element — unknown / multiple conflicting constants (safe fallback!)"
+                }
+              ],
+              "tip": "Unlike liveness (union = *may*), **Available Expressions** for global CSE uses **intersection** ($\\cap$ = *must*): an expression is reusable at a merge point only if it is available on **every** incoming path!"
+            },
+            {
+              "type": "example",
+              "title": "Example — Global Constant Propagation Across an `if-else`",
+              "problem": "Block `B1` sets `a = 2; b = 3;`, then branches to `B2` (`c = a + b; d = a * 2;`) or `B3` (`c = 5; d = b + 1;`). Both join at `B4` (`e = c + d;`). Find the constant-propagation state entering `B4` and the simplified code in `B4`.",
+              "walkthrough": [
+                "Exiting `B1`: `a -> 2`, `b -> 3`. Both branches inherit this exact map.",
+                "Inside `B2`: evaluate `c = 2 + 3 = 5` and `d = 2 * 2 = 4`. Exiting `B2`: `{a:2, b:3, c:5, d:4}`.",
+                "Inside `B3`: `c = 5` and `d = 3 + 1 = 4`. Exiting `B3`: `{a:2, b:3, c:5, d:4}`.",
+                "Entering `B4` (take meet $\\sqcap$ across predecessors `B2` and `B3`): `a = 2 ⊓ 2 = 2`, `b = 3 ⊓ 3 = 3`, `c = 5 ⊓ 5 = 5`, `d = 4 ⊓ 4 = 4`!",
+                "Even though `c` and `d` were computed by *different* expressions in `B2` and `B3`, both paths agree on the exact same constants — so `B4` folds `e = c + d` straight to **`e = 9`**!"
+              ],
+              "answer": "Entering `B4`: `{a:2, b:3, c:5, d:4}` -> `B4` folds to `e = 9`.",
+              "takeaway": "Constant propagation finds facts that pure syntactic matching misses: `a + b` and `5` look different, yet both produce `5`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Global CSE via Available Expressions (`OUT[B]` / `IN[B]`)",
+              "body": "Local CSE only spots repeated expressions inside the same basic block. To remove a repeated `a + b` across *different* blocks, the compiler runs **Available Expressions** (a **forward, must** data-flow analysis): an expression `e` is *available* entering block `B` if **every** path from Entry to `B` evaluates `e` and does not overwrite any operand of `e` afterwards.\n\nEach block computes two sets: `e_gen[B]` (expressions evaluated in `B` whose operands are not later killed in `B`) and `e_kill[B]` (expressions containing any variable assigned in `B`). The equations are $IN[B] = \\bigcap_{P \\in \\text{Pred}(B)} OUT[P]$ and $OUT[B] = e\\_gen[B] \\cup (IN[B] - e\\_kill[B])$."
+            },
+            {
+              "type": "table",
+              "heading": "GATE 2027 Compiler Data-Flow Trio Compared",
+              "headers": [
+                "Analysis",
+                "Direction",
+                "Meet Op",
+                "Purpose"
+              ],
+              "rows": [
+                [
+                  "Constant Propagation",
+                  "Forward",
+                  "Lattice $\\sqcap$",
+                  "Replace variables with known compile-time constants"
+                ],
+                [
+                  "Liveness Analysis",
+                  "Backward",
+                  "Union $\\cup$ (May)",
+                  "Dead-code elimination & register interference"
+                ],
+                [
+                  "Available Expressions",
+                  "Forward",
+                  "Intersect $\\cap$ (Must)",
+                  "Global Common Subexpression Elimination (CSE)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example — When Is Global CSE Safe vs Unsafe?",
+              "problem": "Block `B1` computes `t1 = a + b`, then branches to `B2` (recomputes `a = 10` only, does NOT compute `a + b`) and `B3` (reads `x = a + b`, modifies neither `a` nor `b`). Both `B2` and `B3` flow into `B4`, which starts with `y = a + b`. Can `y = a + b` in `B4` be replaced by `y = t1`?",
+              "walkthrough": [
+                "Exiting `B1`: `a + b` IS in `OUT[B1]` (computed and neither `a` nor `b` changed afterward).",
+                "In `B2`: `a = 10` modifies operand `a`, which puts `a + b` into `e_kill[B2]`! So `a + b` is **NOT** in `OUT[B2]`.",
+                "In `B3`: neither `a` nor `b` is modified, so `a + b` stays in `OUT[B3]`.",
+                "Entering `B4`: $IN[B4] = OUT[B2] \\cap OUT[B3]$. Because `a + b` is missing from `OUT[B2]`, it is **NOT** in `IN[B4]`!",
+                "Therefore replacing `y = a + b` with `y = t1` in `B4` is **UNSAFE** — if execution came through `B2`, `a` is now `10`, so `t1` holds the stale sum!"
+              ],
+              "answer": "No — `a + b` is killed along `B2`, so it is NOT available at `B4` entry.",
+              "takeaway": "One bad incoming path kills availability under intersection ($\\cap$) — global CSE must never risk reusing a stale value."
+            },
+            {
+              "type": "try_it",
+              "prompt": "In Constant Propagation, block `B2` exits with `{x: 6, y: 1}` and block `B3` exits with `{x: 6, y: 2}`. Both flow into `B4`. What are the lattice values of `x` and `y` entering `B4`?",
+              "hint": "Apply the meet rule independently to `x` and `y`.",
+              "solution": "`x = 6 ⊓ 6 = 6` (**still constant** — safe to fold!), while `y = 1 ⊓ 2 = NAC` (**not constant** — cannot fold `y` in `B4`)."
+            }
+          ],
+          "how_gate_asks_it": "GATE 2027 explicitly names *local optimisation, constant propagation, liveness analysis, and common subexpression elimination*. Expect questions tracing 1-pass or fixed-point lattice meets (`UNDEF`/`c`/`NAC`), spotting which optimization transformed a snippet (constant folding vs propagation vs copy prop vs CSE), or deciding whether an expression stays available across a branch merge."
         }
       ]
     }

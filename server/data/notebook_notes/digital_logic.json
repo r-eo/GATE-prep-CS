@@ -1559,6 +1559,115 @@
             }
           ],
           "how_gate_asks_it": "GATE tests sequential circuits through timing inequalities with clock skew (watch whether `t_skew` is defined as capture minus launch!), async vs sync reset Mod-$N$ traps, ripple counter UP/DOWN polarity, and tracing one unusual JK/D/T counter or counting Mealy vs Moore states for a sequence detector."
+        },
+        {
+          "topic_id": "dl_quine_mccluskey_tabular_method",
+          "number": "8",
+          "title": "Tabular Method (Quine-McCluskey) for Minimization",
+          "difficulty": "High-Scoring",
+          "est_minutes": 14,
+          "textbook_ref": "M. Morris Mano & M. Ciletti, Digital Design (5th Ed.), Ch. 3.4 (Prime Implicants, PDF pp. 100-102; QM cited p. 142) + classic Quine-McCluskey tabular procedure",
+          "pyq_focus": "Tabular Method, Quine-McCluskey, Prime Implicants, Essential Prime Implicants, Don't-Cares",
+          "big_idea": "K-maps are great for up to 4 variables, but humans miss wraps at 5 or 6 variables; the Quine-McCluskey tabular method turns grouping into a neat mechanical checklist that a computer (or you in an exam) can run without squinting.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why do we need the tabular method at all?",
+              "body": "Two minterms sit next to each other on a K-map precisely when their binary codes differ in **exactly one bit**. For example, $0000$ ($0$) and $0001$ ($1$) differ only in bit $D$, so combining them drops $D$ and gives $000-$ ($A'B'C'$).\n\nInstead of drawing tricky 5- or 6-variable maps, the **Quine-McCluskey (QM) method** groups all minterms (plus don't-cares!) by how many `1`s they contain. You only ever compare a row in group $k$ with rows in group $k + 1$, because any two codes differing in 1 bit must have counts of `1`s that differ by exactly 1."
+            },
+            {
+              "type": "formula",
+              "title": "Quine-McCluskey One-Bit Merge Rule",
+              "latex": "$$\\text{Group } k \\text{ vs Group } k+1: \\quad b_1, b_2 \\text{ differ in 1 bit } \\implies \\text{replace that bit with } \\texttt{-}$$",
+              "meaning": "Every merge removes one literal and doubles the number of minterms covered. Keep merging into new columns until no pair matches; every term that is never ticked off becomes a **Prime Implicant (PI)**.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of `1`s in the binary pattern (0, 1, 2, ...)"
+                },
+                {
+                  "symbol": "$\\texttt{-}$",
+                  "meaning": "Eliminated variable (must sit in the **exact same position** to merge again!)"
+                },
+                {
+                  "symbol": "$\\text{PI}$",
+                  "meaning": "Unchecked term that cannot merge with anything larger"
+                }
+              ],
+              "tip": "Include **don't-cares** during Phase 1 (finding PIs) so groups grow larger, then **delete don't-care columns** in Phase 2 (the PI chart) because don't-cares do not need to be covered."
+            },
+            {
+              "type": "example",
+              "title": "Example — Full QM Pass for 4 Variables",
+              "problem": "Use the tabular method to find all Prime Implicants (PIs), Essential PIs (EPIs), and minimal SOP of $F(A,B,C,D) = \\sum m(0, 1, 2, 8, 10, 11, 14, 15)$.",
+              "walkthrough": [
+                "List binary codes grouped by 1-count: **G0:** `0: 0000` | **G1:** `1: 0001`, `2: 0010`, `8: 1000` | **G2:** `10: 1010` | **G3:** `11: 1011`, `14: 1110` | **G4:** `15: 1111`.",
+                "Column 2 (merge G$k$ with G$k{+}1$, tick merged terms): `(0,1) -> 000-`, `(0,2) -> 00-0`, `(0,8) -> -000`, `(2,10) -> -010`, `(8,10) -> 10-0`, `(10,11) -> 101-`, `(10,14) -> 1-10`, `(11,15) -> 1-11`, `(14,15) -> 111-`.",
+                "Column 3 (merge dash-aligned pairs only!): `((0,2),(8,10)) = ((0,8),(2,10)) -> -0-0` ($B'D'$), and `((10,11),(14,15)) = ((10,14),(11,15)) -> 1-1-` ($AC$). Both deduplicate cleanly!",
+                "Unchecked terms across all columns are the **3 Prime Implicants**: `000-` ($A'B'C'$, covers `{0,1}`), `-0-0` ($B'D'$, covers `{0,2,8,10}`), and `1-1-` ($AC$, covers `{10,11,14,15}`).",
+                "Build the PI chart: minterm `1` is covered ONLY by $A'B'C'$, minterms `2` & `8` ONLY by $B'D'$, and `11, 14, 15` ONLY by $AC$. All 3 PIs are Essential PIs and cover every minterm."
+              ],
+              "answer": "PIs = EPIs = $\\{A'B'C',\\, B'D',\\, AC\\}$; minimal SOP: $F = A'B'C' + B'D' + AC$.",
+              "takeaway": "In a 4-variable problem, Column 3 terms have 2 dashes (size-4 quads) — matching duplicate pairs like `(0,2,8,10)` and `(0,8,2,10)` confirms your merges are symmetric."
+            },
+            {
+              "type": "explain",
+              "heading": "Phase 2: Prime Implicant Chart & Don't-Care Rule",
+              "body": "Once Phase 1 finishes, draw a table with one row per **PI** and one column per **required minterm** (skip every don't-care!). Put an `X` where a PI covers a minterm.\n\nFirst, look for any column with **only one `X`** — that column's row is an **Essential Prime Implicant (EPI)** and *must* enter the answer. Cross out every column covered by all EPIs. If any columns remain, pick the cheapest combination of remaining PIs (or multiply out the sum clauses in **Petrick's method** to guarantee the minimum literal count)."
+            },
+            {
+              "type": "table",
+              "heading": "K-Map vs Quine-McCluskey Tabular Method",
+              "headers": [
+                "Feature",
+                "Karnaugh Map (K-Map)",
+                "Quine-McCluskey (Tabular)"
+              ],
+              "rows": [
+                [
+                  "Sweet spot",
+                  "2 to 4 variables (visual)",
+                  "5+ variables & software synthesis"
+                ],
+                [
+                  "Don't-care handling",
+                  "Mark `X` on map; circle only if helpful",
+                  "Include in Phase 1; omit columns in Phase 2"
+                ],
+                [
+                  "Error risk",
+                  "Missing wrap-around or 5-var overlap",
+                  "Tedious by hand, but 100% systematic"
+                ],
+                [
+                  "Guarantees all PIs?",
+                  "Depends on visual care",
+                  "Yes — every unchecked row is a PI"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example — Tabular Method with Don't-Cares",
+              "problem": "Find all PIs and the minimal SOP of $F(A,B,C,D) = \\sum m(1, 3, 7, 11, 15) + d(0, 2, 5)$ using Quine-McCluskey.",
+              "walkthrough": [
+                "Phase 1 uses all 8 terms `{0,1,2,3,5,7,11,15}`: `0:0000`, `1:0001`, `2:0010`, `3:0011`, `5:0101`, `7:0111`, `11:1011`, `15:1111`.",
+                "Merging into quads gives **4 PIs**: `00--` ($A'B'$, covers `{0,1,2,3}`), `0--1` ($A'D$, covers `{1,3,5,7}`), `-111` ($BCD$, covers `{7,15}`), `--11` ($CD$, covers `{3,7,11,15}`). Notice `{7,15}` merges with `{3,11}`? Wait: `0111` and `1111` only differ in A, giving `-111`, which is actually a **subset of `--11`**, so `-111` is NOT even a PI because it got ticked off with `0011/1011 -> --11`!",
+                "Check exact remaining PIs: `00--` ($A'B'$, required `{1,3}`), `0--1` ($A'D$, required `{1,3,7}`), and `--11` ($CD$, required `{3,7,11,15}`).",
+                "Phase 2 PI chart has ONLY required columns `{1, 3, 7, 11, 15}` (drop don't-cares `0, 2, 5`!). Column `11` and `15` are covered ONLY by `--11` ($CD$) -> **EPI #1**. Cross out `{3, 7, 11, 15}`!",
+                "Only minterm `1` remains! Either $A'B'$ (`00--`) or $A'D$ (`0--1`) covers `1` with 2 literals each -> **two equally minimal SOPs**!"
+              ],
+              "answer": "PIs: $\\{A'B',\\, A'D,\\, CD\\}$; EPI: $CD$; minimal SOPs: $F = CD + A'B'$ or $F = CD + A'D$.",
+              "takeaway": "A don't-care term can turn a required minterm pair into a quad — just never force yourself to cover a don't-care column in the PI chart."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Run the tabular method on $F(A,B,C,D) = \\sum m(0, 2, 5, 6, 7, 8, 10, 13, 15)$. How many PIs exist, and which ones are Essential PIs?",
+              "hint": "Look closely at `0, 2, 8, 10` (all even, `B=0, D=0`) and `5, 7, 13, 15` (`B=1, D=1`), then check what covers `6`!",
+              "solution": "The 4 PIs are: `{-0-0}` ($B'D'$, covers `{0,2,8,10}`), `{-1-1}` ($BD$, covers `{5,7,13,15}`), `{011-}` ($A'BC$, covers `{6,7}`), and `{0-10}` ($A'CD'$, covers `{2,6}`). Minterms `0, 8` are only in $B'D'$ and `5, 13, 15` are only in $BD$, so **EPIs = $\\{B'D',\\, BD\\}$**. Minterm `6` remains uncovered and can be picked up by either $A'BC$ or $A'CD'$ (both 3 literals), giving two minimal SOPs: $B'D' + BD + A'BC$ or $B'D' + BD + A'CD'$."
+            }
+          ],
+          "how_gate_asks_it": "GATE questions ask you to count the total number of Prime Implicants vs Essential Prime Implicants (especially with don't-cares or 5-variable expressions where K-maps get messy), or ask which term is NOT an EPI. Remember to reject any PI composed entirely of don't-cares when forming the final cover!"
         }
       ]
     }

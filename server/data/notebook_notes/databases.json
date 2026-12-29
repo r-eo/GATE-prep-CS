@@ -3314,6 +3314,136 @@
             }
           ],
           "how_gate_asks_it": "GATE tests 3 exact details from this lesson: (1) the `IS/IX/S/SIX/X` compatibility matrix (especially `SIX` vs `IS` = OK, `SIX` vs `IX` = NO!), (2) Wait-Die vs Wound-Wait table flips + **original timestamp reuse** preventing starvation, and (3) ARIES pass order (**Analysis → Redo → Undo**), `RedoLSN = min(RecLSN)`, skipping via `PageLSN >= LSN`, and why CLRs hold `UndoNextLSN`!"
+        },
+        {
+          "topic_id": "dbms_integrity_constraints_triggers",
+          "number": "22",
+          "title": "Integrity Constraints, Referential Actions, Assertions & Triggers",
+          "difficulty": "Core Exam",
+          "est_minutes": 11,
+          "textbook_ref": "Silberschatz, Korth & Sudarshan, Database System Concepts (6th Ed.), Ch. 4.4 (Integrity Constraints, pp. 128-136) & Ch. 5.3 (Triggers, p. 180)",
+          "pyq_focus": "Integrity Constraints, Domain, Entity Integrity, Referential Integrity, FOREIGN KEY, ON DELETE CASCADE, CHECK, Assertions, Triggers",
+          "big_idea": "Integrity constraints are the database's built-in guardrails that stop bad data from ever entering a table — enforcing unique IDs, valid salary ranges, matching foreign keys, and automatic cleanup rules when parent rows change or disappear.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The Four Core Integrity Guardrails",
+              "body": "SQL checks four layers of rules whenever a row is inserted, updated, or deleted:\n\n- **Domain constraint:** every value fits its column type and optional `CHECK (predicate)` rule (e.g., `salary >= 10000`). **Subtle NULL trap:** `CHECK` rejects a row only if the predicate evaluates to **FALSE** — if it evaluates to `UNKNOWN` (because of `NULL`), SQL **accepts** the row!\n- **Entity Integrity:** no column belonging to a **`PRIMARY KEY`** may ever be `NULL` (while a `UNIQUE` key *usually* allows `NULL`s in standard SQL!).\n- **Referential Integrity (`FOREIGN KEY`):** a non-null foreign key value in the child table must match an existing primary/unique key in the parent table."
+            },
+            {
+              "type": "formula",
+              "title": "SQL CHECK Rule & Referential Integrity Matrix",
+              "latex": "$$\\text{CHECK}(P) \\text{ rejects row} \\iff P \\equiv \\text{FALSE} \\qquad (\\text{TRUE or UNKNOWN} \\implies \\text{ACCEPTED!})$$",
+              "meaning": "Because SQL uses 3-valued logic, `NULL` quietly passes a `CHECK` constraint unless you also add `NOT NULL`. Meanwhile, a `FOREIGN KEY` child value `x` is valid iff either `x IS NULL` or `x` exists in the referenced parent key column.",
+              "variables": [
+                {
+                  "symbol": "$P$",
+                  "meaning": "Row-level boolean condition inside `CHECK (P)`"
+                },
+                {
+                  "symbol": "$\\text{CASCADE}$",
+                  "meaning": "Propagates parent delete/update down to matching child rows"
+                },
+                {
+                  "symbol": "$\\text{RESTRICT / NO ACTION}$",
+                  "meaning": "Blocks the parent delete/update while child rows still point to it"
+                }
+              ],
+              "tip": "Deleting a **child** row or inserting a **parent** row can *never* violate a foreign key! Only deleting/updating a **parent** key or inserting/updating a **child** foreign key can."
+            },
+            {
+              "type": "table",
+              "heading": "Constraint Mechanisms Compared (Korth Ch. 4.4 & 5.3)",
+              "headers": [
+                "Constraint / Tool",
+                "Scope",
+                "Can Span Multiple Tables?",
+                "When Checked"
+              ],
+              "rows": [
+                [
+                  "`NOT NULL` / `UNIQUE`",
+                  "Single column / table",
+                  "No",
+                  "Every insert/update"
+                ],
+                [
+                  "`PRIMARY KEY`",
+                  "Entity integrity (`UNIQUE + NOT NULL`)",
+                  "No",
+                  "Every insert/update"
+                ],
+                [
+                  "`FOREIGN KEY`",
+                  "Child -> Parent table",
+                  "Yes (2 tables / self)",
+                  "Parent del/upd, Child ins/upd"
+                ],
+                [
+                  "`CHECK (P)`",
+                  "Row predicate (no subqueries in SQL-92)",
+                  "No (single row)",
+                  "Accepts `TRUE` or `UNKNOWN`"
+                ],
+                [
+                  "`CREATE ASSERTION`",
+                  "General database predicate",
+                  "Yes (arbitrary SQL)",
+                  "Any modifying statement"
+                ],
+                [
+                  "`CREATE TRIGGER`",
+                  "Event-Condition-Action (`BEFORE`/`AFTER`)",
+                  "Yes (procedural SQL)",
+                  "On `INSERT`/`UPDATE`/`DELETE`"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "SQLite / Standard SQL — Foreign Key Cascade, CHECK & Trigger",
+              "code": "CREATE TABLE Dept (did INT PRIMARY KEY, dname TEXT UNIQUE NOT NULL);\nCREATE TABLE Emp (\n  eid INT PRIMARY KEY, ename TEXT NOT NULL,\n  salary INT CHECK (salary >= 10000),\n  did INT REFERENCES Dept(did) ON DELETE CASCADE\n);\nCREATE TRIGGER log_raise AFTER UPDATE OF salary ON Emp\nWHEN NEW.salary > OLD.salary\nBEGIN\n  INSERT INTO AuditLog VALUES (OLD.eid, OLD.salary, NEW.salary);\nEND;"
+            },
+            {
+              "type": "example",
+              "title": "Example — Tracing `CHECK`, `ON DELETE CASCADE` & Trigger Together",
+              "problem": "Using the schema above (`Dept`: `(10,'CSE'), (20,'ECE')`; `Emp`: `(1,'Asha',50000,10), (2,'Bala',60000,10), (3,'Chitra',55000,20)`), trace: (1) `UPDATE Emp SET salary = 58000 WHERE eid = 1;`, (2) `UPDATE Emp SET salary = 54000 WHERE eid = 3;`, (3) `DELETE FROM Dept WHERE did = 10;`, (4) `INSERT INTO Emp VALUES (4,'Dev',5000,20);`, and (5) `INSERT INTO Emp VALUES (6,'Farah',NULL,20);`.",
+              "walkthrough": [
+                "Step 1: `Asha`'s salary rises `50000 -> 58000`. Passes `CHECK` (`>= 10000`) and satisfies `NEW.salary > OLD.salary`, so `log_raise` appends **`(1, 50000, 58000)`** to `AuditLog`.",
+                "Step 2: `Chitra`'s salary drops `55000 -> 54000`. Passes `CHECK`, but trigger condition `NEW > OLD` is **FALSE** — nothing logged.",
+                "Step 3: Deleting `Dept 10` triggers **`ON DELETE CASCADE`**, automatically removing `Asha (1)` and `Bala (2)`. Only **`(3, 'Chitra', 20)`** remains.",
+                "Step 4: Salary `5000 >= 10000` is **FALSE** -> rejected by `CHECK` constraint!",
+                "Step 5: Salary `NULL >= 10000` evaluates to **`UNKNOWN`** -> **ACCEPTED**! `Emp` now holds 2 rows (`Chitra` and `Farah`)."
+              ],
+              "answer": "Remaining `Emp` rows: `(3,'Chitra',20)` and `(6,'Farah',20)`; `AuditLog`: `[(1, 50000, 58000)]`.",
+              "takeaway": "Always test `NULL` against `CHECK` constraints separately from `NOT NULL` — SQL only rejects explicit `FALSE`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Assertions vs Triggers (and Self-Referencing Cascades)",
+              "body": "When a rule spans two tables — like \"every department's budget must exceed the sum of its employees' salaries\" — standard SQL defines **`CREATE ASSERTION name CHECK (NOT EXISTS (...))`**. Assertions are declarative (you state *what* must stay true), whereas **triggers** are procedural Event-Condition-Action rules (`BEFORE` or `AFTER` an `INSERT`/`UPDATE`/`DELETE`, inspecting `OLD` and `NEW` rows).\n\nIn a **self-referencing** table (like `Emp(eid, mgr_id REFERENCES Emp(eid) ON DELETE CASCADE)`), deleting a manager removes every direct report, which in turn cascades down to *their* reports — just like knocking over the root of a tree!"
+            },
+            {
+              "type": "example",
+              "title": "Example — Which Operation Can Violate Referential Integrity?",
+              "problem": "Table `Enroll(sid, cid)` has foreign key `sid REFERENCES Student(sid)` and `cid REFERENCES Course(cid)`. Among these 4 operations, which ones can violate referential integrity (assuming `NO ACTION`)? (A) Insert into `Student`, (B) Insert into `Enroll`, (C) Delete from `Student`, (D) Delete from `Enroll`.",
+              "walkthrough": [
+                "(A) Insert into `Student` adds a new valid parent key — every existing `Enroll.sid` still matches. **Always safe.**",
+                "(B) Insert into `Enroll` adds a child reference — if its `sid` or `cid` is non-null and missing from `Student`/`Course`, it **violates** RI!",
+                "(C) Delete from `Student` removes a parent key — if any `Enroll` row points to that `sid`, it becomes a dangling pointer and **violates** RI!",
+                "(D) Delete from `Enroll` drops a child row — parent tables stay untouched, so it is **always safe**."
+              ],
+              "answer": "Only **(B) Insert into `Enroll`** and **(C) Delete from `Student`** can violate RI.",
+              "takeaway": "Remember the symmetry: **child inserts/updates** and **parent deletes/updates** are the 4 risky moves."
+            },
+            {
+              "type": "try_it",
+              "prompt": "If `Emp(eid PK, mgr_id REFERENCES Emp(eid) ON DELETE SET NULL)` has `(1, NULL)`, `(2, 1)`, `(3, 2)`, what rows remain after `DELETE FROM Emp WHERE eid = 1;`?",
+              "hint": "`SET NULL` updates the child's foreign key to `NULL` instead of deleting the child row — so does `(3, 2)` get touched?",
+              "solution": "Row `1` is deleted. Row `2`'s `mgr_id` (`1`) is set to `NULL` (so row `2` survives as `(2, NULL)`!). Because row `2` was NOT deleted, row `3` is untouched as `(3, 2)`. Final rows: **`(2, NULL)` and `(3, 2)`**."
+            }
+          ],
+          "how_gate_asks_it": "GATE asks which of four SQL operations can violate referential integrity, how many rows survive after `ON DELETE CASCADE` vs `ON DELETE SET NULL` on a self-referencing table (very common 2-mark NAT!), and whether `NULL` passes a `CHECK` or `UNIQUE` constraint."
         }
       ]
     }

@@ -204,7 +204,8 @@
       "syllabus_items": [
         "Gray-code adjacency & SOP/POS grouping",
         "PI, EPI, redundant PI & don't-care traps",
-        "Cyclic K-maps & 5-variable overlays"
+        "Cyclic K-maps & 5-variable overlays",
+        "Quine-McCluskey tabular method & PI chart"
       ],
       "source_chapter_ids": [
         "digital_logic_ch04_digital_logic"
@@ -213,6 +214,10 @@
         {
           "chapter_id": "digital_logic_ch04_digital_logic",
           "topic_id": "dl_kmaps_implicants_simplification"
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_quine_mccluskey_tabular_method"
         }
       ],
       "formulas": [

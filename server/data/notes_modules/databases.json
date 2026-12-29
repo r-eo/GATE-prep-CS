@@ -113,12 +113,13 @@
     {
       "module_id": "mod-3",
       "number": 3,
-      "title": "SQL Queries, Aggregates, NULLs & Subqueries",
+      "title": "SQL Queries, Integrity Constraints, NULLs & Triggers",
       "summary": "Trace SQL clause execution order, 3-valued NULL logic, NOT IN traps, outer joins, correlated subqueries, and cascades.",
       "syllabus_items": [
         "Execution order & GROUP BY/HAVING rules",
         "NULL 3-valued logic, COUNT & NOT IN trap",
-        "Outer joins (ON vs WHERE) & ON DELETE CASCADE"
+        "Outer joins (ON vs WHERE) & ON DELETE CASCADE",
+        "Integrity constraints, CHECK, assertions & triggers"
       ],
       "source_chapter_ids": [
         "databases_ch03_databases"
@@ -135,6 +136,10 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "sql_subqueries_outer_joins_views_cascades"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "dbms_integrity_constraints_triggers"
         }
       ],
       "formulas": [],

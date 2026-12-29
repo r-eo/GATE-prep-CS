@@ -367,12 +367,13 @@
     {
       "module_id": "mod-7",
       "number": 7,
-      "title": "Optimization, Data-Flow & Runtime",
+      "title": "Optimization, Data-Flow (Liveness/CP/CSE) & Runtime",
       "summary": "Split code into basic blocks, solve live-variable & reaching-definition equations, allocate registers, and trace runtime stacks.",
       "syllabus_items": [
         "Basic block leaders & CFG",
         "Liveness & reaching definitions data-flow",
-        "Graph coloring, Sethi-Ullman & runtime stack"
+        "Graph coloring, Sethi-Ullman & runtime stack",
+        "Local opt, global constant propagation & CSE"
       ],
       "source_chapter_ids": [
         "compiler_design_ch02_compiler_design"
@@ -389,6 +390,10 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "liveness_graph_coloring_sethi_ullman_activation_records"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "cd_local_opt_constant_prop_cse"
         }
       ],
       "formulas": [
