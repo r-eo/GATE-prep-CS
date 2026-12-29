@@ -792,6 +792,30 @@
     return data;
   }
 
+  async function fetchNotesIndex() {
+    if (caches.notesIndex) return caches.notesIndex;
+    const data = await fetchJson(`${API_BASE}/api/notes-index`);
+    caches.notesIndex = data;
+    return data;
+  }
+
+  async function fetchNotesModules(subId) {
+    if (!caches.notesModules) caches.notesModules = new Map();
+    if (caches.notesModules.has(subId)) return caches.notesModules.get(subId);
+    const data = await fetchJson(`${API_BASE}/api/notes-modules/${encodeURIComponent(subId)}`);
+    caches.notesModules.set(subId, data);
+    return data;
+  }
+
+  async function fetchNotesModule(subId, modId) {
+    if (!caches.notesModule) caches.notesModule = new Map();
+    const key = `${subId}::${modId}`;
+    if (caches.notesModule.has(key)) return caches.notesModule.get(key);
+    const data = await fetchJson(`${API_BASE}/api/notes-modules/${encodeURIComponent(subId)}/${encodeURIComponent(modId)}`);
+    caches.notesModule.set(key, data);
+    return data;
+  }
+
   async function fetchOriginalNotes(subId) {
     if (caches.notes.has(subId)) return caches.notes.get(subId);
     const data = await fetchJson(`${API_BASE}/api/notes/${encodeURIComponent(subId)}`);
@@ -1332,6 +1356,9 @@
     fetchFilters,
     fetchAllSubjectQuestions,
     fetchNotebook,
+    fetchNotesIndex,
+    fetchNotesModules,
+    fetchNotesModule,
     fetchOriginalNotes,
     updateUrlParams,
     initSharedModals,

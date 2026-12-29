@@ -1,0 +1,892 @@
+{
+  "subject_id": "discrete_mathematics",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Counting, Balls-in-Bins & Inclusion-Exclusion",
+      "summary": "Pick the right counting model every time: permutations, combinations, Stars-and-Bars, Stirling numbers, PIE, and derangements.",
+      "syllabus_items": [
+        "Permutations, combinations, Vandermonde & Hockey-Stick",
+        "4-way Balls-in-Bins, Stars-and-Bars & partitions",
+        "PIE, onto functions & derangements"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch01_discrete_mathematics_combinatory"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_01_counting_perm_comb_binomial"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_02_balls_in_bins_stars_bars"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_03_pie_onto_derangements"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 4
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=ww-rfTa_QR0"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Pigeonhole, Generating Functions & Recurrences",
+      "summary": "Use worst-case packing for PHP, extract bounded-sum coefficients with OGFs, and solve recurrences and modular powers cleanly.",
+      "syllabus_items": [
+        "Generalized Pigeonhole Principle",
+        "Ordinary Generating Functions (OGFs)",
+        "Characteristic roots, resonance & Fermat/Euler mod"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch01_discrete_mathematics_combinatory"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_04_pigeonhole_principle"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_05_generating_functions"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "topic_id": "dm_comb_06_recurrences_modular_summation"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 6
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=4IsWS8xnLLw"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=2-mxYrCNX60"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=PeErJk98NRA"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=4Dz4vNUxnZM"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch01_discrete_mathematics_combinatory",
+          "url": "https://www.youtube.com/watch?v=7mhvA5L7KqY"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Graph Basics, Connectivity & Trees",
+      "summary": "Test degree sequences with Havel-Hakimi, measure connectivity & cuts, count leaves, and enumerate spanning trees via Cayley/Prüfer.",
+      "syllabus_items": [
+        "Handshaking Lemma & Havel-Hakimi",
+        "Bipartite graphs, cuts & Whitney's inequality",
+        "Trees, Cayley's formula, Prüfer & Jaccard"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch02_discrete_mathematics_graph_theory"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_01_basics_handshaking_havel_hakimi"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_02_special_graphs_bipartite_connectivity_cuts"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_03_trees_cayley_prufer_spanning"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 3
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 5
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Eulerian, Hamiltonian, Planarity & Coloring",
+      "summary": "Master traversal conditions, Euler's planar formula & girth bounds, non-planarity tests, chromatic polynomials, matchings, and isomorphism.",
+      "syllabus_items": [
+        "Eulerian circuits vs Dirac/Ore Hamiltonian rules",
+        "Euler v - e + f = 2, girth bound & K5/K3,3",
+        "Vertex coloring, Gallai matching & isomorphism"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch02_discrete_mathematics_graph_theory"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_04_eulerian_hamiltonian"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_05_planar_graphs_euler_nonplanarity"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "topic_id": "dm_graph_06_coloring_chromatic_matching_isomorphism"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "url": "https://www.youtube.com/watch?v=AwsMTEl79wI"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch02_discrete_mathematics_graph_theory",
+          "url": "https://www.youtube.com/watch?v=ETtXKpfBWNI"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Propositional & First-Order Logic",
+      "summary": "Test tautologies by falsification, build CNF/DNF, run Robinson resolution, negate quantifiers, and disprove invalid FOL with 2-element models.",
+      "syllabus_items": [
+        "Truth tables, implication & contrapositive",
+        "Equivalences, CNF/DNF & functional completeness",
+        "Rules of inference & Resolution refutation",
+        "FOL quantifiers, English translation & countermodels"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "topic_id": "dm_logic_01_propositional_truth_tables_implication"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "topic_id": "dm_logic_02_equivalences_normal_forms_completeness"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "topic_id": "dm_logic_03_inference_rules_valid_arguments"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "topic_id": "dm_logic_04_first_order_logic_quantifiers"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "topic_id": "dm_logic_05_translating_fol_counterexamples"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "url": "https://www.youtube.com/watch?v=1bpXqRL2dl8"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch03_discrete_mathematics_mathematical_logic",
+          "url": "https://www.youtube.com/watch?v=AVl3wK2yTEc"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Sets, Relations, Equivalence & Lattices",
+      "summary": "Count relations by property, link equivalence classes to Bell numbers, read Hasse diagrams, and identify modular/distributive lattices.",
+      "syllabus_items": [
+        "Power sets & countable vs uncountable sets",
+        "Relation counts & transitive closure",
+        "Equivalence relations, partitions & Bell numbers",
+        "Posets, Hasse diagrams, N5/M3 & Boolean lattices"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_01_sets_power_sets_cartesian_countability"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_02_relations_properties_counting"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_03_equivalence_relations_partitions_bell"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_04_posets_hasse_lattices"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 4
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "url": "https://www.youtube.com/watch?v=7rdAZHh7iSM"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "url": "https://www.youtube.com/watch?v=3UkC3sXLqhQ"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "url": "https://www.youtube.com/watch?v=i8XeVATqeag"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Functions & Algebraic Structures (Groups)",
+      "summary": "Count injective/surjective/bijective functions, test group axioms, find cyclic generators and element orders, and apply Lagrange & Vieta.",
+      "syllabus_items": [
+        "Functions, inverses & composition counts",
+        "Groups, subgroups, cyclic Z_n* & Lagrange",
+        "Homomorphisms, induction & Vieta polynomials"
+      ],
+      "source_chapter_ids": [
+        "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra"
+      ],
+      "topics": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_05_functions_properties_composition_counting"
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "topic_id": "dm_set_06_groups_subgroups_cyclic_lagrange_rings_induction"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 4
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 6
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 3
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 5
+        },
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "discrete_mathematics_ch04_discrete_mathematics_set_theory_algebra",
+          "url": "https://www.youtube.com/watch?v=QudbrUcVPxk"
+        }
+      ]
+    }
+  ]
+}

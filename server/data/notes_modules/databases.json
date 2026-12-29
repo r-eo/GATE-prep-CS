@@ -1,0 +1,468 @@
+{
+  "subject_id": "databases",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "ER Model & Relational Tables",
+      "summary": "Turn ER diagrams into the minimum number of clean relational tables with exact foreign keys and weak-entity primary keys.",
+      "syllabus_items": [
+        "Entities, cardinality & total participation",
+        "Weak entities & identifying relationships",
+        "Minimum-table merging rules"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "er_model_and_tables"
+        }
+      ],
+      "formulas": [],
+      "niche": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 7
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Relational Algebra & Calculus",
+      "summary": "Write exact RA queries, bound join/product cardinalities, use division properly, and verify safe TRC/DRC expressions.",
+      "syllabus_items": [
+        "Set semantics, joins & degree/row bounds",
+        "Relational division & minimal complete set",
+        "Safe TRC/DRC & universal quantifier"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "relational_algebra_and_calculus"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 8
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        }
+      ],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=4YilEjkNPrQ"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=AIaGnc2E5xc"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "SQL Queries, Aggregates, NULLs & Subqueries",
+      "summary": "Trace SQL clause execution order, 3-valued NULL logic, NOT IN traps, outer joins, correlated subqueries, and cascades.",
+      "syllabus_items": [
+        "Execution order & GROUP BY/HAVING rules",
+        "NULL 3-valued logic, COUNT & NOT IN trap",
+        "Outer joins (ON vs WHERE) & ON DELETE CASCADE"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "sql_queries_nulls_subqueries"
+        }
+      ],
+      "formulas": [],
+      "niche": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 9
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Functional Dependencies & Candidate Keys",
+      "summary": "Compute attribute closures, find all candidate keys using essential attributes, count superkeys, and derive minimal covers.",
+      "syllabus_items": [
+        "Armstrong's axioms & attribute closure X+",
+        "Finding all candidate keys & counting superkeys",
+        "3-step canonical (minimal) cover"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "functional_dependencies_and_keys"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Normalization & Lossless Decomposition",
+      "summary": "Test 2NF/3NF/BCNF/4NF accurately, chase multi-way decompositions, and compare 3NF synthesis against BCNF splitting.",
+      "syllabus_items": [
+        "1NF, 2NF, 3NF, BCNF & 4NF decision tests",
+        "Heath binary test & n-way Chase Table",
+        "Dependency preservation & 3NF synthesis"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "normal_forms_1nf_to_4nf"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "lossless_decomposition_and_chase"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 2
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=EGEwkad_llA"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=mf_PbWPo7VM"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=5GDTIUVlHB8"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "url": "https://www.youtube.com/watch?v=IeSai2JVm78"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "File Organization, Indexing & B / B+ Trees",
+      "summary": "Compute unspanned/spanned blocking factors, multi-level index I/O costs, and exact B vs B+ tree node orders and splits.",
+      "syllabus_items": [
+        "Blocking factor & primary/clustering/secondary indexes",
+        "B+ internal vs leaf vs classic B-tree order math",
+        "Multi-level index binary search & splits"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "file_org_indexing_b_bplus_trees"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 6
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 7
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 1
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 4
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Transactions, Concurrency & Crash Recovery",
+      "summary": "Build precedence graphs, test conflict vs view serializability, classify recoverability, and apply 2PL, TO, Thomas Write & ARIES.",
+      "syllabus_items": [
+        "ACID, anomalies, conflict vs view & recoverability",
+        "2PL family, Timestamp Ordering & Thomas Write Rule",
+        "WAL, checkpoints & ARIES Redo/Undo"
+      ],
+      "source_chapter_ids": [
+        "databases_ch03_databases"
+      ],
+      "topics": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "transactions_acid_serializability"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "concurrency_protocols_and_recovery"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 8
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 9
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 10
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 11
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 12
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 6
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 5
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 6
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 6
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 7
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 6
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "idx": 7
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

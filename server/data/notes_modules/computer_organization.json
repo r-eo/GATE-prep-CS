@@ -1,0 +1,388 @@
+{
+  "subject_id": "computer_organization",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "ISA, Instruction Format & Expanding Opcodes",
+      "summary": "Count max instructions across fixed and expanding opcode designs and contrast RISC vs CISC formats cleanly.",
+      "syllabus_items": [
+        "0/1/2/3-address instruction formats",
+        "Expanding opcode budget equations",
+        "RISC vs CISC characteristics"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "isa_format_expanding_opcodes"
+        }
+      ],
+      "formulas": [],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 4
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Addressing Modes & Effective Address",
+      "summary": "Compute effective addresses and memory-access counts for every addressing mode, including PC-relative offsets and endianness.",
+      "syllabus_items": [
+        "Immediate, direct, indirect, indexed & base-offset",
+        "PC-relative signed offset trap",
+        "Big-endian vs little-endian byte order"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "addressing_modes_effective_address"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 5
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [],
+      "order": [],
+      "videos": []
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Datapath, Control Unit & CPU Performance",
+      "summary": "Apply the Iron Law of CPU time, Amdahl's Law, and horizontal vs vertical microprogramming control-word sizing.",
+      "syllabus_items": [
+        "CPU Time = IC x CPI x Clock Cycle",
+        "Amdahl's Law speedup & ceilings",
+        "Hardwired vs microprogrammed control (+1 trap)"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "datapath_control_cpu_performance"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 5
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Instruction Pipelining & Speedup",
+      "summary": "Compute balanced/unbalanced pipeline clock periods, latch overhead, throughput, and bottleneck-stage splits.",
+      "syllabus_items": [
+        "Stage latency + latch register overhead",
+        "Ideal vs actual speedup & efficiency",
+        "Splitting a bottleneck stage"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "instruction_pipelining_speedup"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Pipeline Hazards & Operand Forwarding",
+      "summary": "Count exact stall cycles for RAW/WAR/WAW, load-use, and branch hazards with and without forwarding or split-cycle regfiles.",
+      "syllabus_items": [
+        "Structural, data & control hazards",
+        "ALU-ALU vs load-use forwarding",
+        "Branch penalty CPI & delay slots"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "pipeline_hazards_forwarding"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 4
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [],
+      "order": [],
+      "videos": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=srlgaJgaxRE"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=gkgqVEPi3Fk"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Cache Mapping & Write Policies",
+      "summary": "Split physical addresses into Tag/Set/Offset, size total Tag SRAM with valid/dirty bits, and trace LRU/FIFO thrashing.",
+      "syllabus_items": [
+        "Direct, Set-Associative & Fully Associative",
+        "Tag directory bits, valid & dirty bits",
+        "Write-through vs write-back & 3C misses"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "cache_mapping_write_policies"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 2
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 0
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=jZ2jRBVhgSY"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=m1dA7D6c3C0"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=eObN3u3eAnU"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "AMAT, Multilevel Memory, DRAM & I/O",
+      "summary": "Solve serial vs parallel multilevel AMAT, TLB EMAT, DRAM refresh overhead, disk geometry, interrupts, and DMA cycle stealing.",
+      "syllabus_items": [
+        "Hierarchical vs parallel AMAT & local/global rates",
+        "TLB + multi-level paging EMAT",
+        "DRAM refresh, disk access & DMA overhead"
+      ],
+      "source_chapter_ids": [
+        "computer_organization_ch01_co_architecture"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "amat_multilevel_dram_disk_io"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 5
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=vX4mRT2HcnI"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "url": "https://www.youtube.com/watch?v=nrj78Vbik_U"
+        }
+      ]
+    }
+  ]
+}

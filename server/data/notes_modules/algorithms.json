@@ -1,0 +1,426 @@
+{
+  "subject_id": "algorithms",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Asymptotics & Growth Rates",
+      "summary": "Build intuition for Big-O, Omega, Theta, and comparing tricky growth functions without guessing.",
+      "syllabus_items": [
+        "O, Ω, Θ, o, ω definitions",
+        "Growth ladder & log tricks",
+        "Loop time-complexity patterns"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "asymptotic_notation_and_growth_rates"
+        }
+      ],
+      "formulas": [],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        }
+      ],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=0IAPZzGSbME"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Recurrence Relations & Master Theorem",
+      "summary": "Solve divide-and-conquer and subtracting recurrences cleanly with recursion trees, Master Theorem, and Akra-Bazzi.",
+      "syllabus_items": [
+        "Iteration & recursion trees",
+        "Master Theorem + log-log gap",
+        "Akra-Bazzi unequal splits"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "recurrence_relations_master_akra_bazzi"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=OynWkEj0S-s"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Searching & Sorting Algorithms",
+      "summary": "Master binary search invariants, elementary swaps, inversions, Merge Sort, Quick Sort, and linear selection.",
+      "syllabus_items": [
+        "Binary Search & elementary sorts",
+        "Inversions, stability & lower bounds",
+        "Merge Sort, Quick Sort & Quickselect",
+        "External multi-way merge sort"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "searching_and_elementary_sorts"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "divide_and_conquer_sorts_and_order_stats"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 3
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 4
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 5
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 6
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=mB5HXBb_HY8"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=7h1s2SojIRw"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Binary Heaps & Priority Queues",
+      "summary": "Understand array-based heap mapping, why Build-Heap takes O(n), and finding k-th smallest/largest elements.",
+      "syllabus_items": [
+        "Heap array indexing",
+        "Floyd's O(n) Build-Heap proof",
+        "Insert, Extract-Max & Heap Sort"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "binary_heaps_and_heap_sort"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 4
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 3
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Hashing & Collision Resolution",
+      "summary": "Compare chaining, linear/quadratic probing, and double hashing with exact probe counts and load factor intuition.",
+      "syllabus_items": [
+        "Chaining vs open addressing",
+        "Primary/secondary clustering & double hashing",
+        "Expected probes & tombstones"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "hashing_and_collision_resolution"
+        }
+      ],
+      "formulas": [],
+      "niche": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 0
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 4
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Greedy Algorithms & Dynamic Programming",
+      "summary": "Know when greedy works (Huffman, intervals, job sequencing) vs when DP is required (0/1 Knapsack, MCM, LCS).",
+      "syllabus_items": [
+        "Activity selection, Job Sequencing & Max-Flow Min-Cut",
+        "Huffman Coding & Kraft inequality",
+        "0/1 Knapsack, MCM, LCS & Coin Change"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "greedy_algorithms"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "dynamic_programming"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 5
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 6
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 7
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 7
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 5
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=nLmhmB6NzcM"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=prx1psByp7U"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=sSno9rV8Rhg"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Graph Algorithms: Traversal, MST & Shortest Paths",
+      "summary": "Trace BFS/DFS edges, topological sorts, SCCs, Kruskal/Prim MSTs, Dijkstra, Bellman-Ford, and Floyd-Warshall.",
+      "syllabus_items": [
+        "BFS/DFS edge classification & topo sort",
+        "Kosaraju SCCs & MST constant-shift trap",
+        "Dijkstra, Bellman-Ford & Floyd-Warshall"
+      ],
+      "source_chapter_ids": [
+        "algorithms_ch01_algorithms"
+      ],
+      "topics": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "graph_algorithms_traversal_mst_shortest_paths"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 9
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 2
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 3
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 1
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 4
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "idx": 7
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=4ZlRH0eK-qQ"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "url": "https://www.youtube.com/watch?v=XB4MIexjvY0"
+        }
+      ]
+    }
+  ]
+}

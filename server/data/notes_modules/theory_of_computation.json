@@ -1,0 +1,368 @@
+{
+  "subject_id": "theory_of_computation",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Alphabets, Strings & Finite Automata",
+      "summary": "Design clean DFAs and NFAs from scratch, understand product automata, and count states without slipping on trap states or epsilon.",
+      "syllabus_items": [
+        "Alphabets, languages & DFA vs NFA",
+        "Product automata & state bounds",
+        "Binary divisibility & pattern DFAs"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "alphabets_strings_finite_automata"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 3
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        }
+      ],
+      "order": [],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Regular Expressions, Arden's Lemma & Subset Construction",
+      "summary": "Convert smoothly between NFAs, DFAs, and regular expressions using subset construction and Arden's equation method.",
+      "syllabus_items": [
+        "NFA-to-DFA subset construction",
+        "Arden's Lemma & RE equations",
+        "Checking RegEx equivalence"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "regex_arden_subset_construction"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 3
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "DFA Minimization, Myhill-Nerode & Pumping Lemma",
+      "summary": "Minimize DFAs rigorously via distinguishability tables, prove lower bounds with Myhill-Nerode, and prove non-regularity with Pumping Lemma.",
+      "syllabus_items": [
+        "Table-filling minimization & Myhill-Nerode",
+        "Regular Pumping Lemma & unary periodicity",
+        "Regular closure properties"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "dfa_minimization_myhill_nerode"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "regular_pumping_lemma_closure"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 2
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 4
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=hOzc4BUIXRk"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=dikEDuepOtI"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Context-Free Grammars & Normal Forms",
+      "summary": "Build leftmost/rightmost parse trees, detect inherent ambiguity, simplify CFGs, and count CNF/GNF derivation steps accurately.",
+      "syllabus_items": [
+        "Derivations, ambiguity & inherently ambiguous CFLs",
+        "Removing epsilon/unit/useless productions",
+        "CNF (2n-1 steps) & GNF (n steps)"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "cfg_derivations_ambiguity_normal_forms"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 5
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 5
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 2
+        }
+      ],
+      "order": [],
+      "videos": []
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Pushdown Automata & CFL Properties",
+      "summary": "Trace stack transitions in DPDA vs NPDA, use the CFL Pumping Lemma, and avoid intersection/complement traps.",
+      "syllabus_items": [
+        "NPDA vs DPDA & empty-stack acceptance",
+        "CFL Pumping Lemma & classic non-CFLs",
+        "Closure traps (no intersection/complement)"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "pda_npda_dpda_cfl_properties"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 4
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=4ejIAmp_Atw"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=JtRyd7Svlew"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Turing Machines, Closure & Decidability",
+      "summary": "Climb the Chomsky hierarchy from REG to RE, memorize the full 6-class closure & decidability matrices, and apply Rice's Theorem & reductions.",
+      "syllabus_items": [
+        "TM deciders vs recognizers & variants",
+        "6-class closure matrix & Chomsky ladder",
+        "Post's theorem, Rice's theorem, PCP & countability"
+      ],
+      "source_chapter_ids": [
+        "theory_of_computation_ch06_theory_of_computation"
+      ],
+      "topics": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "turing_machines_variants_chomsky"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "decidability_rice_reductions_countability"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 7
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 2
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 6
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 7
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 0
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 4
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 5
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 6
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "idx": 7
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=PvLaPKPzq2I"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=6XZvw9W9QSc"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "url": "https://www.youtube.com/watch?v=JfX7VK7ocRU"
+        }
+      ]
+    }
+  ]
+}

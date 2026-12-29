@@ -1,0 +1,780 @@
+{
+  "subject_id": "programming_data_structures",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Arrays, Linked Lists, Stacks & Queues",
+      "summary": "Calculate row/column-major addresses, trace pointer reversals and Floyd cycles, evaluate postfix expressions, and size circular queues.",
+      "syllabus_items": [
+        "2D address math & linked list ops",
+        "Floyd cycle detection & headless delete",
+        "Stacks, Catalan permutations & circular queues"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch03_programming_and_ds_data_structures"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_arrays_address_linked_lists"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_stacks_queues_expressions"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 9
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 5
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 7
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=xLetJpcjHS0"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Binary Trees & Binary Search Trees",
+      "summary": "Count leaves and internal nodes, reconstruct trees uniquely from traversals, validate BST search paths, and handle 2-child deletion.",
+      "syllabus_items": [
+        "Leaf/degree invariants & height bounds",
+        "Unique tree reconstruction matrix",
+        "BST search narrowing, delete & Catalan counts"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch03_programming_and_ds_data_structures"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_binary_trees_properties_traversals"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_bst_operations_counting"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 6
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 6
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=pYT9F8_LFTM"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "AVL Trees, Binary Heaps & Hashing",
+      "summary": "Balance AVL trees with LL/RR/LR/RL rotations, use Fibonacci min-node bounds, count distinct heaps, and trace open-addressing probes.",
+      "syllabus_items": [
+        "AVL rotations & min-node Fibonacci bound",
+        "Binary heaps, Build-Heap O(n) & k-th bounds",
+        "Hashing load factor, probing & tombstones"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch03_programming_and_ds_data_structures"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_avl_balanced_trees"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "topic_id": "ds_heaps_priority_queues_hashing"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 5
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 6
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 7
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 5
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 5
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "idx": 6
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=mFY0J5W8Udk"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=HqPJF2L5h9U"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=uuot9ItgTEI"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch03_programming_and_ds_data_structures",
+          "url": "https://www.youtube.com/watch?v=jDM6_TnYIqE"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Output Tracing: Loops, Recursion & Logic",
+      "summary": "Use state tables and call-stack trees to trace C loops, bitwise precedence, short-circuiting, recursion prints, and reverse-engineer code.",
+      "syllabus_items": [
+        "State-table loop tracing & invariants",
+        "Short-circuiting, bitwise & comma precedence",
+        "Recursion call trees & identify-the-function"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch04_programming_and_ds_programming"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "topic_id": "prog_loops_nested_invariants"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "topic_id": "prog_recursion_call_stack_trees"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "topic_id": "prog_arrays_pointers_strings_tracing"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "topic_id": "prog_spot_logic_reverse_engineer"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 5
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "idx": 4
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "url": "https://www.youtube.com/watch?v=azXr6nTaD9M"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "url": "https://www.youtube.com/watch?v=E3i5Tm9k38s"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch04_programming_and_ds_programming",
+          "url": "https://www.youtube.com/watch?v=KQZIBckWK-s"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "C Basics, Functions & Storage Classes",
+      "summary": "Master C control-flow edge cases, memory segments, static/extern/auto/register lifetimes, call-by-value/pointer, and macro traps.",
+      "syllabus_items": [
+        "switch/goto, UB & sequence points",
+        "Memory map & storage classes",
+        "Parameter passing modes & macro expansion"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch05_programming_programming_in_c"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_types_operators_control_flow"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_functions_scope_storage_classes"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_parameter_passing_macros"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 5
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 6
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 8
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 5
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Pointers, Arrays & Pointer Arithmetic",
+      "summary": "Separate array decay from &a, compute byte scaling and p - q division, decode *p++ vs (*p)++, and tame 2D & triple pointers.",
+      "syllabus_items": [
+        "sizeof(a) vs decay & &a + 1",
+        "Pointer arithmetic quartet & subtraction",
+        "2D arrays, function pointers & spiral rule"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch05_programming_programming_in_c"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_pointers_arithmetic_2d_arrays"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 7
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 9
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 7
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "url": "https://www.youtube.com/watch?v=f2i0CnUOniA"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "url": "https://www.youtube.com/watch?v=qxUd5av1OYI"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Strings, Structs, Recursion Frames & Scoping",
+      "summary": "Avoid read-only string literal crashes, compute struct padding with trailing alignment, and trace static recursion & dynamic scoping.",
+      "syllabus_items": [
+        "RO string literals vs stack char arrays",
+        "Struct padding, unions & dynamic memory",
+        "Activation records, static in recursion & scoping"
+      ],
+      "source_chapter_ids": [
+        "programming_data_structures_ch05_programming_programming_in_c"
+      ],
+      "topics": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_strings_dynmem_structs_unions"
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "topic_id": "c_recursion_frames_scoping_types"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 5
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 5
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 2
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 6
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 7
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 0
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 1
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 4
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 6
+        },
+        {
+          "chapter_id": "programming_data_structures_ch05_programming_programming_in_c",
+          "idx": 7
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

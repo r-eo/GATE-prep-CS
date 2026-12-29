@@ -1,0 +1,427 @@
+{
+  "subject_id": "operating_systems",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Processes, Threads & fork() Trees",
+      "summary": "Map process states, compare user vs kernel threads, and count processes and buffered outputs through tricky fork() expressions.",
+      "syllabus_items": [
+        "Process states, PCB & scheduler ownership",
+        "User vs kernel threads",
+        "fork() trees & short-circuit guards"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "processes_threads_syscalls_fork"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 9
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "CPU Scheduling & Gantt Charts",
+      "summary": "Draw clean Gantt charts and compute turnaround, waiting, and response times for FCFS, SJF, SRTF, Round Robin, and HRRN.",
+      "syllabus_items": [
+        "TAT, WT, RT & arrival-time subtraction",
+        "SRTF & Round Robin ready-queue tie-break",
+        "HRRN & scheduling anomalies"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "cpu_scheduling_algorithms"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=zFnrUVqtiOY"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=EWkQl0n0w5M"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Synchronization, Mutex & Semaphores",
+      "summary": "Prevent race conditions with the 3 critical-section rules, Peterson's solution, counting semaphores, and classic sync problems.",
+      "syllabus_items": [
+        "Mutual exclusion, progress & bounded waiting",
+        "Counting semaphores & blocked-queue math",
+        "Producer-Consumer, Readers-Writers & Dining Philosophers"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "sync_mutex_semaphores_classics"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Deadlocks, RAG & Banker's Algorithm",
+      "summary": "Check Coffman conditions, find minimum deadlock-free resources, distinguish RAG cycles from deadlocks, and trace safe sequences.",
+      "syllabus_items": [
+        "Min resource threshold & multi-instance RAG",
+        "Banker's Need matrix & safe-sequence test",
+        "Safe vs unsafe vs deadlocked"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "deadlocks_rag_bankers"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 3
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=7gMLNiEz3nw"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=k8BHyy6gBls"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=hJhB2ddOQtg"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Memory Allocation, Paging & TLB",
+      "summary": "Slice virtual addresses across single/multilevel and inverted page tables, compare First/Best/Worst fit, and compute TLB EMAT.",
+      "syllabus_items": [
+        "Contiguous fit & fragmentation",
+        "Basic & multilevel page table sizing",
+        "Inverted PT & serial/parallel TLB EMAT"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "contiguous_memory_basic_paging"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "multilevel_inverted_paging_tlb"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 3
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 4
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 5
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 4
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=6c-mOFZwP_8"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Virtual Memory & Page Replacement",
+      "summary": "Compute demand-paging EMAT, trace FIFO (Belady!), LRU, Optimal, and Clock page faults, and diagnose thrashing via working sets.",
+      "syllabus_items": [
+        "Demand paging & page-fault rate bounds",
+        "FIFO + Belady's anomaly vs stack algorithms",
+        "Thrashing & working-set window"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "virtual_memory_page_replacement"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 4
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 5
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=8rcUs5RutX0"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Disk Scheduling, File Systems & I/O",
+      "summary": "Calculate disk access times, head movements (SCAN vs LOOK!), Unix inode max file sizes, RAID, interrupts, and DMA overhead.",
+      "syllabus_items": [
+        "CHS capacity, seek/rotational/transfer & RAID",
+        "FCFS, SSTF, SCAN, C-SCAN, LOOK & C-LOOK",
+        "Allocation methods, Unix inodes & DMA"
+      ],
+      "source_chapter_ids": [
+        "operating_systems_ch05_operating_system"
+      ],
+      "topics": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "disk_structure_access_scheduling"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "file_systems_inodes_io_protection"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 7
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 6
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 7
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 6
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "idx": 7
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "url": "https://www.youtube.com/watch?v=9uoa_p8q47Y"
+        }
+      ]
+    }
+  ]
+}

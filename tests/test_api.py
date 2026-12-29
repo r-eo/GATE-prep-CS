@@ -299,3 +299,35 @@ def test_rag_query_uses_interactions_api_and_tracks_tokens():
     assert call_kwargs["model"] == rag_engine.model_name
     after = rag_engine.get_token_stats()
     assert after["total_tokens"] == before["total_tokens"] + 175
+
+
+def test_notes_modules_endpoints():
+    idx_resp = client.get("/api/notes-index")
+    assert idx_resp.status_code == 200
+    subs = idx_resp.json()["subjects"]
+    assert len(subs) == 12
+    assert all(6 <= s["module_count"] <= 7 for s in subs)
+    assert sum(s["module_count"] for s in subs) == 81
+    assert sum(s["topic_count"] for s in subs) == 143
+
+    # Verify every single subject's module index and every single module page API resolves cleanly
+    for s in subs:
+        sub_id = s["id"]
+        sm = client.get(f"/api/notes-modules/{sub_id}")
+        assert sm.status_code == 200, f"Failed subject modules: {sub_id}"
+        mods = sm.json()["modules"]
+        assert len(mods) == s["module_count"]
+        for m in mods:
+            one = client.get(f"/api/notes-modules/{sub_id}/{m['module_id']}")
+            assert one.status_code == 200, f"Failed module: {sub_id}/{m['module_id']}"
+            payload = one.json()
+            assert payload["module_id"] == m["module_id"]
+            assert len(payload["textbook_topics"]) >= 1
+            assert len(payload["all_modules"]) == s["module_count"]
+
+    # Security / validation checks
+    assert client.get("/api/notes-modules/discrete_mathematics/bad-id!").status_code == 400
+    assert client.get("/api/notes-modules/discrete_mathematics/mod-99").status_code == 404
+    assert client.get("/api/notes-modules/..%2F.env/mod-1").status_code in (400, 404)
+    assert client.get("/module.html").status_code == 200
+    assert client.get("/assets/js/module.js").status_code == 200

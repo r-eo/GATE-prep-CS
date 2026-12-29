@@ -1,0 +1,408 @@
+{
+  "subject_id": "compiler_design",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Compiler Phases & Lexical Analysis",
+      "summary": "Follow source code through compiler phases and nail token counting, maximal munch, buffer pairs, and Thompson's NFA bound.",
+      "syllabus_items": [
+        "Front-end vs back-end, linker/loader/macros",
+        "Token counting & maximal munch",
+        "Input buffer pair & NFA state bounds"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "compiler_phases_lexical_token_counting"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 6
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Grammars, Ambiguity & FIRST/FOLLOW",
+      "summary": "Eliminate left recursion, left-factor grammars, spot ambiguity, and compute FIRST() & FOLLOW() sets without slips.",
+      "syllabus_items": [
+        "Ambiguity & grammar checklist",
+        "Left recursion & left factoring",
+        "FIRST() & FOLLOW() fixed-point rules"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "grammars_ambiguity_first_follow"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 3
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=WUwG50xJ9vc"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=UXYqQ_CJsVE"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=oOCromcWnfc"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Top-Down & LL(1) Parsing",
+      "summary": "Build LL(1) parsing tables, trace predictive stacks step by step, and catch LL(1) disqualifiers like dangling else.",
+      "syllabus_items": [
+        "Recursive descent & predictive parsing",
+        "LL(1) table construction & disjointness",
+        "Dangling else & conflict diagnosis"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "top_down_recursive_descent_ll1"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 2
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [],
+      "videos": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=WTxdKQmsfho"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Bottom-Up LR Parsing Hierarchy",
+      "summary": "Build LR(0), SLR(1), LALR(1), and CLR(1) item sets and master conflict resolution, state merging, and parser power.",
+      "syllabus_items": [
+        "Viable prefix property & handles",
+        "LR(0) vs SLR(1) vs LALR(1) vs CLR(1)",
+        "Shift-reduce / reduce-reduce conflicts"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "bottom_up_lr_parsers_hierarchy"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 4
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=ixymnEQrlWU"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=GOlsYofJjyQ"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=Z1Hu9TIef9k"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Syntax-Directed Translation (SDT)",
+      "summary": "Evaluate parse trees with synthesized and inherited attributes and separate S-attributed from L-attributed definitions.",
+      "syllabus_items": [
+        "Synthesized vs inherited attributes",
+        "S-attributed vs L-attributed rules",
+        "Embedded action markers & dependency graphs"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "sdt_s_attributed_l_attributed"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 5
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 2
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=_CloXDbYAAg"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "url": "https://www.youtube.com/watch?v=w03voSY4REs"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Intermediate Code: TAC, DAG, SSA & Backpatching",
+      "summary": "Translate code into quadruples/triples, eliminate redundant expressions with DAGs, place phi-nodes in SSA, and backpatch jumps.",
+      "syllabus_items": [
+        "Quadruples, triples & indirect triples",
+        "AST vs DAG node counting",
+        "SSA phi-functions & backpatching lists"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "intermediate_code_tac_ast_dag_ssa_backpatching"
+        }
+      ],
+      "formulas": [],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 7
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 4
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Optimization, Data-Flow & Runtime",
+      "summary": "Split code into basic blocks, solve live-variable & reaching-definition equations, allocate registers, and trace runtime stacks.",
+      "syllabus_items": [
+        "Basic block leaders & CFG",
+        "Liveness & reaching definitions data-flow",
+        "Graph coloring, Sethi-Ullman & runtime stack"
+      ],
+      "source_chapter_ids": [
+        "compiler_design_ch02_compiler_design"
+      ],
+      "topics": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "code_opt_basic_blocks_liveness_runtime"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 6
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 7
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 8
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 3
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 4
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 5
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 8
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 3
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 1
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 5
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 6
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "idx": 7
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

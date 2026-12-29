@@ -32,12 +32,15 @@ BASE_DIR = PROJECT_ROOT
 DATA_DIR = BASE_DIR / "server" / "data"
 NOTES_DIR = (DATA_DIR / "notes").resolve()
 NOTEBOOK_NOTES_DIR = (DATA_DIR / "notebook_notes").resolve()
+NOTES_MODULES_DIR = (DATA_DIR / "notes_modules").resolve()
 QUESTIONS_DIR = (DATA_DIR / "questions").resolve()
 PRACTICE_DIR = (DATA_DIR / "practice").resolve()
 MOCKS_DIR = (DATA_DIR / "mocks").resolve()
 PUBLIC_DIR = BASE_DIR / "public"
+VIDEO_LINKS_PATH = (PUBLIC_DIR / "assets" / "data" / "video_links.json").resolve()
 
 SUBJECT_ID_PATTERN = re.compile(r"^[a-z0-9_]{1,64}$")
+MODULE_ID_PATTERN = re.compile(r"^mod-\d{1,2}$")
 MOCK_ID_PATTERN = re.compile(r"^mock_\d{2}$")
 VALID_QUESTION_TYPES = frozenset({"MCQ", "MSQ", "NAT", "SUBJ"})
 VALID_SOURCES = frozenset({"pyq", "practice", "all"})
@@ -577,6 +580,252 @@ def get_subjects():
 def get_subject_notebook(subject_id: str):
     nb_path = _resolve_subject_file(NOTEBOOK_NOTES_DIR, subject_id, "Notebook notes")
     return _load_json_cached(nb_path)
+
+
+def _tier_sort_rank(tier: str) -> int:
+    t = (tier or "").strip().lower()
+    if t == "tier1":
+        return 0
+    if t == "high_yield":
+        return 2
+    return 1
+
+
+def _load_video_links_cached() -> dict[str, Any]:
+    if not VIDEO_LINKS_PATH.is_file():
+        return {}
+    return _load_json_cached(VIDEO_LINKS_PATH)
+
+
+def _build_chapter_lookup(nb_data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {c["chapter_id"]: c for c in nb_data.get("chapters", []) if isinstance(c, dict) and c.get("chapter_id")}
+
+
+def _compute_module_metrics(mod: dict[str, Any], ch_map: dict[str, dict[str, Any]]) -> tuple[dict[str, int], int]:
+    topics = mod.get("topics") or []
+    examples = 0
+    try_its = 0
+    est_minutes = 0
+    for ref in topics:
+        ch = ch_map.get(ref.get("chapter_id", ""))
+        if not ch:
+            continue
+        for t in ch.get("textbook_topics") or []:
+            if t.get("topic_id") == ref.get("topic_id"):
+                est_minutes += int(t.get("est_minutes") or 8)
+                for blk in t.get("blocks") or []:
+                    bt = blk.get("type")
+                    if bt == "example":
+                        examples += 1
+                    elif bt == "try_it":
+                        try_its += 1
+                break
+    counts = {
+        "topics": len(topics),
+        "examples": examples,
+        "try_its": try_its,
+        "formulas": len(mod.get("formulas") or []),
+        "niche": len(mod.get("niche") or []),
+        "hw": len(mod.get("hw") or []),
+        "traps": len(mod.get("traps") or []),
+        "quick_examples": len(mod.get("quick_examples") or []),
+        "videos": len(mod.get("videos") or []),
+    }
+    return counts, max(est_minutes, 5)
+
+
+def _ordered_notes_subjects() -> list[dict[str, Any]]:
+    manifest = _load_subjects_manifest()
+    ordered = []
+    for entry in manifest:
+        sub_id = entry.get("id")
+        if not sub_id:
+            continue
+        nb_path = _resolve_subject_file(NOTEBOOK_NOTES_DIR, sub_id, "Notebook notes", required=False)
+        mod_path = _resolve_subject_file(NOTES_MODULES_DIR, sub_id, "Notes modules", required=False)
+        if not nb_path or not mod_path:
+            continue
+        nb = _load_json_cached(nb_path)
+        mod_data = _load_json_cached(mod_path)
+        ch_map = _build_chapter_lookup(nb)
+        mods = mod_data.get("modules") or []
+        total_topics = 0
+        total_examples = 0
+        total_formulas = 0
+        total_videos = 0
+        total_minutes = 0
+        for m in mods:
+            counts, mins = _compute_module_metrics(m, ch_map)
+            total_topics += counts["topics"]
+            total_examples += counts["examples"]
+            total_formulas += counts["formulas"]
+            total_videos += counts["videos"]
+            total_minutes += mins
+        ordered.append({
+            "id": sub_id,
+            "name": nb.get("subject_name") or entry.get("name") or sub_id,
+            "code": nb.get("code") or entry.get("code") or "",
+            "tier": nb.get("tier") or entry.get("tier") or "tier2",
+            "priority_label": nb.get("priority_label") or entry.get("priority_label") or "",
+            "weightage": nb.get("weightage") or entry.get("weightage") or "",
+            "module_count": len(mods),
+            "topic_count": total_topics,
+            "example_count": total_examples,
+            "formula_count": total_formulas,
+            "video_count": total_videos,
+            "est_minutes": total_minutes,
+            "pyq_count": int(entry.get("pyq_count") or entry.get("question_count") or 0),
+            "practice_count": int(entry.get("practice_count") or 0),
+        })
+    ordered.sort(key=lambda s: (_tier_sort_rank(s["tier"]), s["name"]))
+    return ordered
+
+
+@app.get("/api/notes-index")
+def get_notes_index():
+    return {"subjects": _ordered_notes_subjects()}
+
+
+@app.get("/api/notes-modules/{subject_id}")
+def get_subject_notes_modules(subject_id: str):
+    nb_path = _resolve_subject_file(NOTEBOOK_NOTES_DIR, subject_id, "Notebook notes")
+    mod_path = _resolve_subject_file(NOTES_MODULES_DIR, subject_id, "Notes modules")
+    nb = _load_json_cached(nb_path)
+    mod_data = _load_json_cached(mod_path)
+    ch_map = _build_chapter_lookup(nb)
+    all_subs = _ordered_notes_subjects()
+    idx = next((i for i, s in enumerate(all_subs) if s["id"] == subject_id), -1)
+    prev_sub = {"id": all_subs[idx - 1]["id"], "name": all_subs[idx - 1]["name"], "code": all_subs[idx - 1]["code"]} if idx > 0 else None
+    next_sub = {"id": all_subs[idx + 1]["id"], "name": all_subs[idx + 1]["name"], "code": all_subs[idx + 1]["code"]} if 0 <= idx < len(all_subs) - 1 else None
+    sub_meta = all_subs[idx] if idx >= 0 else {}
+
+    cards = []
+    for m in mod_data.get("modules") or []:
+        counts, est_minutes = _compute_module_metrics(m, ch_map)
+        cards.append({
+            "module_id": m["module_id"],
+            "number": m["number"],
+            "title": m["title"],
+            "summary": m.get("summary", ""),
+            "syllabus_items": m.get("syllabus_items") or [],
+            "source_chapter_ids": m.get("source_chapter_ids") or [],
+            "est_minutes": est_minutes,
+            "counts": counts,
+        })
+
+    return {
+        "subject_id": subject_id,
+        "subject_name": nb.get("subject_name") or sub_meta.get("name") or subject_id,
+        "code": nb.get("code") or sub_meta.get("code") or "",
+        "tier": nb.get("tier") or sub_meta.get("tier") or "tier2",
+        "priority_label": nb.get("priority_label") or sub_meta.get("priority_label") or "",
+        "weightage": nb.get("weightage") or sub_meta.get("weightage") or "",
+        "pyq_count": sub_meta.get("pyq_count", 0),
+        "practice_count": sub_meta.get("practice_count", 0),
+        "total_topics": sub_meta.get("topic_count", 0),
+        "total_examples": sub_meta.get("example_count", 0),
+        "total_formulas": sub_meta.get("formula_count", 0),
+        "total_videos": sub_meta.get("video_count", 0),
+        "est_minutes": sub_meta.get("est_minutes", 0),
+        "modules": cards,
+        "prev_subject": prev_sub,
+        "next_subject": next_sub,
+    }
+
+
+@app.get("/api/notes-modules/{subject_id}/{module_id}")
+def get_single_notes_module(subject_id: str, module_id: str):
+    if not MODULE_ID_PATTERN.fullmatch(module_id):
+        raise HTTPException(status_code=400, detail=f"Invalid module_id format: '{module_id}'.")
+    nb_path = _resolve_subject_file(NOTEBOOK_NOTES_DIR, subject_id, "Notebook notes")
+    mod_path = _resolve_subject_file(NOTES_MODULES_DIR, subject_id, "Notes modules")
+    nb = _load_json_cached(nb_path)
+    mod_data = _load_json_cached(mod_path)
+    mods = mod_data.get("modules") or []
+    m_idx = next((i for i, m in enumerate(mods) if m.get("module_id") == module_id), -1)
+    if m_idx < 0:
+        raise HTTPException(status_code=404, detail=f"Module '{module_id}' not found in '{subject_id}'.")
+
+    m = mods[m_idx]
+    ch_map = _build_chapter_lookup(nb)
+    vid_map = _load_video_links_cached().get(subject_id, {})
+
+    def pick_by_idx(key: str, field: str) -> list[Any]:
+        items = []
+        for ref in m.get(key) or []:
+            ch = ch_map.get(ref.get("chapter_id", ""))
+            if not ch:
+                continue
+            arr = ch.get(field) or []
+            i = ref.get("idx")
+            if isinstance(i, int) and 0 <= i < len(arr):
+                items.append(arr[i])
+        return items
+
+    topics = []
+    for ref in m.get("topics") or []:
+        ch = ch_map.get(ref.get("chapter_id", ""))
+        if not ch:
+            continue
+        for t in ch.get("textbook_topics") or []:
+            if t.get("topic_id") == ref.get("topic_id"):
+                topics.append(t)
+                break
+
+    order_items = []
+    for ref in m.get("order") or []:
+        ch = ch_map.get(ref.get("chapter_id", ""))
+        if not ch:
+            continue
+        arr = ch.get("must_know_order") or []
+        i = ref.get("idx")
+        if isinstance(i, int) and 0 <= i < len(arr):
+            order_items.append({"key": f"{ref['chapter_id']}::{i}", "text": arr[i]})
+
+    videos = []
+    for ref in m.get("videos") or []:
+        cid = ref.get("chapter_id", "")
+        url = ref.get("url", "")
+        for v in vid_map.get(cid) or []:
+            if v.get("url") == url:
+                videos.append(v)
+                break
+
+    counts, est_minutes = _compute_module_metrics(m, ch_map)
+    all_modules = [
+        {"module_id": x["module_id"], "number": x["number"], "title": x["title"]}
+        for x in mods
+    ]
+    prev_mod = all_modules[m_idx - 1] if m_idx > 0 else None
+    next_mod = all_modules[m_idx + 1] if m_idx < len(all_modules) - 1 else None
+
+    return {
+        "subject_id": subject_id,
+        "subject_name": nb.get("subject_name") or subject_id,
+        "code": nb.get("code") or "",
+        "tier": nb.get("tier") or "tier2",
+        "priority_label": nb.get("priority_label") or "",
+        "weightage": nb.get("weightage") or "",
+        "module_id": m["module_id"],
+        "number": m["number"],
+        "title": m["title"],
+        "summary": m.get("summary", ""),
+        "syllabus_items": m.get("syllabus_items") or [],
+        "source_chapter_ids": m.get("source_chapter_ids") or [],
+        "est_minutes": est_minutes,
+        "counts": counts,
+        "must_know_order": order_items,
+        "textbook_topics": topics,
+        "formulas": pick_by_idx("formulas", "formulas"),
+        "niche_subtopics": pick_by_idx("niche", "niche_subtopics"),
+        "handwritten_sections": pick_by_idx("hw", "handwritten_sections"),
+        "traps": pick_by_idx("traps", "traps"),
+        "quick_examples": pick_by_idx("quick_examples", "quick_examples"),
+        "videos": videos,
+        "all_modules": all_modules,
+        "prev_module": prev_mod,
+        "next_module": next_mod,
+    }
 
 
 @app.get("/api/notes/{subject_id}")

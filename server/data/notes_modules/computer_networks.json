@@ -1,0 +1,478 @@
+{
+  "subject_id": "computer_networks",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Layers, Delays & Packet Switching",
+      "summary": "Connect OSI/TCP-IP layers to real devices and master transmission, propagation, BDP, and pipelined switching delays.",
+      "syllabus_items": [
+        "OSI 7 layers, PDUs & devices",
+        "Unit traps: bytes vs bits, Mbps vs MB/s",
+        "Transmission, propagation, BDP & pipelining"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_layers_delays_switching"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        }
+      ],
+      "niche": [],
+      "hw": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Framing, Hamming Code & CRC",
+      "summary": "Protect frames on noisy wires using bit/byte stuffing, Hamming distance/SEC encoding, and GF(2) CRC division.",
+      "syllabus_items": [
+        "HDLC bit stuffing & byte stuffing",
+        "Hamming distance & SEC parity bits",
+        "CRC polynomial division & burst errors"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_framing_error_control"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Flow Control & Sliding Window ARQ",
+      "summary": "Calculate link efficiency, throughput, and minimum sequence-number bits across Stop-and-Wait, Go-Back-N, and Selective Repeat.",
+      "syllabus_items": [
+        "Stop-and-Wait efficiency & goodput",
+        "Go-Back-N window & retransmission cost",
+        "Selective Repeat window & seq-bit formula"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_flow_control_sliding_window"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "MAC, Ethernet & Switching",
+      "summary": "Master ALOHA throughput, CSMA/CD minimum frame size & backoff, Ethernet frame bounds, and collision vs broadcast domains.",
+      "syllabus_items": [
+        "Pure & Slotted ALOHA efficiency",
+        "CSMA/CD min frame size & binary backoff",
+        "IEEE 802.3 Ethernet, bridges, STP & hubs"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_mac_ethernet_switching"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 6
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 6
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 9
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 7
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "url": "https://www.youtube.com/watch?v=oNOVfVcWBXc"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "url": "https://www.youtube.com/watch?v=v_z888gQWq0"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "IPv4 Subnetting, CIDR & Fragmentation",
+      "summary": "Slice CIDR blocks, apply longest-prefix match, fragment datagrams safely by 8-byte offsets, and navigate ARP/DHCP/ICMP/NAT.",
+      "syllabus_items": [
+        "Classful fallback, CIDR, VLSM & supernetting",
+        "Longest prefix match & subnet mask table",
+        "IPv4 header, fragmentation & ARP/ICMP/NAT"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_ipv4_subnetting_cidr"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_ipv4_header_frag_protocols"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 8
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 9
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 7
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 6
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "url": "https://www.youtube.com/watch?v=jXioURQ2v8E"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "url": "https://www.youtube.com/watch?v=DFjz3yxe3aU"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Routing Algorithms & Protocols",
+      "summary": "Trace Bellman-Ford Distance Vector updates, Poison Reverse / Count-to-Infinity, Link-State Dijkstra, RIP, OSPF, and BGP.",
+      "syllabus_items": [
+        "Distance Vector & Bellman-Ford updates",
+        "Count-to-Infinity & Split Horizon limits",
+        "RIP vs OSPF vs BGP protocol comparison"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_routing_algorithms_protocols"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 10
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 6
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 8
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "TCP/UDP, Congestion Control & App Layer",
+      "summary": "Follow TCP handshakes, seq/ack wrap-around, Tahoe/Reno cwnd waves, Token Bucket bursts, HTTP RTTs, DNS, and mail protocols.",
+      "syllabus_items": [
+        "UDP 8B, TCP 3-way/4-way & wrap-around",
+        "Slow Start, AIMD, Tahoe vs Reno & Token Bucket",
+        "HTTP RTTs, DNS, SMTP/POP3/IMAP & Sockets"
+      ],
+      "source_chapter_ids": [
+        "computer_networks_ch02_computer_networks"
+      ],
+      "topics": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_transport_udp_tcp_handshake"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_tcp_congestion_app_layer"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 11
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 12
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 13
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 0
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 1
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 3
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 8
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 10
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 2
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 4
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 5
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 6
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "idx": 7
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "url": "https://www.youtube.com/watch?v=0bc_T_pEZmo"
+        }
+      ]
+    }
+  ]
+}

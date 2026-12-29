@@ -1,0 +1,609 @@
+{
+  "subject_id": "engineering_mathematics",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Limits, Continuity & Mean Value Theorems",
+      "summary": "Evaluate tricky limits with Taylor/L'Hôpital and 1^infinity shortcuts, verify piecewise differentiability, and apply Rolle's & LMVT.",
+      "syllabus_items": [
+        "Indeterminate forms, L'Hôpital & Taylor series",
+        "Continuity & differentiability edge cases",
+        "Rolle's Theorem & Lagrange's MVT"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch05_engineering_mathematics_calculus"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "topic_id": "calc_limits_lhopital_taylor"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "topic_id": "calc_continuity_diff_mvt"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 2
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 3
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 2
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 3
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "url": "https://www.youtube.com/watch?v=kfF40MiS7zA"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "url": "https://www.youtube.com/watch?v=a2GpXyPWx68"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "Maxima/Minima, Integrals & Summations",
+      "summary": "Find global extrema and saddle points, cut definite integrals in half with King's symmetry & Leibniz rule, and convert Riemann sums.",
+      "syllabus_items": [
+        "1st/2nd derivative, Hessian & boundary extrema",
+        "King's rule, odd/even & Leibniz integral rule",
+        "Improper p-tests, Riemann sums & polynomials"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch05_engineering_mathematics_calculus"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "topic_id": "calc_maxima_minima_optimization"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "topic_id": "calc_definite_integrals_symmetry_leibniz"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "topic_id": "calc_improper_polynomials_summation"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 5
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 6
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 2
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 3
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 5
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch05_engineering_mathematics_calculus",
+          "idx": 6
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Matrices, Rank, Subspaces & Linear Systems",
+      "summary": "Master determinant/adjoint tricks, Rank-Nullity, bases/orthonormality, and Rouché-Capelli solution counts for AX = b.",
+      "syllabus_items": [
+        "Special matrices, determinants & adjoints",
+        "Rank-Nullity, subspaces & Gram-Schmidt",
+        "Gaussian elimination & consistency of AX = b"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch06_engineering_mathematics_linear_algebra"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_matrices_types_determinants"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_rank_subspaces_vector_spaces"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_systems_of_linear_equations"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 2
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "url": "https://www.youtube.com/watch?v=uQhTuRlWMxw"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "url": "https://www.youtube.com/watch?v=vpl8EZwrqPk"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Eigenvalues, Cayley-Hamilton, LU & SVD",
+      "summary": "Use trace/det shortcuts, check AM vs GM for diagonalizability, shrink high matrix powers with Cayley-Hamilton, and grasp LU & SVD.",
+      "syllabus_items": [
+        "Eigenvalues, multiplicity & diagonalizability",
+        "Cayley-Hamilton, uv^T, AB vs BA & Sylvester PD",
+        "Orthogonal matrices, projections, LU & SVD"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch06_engineering_mathematics_linear_algebra"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_eigenvalues_eigenvectors_diagonalization"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_cayley_hamilton_spectral_pd"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "topic_id": "la_lu_projections_svd"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 3
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 5
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 6
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 2
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 3
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 1
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 3
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 5
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 6
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "idx": 7
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch06_engineering_mathematics_linear_algebra",
+          "url": "https://www.youtube.com/watch?v=e50Bj7jn9IQ"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Probability Axioms, Bayes & Random Variables",
+      "summary": "Never flip P(A|B) and P(B|A) again: build probability trees, separate pairwise vs mutual independence, and compute E[X] and Var(X).",
+      "syllabus_items": [
+        "Conditional probability, independence & PIE",
+        "Total Probability & Bayes' Theorem",
+        "PMF, PDF, CDF, Expectation & Variance"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch07_engineering_mathematics_probability"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_axioms_conditional_independence"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_total_prob_bayes_theorem"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_random_variables_expectation_variance"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 2
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 1
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 2
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "url": "https://www.youtube.com/watch?v=k6Dw0on6NtM"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "url": "https://www.youtube.com/watch?v=U_85TaXbeIo"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Distributions, Bounds & Bayesian Networks",
+      "summary": "Apply Bernoulli, Binomial, Geometric, Poisson, Uniform, Exponential, Normal, Chebyshev, Chi-Square, and Bayesian Network counting.",
+      "syllabus_items": [
+        "Discrete: Bernoulli, Binomial, Geometric & Poisson",
+        "Continuous: Uniform, Exponential & Normal Z-score",
+        "Covariance, Chebyshev, Chi-Square & Bayes Nets"
+      ],
+      "source_chapter_ids": [
+        "engineering_mathematics_ch07_engineering_mathematics_probability"
+      ],
+      "topics": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_discrete_distributions"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_continuous_uniform_exp_normal"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "topic_id": "prob_joint_cov_chebyshev_stats_bn"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 3
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 5
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 6
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 2
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 3
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 4
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 0
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 1
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 3
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 4
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "idx": 5
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "url": "https://www.youtube.com/watch?v=rzFX5NWojp0"
+        },
+        {
+          "chapter_id": "engineering_mathematics_ch07_engineering_mathematics_probability",
+          "url": "https://www.youtube.com/watch?v=J8jNoF-K8E8"
+        }
+      ]
+    }
+  ]
+}

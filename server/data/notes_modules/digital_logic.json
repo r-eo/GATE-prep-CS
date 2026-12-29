@@ -1,0 +1,379 @@
+{
+  "subject_id": "digital_logic",
+  "modules": [
+    {
+      "module_id": "mod-1",
+      "number": 1,
+      "title": "Number Systems & Signed Arithmetic",
+      "summary": "Convert across bases effortlessly, check 1's/2's complement range and overflow, and trace Booth's multiplication and Gray codes.",
+      "syllabus_items": [
+        "Radix conversions & fixed-point",
+        "2's complement range & signed overflow",
+        "Booth's bit-pair rule & Gray codes"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_number_systems_signed_arithmetic"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 5
+        }
+      ],
+      "hw": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        }
+      ],
+      "traps": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 3
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=7towQUO9aZI"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-2",
+      "number": 2,
+      "title": "IEEE-754 Floating-Point Representation",
+      "summary": "Encode and decode 32-bit/64-bit IEEE-754 floats, handle subnormals and special values, and calculate rounding step sizes.",
+      "syllabus_items": [
+        "Sign, biased exponent & implicit leading 1",
+        "Subnormals, inf, NaN & custom floats",
+        "ULP spacing & round-to-nearest-even"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_ieee754_floating_point"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 2
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        }
+      ],
+      "order": [],
+      "videos": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=_NFaYk9R9jI"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-3",
+      "number": 3,
+      "title": "Boolean Algebra & Canonical Forms",
+      "summary": "Simplify Boolean expressions using consensus & Shannon expansion, distinguish dual from complement, and count self-dual functions.",
+      "syllabus_items": [
+        "SOP/POS, minterms & maxterms",
+        "Duality vs complement & self-dual counts",
+        "Consensus theorem & Shannon expansion"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_boolean_algebra_canonical_counts"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 2
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 3
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        }
+      ],
+      "quick_examples": [],
+      "order": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 2
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-4",
+      "number": 4,
+      "title": "Functional Completeness & Logic Hazards",
+      "summary": "Test universal gate sets using Post's classes, count minimum NAND/NOR gates, and prevent static-1/static-0 timing glitches.",
+      "syllabus_items": [
+        "NAND/NOR universality & min gate counts",
+        "Post's 5-class completeness test",
+        "Static-1 & static-0 hazards"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_functional_completeness_gates_hazards"
+        }
+      ],
+      "formulas": [],
+      "niche": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 4
+        }
+      ],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [],
+      "order": [],
+      "videos": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=xDARFvArIpc"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-5",
+      "number": 5,
+      "title": "Karnaugh Maps & Implicants",
+      "summary": "Group 2/3/4/5-variable K-maps with don't-cares, separate Prime Implicants from Essential PIs, and spot non-unique cyclic SOPs.",
+      "syllabus_items": [
+        "Gray-code adjacency & SOP/POS grouping",
+        "PI, EPI, redundant PI & don't-care traps",
+        "Cyclic K-maps & 5-variable overlays"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_kmaps_implicants_simplification"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 4
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 5
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=FPrcIhqNPVo"
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=uWjKzsWXAF4"
+        }
+      ]
+    },
+    {
+      "module_id": "mod-6",
+      "number": 6,
+      "title": "Combinational Circuits: Adders, MUX & Decoders",
+      "summary": "Compare Ripple-Carry vs Carry-Lookahead delays and implement arbitrary Boolean functions with MUX/decoder trees.",
+      "syllabus_items": [
+        "RCA vs CLA propagation delay & fan-in",
+        "MUX trees & Shannon-expansion wiring",
+        "Decoders, encoders & subtractors"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_combinational_adders_mux_decoders"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 5
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 6
+        }
+      ],
+      "niche": [],
+      "hw": [],
+      "traps": [],
+      "quick_examples": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 2
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 3
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 4
+        }
+      ],
+      "videos": []
+    },
+    {
+      "module_id": "mod-7",
+      "number": 7,
+      "title": "Flip-Flops, Counters & FSMs",
+      "summary": "Convert SR/JK/D/T flip-flops, check setup/hold/skew limits, design mod-N counters, and count Mealy vs Moore FSM states.",
+      "syllabus_items": [
+        "Excitation tables & FF conversions",
+        "Setup/hold timing & clock skew",
+        "Ripple/sync mod-N counters & Mealy vs Moore"
+      ],
+      "source_chapter_ids": [
+        "digital_logic_ch04_digital_logic"
+      ],
+      "topics": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "topic_id": "dl_sequential_ff_counters_fsm"
+        }
+      ],
+      "formulas": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 7
+        }
+      ],
+      "niche": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 0
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 2
+        }
+      ],
+      "hw": [],
+      "traps": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 1
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 4
+        }
+      ],
+      "quick_examples": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 3
+        }
+      ],
+      "order": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "idx": 5
+        }
+      ],
+      "videos": [
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=AaN72s5WfOM"
+        },
+        {
+          "chapter_id": "digital_logic_ch04_digital_logic",
+          "url": "https://www.youtube.com/watch?v=iX_jzBL1-Dk"
+        }
+      ]
+    }
+  ]
+}
