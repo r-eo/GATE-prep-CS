@@ -697,6 +697,27 @@
               "body": "A **relationship** (diamond) connects entity sets, and two labels on its lines govern how tables merge later. **Cardinality ratio** asks \"at most how many?\": `1:1` (one-to-one, like one department has one head), `1:N` (one-to-many, like one department offers many courses), or `M:N` (many-to-many, like students enrolling in multiple courses).\n\n**Participation** asks \"must every entity join in?\" **Total participation** (drawn as a double line) means zero dropouts allowed — for example, every `Course` must belong to some `Department`. **Partial participation** (single line) means joining is optional — for example, a brand-new `Employee` might not manage any department yet. Total participation is the secret clue that lets us merge a relationship safely without piling up NULL values."
             },
             {
+              "type": "formula",
+              "title": "Minimum-Tables ER Reduction Schema",
+              "latex": "$$T_{\\min} = |E_{\\text{strong}}| + |E_{\\text{weak}}| + |A_{\\text{multi}}| + |R_{M:N}| - |R_{1:1,\\text{both total}}|$$",
+              "meaning": "Count one table per strong entity, one per weak entity (already absorbing its identifying diamond!), one per multivalued attribute, and one per M:N relationship — then subtract 1 whenever a conflict-free 1:1 relationship is total on both sides.",
+              "variables": [
+                {
+                  "symbol": "$E_{\\text{strong}}, E_{\\text{weak}}$",
+                  "meaning": "Strong and weak entity sets (identifying diamond is absorbed into $E_{\\text{weak}}$)"
+                },
+                {
+                  "symbol": "$A_{\\text{multi}}$",
+                  "meaning": "Multivalued attributes (double ovals — each adds +1 table)"
+                },
+                {
+                  "symbol": "$R_{M:N}$",
+                  "meaning": "Many-to-many relationships (always need a separate junction table)"
+                }
+              ],
+              "tip": "All `1:N` and ordinary `1:1` diamonds add **0 extra tables** when you allow merging the FK into the `N` side (or the total side)."
+            },
+            {
               "type": "table",
               "heading": "ER-to-Table Conversion & Minimum Tables Cheat Sheet",
               "headers": [
@@ -806,11 +827,258 @@
               "solution": "**4 tables total**:\n1. `Employee(eid, name, did)` — PK: `eid`, FK: `did -> Department` (absorbs `WorksIn`, `NOT NULL`).\n2. `Employee_Emails(eid, email)` — PK: `(eid, email)` (handles multivalued `emails`).\n3. `Department(did, dname, mgr_eid)` — PK: `did`, FK: `mgr_eid -> Employee` `UNIQUE NOT NULL` (absorbs `Manages`).\n4. `Dependent(eid, dname, dob)` — PK: `(eid, dname)`, FK: `eid -> Employee` (merges weak entity + identifying relationship)."
             }
           ],
-          "how_gate_asks_it": "GATE typically gives a neat ER sketch with 3 to 5 boxes and asks for the 'minimum number of tables' or 'the primary key of the weak entity / M:N relationship table'. Look closely for double rectangles (weak entities — never add an extra table for the identifying diamond!), double lines (total participation letting you merge 1:1 into 1 table or absorb into the total side), and double ovals (each adds +1 table). Also watch out for attributes placed ON a relationship diamond — when a 1:N diamond merges into the N-side table, its attributes simply tag along as columns in that same table!"
+          "how_gate_asks_it": "GATE typically gives a neat ER sketch with 3 to 5 boxes and asks for the 'minimum number of tables' or 'the primary key of the weak entity / M:N relationship table'. Look closely for double rectangles (weak entities — never add an extra table for the identifying diamond!), double lines (total participation letting you merge 1:1 into 1 table or absorb into the total side), and double ovals (each adds +1 table). Also watch out for attributes placed ON a relationship diamond — when a 1:N diamond merges into the N-side table, its attributes simply tag along as columns in that same table!",
+          "textbook_ref": "Korth 6th Ed, Ch. 7.2-7.6 (ER Model & Reduction to Relational Schemas), pp. 262-289"
+        },
+        {
+          "topic_id": "er_attributes_and_isa_hierarchies",
+          "number": "2",
+          "title": "Attributes & ISA Generalization / Specialization Hierarchies",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "Composite Multivalued Derived Attributes, ISA Hierarchy, Specialization, Generalization, Disjoint vs Overlapping, Total vs Partial, Schema Reduction",
+          "textbook_ref": "Korth 6th Ed, Ch. 7.2.1 & 7.8.1-7.8.6 (Attributes, Specialization, Generalization & ISA Reduction), pp. 262-266, 295-304",
+          "big_idea": "Real-world objects rarely fit one flat row: attributes can nest, repeat, or be computed, and entity sets often form family trees (ISA hierarchies) where subclasses inherit parent traits and force a deliberate choice between 1, k, or 1+k relational tables.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Attribute taxonomy and how each maps to columns or tables",
+              "body": "Korth classifies every ER attribute along three independent questions: can it split into sub-parts (**simple** vs **composite**), how many values can one entity hold (**single-valued** vs **multivalued**), and is it stored or computed (**stored** vs **derived**)? A `NULL` value marks an attribute that is either *not applicable* (like a middle name someone lacks) or *unknown* (missing or not yet recorded).\n\nWhen converting to tables, **nested composite** attributes simply flatten down to their atomic leaf pieces — so `Address(Street(No, Name), City, Pin)` becomes four plain columns `street_no`, `street_name`, `city`, and `pin`. A **derived** attribute (like `age` from `dob`, or `tot_credits` from enrollment rows) is omitted from table columns so it can never go stale, while a **multivalued** attribute (like `phones`) always spawns a separate table with composite primary key `(owner_PK, attr)`."
+            },
+            {
+              "type": "formula",
+              "title": "Attribute-to-Column & Table Expansion Rule",
+              "latex": "$$T_{\\text{entity}} = 1 + |A_{\\text{multi}}|, \\qquad C_{\\text{base}} = |A_{\\text{simple}}| + \\sum_{c \\in A_{\\text{comp}}} |\\text{leaves}(c)|$$",
+              "meaning": "A single strong entity produces 1 base table plus 1 extra table for each multivalued attribute, while its base table holds one column per simple attribute and per leaf of every composite attribute (excluding derived attributes).",
+              "variables": [
+                {
+                  "symbol": "$A_{\\text{multi}}$",
+                  "meaning": "Set of multivalued attributes on the entity (each adds +1 table)"
+                },
+                {
+                  "symbol": "$A_{\\text{simple}}$",
+                  "meaning": "Stored, single-valued, atomic attributes"
+                },
+                {
+                  "symbol": "$\\text{leaves}(c)$",
+                  "meaning": "Atomic sub-attributes inside composite attribute $c$"
+                }
+              ],
+              "tip": "If an attribute is BOTH composite AND multivalued (like multiple `addresses`), flatten its leaf columns inside the separate multivalued table and make the whole combination (or a surrogate) the primary key."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Flattening Nested Composite, Multivalued & Derived Attributes",
+              "problem": "Entity `Faculty` has `emp_id` (PK), `full_name` (composite: `first`, `middle`, `last`), `phones` (multivalued), `office_addr` (composite: `building`, `room`), `degrees` (composite multivalued: `title`, `year`), and `years_of_service` (derived from `join_date`). How many relational tables are created, and list all columns and primary keys?",
+              "walkthrough": [
+                "Start with the base `Faculty` table for stored single-valued attributes. Flatten `full_name` into 3 leaves (`first`, `middle`, `last`) and `office_addr` into 2 leaves (`building`, `room`). Include stored `join_date` (needed to compute `years_of_service`), and drop the derived `years_of_service` column.",
+                "Base table: `Faculty(emp_id, first, middle, last, building, room, join_date)` — 7 columns, PK = `emp_id`.",
+                "Handle multivalued `phones`: create `Faculty_Phone(emp_id, phone)` with PK `(emp_id, phone)` and FK `emp_id -> Faculty`.",
+                "Handle composite multivalued `degrees`: create `Faculty_Degree(emp_id, title, year)` with PK `(emp_id, title, year)` and FK `emp_id -> Faculty` (never store `title` and `year` in two separate tables, or you lose which year belongs to which degree!)."
+              ],
+              "answer": "**3 tables** total: `Faculty` (7 columns, PK `emp_id`), `Faculty_Phone` (2 columns, PK `(emp_id, phone)`), and `Faculty_Degree` (3 columns, PK `(emp_id, title, year)`).",
+              "takeaway": "A composite multivalued attribute stays together in ONE extra table with all its leaves paired beside the owner PK — never split its leaves apart."
+            },
+            {
+              "type": "explain",
+              "heading": "ISA hierarchies: Specialization vs Generalization and 2 constraint axes",
+              "body": "When several entity sets share common attributes — say `Instructor` and `Secretary` both have `ID`, `name`, and `salary` — we factor those shared fields into a higher-level superclass `Employee`. **Specialization** is the top-down view (splitting `Employee` into sub-groups with extra fields like `rank` or `typing_speed`). **Generalization** is the bottom-up view (merging similar entities into a common parent). In ER diagrams, both use the exact same **ISA** triangle and **attribute inheritance** (subclasses automatically inherit every parent attribute and key).\n\nKorth defines two independent rules governing every ISA hierarchy:\n- **Disjointness constraint:** **Disjoint** means an entity belongs to *at most one* subclass (e.g., an `Account` is either `Savings` or `Checking`, drawn with one shared arrow). **Overlapping** means an entity can belong to *multiple* subclasses at once (e.g., a `Person` can be both an `Employee` and a `Student`, drawn with separate arrows).\n- **Completeness constraint:** **Total** means *every* superclass entity must belong to at least one subclass. **Partial** means some superclass entities may live in the parent alone without joining any subclass."
+            },
+            {
+              "type": "formula",
+              "title": "ISA Hierarchy Schema-Reduction Table Count",
+              "latex": "$$T_{\\text{ISA}} = \\begin{cases} 1 + k & \\text{Method 1: Superclass + Subclasses (ALWAYS valid)} \\\\ k & \\text{Method 2: Subclasses Only (disjoint AND total ONLY)} \\\\ 1 & \\text{Method 3: Single Table + } \\text{type} \\text{ col + NULLs} \\end{cases}$$",
+              "meaning": "For one parent entity set with $k$ specialized lower-level entity sets, Method 1 always works cleanly with $1 + k$ tables, Method 2 drops the parent table only when the hierarchy is both disjoint and total, and Method 3 packs everything into 1 wide table using NULLs for inapplicable subclass columns.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of lower-level (subclass) entity sets beneath the parent"
+                },
+                {
+                  "symbol": "$1$",
+                  "meaning": "The higher-level (superclass) entity table holding common attributes and the shared PK"
+                }
+              ],
+              "tip": "Method 2 breaks if another table needs a foreign key referencing the *parent* entity set (because there is no single parent table left!)."
+            },
+            {
+              "type": "table",
+              "heading": "Comparing the 3 ISA-to-Table Mapping Strategies",
+              "headers": [
+                "Strategy",
+                "Tables Created",
+                "When Legally Valid?",
+                "Main Strength / Trade-off"
+              ],
+              "rows": [
+                [
+                  "**Method 1: Parent + Subclasses**",
+                  "$1 + k$ tables (each subclass shares parent PK as PK+FK)",
+                  "All 4 combos (disjoint/overlapping, total/partial)",
+                  "Zero NULL waste; supports FKs to parent; joins needed for full row"
+                ],
+                [
+                  "**Method 2: Subclasses Only**",
+                  "$k$ tables (parent columns copied into each subclass)",
+                  "**Disjoint AND Total** only (Korth p. 303)",
+                  "Fast subclass reads; **fails** overlapping (duplicates!) & partial (drops entities!), hard FK target"
+                ],
+                [
+                  "**Method 3: Single Wide Table**",
+                  "$1$ table (all union of cols + optional discriminator `type`)",
+                  "Best for disjoint (overlapping needs boolean flags per subclass)",
+                  "Zero joins; **many NULLs** for subclass-only attributes"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Choosing the Right ISA Reduction on Two Classic Schemas",
+              "problem": "Reduce both ISA hierarchies to relational schemas and check the minimum clean table count under Korth's rules:\n(a) `Person(pid, name)` specialized into `Employee(salary)` and `Student(credits)` — **overlapping & partial** — with a `LibraryLoan` entity holding an FK to `Person`.\n(b) `Account(acct_no, balance)` specialized into `Savings(int_rate)` and `Checking(overdraft)` — **disjoint & total** — with no external FKs targeting `Account`.",
+              "walkthrough": [
+                "For (a), `Person -> {Employee, Student}` is overlapping (someone can be both a TA employee and a student) and partial (a visitor is only a `Person`). Method 2 fails on BOTH counts (it would duplicate common `name` for TAs, drop visitors entirely, and leave `LibraryLoan` without a single FK target!).",
+                "Apply Method 1 to (a): `Person(pid, name)` (PK `pid`), `Employee(pid, salary)` (PK & FK `pid -> Person`), and `Student(pid, credits)` (PK & FK `pid -> Person`). Total = $1 + 2 = 3$ tables (plus `LibraryLoan` referencing `Person(pid)`). Note: even if Method 3 packed everything into 1 table with `is_emp`/`is_stud` flags, it introduces NULLs and cannot easily enforce subclass-specific `NOT NULL` rules.",
+                "For (b), every `Account` is *strictly one* of `Savings` or `Checking` (disjoint AND total), and no table needs an FK straight to `Account`. So Method 2 works cleanly with NO duplication and NO dropped rows: `Savings(acct_no, balance, int_rate)` and `Checking(acct_no, balance, overdraft)` — total = $k = 2$ tables! (Method 1 would give $1 + 2 = 3$ tables.)"
+              ],
+              "answer": "(a) **Method 1 → 3 tables** (`Person`, `Employee`, `Student`); (b) **Method 2 → 2 tables** (`Savings`, `Checking`).",
+              "takeaway": "Always check two questions before collapsing an ISA hierarchy with Method 2: (1) is it **both disjoint and total**, and (2) does **no external relationship** need a foreign key straight to the superclass?"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Subclasses **never** invent their own separate primary key! Under both Method 1 and Method 2, the primary key of every subclass table is **inherited straight from the superclass** (and in Method 1 it is simultaneously a `FOREIGN KEY` referencing the parent's PK)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A university has `Member(mid, name)` specialized into **disjoint, total** `{Staff(dept), Student(major)}`. Further, `Student` is specialized into **disjoint, partial** `{Grad(thesis), Undergrad(minor)}`. How many tables are produced by (a) Method 1 strictly everywhere, and (b) Method 2 wherever legally allowed (assuming no external FKs reference `Member` or `Student`)?",
+              "hint": "Apply the legality rule level by level: can `Member` vanish? Can `Student` vanish (watch *partial*)?",
+              "solution": "(a) **Method 1 everywhere:** `Member`, `Staff`, `Student`, `Grad`, `Undergrad` = **$5$ tables** (every subclass shares PK `mid`).\n(b) **Method 2 wherever legal:** At level 1, `Member -> {Staff, Student}` is **disjoint & total**, so drop `Member` and copy `(mid, name)` into `Staff` and `Student`! At level 2, `Student -> {Grad, Undergrad}` is **partial** (some students are non-degree/neither), so we **MUST keep `Student`**! Result: **`4` tables** — `Staff(mid, name, dept)`, `Student(mid, name, major)`, `Grad(mid, thesis)`, and `Undergrad(mid, minor)`."
+            }
+          ],
+          "how_gate_asks_it": "GATE asks whether an ISA hierarchy can be mapped without NULLs or redundancy in $k$ tables (only when **disjoint + total** and no FK references the superclass!) or gives a mixed ER diagram with composite, derived, and multivalued attributes asking for the exact column or table count. Watch for the sneaky trap of counting a **derived** attribute as a table column or splitting a **composite multivalued** attribute into two separate tables."
+        },
+        {
+          "topic_id": "weak_entities_aggregation_ternary",
+          "number": "3",
+          "title": "Weak Entities, Aggregation & Complex Ternary Mapping",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 17,
+          "pyq_focus": "Weak Entity, Identifying Relationship, Nested Weak Entity, Aggregation, Ternary Relationship, Minimum Tables, Cardinality Constraints",
+          "textbook_ref": "Korth 6th Ed, Ch. 7.5.3, 7.7.3 & 7.8.5 (Weak Entities, Ternary vs Binary Sets & Aggregation), pp. 279-282, 292-295, 301-303",
+          "big_idea": "Real schemas often go beyond simple binary boxes: weak entities borrow keys up a chain, aggregation lets a diamond participate in another relationship without redundant links, and ternary relationships obey exact arrow rules that dictate both candidate keys and minimum tables.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Weak entities, identifying relationships & nested ownership chains",
+              "body": "A **weak entity set** (double rectangle) lacks enough attributes of its own to form a unique primary key across the whole table. It depends on a **strong (or higher weak) owner entity set** through an **identifying relationship** (double diamond), which must satisfy two strict rules: the weak entity has **total participation** (double line), and the relationship is **many-to-one (or one-to-one)** from the weak entity to the owner.\n\nNotice something subtle from Korth (p. 280): the **identifying relationship** can never carry a separate table of its own — its information is completely captured inside the weak entity's table by adding the owner's primary key as a foreign key (with `ON DELETE CASCADE`)! Even better, weak entities can **chain**: if `Room` is weak on `Building` and `Seat` is weak on `Room`, each link simply appends its own dashed **discriminator** (partial key) to the inherited primary key."
+            },
+            {
+              "type": "formula",
+              "title": "Weak Entity Primary Key & Nested Chain Formula",
+              "latex": "$$PK(W_i) = PK(W_{i-1}) \\cup \\text{Disc}(W_i) = PK(E_0) \\cup \\bigcup_{j=1}^{i} \\text{Disc}(W_j)$$",
+              "meaning": "The primary key of a weak entity is always the owner's primary key combined with the weak entity's own partial key (discriminator); in a multi-hop chain, keys accumulate down the chain.",
+              "variables": [
+                {
+                  "symbol": "$E_0$",
+                  "meaning": "Root strong entity set at the top of the ownership chain"
+                },
+                {
+                  "symbol": "$\\text{Disc}(W_i)$",
+                  "meaning": "Partial key (dashed underline) unique only within one owner instance"
+                }
+              ],
+              "tip": "Deleting one owner row cascades down the entire chain (`ON DELETE CASCADE`) — and any attribute on the identifying diamond moves straight into the weak entity's table."
+            },
+            {
+              "type": "explain",
+              "heading": "Aggregation and why ternary diamonds beat naive binary splits",
+              "body": "Suppose `Instructor` guides `Student` on `Project` via a ternary relationship `proj_guide`. Now we want to record periodic `evaluation` records for specific `(Instructor, Student, Project)` advising pairs. In standard ER notation, **relationships cannot connect directly to other relationships**! Connecting `evaluation` to `Instructor`, `Student`, and `Project` separately would either duplicate the `proj_guide` link or allow an evaluation for an advising pair that doesn't exist. **Aggregation** draws a bounding box around the `proj_guide` diamond and its 3 entities, treating the entire box as a higher-level abstract entity connected to `evaluation` via `eval_for`.\n\nA related question is when a **ternary relationship** $R(A, B, C)$ can be replaced by three binary relationships. Korth warns (p. 293): replacing $R$ with binaries $R_{AB}, R_{BC}, R_{AC}$ often creates **ambiguity** (spurious combinations — e.g., knowing supplier `S1` works with project `J1`, `S1` supplies part `P1`, and `P1` is used in `J1` does NOT prove `S1` supplied `P1` *to* `J1`!). Keep a true ternary diamond whenever all three entities participate jointly in one atomic fact."
+            },
+            {
+              "type": "formula",
+              "title": "Ternary Relationship Candidate Key Rule (Korth Arrow Notation)",
+              "latex": "$$R(A, B, C) \\text{ with arrow on } A \\implies (PK_B, PK_C) \\to PK_A \\implies (PK_B, PK_C) \\text{ is a CK}$$",
+              "meaning": "In Korth's ER notation, an arrow pointing into entity set $A$ of ternary diamond $R(A, B, C)$ guarantees that every pair from the *other two* entities $(B, C)$ relates to **at most one** entity in $A$.",
+              "variables": [
+                {
+                  "symbol": "$A, B, C$",
+                  "meaning": "Three entity sets participating in ternary relationship $R$"
+                },
+                {
+                  "symbol": "$\\text{arrow on } A$",
+                  "meaning": "Functional dependency $(PK_B, PK_C) \\to PK_A$"
+                }
+              ],
+              "tip": "Count the arrows! **0 arrows** (`M:N:P`) → 1 CK `{A,B,C}`. **1 arrow** (`1:N:P`) → 1 CK `{B,C}` (never needs `A`!). **2 arrows** (`1:1:N`) → 2 CKs `{B,C}` and `{A,C}`. **3 arrows** (`1:1:1`) → 3 CKs `{A,B}, {B,C}, {A,C}`."
+            },
+            {
+              "type": "table",
+              "heading": "Ternary Relationship & Aggregation -> Table Mapping Summary",
+              "headers": [
+                "Construct",
+                "Candidate Key(s) of Relation",
+                "Can Merge Into Entity Table?"
+              ],
+              "rows": [
+                [
+                  "Ternary `M:N:P` (0 arrows)",
+                  "`(PK_A, PK_B, PK_C)`",
+                  "No — needs its own table (4 tables total)"
+                ],
+                [
+                  "Ternary `1:N:P` (arrow on $A$)",
+                  "`(PK_B, PK_C)` (NOT `PK_A`!)",
+                  "No — `PK_A` is stored as a non-key FK inside `R` (still 4 tables!)"
+                ],
+                [
+                  "Ternary `1:1:N` (arrows on $A, B$)",
+                  "`(PK_B, PK_C)` and `(PK_A, PK_C)`",
+                  "No — separate table `R` (still 4 tables!)"
+                ],
+                [
+                  "Aggregation `eval_for` over `proj_guide`",
+                  "`PK(eval_for) = PK(proj_guide) ∪ PK(evaluation)`",
+                  "If `eval_for` is `M:1` (each eval is for 1 pair), merge `proj_guide`'s PK into `evaluation`!"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Nested Weak Entity Chain (`Building -> Room -> Seat`)",
+              "problem": "A campus ER diagram models strong entity `Building(bcode, bname)`, weak entity `Room(rno, capacity)` identified by `HasRoom` (`1:N`, total on `Room`) from `Building`, and weak entity `Seat(sno, is_aisle)` identified by `HasSeat` (`1:N`, total on `Seat`) from `Room`. What is the minimum number of tables, every primary key, and what happens if building `'CSB'` is deleted?",
+              "walkthrough": [
+                "Strong entity `Building` gives Table 1: `Building(bcode, bname)` — PK: `bcode`.",
+                "Weak entity `Room` merges with `HasRoom` (never create a table for `HasRoom`!): Table 2 is `Room(bcode, rno, capacity)` — PK: `(bcode, rno)`, FK: `bcode -> Building(bcode) ON DELETE CASCADE`.",
+                "Weak entity `Seat` is owned by `Room`, so it inherits `Room`'s **entire** composite PK `(bcode, rno)` — NOT just `rno`! Merge `Seat` with `HasSeat`: Table 3 is `Seat(bcode, rno, sno, is_aisle)` — PK: `(bcode, rno, sno)`, FK: `(bcode, rno) -> Room(bcode, rno) ON DELETE CASCADE`.",
+                "If building `'CSB'` is deleted, `ON DELETE CASCADE` removes all rooms with `bcode = 'CSB'` from `Room`, which in turn cascades and removes all seats with `bcode = 'CSB'` from `Seat`."
+              ],
+              "answer": "**3 tables**: `Building(bcode, ...)`, `Room(bcode, rno, ...)`, and `Seat(bcode, rno, sno, ...)`. Deleting `'CSB'` cascades through both `Room` and `Seat`.",
+              "takeaway": "A nested weak entity must copy **every** attribute of its parent's composite PK — dropping `bcode` from `Seat` would mix up Room 101 of two different buildings!"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Ternary `WorksOn` Cardinalities & Aggregation `eval_for`",
+              "problem": "(a) In ternary relationship `WorksOn(Emp, Proj, Role)`, find the candidate key(s) and minimum tables when: (i) arrow on `Emp` (`PR -> E`), (ii) arrows on both `Emp` and `Proj` (`PR -> E, ER -> P`), (iii) no arrows.\n(b) In Korth's aggregation diagram (p. 303), strong entities `Instructor(i_id)`, `Student(s_id)`, `Project(p_id)` form ternary `proj_guide` (`M:N:P`). An `Evaluation(eval_id, score)` connects to the aggregated box `proj_guide` via `eval_for` (`1:N`, total on `Evaluation` — each evaluation grades one specific guiding triple). What is the minimum number of tables and the schema of `Evaluation`?",
+              "walkthrough": [
+                "For (a), there are 3 strong entities (`Emp`, `Proj`, `Role`) plus the ternary diamond `WorksOn(e_id, p_id, r_id)`. Under (i) `PR -> E`, the unique CK of `WorksOn` is **`(p_id, r_id)`** (storing `e_id` as an attribute/FK). Under (ii) `PR -> E` and `ER -> P`, the CKs are **`(p_id, r_id)`** and **`(e_id, r_id)`**. Under (iii) no arrows, the unique CK is **`(e_id, p_id, r_id)`**. In **all three** cases, we need **4 tables** (wait: a ternary `1:N:P` cannot collapse cleanly into `Emp`, `Proj`, or `Role` because `Emp` can participate in many `(Proj, Role)` pairs!).",
+                "For (b), list the 3 strong entities `Instructor(i_id)`, `Student(s_id)`, `Project(p_id)` (3 tables) plus the aggregated `M:N:P` relationship `proj_guide(i_id, s_id, p_id)` with PK `(i_id, s_id, p_id)` (4 tables).",
+                "Because `eval_for` is `1:N` (one triple has many evaluations, and each evaluation belongs to **exactly one** triple, total on `Evaluation`), merge `eval_for` straight into `Evaluation`! `Evaluation(eval_id, score, i_id, s_id, p_id)` has PK `eval_id` and composite FK `(i_id, s_id, p_id) -> proj_guide` (`NOT NULL`). Total = **5 tables** (no 6th table for `eval_for`!)."
+              ],
+              "answer": "(a) **4 tables** in all 3 cases; CKs are `(p_id, r_id)`, `{(p_id, r_id), (e_id, r_id)}`, and `(e_id, p_id, r_id)` respectively. (b) **5 tables** total; `Evaluation(eval_id, score, i_id, s_id, p_id)` absorbs `eval_for`.",
+              "takeaway": "Aggregation adds **no extra magic table**: treat the aggregated diamond's schema (`proj_guide`) as a normal entity table with composite PK, then apply ordinary `1:N` / `M:N` merging rules to `eval_for`!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A conference ER has strong entities `Author(aid)`, `Paper(pid)`, `Session(sid)`, a ternary `Presents(Author, Paper, Session)` with arrows on **both `Author` and `Session`**, plus a weak entity `Slide(slide_no, title)` owned by `Paper` via `HasSlide`. (1) Find ALL candidate keys of `Presents`. (2) Find the minimum number of tables and the primary key of `Slide`.",
+              "hint": "Each arrow on an entity means the *other two* entities determine it! And remember `Slide` absorbs `HasSlide`.",
+              "solution": "1. Arrow on `Author` gives `(pid, sid) -> aid`; arrow on `Session` gives `(aid, pid) -> sid`. So `Presents` has **2 candidate keys: `(pid, sid)` and `(aid, pid)`**!\n2. Minimum tables = **5 tables**: `Author(aid)`, `Paper(pid)`, `Session(sid)`, `Presents(aid, pid, sid)`, and `Slide(pid, slide_no, title)` with **PK = `(pid, slide_no)`** and FK `pid -> Paper(pid) ON DELETE CASCADE`."
+            }
+          ],
+          "how_gate_asks_it": "Watch for two favorite GATE twists: (1) a ternary diamond with a **1** on one leg (students mistakenly put the `1`-side PK inside the ternary PK — WRONG! The `1`-side is the *dependent* RHS of the FD, so the other two sides form the PK!), and (2) asking whether a **weak entity** needs a separate table for its identifying diamond (never!) or forgetting to propagate the *entire* composite PK down a 2-hop weak-entity chain."
         },
         {
           "topic_id": "relational_algebra_and_calculus",
-          "number": "2",
+          "number": "4",
           "title": "Relational Algebra & Relational Calculus",
           "difficulty": "Core Exam",
           "est_minutes": 18,
@@ -882,6 +1150,23 @@
               "body": "Division feels scary until you phrase it as a simple disqualification trick! Suppose `Enroll(sid, cid)` lists every course a student passed, and `Required(cid)` lists the mandatory courses. We want students who passed **every** course in `Required`.\n\nInstead of counting directly (RA has no `COUNT`!), think backwards: first imagine an ideal table where **every** student passed **every** required course ($\\pi_{\\text{sid}}(R) \\times S$). Subtract the pairs that actually exist in `Enroll` to spot every **missing** requirement. Anyone who appears in that missing list is **disqualified** — subtract those disqualified students from all students, and whoever survives passed everything!"
             },
             {
+              "type": "formula",
+              "title": "Relational Division Identity & Cardinality Bound",
+              "latex": "$$R \\div S = \\pi_{R-S}(R) - \\pi_{R-S}\\!\\Big((\\pi_{R-S}(R) \\times S) - R\\Big), \\qquad 0 \\le |R \\div S| \\le \\left\\lfloor \\frac{|R|}{|S|} \\right\\rfloor$$",
+              "meaning": "Division expresses 'matches every row of $S$' using only the primitive RA operators (`π`, `×`, `-`): start with all candidates, then subtract every candidate missing at least one required tuple from $S$.",
+              "variables": [
+                {
+                  "symbol": "$R, S$",
+                  "meaning": "Input relations with $S$'s schema strictly contained in $R$'s schema ($S \\neq \\emptyset$)"
+                },
+                {
+                  "symbol": "$\\pi_{R-S}(R)$",
+                  "meaning": "All distinct candidate tuples on attributes in $R$ not belonging to $S$"
+                }
+              ],
+              "tip": "Read `R ÷ S` aloud as: *all candidates MINUS disqualified candidates* — extra rows outside $S$ never disqualify a candidate!"
+            },
+            {
               "type": "callout",
               "label": "Key Idea",
               "body": "Memorize the division recipe by reading it aloud from the inside out: $$R \\div S = \\pi_{R - S}(R) - \\pi_{R - S}\\Big((\\pi_{R - S}(R) \\times S) - R\\Big)$$ Read it as: *all candidates* MINUS *candidates who are missing at least one required item*!"
@@ -940,11 +1225,250 @@
               "solution": "(1) **`|R ⋈ S| = 8`** (each of the 8 non-NULL rows in `R` matches exactly 1 row in `S`; the 2 NULL rows drop out).\n(2) **`|R ⟕ S| = 10`** (the 8 matched rows + the 2 NULL-FK rows from `R`, padded with `NULL` for `D`).\n(3) **`|R ⟗ S|` lies between 10 and 15**:\n- **Minimum = 10** when the 8 `R`-rows hit all 6 distinct `S`-rows (0 unmatched `S`-rows).\n- **Maximum = 15** when all 8 `R`-rows point to the *exact same 1* `S`-row, leaving 5 unmatched `S`-rows: $8 + 2 + 5 = 15$."
             }
           ],
-          "how_gate_asks_it": "GATE tests RA in three favorite ways: (1) matching an English query like 'find suppliers who supply ALL red parts' to the right RA division / double-difference expression or TRC $\\forall$/$\\neg\\exists$ formula, (2) checking whether two RA expressions are equivalent (remember: $\\sigma$ pushes inside joins, $\\pi$ only removes duplicates as sets, and $\\pi$ does NOT distribute over set difference $-$!), and (3) min/max cardinality bounds of natural vs outer joins when PK/FK or NULL constraints are stated."
+          "how_gate_asks_it": "GATE tests RA in three favorite ways: (1) matching an English query like 'find suppliers who supply ALL red parts' to the right RA division / double-difference expression or TRC $\\forall$/$\\neg\\exists$ formula, (2) checking whether two RA expressions are equivalent (remember: $\\sigma$ pushes inside joins, $\\pi$ only removes duplicates as sets, and $\\pi$ does NOT distribute over set difference $-$!), and (3) min/max cardinality bounds of natural vs outer joins when PK/FK or NULL constraints are stated.",
+          "textbook_ref": "Korth 6th Ed, Ch. 6.1-6.3 (Relational Algebra, TRC & DRC), pp. 217-247"
+        },
+        {
+          "topic_id": "ra_joins_semijoin_and_division",
+          "number": "5",
+          "title": "Join Variants, Semi-Join, Anti-Join & Relational Division",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "Natural Join, Theta Join, Equi Join, Left Right Full Outer Join, Semi Join, Anti Join, Relational Division, Algebraic Equivalence",
+          "textbook_ref": "Korth 6th Ed, Ch. 6.1.2-6.1.4 & Ex. 6.3-6.4 (Joins, Outer Joins & Division), pp. 225-238, 250-251; Semi-join Ch. 19.7, pp. 856-857",
+          "big_idea": "Almost every non-trivial Relational Algebra query combines tables with some flavor of join — choosing accurately between natural, theta, outer, semi, anti, and division keeps your schema degree, row counts, and duplicate handling 100% airtight.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Inner joins vs outer joins: schema degree and NULL padding",
+              "body": "Three inner join variants differ in two tiny details — the join condition and whether the shared column appears twice. **Theta join** ($R \\bowtie_\\theta S = \\sigma_\\theta(R \\times S)$) accepts any comparison (`<, <=, =, >=, >, <>`) and **keeps all columns from both tables**. **Equi-join** is a theta join using only `=` — it *still* keeps both duplicate columns! **Natural join** ($R \\bowtie S$) matches automatically on *every* attribute name in $R \\cap S$ using equality and **merges duplicate columns into one**.\n\n**Outer joins** rescue rows that inner joins throw away by padding missing attributes with `NULL`. Korth (p. 235) writes left outer join purely from basic operators: $(R \\bowtie S) \\cup ((R - \\pi_R(R \\bowtie S)) \\times \\{(\\text{null}, \\dots, \\text{null})\\})$. **Right outer join** ($R \\mathbin{\\bowtie_{\\text{R}}} S$) pads unmatched $S$-rows, and **full outer join** ($R \\mathbin{\\bowtie_{\\text{F}}} S$) unions both!"
+            },
+            {
+              "type": "explain",
+              "heading": "Semi-join and Anti-join: filtering one table by another without widening it",
+              "body": "What if you only want employees who *belong to some valid department*, without pulling in `Dept`'s columns or repeating an employee row if multiple matches existed? A **left semi-join** ($R \\ltimes S$) returns precisely those tuples of $R$ that have **at least one** match in $S$ — preserving strictly $R$'s columns and deduplicating as a set! Distributed databases love semi-joins (Korth Ch. 19.7, p. 856) because shipping just the join key across a network before filtering slashes data transfer.\n\nIts exact mirror is the **left anti-join** ($R \\triangleright S$), which keeps tuples of $R$ with **zero** matching partners in $S$ — useful for queries like \"find employees whose `did` is orphaned or `NULL`\"!"
+            },
+            {
+              "type": "formula",
+              "title": "Outer Join, Semi-Join & Anti-Join Exact Identities",
+              "latex": "$$R \\ltimes S = \\pi_R(R \\bowtie S), \\qquad R \\triangleright S = R - (R \\ltimes S), \\qquad \\text{deg}(R \\ltimes S) = \\text{deg}(R \\triangleright S) = \\text{deg}(R)$$",
+              "meaning": "Semi-join keeps only the matching rows of the left table $R$ with $R$'s exact schema, while anti-join returns the exact complement of unmatched rows from $R$ — so together their cardinalities always sum to $|R|$!",
+              "variables": [
+                {
+                  "symbol": "$R, S$",
+                  "meaning": "Input relations (set semantics; no duplicates inside $R$)"
+                },
+                {
+                  "symbol": "$\\pi_R$",
+                  "meaning": "Projection onto all attributes belonging to $R$"
+                }
+              ],
+              "tip": "Handy sanity check: $|R \\ltimes S| + |R \\triangleright S| = |R|$ **ALWAYS** (even when $R$ has NULLs or $S$ has duplicate join keys!), whereas $|R \\bowtie S|$ can exceed $|R|$ when $S$ has multiple matches!"
+            },
+            {
+              "type": "table",
+              "heading": "Complete Join Variant Comparison (Input Degrees $d_R, d_S$ and Sizes $|R|, |S|$)",
+              "headers": [
+                "Operator",
+                "Output Degree",
+                "Row Count $|\\text{out}|$ Bounds",
+                "Preserves Unmatched?"
+              ],
+              "rows": [
+                [
+                  "Theta / Equi Join $R \\bowtie_\\theta S$",
+                  "$d_R + d_S$",
+                  "$0$ to $|R| \\cdot |S|$",
+                  "No"
+                ],
+                [
+                  "Natural Join $R \\bowtie S$",
+                  "$d_R + d_S - |R \\cap S|$",
+                  "$0$ to $|R| \\cdot |S|$",
+                  "No (becomes $R \\times S$ if $R \\cap S = \\emptyset$)"
+                ],
+                [
+                  "Left Semi-Join $R \\ltimes S$",
+                  "$d_R$",
+                  "$0$ to $|R|$",
+                  "No (keeps matched $R$ only, no dupes)"
+                ],
+                [
+                  "Left Anti-Join $R \\triangleright S$",
+                  "$d_R$",
+                  "$0$ to $|R|$",
+                  "Yes — **only** unmatched $R$, no NULL padding"
+                ],
+                [
+                  "Left Outer $R \\mathbin{\\bowtie_{\\text{L}}} S$",
+                  "$d_R + d_S - |R \\cap S|$",
+                  "$|R|$ to $|R| \\cdot |S|$",
+                  "Yes — $R$ padded with NULL"
+                ],
+                [
+                  "Full Outer $R \\mathbin{\\bowtie_{\\text{F}}} S$",
+                  "$d_R + d_S - |R \\cap S|$",
+                  "$\\max(|R|, |S|)$ to $|R| \\cdot |S|$",
+                  "Yes — both $R$ and $S$ padded"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — All 6 Join Variants on One Concrete Dataset",
+              "problem": "Let `Emp(eid, ename, did, sal)` = `{(1, Asha, 10, 80), (2, Bala, 20, 90), (3, Cyrus, 10, 70), (4, Dev, 30, 60), (5, Esha, NULL, 50)}` (degree 4, 5 rows) and `Dept(did, dname, min_sal)` = `{(10, CSE, 75), (20, ECE, 85), (40, ME, 60)}` (degree 3, 3 rows). Find the exact output **degree** and **row count** (plus rows) of Natural Join, Theta Join (`Emp.did = Dept.did ∧ sal >= min_sal`), Semi-Join, Anti-Join, Left Outer, Right Outer, and Full Outer Join.",
+              "walkthrough": [
+                "**Natural Join** on shared `did`: `Asha(10)`, `Bala(20)`, and `Cyrus(10)` match! (`Dev(30)` and `Esha(NULL)` drop out; `ME(40)` drops out.) Degree = $4 + 3 - 1 = 6$, rows = **3**.",
+                "**Theta Join** (`Emp.did = Dept.did ∧ sal >= min_sal`): `Cyrus` fails `70 >= 75`! Only `Asha` (`80 >= 75`) and `Bala` (`90 >= 85`) survive, and `did` appears **twice**. Degree = $4 + 3 = 7$, rows = **2**.",
+                "**Semi-Join** `Emp ⋉ Dept`: keep only matched `Emp` rows with `Emp`'s 4 columns → `{Asha, Bala, Cyrus}`. Degree = **4**, rows = **3**.",
+                "**Anti-Join** `Emp ▷ Dept`: keep unmatched `Emp` rows (`Dev` and `Esha`) with `Emp`'s 4 columns → `{Dev, Esha}`. Degree = **4**, rows = **2**. (Check: $3 + 2 = 5 = |\\text{Emp}|$!)",
+                "**Outer Joins** (all degree **6**): **Left Outer** = 3 matched + `{Dev, Esha}` padded with NULL = **5** rows; **Right Outer** = 3 matched + `{ME(40)}` padded with NULL = **4** rows; **Full Outer** = 3 matched + `{Dev, Esha}` + `{ME(40)}` = **6** rows!"
+              ],
+              "answer": "Natural: deg 6, **3 rows**; Theta: deg 7, **2 rows**; Semi: deg 4, **3 rows**; Anti: deg 4, **2 rows**; Left/Right/Full Outer: deg 6, **5 / 4 / 6 rows**.",
+              "takeaway": "Outer joins are **NOT associative** in general — changing parentheses in `(R ⟕ S) ⟕ T` vs `R ⟕ (S ⟕ T)` changes which rows survive!"
+            },
+            {
+              "type": "explain",
+              "heading": "Relational division deep dive: tricky edge cases & algebraic laws",
+              "body": "Recall that for $R(A, B)$ and $S(B)$, division $R \\div S$ returns every $a$ such that for **every** $b \\in S$, the pair $(a, b)$ appears in $R$. Watch three classic exam edge cases: first, a student who took *more* than the required courses still qualifies (division checks $\\supseteq S$, not $= S$!). Second, if $R$ contains an extra candidate $a$ that matched *none* of $S$, it is correctly disqualified by the missing-pair difference. Third, by pure logic, if the divisor $S$ is **empty** ($S = \\emptyset$), every $a$ in $\\pi_A(R)$ vacuously matches all 0 requirements — though Korth/GATE typically assumes $S \\neq \\emptyset$ when bounding $|R \\div S| \\le \\lfloor |R| / |S| \\rfloor$.\n\nFor **query optimization** (Korth Ch. 13.2), remember two golden algebraic laws: **selection pushes down** past joins ($\\sigma_{p}(R \\bowtie S) = \\sigma_p(R) \\bowtie S$ when $p$ only touches attributes of $R$), shrinking intermediate tables drastically — whereas **projection does NOT distribute over set difference** ($\\pi_A(R - S) \\neq \\pi_A(R) - \\pi_A(S)$ in general!) or intersection!"
+            },
+            {
+              "type": "formula",
+              "title": "Division Definition & Projection Non-Distributivity Trap",
+              "latex": "$$R \\div S = \\pi_{R-S}(R) - \\pi_{R-S}\\!\\Big((\\pi_{R-S}(R) \\times S) - R\\Big), \\qquad \\pi_A(R) - \\pi_A(S) \\subseteq \\pi_A(R - S)$$",
+              "meaning": "Division uses five basic RA operators to subtract disqualified candidates; notice that projecting before set difference can accidentally erase matching keys differently and produce a strictly *smaller* set than projecting after!",
+              "variables": [
+                {
+                  "symbol": "$R - S$",
+                  "meaning": "In subscript of $\\pi$: attributes present in $R$ but not in $S$"
+                },
+                {
+                  "symbol": "$(\\pi_{R-S}(R) \\times S) - R$",
+                  "meaning": "Every (candidate, required-item) pair missing from actual $R$"
+                }
+              ],
+              "tip": "Example of projection failing over difference: `R={(1,a),(1,b)}`, `S={(1,a)}`. Then `π_1(R-S) = {1}`, while `π_1(R) - π_1(S) = ∅`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Tracing Division & Checking a Tricky \"ONLY\" Query",
+              "problem": "Let `Takes(sid, cid)` = `{(S1,C1), (S1,C2), (S1,C3), (S2,C1), (S3,C2), (S3,C3), (S4,C1), (S4,C2), (S4,C4)}` and `Core(cid)` = `{(C1), (C2)}`. Evaluate: (a) `Takes ÷ Core` step-by-step, and (b) check whether `π_sid(Takes - (π_sid(Takes) × Core))` finds students who took *at least one non-core* course!",
+              "walkthrough": [
+                "For (a), candidates $\\pi_{\\text{sid}}(\\text{Takes}) = \\{S1, S2, S3, S4\\}$. Ideal product $\\pi_{\\text{sid}}(\\text{Takes}) \\times \\text{Core}$ has $4 \\times 2 = 8$ pairs.",
+                "Subtract actual `Takes`: `(S2, C2)` and `(S3, C1)` are missing! Neither `S1` nor `S4` is missing any core course.",
+                "Disqualified = $\\pi_{\\text{sid}}(\\{(S2, C2), (S3, C1)\\}) = \\{S2, S3\\}$. Subtract from candidates → **`{S1, S4}`**! (Both took extra electives `C3`/`C4`, which does NOT disqualify them.)",
+                "For (b), `Takes - (π_sid(Takes) × Core)` drops every core pair, leaving `{(S1,C3), (S3,C3), (S4,C4)}`. Projecting `sid` gives **`{S1, S3, S4}`** — every student who took at least one elective!"
+              ],
+              "answer": "(a) **`{S1, S4}`**; (b) **Yes**, **`{S1, S3, S4}`** (everyone with at least one non-core course).",
+              "takeaway": "Use `R ÷ S` for 'at least ALL of `S`'. To get '**EXACTLY** `S`' (all core AND no electives), subtract part (b) from part (a)!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Relation `R(A, B)` has 8 rows and `S(B, C)` has 5 rows. `B` is the primary key of `S` and a foreign key in `R`, except 1 row of `R` has `B = NULL` (all other 7 rows match valid keys in `S`). Compute the exact values of `|R ⋈ S|`, `|R ⋉ S|`, `|R ▷ S|`, `|R ⟕ S|`, and the `[min, max]` range for `|R ⟗ S|` (full outer join).",
+              "hint": "Because `B` is unique in `S`, each non-NULL row of `R` matches *exactly 1* row of `S` — so natural join and semi-join match identically here!",
+              "solution": "- **`|R ⋈ S| = 7`** (the 7 non-NULL FK rows match 1-to-1; the NULL row drops out).\n- **`|R ⋉ S| = 7`** (same 7 `R`-rows, keeping only columns `A, B`).\n- **`|R ▷ S| = 1`** (the 1 `NULL`-FK row; check `7 + 1 = 8 = |R|`!).\n- **`|R ⟕ S| = 8`** (7 matched + 1 NULL-padded).\n- **`|R ⟗ S| ∈ [8, 12]`**: min `8` when the 7 `R`-rows hit all 5 distinct `S`-rows; max `12` when all 7 `R`-rows hit the *same 1* `S`-row, leaving 4 unmatched `S`-rows (`7 + 1 + 4 = 12`)."
+            }
+          ],
+          "how_gate_asks_it": "Expect GATE to test three subtle points: (1) degree difference between equi-join ($d_R + d_S$) and natural join ($d_R + d_S - |R \\cap S|$), (2) recognizing equivalence/non-equivalence laws (projection does NOT commute with `-` or `∩`, outer joins are NOT associative!), and (3) writing 'all $S$' vs 'only $S$' vs 'at least one non-$S$' using division and set difference."
+        },
+        {
+          "topic_id": "trc_drc_quantifiers_and_safety",
+          "number": "6",
+          "title": "Tuple & Domain Relational Calculus: Quantifiers & Safety",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "Tuple Relational Calculus, Domain Relational Calculus, Universal Quantifier, Safe Expression, Active Domain, Codd Theorem",
+          "textbook_ref": "Korth 6th Ed, Ch. 6.2-6.3 (Tuple & Domain Relational Calculus and Safety), pp. 239-247",
+          "big_idea": "Relational Calculus is a non-procedural logic language: you describe *what* rows must be true instead of *how* to join tables — as long as every variable stays tethered inside the finite active domain `dom(P)`, it has the exact same expressive power as basic Relational Algebra.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "TRC vs DRC syntax and free vs bound variables",
+              "body": "In **Tuple Relational Calculus (TRC)**, a query looks like $\\{t \\mid P(t)\\}$, where $t$ is a **tuple variable** ranging over whole rows. Formulas are built from 3 allowed atoms (Korth p. 243): membership $s \\in r$ (note: $\\notin$ is NOT an atom — use $\\neg(s \\in r)$), column comparison $s[x]\\,\\theta\\,u[y]$, and constant comparison $s[x]\\,\\theta\\,c$. Every variable mentioned inside $\\exists s$ or $\\forall s$ is **bound**; any variable left outside quantifiers (like the output variable $t$) is **free**.\n\n**Domain Relational Calculus (DRC)** simply replaces tuple variables with individual scalar **domain variables**: $\\{\\langle x_1, x_2, \\dots, x_n \\rangle \\mid P(x_1, \\dots, x_n)\\}$. Instead of writing `s ∈ Student ∧ s[dept] = 'CSE'`, DRC writes `∃d (<s, n, d> ∈ Student ∧ d = 'CSE')`. Both languages are **declarative** — the optimizer picks the execution plan!"
+            },
+            {
+              "type": "explain",
+              "heading": "Universal quantifiers (`∀`), the implication trap & De Morgan flips",
+              "body": "To write \"for **ALL** courses taught by Prof. Rao, student `s` enrolled in that course,\" beginners often make one fatal error: they write `∀c (Teaches('Rao', c) ∧ Enrolled(s, c))`. That asserts *every single tuple in the entire universe* is simultaneously taught by Rao AND taken by `s` — which is instantly false as soon as even one other professor teaches a course!\n\nWhenever you write an unbounded universal quantifier **$\\forall c$**, you MUST guard it with **implication** ($\\to$): `∀c (Teaches('Rao', c) -> Enrolled(s, c))`. Why? Because `A -> B` equals `¬A ∨ B`, which is vacuously `TRUE` for all courses NOT taught by Rao! Then applying De Morgan's quantifier flip converts every `∀` into a clean double-negated `¬∃` — matching SQL's famous double `NOT EXISTS` pattern verbatim!"
+            },
+            {
+              "type": "formula",
+              "title": "Universal Quantifier Equivalence (TRC ↔ Double `NOT EXISTS`)",
+              "latex": "$$\\forall x\\,\\big(P(x) \\to Q(x)\\big) \\;\\equiv\\; \\forall x\\,\\big(\\neg P(x) \\lor Q(x)\\big) \\;\\equiv\\; \\neg\\exists x\\,\\big(P(x) \\land \\neg Q(x)\\big)$$",
+              "meaning": "Saying 'every object satisfying $P$ also satisfies $Q$' is logically identical to saying 'there does NOT exist any counterexample object that satisfies $P$ while failing $Q$.'",
+              "variables": [
+                {
+                  "symbol": "$P(x)$",
+                  "meaning": "Guard condition defining which items must be checked (e.g., Rao's courses)"
+                },
+                {
+                  "symbol": "$Q(x)$",
+                  "meaning": "Requirement those items must pass (e.g., student $s$ enrolled in $x$)"
+                }
+              ],
+              "tip": "Read `¬∃x (P(x) ∧ ¬Q(x))` straight out loud in English: \"There is NO course taught by Rao that student `s` did NOT take!\""
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Translating \"Took ALL of Prof. Rao's Courses\" Into TRC, DRC & `¬∃`",
+              "problem": "Schemas: `Student(sid, sname)`, `Teaches(prof, cid)`, `Enroll(sid, cid)`. Concrete rows: `Student = {(S1,Asha),(S2,Bala),(S3,Cyrus),(S4,Dev)}`, `Teaches = {(Rao,C1),(Rao,C2),(Sen,C3)}`, `Enroll = {(S1,C1),(S1,C2),(S2,C1),(S3,C1),(S3,C2),(S3,C3),(S4,C3)}`. Write the TRC, `¬∃`, and DRC queries for students taking ALL of Rao's courses, verify the output rows, and show why using `∧` instead of `→` fails.",
+              "walkthrough": [
+                "**TRC (with `∀` and `→`):** $\\{s \\mid s \\in \\text{Student} \\land \\forall t \\in \\text{Teaches}\\,(t[\\text{prof}]=\\text{'Rao'} \\to \\exists e \\in \\text{Enroll}\\,(e[\\text{sid}]=s[\\text{sid}] \\land e[\\text{cid}]=t[\\text{cid}]))\\}$.",
+                "**Rewrite with `¬∃`:** $\\{s \\mid s \\in \\text{Student} \\land \\neg\\exists t \\in \\text{Teaches}\\,(t[\\text{prof}]=\\text{'Rao'} \\land \\neg\\exists e \\in \\text{Enroll}\\,(e[\\text{sid}]=s[\\text{sid}] \\land e[\\text{cid}]=t[\\text{cid}]))\\}$.",
+                "**DRC form:** $\\{\\langle id, nm \\rangle \\mid \\langle id, nm \\rangle \\in \\text{Student} \\land \\neg\\exists c\\,(\\langle \\text{'Rao'}, c \\rangle \\in \\text{Teaches} \\land \\neg(\\langle id, c \\rangle \\in \\text{Enroll}))\\}$.",
+                "Trace each student against Rao's courses `{C1, C2}`: `S1` has `{C1, C2}` (keep!), `S2` misses `C2` (drop), `S3` has `{C1, C2, C3}` (keep — extra `C3` allowed!), `S4` misses `C1, C2` (drop). Output = **`{(S1, Asha), (S3, Cyrus)}`**.",
+                "Why `∧` fails: for `c = C3` (taught by `Sen`), `Teaches('Rao', C3)` is **FALSE**, so `FALSE ∧ anything = FALSE` — returning the **empty set `∅`**!"
+              ],
+              "answer": "Safe query returns **`{(S1, Asha), (S3, Cyrus)}`**; faulty `∧` version returns **`∅` (empty set)**.",
+              "takeaway": "Always double-check a `∀` query by testing it on a row from *outside* the guard set (like `Sen`'s course `C3`) — if `→` is used, that row passes vacuously as `TRUE`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Active domain `dom(P)` and proving a query is safe (Korth p. 244)",
+              "body": "Without safety rules, logic queries can ask for **infinitely many** rows — like $\\{t \\mid \\neg(t \\in \\text{Student})\\}$, which matches every tuple in the entire mathematical universe not in `Student`! Even trickier, **disjunction** can sneak in infinity: $\\{t \\mid t \\in R \\lor t[A] = 5\\}$ leaves $t$'s other columns completely unconstrained!\n\nTo prevent infinite answers, Korth defines the **active domain $\\text{dom}(P)$** as the finite set of all constants explicitly written inside $P$ plus every attribute value appearing in any relation referenced by $P$. A TRC expression $\\{t \\mid P(t)\\}$ is **safe** if every output tuple contains *only* values from $\\text{dom}(P)$ — guaranteeing a finite result! **Codd's Theorem** proves that **Basic RA**, **Safe TRC**, and **Safe DRC** all have the **exact same expressive power** (note: none of them can express `AVG`, `COUNT`, bag duplicates, or transitive closure/recursion!)."
+            },
+            {
+              "type": "formula",
+              "title": "Active Domain & 3-Condition Safety Rule (Korth p. 244)",
+              "latex": "$$\\text{dom}(P) = \\text{Constants}(P) \\cup \\bigcup_{r \\text{ in } P} \\text{Vals}(r), \\qquad \\text{Safe} \\iff \\text{all output tuples} \\subseteq \\text{dom}(P)^k$$",
+              "meaning": "Every tuple returned by a safe calculus query must draw every single column value exclusively from the finite pool of constants mentioned in the query and values already stored in the referenced tables.",
+              "variables": [
+                {
+                  "symbol": "$\\text{dom}(P)$",
+                  "meaning": "Finite active domain of formula $P$"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of attributes (arity) in the result tuple"
+                }
+              ],
+              "tip": "Practical syntactic test: (1) free vars appear in positive `t ∈ r` (or both arms of `∨`!), (2) every `∃u` subformula binds `u` inside `u ∈ r`, and (3) every `∀u` is guarded by `u ∈ r -> ...`."
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Classifying 4 Tricky TRC Queries as Safe vs Unsafe",
+              "problem": "Classify each TRC expression as **Safe** or **Unsafe**, justifying using `dom(P)`:\n(a) $\\{t \\mid \\neg(t \\in R)\\}$\n(b) $\\{t \\mid t \\in R \\lor t \\in S\\}$ (where $R$ and $S$ are union-compatible)\n(c) $\\{t \\mid t \\in R \\lor t[A] = 5\\}$\n(d) $\\{t \\mid t \\in R \\land \\forall s\\,(s \\in S \\to t[B] > s[B])\\}$",
+              "walkthrough": [
+                "(a) **Unsafe:** Any tuple containing values *not* in `dom(P)` (e.g., `9999999` or `'xyz'`) fails `t ∈ R`, so `¬(t ∈ R)` is `TRUE` for infinitely many tuples outside `dom(P)`!",
+                "(b) **Safe:** If `t ∈ R ∨ t ∈ S` is true, then either `t` comes from finite `R` or finite `S` — every column of `t` is strictly inside `dom(P)`!",
+                "(c) **Unsafe:** If `R(A, B)` has 2 columns and `t[A] = 5`, column `t[B]` can be **anything in the universe** (even outside `dom(P)`), making the second branch of `∨` infinite!",
+                "(d) **Safe:** The outer conjunction `t ∈ R ∧ ...` restricts every output tuple `t` to be an actual row of finite relation `R`, so every value is guaranteed to lie inside `dom(P)`!"
+              ],
+              "answer": "(a) **Unsafe**, (b) **Safe**, (c) **Unsafe**, (d) **Safe**.",
+              "takeaway": "A top-level `t ∈ R ∧ (...)` almost always rescues safety for `t` — watch out whenever `∨` or `¬` sits at the top level leaving a column unbounded!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Classify each query as **Safe** or **Unsafe**: (1) $\\{t \\mid \\exists r \\in R\\,(t[A] = r[A])\\}$ (where $t$ has schema `(A, B)`), (2) $\\{t \\mid t \\in R \\land \\neg(t \\in S)\\}$ ($R, S$ union-compatible). Then rewrite $\\{s \\mid s \\in \\text{Student} \\land \\forall c \\in \\text{Course}\\,(c[\\text{credits}]=4 \\to \\exists e \\in \\text{Enroll}\\,(e[\\text{sid}]=s[\\text{sid}] \\land e[\\text{cid}]=c[\\text{cid}]))\\}$ using only `¬∃` (no `∀`).",
+              "hint": "Check whether *every* column of `t` is pinned inside `dom(P)`! And apply `∀x (P -> Q) ≡ ¬∃x (P ∧ ¬Q)`.",
+              "solution": "1. **Unsafe** — `t[A]` is pinned to `R.A`, **but `t[B]` is completely unconstrained** (can take infinitely many values outside `dom(P)`!).\n2. **Safe** — `t ∈ R` pins all columns of `t` inside finite `R` (this is exact set difference `R - S`!).\n3. **`¬∃` rewrite:** $\\{s \\mid s \\in \\text{Student} \\land \\neg\\exists c \\in \\text{Course}\\,(c[\\text{credits}]=4 \\land \\neg\\exists e \\in \\text{Enroll}\\,(e[\\text{sid}]=s[\\text{sid}] \\land e[\\text{cid}]=c[\\text{cid}]))\\}$."
+            }
+          ],
+          "how_gate_asks_it": "GATE loves testing (1) whether a TRC/DRC expression is **safe** (especially sneaking in `∨`, `¬`, or a missing column constraint!), (2) matching an English 'for ALL' query to `∀` with `→` vs `¬∃` with `∧ ¬∃` (catching the `∀ ... ∧` trap!), and (3) Codd's Theorem comparisons asking which queries Basic RA / Safe TRC can or cannot express (cannot do `AVG`, `COUNT`, or unbounded recursion like ancestor paths!)."
         },
         {
           "topic_id": "sql_queries_nulls_subqueries",
-          "number": "3",
+          "number": "7",
           "title": "SQL Queries, Grouping, NULLs & Correlated Subqueries",
           "difficulty": "High-Scoring",
           "est_minutes": 20,
@@ -984,6 +1508,23 @@
               "type": "explain",
               "heading": "Three-valued logic: the infamous `NULL` & `NOT IN` ambush",
               "body": "In everyday SQL, `NULL` does not mean zero or an empty string — it means \"I don't know the value.\" So asking `NULL = NULL` or `5 <> NULL` produces **`UNKNOWN`**, a third truth value alongside `TRUE` and `FALSE`! Think of `TRUE = 1`, `UNKNOWN = 0.5`, and `FALSE = 0`: `AND` takes the **minimum**, `OR` takes the **maximum**, and `NOT` flips via $1 - x$ (so `NOT UNKNOWN` is still `UNKNOWN`).\n\nWhenever a `WHERE` or `HAVING` condition evaluates to `UNKNOWN`, SQL **throws the row away** — it only keeps rows where the condition is strictly `TRUE`! That single quirk powers the single most famous trap in SQL exams: `x NOT IN (SELECT y FROM S)`."
+            },
+            {
+              "type": "formula",
+              "title": "Kleene 3-Valued Logic Numeric Rule (`NULL = UNKNOWN`)",
+              "latex": "$$F = 0,\\; U = \\tfrac{1}{2},\\; T = 1 \\implies \\text{AND}(a,b) = \\min(a,b),\\;\\; \\text{OR}(a,b) = \\max(a,b),\\;\\; \\text{NOT}(a) = 1 - a$$",
+              "meaning": "Mapping `FALSE=0`, `UNKNOWN=0.5`, and `TRUE=1` computes every single SQL Boolean expression with NULLs instantly — and `WHERE` / `HAVING` keep a row strictly when the final result equals `1` (`TRUE`).",
+              "variables": [
+                {
+                  "symbol": "$a, b$",
+                  "meaning": "Truth values from `{0, 0.5, 1}` produced by row predicates"
+                },
+                {
+                  "symbol": "$U = 0.5$",
+                  "meaning": "Returned by any `=`, `<>`, `<`, `>` comparison involving `NULL`"
+                }
+              ],
+              "tip": "Instant check for `NOT IN (2, NULL)`: `TRUE AND UNKNOWN = min(1, 0.5) = 0.5` (`UNKNOWN`) — dropped by `WHERE` every single time!"
             },
             {
               "type": "table",
@@ -1074,11 +1615,204 @@
               "solution": "- After `DELETE FROM Org WHERE eid = 2;`, `eid=2` vanishes → cascades to `eid=4` (whose `mgr_id=2`) → cascades to `eid=5` (whose `mgr_id=4`). Remaining rows: **`(1, NULL), (3, 1), (6, 3)`** (3 rows remain).\n- On `Emp.bonus = {10, NULL, 20, NULL, NULL, 15}`: `COUNT(DISTINCT bonus) = 3` (ignores NULLs), `AVG(bonus) = 45/3 = 15.0`, whereas `SUM(bonus)/COUNT(*) = 45/6 = 7.5` (integer division `7` in SQLite/SQL integer types)."
             }
           ],
-          "how_gate_asks_it": "GATE gives a small 4-to-6-row table and asks for the exact number of rows (or exact sum/average) returned by a query featuring `NOT IN` with a `NULL`, `EXISTS`/`NOT EXISTS` correlation, `GROUP BY`/`HAVING`, or `LEFT OUTER JOIN` with a filter in `ON` vs `WHERE`. Always execute the query manually in the exact SQL order and test `NULL` comparisons using the 3-valued truth table — never assume `NULL <> 5` is true! Also expect 1-mark questions on `ON DELETE CASCADE` vs `ON DELETE SET NULL` in a tree-shaped foreign-key table."
+          "how_gate_asks_it": "GATE gives a small 4-to-6-row table and asks for the exact number of rows (or exact sum/average) returned by a query featuring `NOT IN` with a `NULL`, `EXISTS`/`NOT EXISTS` correlation, `GROUP BY`/`HAVING`, or `LEFT OUTER JOIN` with a filter in `ON` vs `WHERE`. Always execute the query manually in the exact SQL order and test `NULL` comparisons using the 3-valued truth table — never assume `NULL <> 5` is true! Also expect 1-mark questions on `ON DELETE CASCADE` vs `ON DELETE SET NULL` in a tree-shaped foreign-key table.",
+          "textbook_ref": "Korth 6th Ed, Ch. 3.6-3.8 & Ch. 4.1, 4.4 (NULLs, Aggregates, Subqueries, Joins & Referential Integrity), pp. 83-98, 113-120, 128-135"
+        },
+        {
+          "topic_id": "sql_grouping_aggregates_and_null_logic",
+          "number": "8",
+          "title": "GROUP BY, HAVING, Aggregates & 3-Valued NULL Logic",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "GROUP BY, HAVING, COUNT(*) vs COUNT(col), AVG SUM MIN MAX, NULL 3-Valued Logic, IS NULL, NOT IN Trap, Empty Table Aggregates",
+          "textbook_ref": "Korth 6th Ed, Ch. 3.6-3.7 (Null Values & Aggregate Functions), pp. 83-90",
+          "big_idea": "Aggregates ignore NULLs — except `COUNT(*)`, which counts every row — while `WHERE` keeps strictly `TRUE` rows under 3-valued logic (`TRUE`, `FALSE`, `UNKNOWN`) and treats `NULL` as equal to `NULL` only inside `GROUP BY`, `DISTINCT`, and set operators!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why NULL acts 'unknown' in WHERE yet 'equal' in GROUP BY",
+              "body": "SQL has a famous split personality with `NULL` (Korth pp. 83-89). Inside **Boolean predicates** (`WHERE`, `HAVING`, `ON`, `JOIN`), `NULL` means *unknown*: `NULL = NULL` evaluates to `UNKNOWN`, `10 + NULL` evaluates to `NULL`, and `WHERE` drops both `FALSE` and `UNKNOWN` rows! You must test for missing values using `IS NULL` or `IS NOT NULL`.\n\nInside **grouping and deduplication** (`GROUP BY`, `DISTINCT`, `UNION`, `INTERSECT`, `EXCEPT`), however, SQL treats two `NULL` values as **identical**! That is why every row with `region IS NULL` lands together in a single `NULL` bucket during `GROUP BY region` instead of scattering into separate groups."
+            },
+            {
+              "type": "formula",
+              "title": "Aggregate NULL-Skipping Identity & Empty-Set Values",
+              "latex": "$$\\text{AVG}(c) = \\frac{\\text{SUM}(c)}{\\text{COUNT}(c)} \\;\\neq\\; \\frac{\\text{SUM}(c)}{\\text{COUNT}(*)} \\quad (\\text{when } c \\text{ has NULLs})$$",
+              "meaning": "Every column aggregate (`COUNT(c)`, `COUNT(DISTINCT c)`, `SUM(c)`, `AVG(c)`, `MIN(c)`, `MAX(c)`) skips all NULL values in column $c$, while `COUNT(*)` counts every row in the group even if every column is NULL.",
+              "variables": [
+                {
+                  "symbol": "$c$",
+                  "meaning": "Column passed into the aggregate function"
+                },
+                {
+                  "symbol": "$\\text{COUNT}(*)$",
+                  "meaning": "Counts total rows in the group (returns 0 on empty input)"
+                },
+                {
+                  "symbol": "$\\text{SUM/AVG/MIN/MAX}$",
+                  "meaning": "Return `NULL` (NOT 0!) on an empty table or all-NULL group"
+                }
+              ],
+              "tip": "Subtle empty-table trap: `SELECT COUNT(*) FROM EmptyT` returns **1 row containing `0`**, whereas `SELECT x, COUNT(*) FROM EmptyT GROUP BY x` returns **0 rows**!"
+            },
+            {
+              "type": "code",
+              "label": "SQL Example 8.1 — Verified in SQLite 3.49.1 (`WHERE` + `GROUP BY NULL` + `HAVING`)",
+              "code": "CREATE TABLE Sale(sid INT PRIMARY KEY, region TEXT, amt INT, discount INT);\n-- (1,'North',100,10), (2,'North',200,NULL), (3,'North',300,30),\n-- (4,'South',150,NULL), (5,'South',250,NULL),\n-- (6,NULL,80,5), (7,NULL,120,15), (8,'East',50,5);\n\nSELECT region, COUNT(*) AS cnt_all, COUNT(discount) AS cnt_disc,\n       SUM(discount) AS sum_disc, AVG(discount) AS avg_disc, AVG(amt) AS avg_amt\nFROM Sale\nWHERE amt >= 60\nGROUP BY region\nHAVING COUNT(*) >= 2\nORDER BY region;"
+            },
+            {
+              "type": "example",
+              "title": "Example 8.1 — Full Pipeline Trace with NULL Groups & Aggregates",
+              "problem": "Trace the SQL query above on the 8-row `Sale` table and list every output row (including exact `NULL` and `AVG` values).",
+              "walkthrough": [
+                "**1. `FROM` + `WHERE amt >= 60`:** drops row 8 (`'East'`, `amt=50`), leaving 7 rows.",
+                "**2. `GROUP BY region`:** forms **3 buckets** — `NULL` (`sid=6,7`: two `NULL`s group together!), `'North'` (`sid=1,2,3`), and `'South'` (`sid=4,5`).",
+                "**3. `HAVING COUNT(*) >= 2`:** all 3 buckets have size >= 2 (`2`, `3`, `2`), so all 3 survive.",
+                "**4. `SELECT` aggregates:**\n- `NULL` bucket: `COUNT(*)=2`, `COUNT(discount)=2`, `SUM(discount)=20`, `AVG(discount)=20/2=10.0`, `AVG(amt)=200/2=100.0`.\n- `'North'` bucket: `COUNT(*)=3`, `COUNT(discount)=2` (skips row 2!), `SUM=40`, `AVG(discount)=40/2=20.0` (NOT `40/3`!), `AVG(amt)=600/3=200.0`.\n- `'South'` bucket: `COUNT(*)=2`, `COUNT(discount)=0`, `SUM(discount)=NULL`, `AVG(discount)=NULL`, `AVG(amt)=400/2=200.0`."
+              ],
+              "answer": "3 rows (verified in SQLite): `(NULL, 2, 2, 20, 10.0, 100.0)`, `('North', 3, 2, 40, 20.0, 200.0)`, `('South', 2, 0, NULL, NULL, 200.0)`.",
+              "takeaway": "Remember `SUM` and `AVG` return `NULL` (not `0`) on an all-NULL group like `'South'`, while `COUNT(discount)` returns `0`."
+            },
+            {
+              "type": "explain",
+              "heading": "Empty tables and the 3-valued `NOT IN` annihilation formula",
+              "body": "Two classic GATE surprises happen when sets shrink or hold `NULL`. First, if a table is **completely empty** and you run an ungrouped aggregate (`SELECT COUNT(*), SUM(x) FROM EmptyT`), SQL always emits **1 summary row**: `(0, NULL)`. Add `GROUP BY x`, though, and SQL builds 0 groups first — returning **0 rows**!\n\nSecond, `IN` expands with **`OR`**, while `NOT IN` expands with **`AND`**! That tiny difference explains everything when a subquery contains even one `NULL`: `TRUE OR UNKNOWN` rescues `IN`, whereas `TRUE AND UNKNOWN = UNKNOWN` poisons `NOT IN` and wipes out **every single row**!"
+            },
+            {
+              "type": "formula",
+              "title": "3-Valued Expansion of `IN` vs `NOT IN` With a `NULL` Element",
+              "latex": "$$x \\in \\{v_1, \\dots, v_k, \\text{NULL}\\} \\equiv \\bigvee_i (x = v_i) \\lor \\text{UNKNOWN}, \\qquad x \\notin \\{v_1, \\dots, v_k, \\text{NULL}\\} \\equiv \\bigwedge_i (x \\neq v_i) \\land \\text{UNKNOWN}$$",
+              "meaning": "Because `AND` with `UNKNOWN` can only yield `FALSE` or `UNKNOWN` (never `TRUE`), a single `NULL` inside a `NOT IN` list guarantees 0 rows pass `WHERE`!",
+              "variables": [
+                {
+                  "symbol": "$v_i$",
+                  "meaning": "Non-NULL values returned by the subquery"
+                },
+                {
+                  "symbol": "$\\text{UNKNOWN}$",
+                  "meaning": "Result of comparing `x = NULL` or `x <> NULL`"
+                }
+              ],
+              "tip": "If `x` itself is `NULL`, then `NULL IN (1, 2)` is `UNKNOWN` (dropped) too! Always sanitize `NOT IN` subqueries with `WHERE col IS NOT NULL`."
+            },
+            {
+              "type": "example",
+              "title": "Example 8.2 — Empty-Table Aggregates & `IN` vs `NOT IN` Verification",
+              "problem": "Given empty `EmptyT(x)`, `Items(id) = {(1),(2),(3),(4)}`, and `Bad(id) = {(2),(NULL)}`, find the exact output of:\n(a) `SELECT COUNT(*), COUNT(x), SUM(x), AVG(x), MIN(x), MAX(x) FROM EmptyT;`\n(b) `SELECT x, COUNT(*) FROM EmptyT GROUP BY x;`\n(c) `Items.id IN (SELECT id FROM Bad)` vs `NOT IN (SELECT id FROM Bad)` vs `NOT IN (SELECT id FROM Bad WHERE id IS NOT NULL)`.",
+              "walkthrough": [
+                "For (a), ungrouped aggregates over 0 rows emit **1 row**: `COUNT(*)=0`, `COUNT(x)=0`, and `SUM=AVG=MIN=MAX=NULL` → `(0, 0, NULL, NULL, NULL, NULL)`.",
+                "For (b), `GROUP BY x` over 0 input rows forms **0 buckets**, so the query outputs **0 rows (empty set)**!",
+                "For (c), `IN (2, NULL)` checks `id = 2 OR id = NULL`: only `id=2` gives `TRUE OR UNKNOWN = TRUE`, returning **`(2)`**.",
+                "`NOT IN (2, NULL)` checks `id <> 2 AND id <> NULL`: `id=2` gives `FALSE`, and `1, 3, 4` give `TRUE AND UNKNOWN = UNKNOWN` — returning **0 rows**! Adding `WHERE id IS NOT NULL` narrows the subquery to `{2}`, returning **`(1), (3), (4)`**."
+              ],
+              "answer": "(a) **`(0, 0, NULL, NULL, NULL, NULL)`** (1 row); (b) **0 rows**; (c) `IN` → **`{2}`**, `NOT IN` → **`∅`**, fixed `NOT IN` → **`{1, 3, 4}`** (all verified in SQLite!).",
+              "takeaway": "Wait for SQL's extra quirk: `WHERE` forbids aggregates (`WHERE COUNT(*) > 1` is illegal!), and `ORDER BY` is the *only* standard clause that can always reference `SELECT` aliases."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Table `Scores(pid, team, pts)` holds `(1,'A',10), (2,'A',NULL), (3,'A',30), (4,'B',NULL), (5,'B',NULL), (6,'C',5), (7,'C',15)`. What exact rows are returned by `SELECT team, COUNT(*), COUNT(pts), AVG(pts) FROM Scores GROUP BY team HAVING AVG(pts) >= 10 ORDER BY team;`?",
+              "hint": "Check `AVG(pts)` per team ignoring `NULL`s — what happens to team `'B'` whose `AVG(pts)` is `NULL` when tested against `>= 10`?",
+              "solution": "- Team `'A'`: `COUNT(*)=3`, `COUNT(pts)=2`, `AVG(pts)=(10+30)/2=20.0` (`>= 10` TRUE → keep!).\n- Team `'B'`: `COUNT(*)=2`, `COUNT(pts)=0`, `AVG(pts)=NULL` (`NULL >= 10` is `UNKNOWN` → **dropped!**).\n- Team `'C'`: `COUNT(*)=2`, `COUNT(pts)=2`, `AVG(pts)=(5+15)/2=10.0` (`>= 10` TRUE → keep!).\nOutput (verified in SQLite): **`('A', 3, 2, 20.0)` and `('C', 2, 2, 10.0)`** (2 rows)."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests exact SQL semantics on tiny 5-8 row tables: expect `GROUP BY` on a nullable column, `HAVING AVG(x) >= k` dropping an all-NULL group (`UNKNOWN`!), `SUM/COUNT(*)` vs `AVG`, empty-table `COUNT(*)` (`1` row with `0`) vs `GROUP BY` (`0` rows), and `NOT IN` returning `0` rows when a single `NULL` hides in the subquery!"
+        },
+        {
+          "topic_id": "sql_subqueries_outer_joins_views_cascades",
+          "number": "9",
+          "title": "Nested/Correlated Subqueries, Outer Joins, Views & Cascades",
+          "difficulty": "High-Scoring",
+          "est_minutes": 19,
+          "pyq_focus": "Correlated Subquery, EXISTS NOT EXISTS, ANY SOME ALL, Outer Join ON vs WHERE, Views Updatability, ON DELETE CASCADE SET NULL",
+          "textbook_ref": "Korth 6th Ed, Ch. 3.8-3.9 & Ch. 4.1-4.4 (Nested Subqueries, Outer Joins, Views & Integrity Constraints), pp. 90-103, 113-135",
+          "big_idea": "Mastering nested SQL means separating *uncorrelated* (runs once) from *correlated* (runs per outer row) subqueries, remembering empty-set truths for `ANY` vs `ALL`, keeping outer-join filters inside `ON`, and knowing which views can be updated or how `CASCADE` ripples through foreign keys.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Quantified comparisons (`ANY`/`SOME`/`ALL`) and `EXISTS` correlation",
+              "body": "SQL offers three workhorse subquery tests. **`EXISTS (subquery)`** returns `TRUE` iff the inner query yields at least 1 row (so `SELECT 1` is fine — it ignores column values completely!), and **`NOT EXISTS`** returns `TRUE` iff the inner query is empty. In a **correlated subquery**, the inner `WHERE` references an outer alias (e.g., `e2.dept = e1.dept`), so conceptually SQL re-runs the inner query once for every candidate outer row.\n\n**`ANY`** (synonym `SOME`) returns `TRUE` if the comparison holds for **at least one** value in the subquery (`OR` across rows!). **`ALL`** returns `TRUE` only if it holds for **every** value (`AND` across rows!). That leads to two subtle exam edge cases: if the subquery returns the **empty set `∅`**, `x > ALL (∅)` is **vacuously `TRUE`** while `x > ANY (∅)` is **`FALSE`**! And if the subquery contains a **`NULL`**, `x > ALL (60, NULL)` becomes `x > 60 AND UNKNOWN` → **never `TRUE` (0 rows!)**."
+            },
+            {
+              "type": "formula",
+              "title": "Quantified Subquery Equivalence (`ANY` vs `ALL`)",
+              "latex": "$$x > \\text{ANY}(S) \\;\\equiv\\; x > \\min(S) \\;\\;(\\text{false if } S=\\emptyset), \\qquad x > \\text{ALL}(S) \\;\\equiv\\; x > \\max(S) \\;\\;(\\text{true if } S=\\emptyset,\\;\\text{empty if NULL}\\in S)$$",
+              "meaning": "`ANY` acts like a giant `OR` (beats the weakest element in $S$), while `ALL` acts like a giant `AND` (must beat every element, so even one `NULL` makes it fail!).",
+              "variables": [
+                {
+                  "symbol": "$S$",
+                  "meaning": "Single-column set/bag returned by the inner subquery"
+                },
+                {
+                  "symbol": "$x > \\text{ALL}(\\emptyset)$",
+                  "meaning": "Vacuously `TRUE` for every non-NULL row (and even NULL rows!)"
+                }
+              ],
+              "tip": "Similarly, `= ANY (S)` is identical to `IN (S)`, and `<> ALL (S)` is identical to `NOT IN (S)` — inheriting the exact same `NULL` trap!"
+            },
+            {
+              "type": "code",
+              "label": "SQL Example 9.1 — `> ANY`, `> ALL` & Relational Division via Double `NOT EXISTS`",
+              "code": "-- Emp9: (1,'Asha','CSE',80), (2,'Bala','CSE',95), (3,'Cyrus','CSE',70),\n--       (4,'Dev','ECE',60), (5,'Esha','ECE',90), (6,'Farah','ME',55)\n-- Stu9: (1,'Anil'),(2,'Bina'),(3,'Cara') | Crs9: ('DB'),('OS')\n-- Reg9: (1,'DB'),(1,'OS'),(2,'DB'),(3,'DB'),(3,'OS')\n\n-- Query A: > ANY (ECE salaries = {60, 90})\n-- Query B: > ALL (ECE salaries = {60, 90})\n-- Query C (Division — students taking ALL courses in Crs9):\nSELECT s.sid, s.sname FROM Stu9 s\nWHERE NOT EXISTS (\n  SELECT c.cid FROM Crs9 c\n  WHERE NOT EXISTS (\n    SELECT 1 FROM Reg9 r WHERE r.sid = s.sid AND r.cid = c.cid\n  )\n) ORDER BY s.sid;"
+            },
+            {
+              "type": "example",
+              "title": "Example 9.1 — Tracing `> ANY`, `> ALL` & Double `NOT EXISTS`",
+              "problem": "Evaluate Queries A (`sal > ANY (ECE)`), B (`sal > ALL (ECE)`), and C (double `NOT EXISTS` division) on the tables above. Also state what Queries A and B return if `ECE` contained `{60, NULL}` instead!",
+              "walkthrough": [
+                "**Query A (`> ANY {60, 90}`):** equivalent to `sal > 60`. `Asha(80)`, `Bala(95)`, `Cyrus(70)`, and `Esha(90)` pass! (`Dev(60)` ties; `Farah(55)` is lower.) Output = **4 rows**.",
+                "**Query B (`> ALL {60, 90}`):** equivalent to `sal > 90`. Only **`Bala(95)`** strictly beats both `60` and `90`! Output = **1 row**.",
+                "If `ECE` held `{60, NULL}`: `> ANY` checks `sal > 60 OR UNKNOWN` → still returns everyone with `sal > 60` (`Asha, Bala, Cyrus, Esha`)! `> ALL` checks `sal > 60 AND UNKNOWN` → **`UNKNOWN` for everyone → 0 rows**!",
+                "**Query C (verified in SQLite):** for each student `s`, inner query searches for a course `c` in `{'DB', 'OS'}` that `s` did *NOT* take. `Anil` has both (no missing course → keep!). `Bina` misses `'OS'` (drop!). `Cara` has both (keep!). Output = **`(1,'Anil'), (3,'Cara')`**."
+              ],
+              "answer": "A: **4 rows** (`Asha, Bala, Cyrus, Esha`); B: **1 row** (`Bala`); with `NULL` in `ECE`: A still **4 rows**, B **0 rows**; C: **`(1,'Anil'), (3,'Cara')`**.",
+              "takeaway": "Double `NOT EXISTS` is immune to `NULL` traps inside non-matching rows — it is the safest SQL translation of Relational Division (`R ÷ S`)."
+            },
+            {
+              "type": "explain",
+              "heading": "Outer joins (`ON` vs `WHERE`), Updatable Views & `ON DELETE` Actions",
+              "body": "In `R LEFT OUTER JOIN S ON (cond)`, predicates on `S` placed inside **`ON`** filter `S` *before* unmatched `R`-rows get padded with `NULL` — so `|output| >= |R|` holds! Move that same predicate into **`WHERE`**, and SQL drops every `NULL`-padded row right after the join (because `NULL >= 50` is `UNKNOWN`), turning your `LEFT OUTER JOIN` into an `INNER JOIN`.\n\nA **virtual view** (`CREATE VIEW v AS SELECT ...`) stores only the query definition and expands at query time, whereas a **materialized view** caches the computed rows on disk and must be refreshed when base tables change. Korth (Ch. 4.2, p. 125) states SQL's classic **updatable view** conditions: `FROM` lists **exactly one** base relation, `SELECT` contains only plain attribute names (no expressions, aggregates, or `DISTINCT`), no `GROUP BY`/`HAVING`, and any omitted base column must be nullable or have a `DEFAULT`. Finally, on foreign keys, **`ON DELETE CASCADE`** deletes referencing child rows recursively, **`ON DELETE SET NULL`** wipes only direct children's FK to `NULL`, and **`RESTRICT` / `NO ACTION`** rejects the parent delete while children exist."
+            },
+            {
+              "type": "formula",
+              "title": "`LEFT OUTER JOIN`: `ON` Filter vs `WHERE` Filter Cardinality Law",
+              "latex": "$$|R| \\;\\le\\; \\left|R \\mathbin{\\bowtie_{\\text{L}}} S \\text{ ON } (j \\land p_S)\\right|, \\qquad 0 \\;\\le\\; \\left|\\sigma_{p_S}\\!\\left(R \\mathbin{\\bowtie_{\\text{L}}} S \\text{ ON } j\\right)\\right| \\;\\le\\; |R| \\cdot |S|$$",
+              "meaning": "Putting a right-table filter $p_S$ inside `ON` guarantees every left-table row survives (padded with `NULL` if needed); putting a strict non-NULL filter $p_S$ inside `WHERE` discards all `NULL`-padded rows!",
+              "variables": [
+                {
+                  "symbol": "$j$",
+                  "meaning": "Join matching condition between $R$ and $S$"
+                },
+                {
+                  "symbol": "$p_S$",
+                  "meaning": "Predicate on right-table $S$ (e.g., `S.pay >= 50`)"
+                }
+              ],
+              "tip": "To find *only* unmatched left rows (anti-join in SQL!), intentionally put `WHERE S.pk IS NULL` after a `LEFT OUTER JOIN` — because `IS NULL` evaluates to `TRUE`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 9.2 — `ON` vs `WHERE` & `CASCADE` vs `SET NULL` (Verified in SQLite)",
+              "problem": "(a) `Dept9(did, dname) = {(10,'CSE'),(20,'ECE'),(30,'ME')}` and `Staff9(eid, did, pay) = {(1,10,90),(2,10,40),(3,20,30)}`. Compare `LEFT JOIN` with `s.pay >= 50` in `ON` vs in `WHERE`.\n(b) Self-referencing `Org(eid PK, mgr FK REFERENCES Org(eid))` holds `(1,NULL), (2,1), (3,1), (4,2), (5,2), (6,3), (7,4)`. Run `DELETE FROM Org WHERE eid = 2;` under `ON DELETE CASCADE` vs `ON DELETE SET NULL`. Which rows remain?",
+              "walkthrough": [
+                "For (a) with `s.pay >= 50` inside **`ON`**: only `Staff9` row `(1,10,90)` qualifies to pair with `CSE`. Both `ECE` and `ME` still appear, padded with `NULL`! Output = **3 rows**: `('CSE', 1, 90), ('ECE', NULL, NULL), ('ME', NULL, NULL)`.",
+                "For (a) with `s.pay >= 50` inside **`WHERE`**: first the left join produces `(CSE,1,90), (CSE,2,40), (ECE,3,30), (ME,NULL,NULL)`. Then `WHERE s.pay >= 50` drops rows with `40`, `30`, and `NULL`! Output = **1 row**: `('CSE', 1, 90)`.",
+                "For (b) **`ON DELETE CASCADE`**: deleting `2` recursively deletes its direct reports `4` and `5`, and `4`'s deletion cascades to `7`! Remaining rows: **`(1,NULL), (3,1), (6,3)`** (3 rows remain; 4 deleted!).",
+                "For (b) **`ON DELETE SET NULL`**: deleting `2` sets `mgr = NULL` ONLY on direct reports `4` and `5` — nobody else is deleted or modified! Remaining rows: **`(1,NULL), (3,1), (4,NULL), (5,NULL), (6,3), (7,4)`** (6 rows remain!)."
+              ],
+              "answer": "(a) `ON`: **3 rows**; `WHERE`: **1 row**. (b) `CASCADE`: **3 rows** (`1,3,6`); `SET NULL`: **6 rows** (`1,3,4,5,6,7`, with `4,5` having `mgr=NULL`).",
+              "takeaway": "In SQLite, foreign-key enforcement is off until you run `PRAGMA foreign_keys = ON;` — always trace the entire reporting subtree for `CASCADE` and only *depth-1* children for `SET NULL`!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Using `Emp9` from Example 9.1 (`CSE:{80,95,70}`, `ECE:{60,90}`, `ME:{55}`), what rows does this correlated query return?\n`SELECT e1.dept, e1.ename, e1.sal FROM Emp9 e1 WHERE (SELECT COUNT(DISTINCT e2.sal) FROM Emp9 e2 WHERE e2.dept = e1.dept AND e2.sal > e1.sal) < 2 ORDER BY e1.dept, e1.sal DESC;`\nAlso, is `CREATE VIEW DeptAvg AS SELECT dept, AVG(sal) AS avg_s FROM Emp9 GROUP BY dept;` updatable under SQL rules?",
+              "hint": "Read the subquery in plain English: 'How many distinct salaries in *my* department are strictly higher than *mine*?' If `< 2` (i.e. 0 or 1), what rank am I?",
+              "solution": "- It selects the **top-2 distinct salaries per department**! Output (verified in SQLite, 5 rows): `('CSE','Bala',95)`, `('CSE','Asha',80)`, `('ECE','Esha',90)`, `('ECE','Dev',60)`, `('ME','Farah',55)`. (`Cyrus(70)` has 2 higher salaries `{80,95}` in `CSE`, so dropped!)\n- **`DeptAvg` is NOT updatable** — it uses both `GROUP BY` and an aggregate (`AVG(sal)`), so there is no unique base row to modify or insert!"
+            }
+          ],
+          "how_gate_asks_it": "GATE tests `COUNT(DISTINCT e2.sal) < k` correlated top-k queries, `> ALL` on empty/`NULL` sets, `LEFT OUTER JOIN` (`ON` vs `WHERE`), updatable vs non-updatable views, and cascading deletes on self-referencing tables. Read every subquery from the inside out on 1 outer row first, and remember `WHERE` filters *after* `NULL` padding!"
         },
         {
           "topic_id": "functional_dependencies_and_keys",
-          "number": "4",
+          "number": "10",
           "title": "Functional Dependencies, Attribute Closure & Candidate Keys",
           "difficulty": "Core Exam",
           "est_minutes": 18,
@@ -1099,6 +1833,27 @@
               "type": "explain",
               "heading": "Finding candidate keys fast using essential attributes",
               "body": "A **superkey** is any column set $X$ whose closure reaches every column ($X^+ = R$). A **candidate key (CK)** is a *minimal* superkey — remove even one column and it stops determining the whole table. Checking all $2^n$ subsets by brute force is slow, so use the **essential attribute shortcut** first!\n\nSplit all attributes into 3 buckets by scanning the FD list: (1) **Essential ($E$)** — attributes that *never* appear on the RHS of any non-trivial FD (including attributes absent from all FDs). Since no rule can ever produce them, **every** candidate key MUST contain all of $E$! (2) **RHS-only** — attributes appearing only on the RHS, never on any LHS (they never unlock anything new, so they can *never* belong to any minimal CK!). (3) **Both sides** — test adding these to $E$ in increasing subset size until you reach $R$."
+            },
+            {
+              "type": "formula",
+              "title": "Essential Attributes & Superkey Count Shortcut",
+              "latex": "$$E = R \\setminus \\text{RHS}(F) \\subseteq K, \\qquad \\#\\text{SK}(K_1, K_2) = 2^{n-|K_1|} + 2^{n-|K_2|} - 2^{n-|K_1 \\cup K_2|}$$",
+              "meaning": "Every attribute missing from all non-trivial RHS sets ($E$) must belong to every candidate key $K$; once all CKs are found, inclusion-exclusion counts the exact superkeys without listing subsets.",
+              "variables": [
+                {
+                  "symbol": "$E$",
+                  "meaning": "Essential attributes (LHS-only plus attributes absent from all FDs)"
+                },
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total number of attributes in relation schema $R$"
+                },
+                {
+                  "symbol": "$K_1, K_2$",
+                  "meaning": "Distinct candidate keys (extend inclusion-exclusion for $\\ge 3$ CKs)"
+                }
+              ],
+              "tip": "Prune RHS-only attributes (appearing only on RHS, never LHS) immediately — they can **never** belong to any candidate key!"
             },
             {
               "type": "example",
@@ -1188,11 +1943,201 @@
               "solution": "- RHS covers $\\{C, D, A, E, F\\}$, so **$B$** is essential. Also $E$ and $F$ are fully determined by $B$ alone ($B^+ = \\{B, E, F\\}$), so neither $E$ nor $F$ can ever appear in a CK.\n- Adding any one of $A, C, D$ triggers the cycle $A \\to C \\to D \\to A$ (via $AB \\to C, C \\to D, D \\to A$). So CKs = **`{AB, BC, BD}`**.\n- Prime attributes = **`{A, B, C, D}`**; non-prime = **`{E, F}`**.\n- Superkeys ($n = 6$): $3 \\cdot 2^{6-2} - 3 \\cdot 2^{6-3} + 2^{6-4} = 48 - 24 + 4 =$ **`28`**."
             }
           ],
-          "how_gate_asks_it": "Candidate-key and superkey-counting questions are staples of GATE DBMS — watch for cyclic FDs ($A \\to B \\to C \\to A$) that quietly multiply the number of CKs and cause double-counting if you skip inclusion-exclusion! For minimal cover questions, GATE loves asking 'which FD is redundant?' or 'are these two FD sets equivalent?' — test equivalence cleanly by checking whether every FD $X \\to Y$ in $F_1$ satisfies $Y \\subseteq X^+_{F_2}$, and vice versa."
+          "how_gate_asks_it": "Candidate-key and superkey-counting questions are staples of GATE DBMS — watch for cyclic FDs ($A \\to B \\to C \\to A$) that quietly multiply the number of CKs and cause double-counting if you skip inclusion-exclusion! For minimal cover questions, GATE loves asking 'which FD is redundant?' or 'are these two FD sets equivalent?' — test equivalence cleanly by checking whether every FD $X \\to Y$ in $F_1$ satisfies $Y \\subseteq X^+_{F_2}$, and vice versa.",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.4.1-8.4.4 (FD Theory, Axioms, Closure & Canonical Cover), pp. 338-348"
+        },
+        {
+          "topic_id": "armstrong_axioms_and_candidate_keys",
+          "number": "11",
+          "title": "Armstrong's Axioms, Soundness/Completeness & All Candidate Keys",
+          "difficulty": "Core Exam",
+          "est_minutes": 18,
+          "pyq_focus": "Armstrong Axioms, Soundness and Completeness, Derived Rules, Attribute Closure, Trivial FD Count, Systematic Candidate Keys",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.4.1-8.4.2 (Armstrong's Axioms, Closure & Candidate Keys), pp. 338-344",
+          "big_idea": "Armstrong's 3 tiny axioms are both **sound** (never invent a lie) and **complete** (never miss a truth) for functional dependencies — and pairing attribute closure $X^+$ with a 4-bucket attribute sort guarantees you find **every** candidate key without ever missing a cyclic key.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Armstrong's 3 axioms: sound, complete & the 3 derived shortcuts",
+              "body": "Formally, a functional dependency $X \\to Y$ holds on relation $r(R)$ if whenever two tuples agree on $X$ ($t_1[X] = t_2[X]$), they must also agree on $Y$ ($t_1[Y] = t_2[Y]$). An FD is **trivial** if $Y \\subseteq X$ (always holds on every instance!). **Armstrong's Axioms** are the 3 core rules (Korth p. 339):\n1. **Reflexivity:** if $Y \\subseteq X$, then $X \\to Y$.\n2. **Augmentation:** if $X \\to Y$, then $\\gamma X \\to \\gamma Y$ (adding the same attributes to both sides).\n3. **Transitivity:** if $X \\to Y$ and $Y \\to Z$, then $X \\to Z$.\n\nTwo theorems explain why we trust them completely: **Soundness** means every FD derived using the axioms genuinely holds on *every* legal instance satisfying $F$ (no false FDs!). **Completeness** means *every* FD logically implied by $F$ (in $F^+$) *can* be derived using just those 3 axioms! How is completeness proved? For any $X$, build a 2-tuple table agreeing *only* on $X^+$ and disagreeing everywhere else — it satisfies $F$, so any FD $X \\to Y$ not derivable from the axioms breaks on those 2 rows! From the core 3, we derive **Union**, **Decomposition** (RHS only!), and **Pseudotransitivity** ($X \\to Y, WY \\to Z \\implies WX \\to Z$)."
+            },
+            {
+              "type": "formula",
+              "title": "Counting Total & Trivial FDs on $n$ Attributes",
+              "latex": "$$\\#\\text{Total FDs} = 2^{2n} = 4^n, \\qquad \\#\\text{Trivial FDs} = 3^n, \\qquad \\#\\text{Non-Trivial FDs} = 4^n - 3^n$$",
+              "meaning": "Each attribute can independently appear on the LHS, RHS, both, or neither (4 choices -> $4^n$ total FDs, counting empty sets); restricting to trivial FDs ($Y \\subseteq X$) forbids '(not in LHS, in RHS)', leaving 3 choices per attribute -> $3^n$.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Number of attributes in relation schema $R$"
+                },
+                {
+                  "symbol": "$Y \\subseteq X$",
+                  "meaning": "Condition defining a trivial FD (always valid, even with zero rules)"
+                }
+              ],
+              "tip": "Check $n = 3$: $4^3 = 64$ total FDs, $3^3 = 27$ trivial FDs, $37$ non-trivial FDs (verified in Python!). Subtract $2^n$ if $\\emptyset \\to \\emptyset$ is excluded from non-trivial counting — wait, $\\emptyset \\subseteq \\emptyset$ is already inside $3^n$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.1 — Formal Axiom Proofs & Disproving LHS Decomposition",
+              "problem": "Given $F = \\{A \\to B,\\; A \\to C,\\; CG \\to H,\\; CG \\to I,\\; B \\to H\\}$ (Korth p. 339):\n(a) Prove $AG \\to I$ and $CG \\to HI$ step-by-step using ONLY Armstrong's 3 axioms (or explicitly derived rules).\n(b) Disprove the false claim \"$AB \\to C \\implies A \\to C$\" using a concrete 2-row table.",
+              "walkthrough": [
+                "**Prove $CG \\to HI$:** From $CG \\to H$ and $CG \\to I$, apply **Union** (which itself comes from augmenting $CG \\to H$ by $CG$ to get $CG \\to CGH$, augmenting $CG \\to I$ by $CGH$ to get $CGH \\to CGHI$, transitivity → $CG \\to CGHI$, then reflexivity + transitivity → $CG \\to HI$).",
+                "**Prove $AG \\to I$:** (1) Augment $A \\to C$ with $G$ → $AG \\to CG$. (2) By **Transitivity** on $AG \\to CG$ and $CG \\to I$, derive **$AG \\to I$**! (Or shortcut: **Pseudotransitivity** directly on $A \\to C$ and $CG \\to I$!)",
+                "**Disprove $AB \\to C \\implies A \\to C$:** Consider 2 rows for `(A, B, C)`: `(1, 10, 100)` and `(1, 20, 200)`. Does $AB \\to C$ hold? YES (no two rows share the same `(A, B)` pair!). Does $A \\to C$ hold? **NO** (both rows have `A = 1`, yet `C` is `100` vs `200`!)."
+              ],
+              "answer": "(a) $CG \\to HI$ (Union) and $AG \\to I$ (Augmentation + Transitivity); (b) Disproved by `{(1,10,100), (1,20,200)}`.",
+              "takeaway": "To disprove *any* bogus FD inference rule on an exam, try constructing a 2-tuple table agreeing on the target's LHS and disagreeing on its RHS!"
+            },
+            {
+              "type": "explain",
+              "heading": "The 4-bucket attribute classifier for finding ALL candidate keys",
+              "body": "Brute-forcing all $2^n$ subsets fails fast when $n = 6$ (64 subsets!) or $n = 7$ (128 subsets!). Instead, classify every attribute of $R$ into **4 disjoint buckets** by scanning all non-trivial FDs (after ignoring any trivial attribute repeated on both sides of the same FD):\n- **Bucket N (Neither side):** Never appears in any FD. **MUST** be in every CK.\n- **Bucket L (LHS only):** Never appears on any RHS. **MUST** be in every CK.\n- **Bucket R (RHS only):** Never appears on any LHS. **NEVER** in any minimal CK (cannot trigger any new FD — drop immediately!).\n- **Bucket B (Both LHS & RHS):** The *only* attributes you ever need to branch on!"
+            },
+            {
+              "type": "formula",
+              "title": "Essential & Excluded Candidate Key Sandwich Bound",
+              "latex": "$$E = (L \\cup N) \\;\\subseteq\\; K \\;\\subseteq\\; (R_{\\text{all}} \\setminus O_{\\text{RHS}}) = E \\cup B$$",
+              "meaning": "Every candidate key $K$ must contain all essential attributes $E$ (never on any non-trivial RHS), and can never contain any RHS-only attribute $O_{\\text{RHS}}$ — shrinking the search purely to subsets of $B$ added to $E$!",
+              "variables": [
+                {
+                  "symbol": "$E = L \\cup N$",
+                  "meaning": "Essential attributes (LHS-only plus attributes absent from all FDs)"
+                },
+                {
+                  "symbol": "$O_{\\text{RHS}}$",
+                  "meaning": "Attributes appearing ONLY on RHS (strictly non-prime!)"
+                },
+                {
+                  "symbol": "$B$",
+                  "meaning": "Attributes appearing on BOTH sides (search space in BFS level order)"
+                }
+              ],
+              "tip": "Always test subsets of $B$ in **increasing size** ($0, 1, 2, \\dots$), and **prune** any subset that already contains a discovered candidate key — that guarantees you find ALL minimal CKs!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.2 — Systematic 4-Bucket Search on a 6-Attribute Cyclic Schema",
+              "problem": "Relation $R(A, B, C, D, E, F)$ has $F = \\{AB \\to C,\\; C \\to D,\\; D \\to B,\\; C \\to E,\\; E \\to F\\}$. Classify all 6 attributes into the 4 buckets, find **ALL candidate keys**, list prime vs non-prime attributes, and count superkeys.",
+              "walkthrough": [
+                "Scan LHS union = `{A, B, C, D, E}`; RHS union = `{C, D, B, E, F}`.",
+                "4 buckets: **N** = `∅`; **L (essential)** = `{A}`; **R (never in CK)** = `{F}`; **B (branch set)** = `{B, C, D, E}`.",
+                "Size 0 (`E` alone): $A^+ = \\{A\\}$ (not a key).",
+                "Size 1 (try `A` + each attribute of `B`): note $E$ only unlocks `F` ($E^+ = \\{E, F\\}$, never enters the `B-C-D` cycle!). Test:\n- $(AB)^+ = \\{A, B, C, D, E, F\\} = R$ (**CK!**)\n- $(AC)^+ = \\{A, C, D, B, E, F\\} = R$ (**CK!**)\n- $(AD)^+ = \\{A, D, B, C, E, F\\} = R$ (**CK!**)\n- $(AE)^+ = \\{A, E, F\\} \\neq R$ (not a key).",
+                "Size 2+: any subset of `{B, C, D, E}` of size >= 2 containing `B`, `C`, or `D` is a proper superset of `{AB, AC, AD}` — pruned! And `E` alone is the only remaining option (already failed). So **ALL CKs = `{AB, AC, AD}`**! Prime = `{A, B, C, D}`, Non-prime = `{E, F}`.",
+                "Superkeys ($n = 6$): pick any non-empty subset of `{B,C,D}` ($2^3 - 1 = 7$) and independently pick any subset of `{E, F}` ($2^2 = 4$) → $7 \\times 4 = \\mathbf{28}$ superkeys!"
+              ],
+              "answer": "CKs = **`{AB, AC, AD}`**; Prime = `{A, B, C, D}`; Non-prime = `{E, F}`; Superkeys = **`28`** (verified by brute-force in Python!).",
+              "takeaway": "Watch out for Bucket B traps like `E` — just because `E` appears on an LHS (`E -> F`) doesn't mean it belongs to a CK! Always test closures explicitly."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Find ALL candidate keys, prime vs non-prime attributes, and the exact number of superkeys for $R(A, B, C, D, E, F)$ with $F = \\{A \\to B,\\; B \\to C,\\; C \\to A,\\; CD \\to E,\\; E \\to F\\}$.",
+              "hint": "Put all 6 attributes in the 4 buckets first — notice the 3-cycle `A -> B -> C -> A` and what `E` unlocks!",
+              "solution": "- Buckets: `N = ∅`, `L = {D}` (essential!), `R = {F}` (excluded!), `B = {A, B, C, E}`.\n- Test `D+ = {D}`. Test adding 1 from `B`: `(AD)+ = {A,B,C,D,E,F}`, `(BD)+ = R`, `(CD)+ = R` (all 3 are CKs!), `(ED)+ = {D,E,F}` (fails).\n- **CKs = `{AD, BD, CD}`**; Prime = `{A, B, C, D}`; Non-prime = `{E, F}`.\n- Superkeys = $(2^3 - 1) \\times 2^2 = 7 \\times 4 =$ **`28`** (verified by brute-force over all 64 subsets in Python!)."
+            }
+          ],
+          "how_gate_asks_it": "GATE routinely combines Armstrong rules with a 5- or 6-attribute schema asking 'How many candidate keys?' or 'Which attribute is prime?'. Always remove trivial `A` from `AB -> AC` before classifying Buckets L and R, check every branch of Bucket B in BFS order, and never stop after finding just 1 key!"
+        },
+        {
+          "topic_id": "fd_equivalence_minimal_cover_superkeys",
+          "number": "12",
+          "title": "FD Equivalence, Canonical Cover & Superkey Counting",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Equivalence of FD Sets, Canonical Cover, Minimal Cover, Extraneous Attribute, Superkey Counting, Inclusion Exclusion, Sperner Bound",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.4.3-8.4.4 (Extraneous Attributes & Canonical Cover), pp. 344-348",
+          "big_idea": "Two completely different-looking FD sets can encode the exact same rules (`F+ = G+`), and inclusion-exclusion turns overlapping candidate keys of *any* sizes into an exact superkey count — no brute-force subset listing needed!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Testing FD-set equivalence cleanly without computing $F^+$",
+              "body": "Two FD sets $F$ and $G$ are **equivalent** ($F^+ = G^+$) when **$F$ covers $G$** (every FD in $G$ is implied by $F$) *AND* **$G$ covers $F$** (every FD in $F$ is implied by $G$). Checking *one* direction alone only proves containment ($G^+ \\subseteq F^+$), not equivalence!\n\nTo test whether $F$ covers $G$ in milliseconds, simply loop over every FD $X \\to Y \\in G$, compute $X^+_F$ (the closure of $X$ using **$F$**'s rules), and verify $Y \\subseteq X^+_F$. Never waste time trying to generate the exponential closure $F^+$!"
+            },
+            {
+              "type": "formula",
+              "title": "FD-Set Equivalence & Extraneous Attribute Exact Tests",
+              "latex": "$$F^+ = G^+ \\iff \\big(\\forall (X \\to Y) \\in G:\\; Y \\subseteq X^+_F\\big) \\;\\land\\; \\big(\\forall (X \\to Y) \\in F:\\; Y \\subseteq X^+_G\\big)$$",
+              "meaning": "Two sets of functional dependencies are identical in meaning iff every rule in each set can be deduced via attribute closure from the other set.",
+              "variables": [
+                {
+                  "symbol": "$X^+_F$",
+                  "meaning": "Attribute closure of $X$ computed using ONLY the FDs inside $F$"
+                },
+                {
+                  "symbol": "$A \\in X \\text{ extr.}$",
+                  "meaning": "LHS attr $A$ in $X \\to Y$ is extraneous iff $Y \\subseteq (X - \\{A\\})^+_F$ (do NOT replace $X \\to Y$ first!)"
+                }
+              ],
+              "tip": "Critical Korth p. 345 bug catcher: when testing whether $A$ is extraneous on the **LHS** of $X \\to Y$, compute $(X - \\{A\\})^+$ under the **original unchanged $F$**! (For testing **RHS** extraneousness of $A$, remove $A$ from $Y$ *before* computing $X^+$!)"
+            },
+            {
+              "type": "explain",
+              "heading": "Why canonical (minimal) cover is NOT unique",
+              "body": "A **canonical (minimal) cover** $F_c$ of $F$ satisfies three properties: **(1)** no extraneous attributes on any LHS, **(2)** no extraneous attributes on any RHS (i.e., after splitting RHS to singletons, no redundant FD), and **(3)** every LHS is unique (in Korth's union form `A -> BC`) or kept as singleton RHS rules (in GATE's split form `A -> B, A -> C`).\n\nNotice something GATE tests frequently: **a minimal cover is NOT always unique!** Think of a 3-cycle where every attribute determines both others (`A -> BC, B -> CA, C -> AB`): dropping one direction gives `{A -> B, B -> C, C -> A}`, while dropping the opposite direction gives `{A -> C, C -> B, B -> A}` — both are completely valid minimal covers with the exact same closure $F^+$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.1 — FD Equivalence & Two Valid Minimal Covers",
+              "problem": "(a) Check whether $F_1 = \\{A \\to B,\\; AB \\to C,\\; D \\to AC,\\; D \\to E\\}$ is equivalent to $F_2 = \\{A \\to BC,\\; D \\to AE\\}$.\n(b) Show that $F_3 = \\{A \\to BC,\\; B \\to CA,\\; C \\to AB\\}$ has **two distinct valid minimal covers**.",
+              "walkthrough": [
+                "**Part (a) — Does $F_1$ cover $F_2$?** Under $F_1$: $A^+_{F_1} = \\{A, B, C\\} \\supseteq BC$ (`A -> BC` OK!); $D^+_{F_1} = \\{D, A, C, E, B\\} \\supseteq AE$ (`D -> AE` OK!).",
+                "**Does $F_2$ cover $F_1$?** Under $F_2$: $A^+_{F_2} = \\{A, B, C\\}$ covers both `A -> B` and `AB -> C`! $D^+_{F_2} = \\{D, A, E, B, C\\}$ covers both `D -> AC` and `D -> E`! Both directions pass → **$F_1 \\equiv F_2$**!",
+                "**Part (b) — Two minimal covers of $F_3$:** Split RHS to get 6 FDs: `{A->B, A->C, B->C, B->A, C->A, C->B}`.",
+                "In order 1, keep `A->B, B->C, C->A` and drop `A->C` (via `A->B->C`), `B->A` (via `B->C->A`), `C->B` (via `C->A->B`) → **$M_1 = \\{A \\to B,\\; B \\to C,\\; C \\to A\\}$**. In reverse order, keep the opposite cycle → **$M_2 = \\{A \\to C,\\; C \\to B,\\; B \\to A\\}$**! Both are minimal and $M_1^+ = M_2^+ = F_3^+$."
+              ],
+              "answer": "(a) **Equivalent** ($F_1^+ = F_2^+$); (b) Two valid minimal covers: **`{A->B, B->C, C->A}`** and **`{A->C, C->B, B->A}`**.",
+              "takeaway": "Always check *both* directions when asked if $F$ and $G$ are equivalent — a single counterexample FD missing in either direction immediately answers NO!"
+            },
+            {
+              "type": "explain",
+              "heading": "Superkey counting with unequal-size keys & Sperner's maximum CK bound",
+              "body": "When all candidate keys have the same size and share one common prefix, factoring is easy. When candidate keys have **different sizes and irregular overlaps** (like `{AB, BC, ACD}`), guessing fails — always use full **Inclusion-Exclusion**: add $2^{n - |K_i|}$ for each single CK, subtract $2^{n - |K_i \\cup K_j|}$ for every pair, add $2^{n - |K_i \\cup K_j \\cup K_k|}$ for every triple, alternating signs!\n\nWhat if GATE asks: *\"What is the MAXIMUM possible number of candidate keys in a relation with $n$ attributes?\"* No candidate key can be a subset of another (an **antichain**!). By **Sperner's Theorem**, the largest antichain of an $n$-element set takes all subsets of size $\\lfloor n/2 \\rfloor$ — giving exactly $\\binom{n}{\\lfloor n/2 \\rfloor}$ candidate keys!"
+            },
+            {
+              "type": "formula",
+              "title": "General Inclusion-Exclusion Superkey Count & Sperner's Bound",
+              "latex": "$$\\#\\text{SK} = \\sum_{\\emptyset \\neq S \\subseteq \\{1,\\dots,m\\}} (-1)^{|S|-1}\\, 2^{\\,n - \\left|\\bigcup_{i \\in S} K_i\\right|}, \\qquad \\#\\text{CK}_{\\max}(n) = \\binom{n}{\\lfloor n/2 \\rfloor}$$",
+              "meaning": "A subset of $R$ is a superkey iff it contains *at least one* candidate key $K_i$; inclusion-exclusion counts the union of those $m$ overlapping families with exact precision.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total number of attributes in relation $R$"
+                },
+                {
+                  "symbol": "$m$",
+                  "meaning": "Number of distinct candidate keys $K_1, \\dots, K_m$"
+                }
+              ],
+              "tip": "Double-check every pairwise/triple union carefully! For `n = 5`, max candidate keys = $\\binom{5}{2} = 10$ (equally $\\binom{5}{3} = 10$)."
+            },
+            {
+              "type": "example",
+              "title": "Example 12.2 — Inclusion-Exclusion for 3 Unequal-Size Overlapping CKs",
+              "problem": "Relation $R(A, B, C, D, E, F)$ ($n = 6$) has candidate keys $K_1 = AB$, $K_2 = BC$, and $K_3 = ACD$. Compute the exact total number of superkeys, and also compute the maximum possible number of CKs for a 5-attribute schema.",
+              "walkthrough": [
+                "**Single CKs (+):** $|AB| = 2 \\to 2^{6-2} = 16$; $|BC| = 2 \\to 2^{6-2} = 16$; $|ACD| = 3 \\to 2^{6-3} = 8$. Sum = $16 + 16 + 8 = 40$.",
+                "**Pairwise unions (−):** $|AB \\cup BC| = |ABC| = 3 \\to 2^{6-3} = 8$; $|AB \\cup ACD| = |ABCD| = 4 \\to 2^{6-4} = 4$; $|BC \\cup ACD| = |ABCD| = 4 \\to 2^{6-4} = 4$. Sum = $8 + 4 + 4 = 16$.",
+                "**Triple union (+):** $|AB \\cup BC \\cup ACD| = |ABCD| = 4 \\to 2^{6-4} = 4$.",
+                "Combine: $40 - 16 + 4 = \\mathbf{28}$ superkeys! (Quick sanity check on `{A,B,C,D}`: 7 of its 16 subsets contain `AB`, `BC`, or `ACD`, times $2^2 = 4$ ways to pick `{E, F}` = $7 \\times 4 = 28$!)",
+                "**Sperner's bound for $n = 5$:** $\\binom{5}{\\lfloor 5/2 \\rfloor} = \\binom{5}{2} = \\dfrac{5 \\times 4}{2} = \\mathbf{10}$ max CKs."
+              ],
+              "answer": "Superkeys = **`28`** (verified by brute-force over all 64 subsets in Python!); max CKs for $n = 5$ = **`10`**.",
+              "takeaway": "Notice the sneaky shortcut: attributes absent from *all* CKs (here `E, F`) just multiply the final count by $2^2 = 4$ — reducing a 6-attribute problem to a 4-attribute check!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(1) Find a minimal cover $F_c$ for $F = \\{A \\to B,\\; B \\to C,\\; C \\to D,\\; AB \\to D,\\; AC \\to E,\\; DE \\to F\\}$ and verify whether $G = \\{A \\to B,\\; B \\to C,\\; C \\to D,\\; A \\to E,\\; D \\to F\\}$ is equivalent to $F$.\n(2) Relation $R(A, B, C, D, E)$ has candidate keys `{A, BC, BD}`. Count the exact total number of superkeys!",
+              "hint": "In (1), trim LHS of `AB->D` and `AC->E` using the *full* current set before dropping redundant FDs! In (2), note `E` is absent from all CKs.",
+              "solution": "1. **`F_c = {A->B, B->C, C->D, A->E, DE->F}`** (`B` extraneous in `AB->D` via `A->B->C->D`, then `A->D` redundant; `C` extraneous in `AC->E` via `A->B->C` -> becomes `A->E`). **`G` is NOT equivalent to `F`**: `D+` under `F` is `{D}` (does NOT imply `D -> F`!).\n2. Inclusion-exclusion ($n = 5$): single $2^4 + 2^3 + 2^3 = 32$; pairs (`ABC`, `ABD`, `BCD`, all size 3) $-(4 + 4 + 4) = -12$; triple (`ABCD`, size 4) $+2$. Total = $32 - 12 + 2 =$ **`22`** superkeys (verified in Python!)."
+            }
+          ],
+          "how_gate_asks_it": "Look for two high-yield question styles: (1) 'Which of the following FD sets is equivalent to $F$ / is a minimal cover of $F$?' (always check *both* directions via closure, plus all 3 minimality conditions!), and (2) superkey counting with 2 or 3 overlapping CKs (factor out non-prime attributes first to slash arithmetic errors!)."
         },
         {
           "topic_id": "normal_forms_1nf_to_4nf",
-          "number": "5",
+          "number": "13",
           "title": "Normal Forms: 1NF, 2NF, 3NF, BCNF & 4NF",
           "difficulty": "High-Scoring",
           "est_minutes": 20,
@@ -1208,6 +2153,23 @@
               "type": "explain",
               "heading": "The strict ladder: 1NF → 2NF → 3NF → BCNF → 4NF",
               "body": "Each higher normal form outlaws a cleaner, tighter kind of redundancy, forming a strict chain: $1\\text{NF} \\supset 2\\text{NF} \\supset 3\\text{NF} \\supset \\text{BCNF} \\supset 4\\text{NF}$. Every relation in BCNF is automatically in 3NF, 2NF, and 1NF — just like every square is automatically a rectangle!\n\n- **1NF (Atomic cells):** Every cell holds a single indivisible value (no comma-separated lists or nested tables inside a cell).\n- **2NF (No partial dependency):** No **non-prime** attribute depends on a *proper subset* of any candidate key. (Instant shortcut: if every candidate key has just 1 column, there is no non-empty proper subset — so the table is **automatically in 2NF**!)\n- **3NF (No transitive dependency):** For every non-trivial FD $X \\to Y$, either $X$ is a **superkey** OR every attribute in $(Y - X)$ is **prime** (part of *any* candidate key — NOT just the primary key!).\n- **BCNF (Boyce-Codd Normal Form):** Drop the prime-attribute escape hatch! For every non-trivial FD $X \\to Y$, **$X$ MUST be a superkey**. (Instant theorem: every **2-column table** $R(A, B)$ is *always* in BCNF — even 4NF!)"
+            },
+            {
+              "type": "formula",
+              "title": "Formal Decision Tests: 3NF, BCNF & 4NF",
+              "latex": "$$\\text{3NF: } X \\text{ is SK} \\lor \\forall A \\in (Y \\setminus X),\\, A \\text{ prime} \\qquad \\text{BCNF: } X \\text{ is SK} \\qquad \\text{4NF: } X \\twoheadrightarrow Y \\implies X \\text{ is SK}$$",
+              "meaning": "For every non-trivial FD $X \\to Y$ (or non-trivial MVD $X \\twoheadrightarrow Y$ in 4NF), BCNF and 4NF demand the LHS be a superkey with no exceptions, whereas 3NF keeps one escape hatch when every new RHS attribute is prime.",
+              "variables": [
+                {
+                  "symbol": "$X \\to Y$",
+                  "meaning": "Non-trivial functional dependency ($Y \\nsubseteq X$) in $F^+$ (testing $F_c$ suffices!)"
+                },
+                {
+                  "symbol": "$\\text{prime}$",
+                  "meaning": "Member of **ANY** candidate key (not just the primary key!)"
+                }
+              ],
+              "tip": "Two instant auto-passes: single-column CKs only $\\implies$ automatically **2NF**; 2-attribute table $|R| = 2 \\implies$ automatically **BCNF & 4NF**!"
             },
             {
               "type": "table",
@@ -1315,11 +2277,12 @@
               "solution": "- Neither $A$ nor $B$ appears on any RHS, and $(AB)^+ = \\{A, B, C, D, E\\} = R$. So the **unique CK is `AB`**.\n- Prime attributes = `{A, B}`; non-prime = `{C, D, E}`.\n- **2NF check:** Is there any non-trivial FD with LHS = `A` or `B` alone? No ($A^+ = \\{A\\}$, $B^+ = \\{B\\}$). So **`R` passes 2NF**!\n- **3NF check:** $C \\to D$ has LHS `C` (not a superkey) and RHS `D` (not prime!) — transitive dependency (also $D \\to E$!). So `R` **fails 3NF**.\n- **Highest normal form = `2NF`.**"
             }
           ],
-          "how_gate_asks_it": "Database Normalization has 56 PYQs — the second largest slice of DBMS! Always follow the exact 3-step checklist: (1) find ALL candidate keys (don't stop at one!), (2) list prime vs non-prime attributes, (3) test **every** FD (or every FD in $F_c$) against 2NF → 3NF → BCNF in order. Remember the golden trap: checking only the primary key instead of ALL candidate keys will cause you to falsely mark an all-prime 3NF table as '2NF' or '1NF'!"
+          "how_gate_asks_it": "Database Normalization has 56 PYQs — the second largest slice of DBMS! Always follow the exact 3-step checklist: (1) find ALL candidate keys (don't stop at one!), (2) list prime vs non-prime attributes, (3) test **every** FD (or every FD in $F_c$) against 2NF → 3NF → BCNF in order. Remember the golden trap: checking only the primary key instead of ALL candidate keys will cause you to falsely mark an all-prime 3NF table as '2NF' or '1NF'!",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.1-8.3, 8.6-8.7 (1NF, 3NF, BCNF, 4NF; 2NF note p. 361), pp. 323-337, 355-361"
         },
         {
           "topic_id": "lossless_decomposition_and_chase",
-          "number": "6",
+          "number": "14",
           "title": "Lossless Decomposition, Dependency Preservation & Chase Table",
           "difficulty": "Advanced Twist",
           "est_minutes": 18,
@@ -1330,6 +2293,23 @@
               "type": "explain",
               "heading": "Why \"lossy\" actually means *gaining* fake rows!",
               "body": "Here's a counterintuitive truth: when you split table $R$ into $R_1$ and $R_2$ by projecting columns and then join them back ($R_1 \\bowtie R_2$), you **never lose** any original row ($R \\subseteq R_1 \\bowtie R_2$ always!). A **lossy decomposition** actually *invents bogus extra rows* (called **spurious tuples**) that never existed in reality — meaning you have lost *accurate information*!\n\nFor a **binary split** ($R$ into just 2 tables $R_1, R_2$), **Heath's Binary Theorem** gives a lightning-fast exact test: the split is **lossless** if and only if the common attributes $(R_1 \\cap R_2)$ form a **superkey of $R_1$ OR a superkey of $R_2$** (computed using the *full* closure under $F$, not just FDs inside one table!). Formally: $(R_1 \\cap R_2)^+ \\supseteq R_1$ OR $(R_1 \\cap R_2)^+ \\supseteq R_2$."
+            },
+            {
+              "type": "formula",
+              "title": "Heath's Binary Lossless Join Theorem",
+              "latex": "$$(R_1, R_2) \\text{ is lossless} \\iff (R_1 \\cap R_2)^+ \\supseteq R_1 \\;\\lor\\; (R_1 \\cap R_2)^+ \\supseteq R_2$$",
+              "meaning": "Splitting $R$ into exactly 2 tables $R_1$ and $R_2$ reproduces the original rows with zero spurious extras iff their shared columns form a superkey of at least one of the two tables (under the full FD set $F$).",
+              "variables": [
+                {
+                  "symbol": "$R_1, R_2$",
+                  "meaning": "Sub-relations satisfying $R_1 \\cup R_2 = R$"
+                },
+                {
+                  "symbol": "$(R_1 \\cap R_2)^+$",
+                  "meaning": "Attribute closure of the intersection under the **full** FD set $F$"
+                }
+              ],
+              "tip": "Only use Heath's theorem for **2** tables! For **3 or more** tables, always run the Chase Tableau."
             },
             {
               "type": "example",
@@ -1424,11 +2404,107 @@
               "solution": "1. **Lossless!** Initial rows: `R1=[a0,a1,b02,b03]`, `R2=[b10,a1,a2,b13]`, `R3=[b20,b21,a2,a3]`.\n- Fire $B \\to C$ (R1, R2 match on `a1`): `R1` & `R2` get `a2` in col `C`.\n- Fire $C \\to D$ (R1, R2, R3 match on `a2`): all 3 rows get `a3` in col `D`.\n- Fire $D \\to A$ (all 3 rows match on `a3`): all 3 rows get `a0` in col `A`! Now `R1` and `R2` are both `[a0, a1, a2, a3]` → **Lossless**.\n2. **NOT dependency-preserving — `D -> A` is LOST!** ($B \\to C$ lives in `R2`, $C \\to D$ lives in `R3`, while starting from `{D}`, $D^+ \\cap R_3 = \\{D\\}$ — no table can derive `A` from `D`.)"
             }
           ],
-          "how_gate_asks_it": "GATE frequently pairs a decomposition into 2 or 3 sub-tables with a 2-part question: 'is it lossless?' and 'is it dependency-preserving?' Always run the Chase Table for 3+ tables (never eyeball pairwise intersections!), and test dependency preservation via the iterative projected-closure algorithm — never assume a rule is lost just because it doesn't sit verbatim inside one table!"
+          "how_gate_asks_it": "GATE frequently pairs a decomposition into 2 or 3 sub-tables with a 2-part question: 'is it lossless?' and 'is it dependency-preserving?' Always run the Chase Table for 3+ tables (never eyeball pairwise intersections!), and test dependency preservation via the iterative projected-closure algorithm — never assume a rule is lost just because it doesn't sit verbatim inside one table!",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.3.3-8.3.4 & 8.5.1-8.5.2 (Lossless Joins, Dependency Preservation & Algorithms), pp. 332-337, 348-354"
+        },
+        {
+          "topic_id": "mvd_4nf_jd_5nf_and_3nf_synthesis",
+          "number": "15",
+          "title": "MVDs (4NF), Join Dependencies (5NF) & Bernstein 3NF Synthesis",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 19,
+          "pyq_focus": "Multivalued Dependency, 4NF Decomposition, Join Dependency, 5NF PJNF, Bernstein 3NF Synthesis, Subsumption, Candidate Key Inclusion",
+          "textbook_ref": "Korth 6th Ed, Ch. 8.5.2 & 8.6-8.7 (3NF Synthesis, MVDs, 4NF & PJNF/5NF), pp. 351-361",
+          "big_idea": "Bernstein's 3NF synthesis builds a lossless, dependency-preserving schema mechanically in polynomial time, while MVDs (4NF) and Join Dependencies (5NF) eliminate the subtler tuple-product redundancies that survive even inside BCNF!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Bernstein's 3NF synthesis algorithm — step-by-step and WHY it works",
+              "body": "Unlike BCNF decomposition (which splits top-down and can accidentally break dependency preservation), **Bernstein's 3NF synthesis** (Korth Fig. 8.12, p. 352) builds tables **bottom-up straight from a canonical cover $F_c$**:\n1. Compute a canonical (minimal) cover $F_c$ of $F$.\n2. For each LHS $X$ in $F_c$, merge all FDs sharing $X$ ($X \\to Y_1, X \\to Y_2, \\dots$) into one table $R_i = X \\cup Y_1 \\cup Y_2 \\cup \\dots$.\n3. **Candidate-key check:** if *none* of those tables contains a candidate key of original $R$, add one more table holding any single candidate key $K$ of $R$.\n4. **Subsumption cleanup:** if any table $R_i \\subseteq R_j$, delete the redundant smaller table $R_i$!\n\nWhy does every property hold automatically? **Dependency preservation** is instant because every FD of $F_c$ sits intact inside its own synthesized table! **Losslessness** holds because at least one table holds a candidate key $K$, so starting the Chase Table on that key row cascades through every FD of $F_c$ to fill all `a`s! And **3NF** holds because $F_c$ has no extraneous attributes or redundant FDs."
+            },
+            {
+              "type": "example",
+              "title": "Example 15.1 — Full Bernstein 3NF Synthesis (Subsumption + Added CK Table!)",
+              "problem": "Synthesize $R(A, B, C, D, E)$ with $F = \\{A \\to B,\\; B \\to A,\\; B \\to C,\\; D \\to E,\\; AB \\to C\\}$ into a lossless, dependency-preserving **3NF** schema. Verify all 3 guarantees (lossless, dep-preserving, 3NF)!",
+              "walkthrough": [
+                "**Step 1 (Minimal cover $F_c$):** test `AB -> C`: is `A` extraneous? Under $F$, $B^+ = \\{B, A, C\\} \\supseteq C$! Dropping `A` yields `B -> C` (duplicate!). Remaining set: **`F_c = {A->B, B->A, B->C, D->E}`** (none redundant, no extraneous LHS).",
+                "**Step 2 (Merge by LHS):** `A -> B` → **`R1(A, B)`**; `B -> AC` → **`R2(A, B, C)`**; `D -> E` → **`R3(D, E)`**.",
+                "**Step 3 (Drop subsumed tables):** notice `R1(A, B) ⊆ R2(A, B, C)`! Drop `R1`, keeping **`{ABC, DE}`**.",
+                "**Step 4 (Candidate-key check):** scan RHS of $F$: `{B, A, C, E}` — `D` is essential! Test closures: $(AD)^+ = R$, $(BD)^+ = R$, so CKs = `{AD, BD}`. Does `ABC` contain `AD` or `BD`? **NO!** Does `DE` contain `AD` or `BD`? **NO!** So add one CK table: **`R4(A, D)`**!",
+                "**Verify:** (i) *Dep-preserving:* `ABC` holds `A->B, B->A, B->C` and `DE` holds `D->E` (100% preserved!). (ii) *Lossless:* start Chase on row `R4(AD)` → `A->B` fills `B`, `B->C` fills `C`, `D->E` fills `E` → all `a`s! (iii) *3NF:* `ABC` has CKs `{A, B}` (all LHS are SKs — even BCNF!), `DE` has CK `{D}` (BCNF!), `AD` is binary (BCNF!)."
+              ],
+              "answer": "Final 3NF schema: **`R2(A, B, C)`, `R3(D, E)`, and `R4(A, D)`** (3 tables — dropped subsumed `AB`, added missing CK `AD`!).",
+              "takeaway": "Forgetting Step 3 (subsumption) leaves unnecessary duplicate tables; forgetting Step 4 (adding a CK when missing) turns a 3NF synthesis **lossy**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Multivalued Dependencies (MVDs) and the 4NF lossless binary theorem",
+              "body": "Recall that an MVD $X \\twoheadrightarrow Y$ means for any two tuples agreeing on $X$, you can **swap their $Y$-values** (keeping all other columns $Z = R - X - Y$ fixed) and the resulting crossed tuples *must* also belong to the table! Formally, Korth lists key inference rules for $D$ (a mix of FDs and MVDs): **Complementation** ($X \\twoheadrightarrow Y \\implies X \\twoheadrightarrow R - X - Y$), **Replication** ($X \\to Y \\implies X \\twoheadrightarrow Y$), **Augmentation**, **Transitivity**, and **Coalescence**.\n\nNotice how MVDs generalize Heath's Binary Lossless Theorem (Korth p. 360)! Under combined FDs and MVDs $D$, splitting $R$ into $(R_1, R_2)$ is **lossless** if and only if $(R_1 \\cap R_2) \\twoheadrightarrow R_1$ OR $(R_1 \\cap R_2) \\twoheadrightarrow R_2$ belongs to $D^+$. **4NF** requires every non-trivial MVD $X \\twoheadrightarrow Y$ ($Y \\nsubseteq X$ and $X \\cup Y \\neq R$) to have **$X$ as a superkey** — fixed by splitting $R$ into $(X \\cup Y)$ and $(R - (Y - X))$."
+            },
+            {
+              "type": "formula",
+              "title": "4NF Test & Generalized MVD Lossless Binary Theorem",
+              "latex": "$$(R_1, R_2) \\text{ lossless under } D \\iff (R_1 \\cap R_2) \\twoheadrightarrow R_1 \\in D^+ \\;\\lor\\; (R_1 \\cap R_2) \\twoheadrightarrow R_2 \\in D^+$$",
+              "meaning": "A binary split is lossless under FDs and MVDs iff the shared columns multidetermining either sub-table belongs to the dependency closure $D^+$ — turning Heath's FD theorem into a special case!",
+              "variables": [
+                {
+                  "symbol": "$D$",
+                  "meaning": "Combined set of functional dependencies ($\\to$) and multivalued dependencies ($\\twoheadrightarrow$)"
+                },
+                {
+                  "symbol": "$X \\twoheadrightarrow Y$ non-trivial",
+                  "meaning": "$Y \\nsubseteq X$ and $X \\cup Y \\neq R$"
+                }
+              ],
+              "tip": "Unlike 3NF, **4NF decomposition is always lossless**, though **dependency preservation is NOT always guaranteed** for MVDs!"
+            },
+            {
+              "type": "explain",
+              "heading": "Join Dependencies (JDs) and 5NF (Project-Join Normal Form)",
+              "body": "Can a table have **NO non-trivial FDs**, **NO non-trivial MVDs** (so it passes **4NF**!), and *still* suffer from redundancy? **YES!** That happens when a cyclic 3-way business rule locks three columns together — e.g., `Supply(Supplier, Part, Project)` with the rule: *\"Whenever `S` supplies `P`, `P` is used by `J`, AND `S` supplies something to `J`, then `S` MUST supply `P` to `J`!\"*\n\nThat constraint is a **Join Dependency (JD)** written $\\bowtie[R_1, R_2, \\dots, R_k]$, meaning every legal instance satisfies $r = \\pi_{R_1}(r) \\bowtie \\pi_{R_2}(r) \\bowtie \\dots \\bowtie \\pi_{R_k}(r)$. A JD is **trivial** if one $R_i = R$. A relation is in **5NF (PJNF — Project-Join Normal Form, Korth p. 360)** if **every non-trivial Join Dependency $\\bowtie[R_1, \\dots, R_k]$ is implied by the candidate keys** of $R$ (i.e., every $R_i$ is a superkey!). Note: an MVD $X \\twoheadrightarrow Y$ is just a **2-component** Join Dependency $\\bowtie[X \\cup Y,\\; R - (Y - X)]$, so $5\\text{NF} \\subset 4\\text{NF} \\subset \\text{BCNF}$!"
+            },
+            {
+              "type": "formula",
+              "title": "Join Dependency & 5NF (PJNF) Formal Definition",
+              "latex": "$$\\bowtie[R_1, R_2, \\dots, R_k] : \\quad r = \\pi_{R_1}(r) \\bowtie \\pi_{R_2}(r) \\bowtie \\cdots \\bowtie \\pi_{R_k}(r)$$",
+              "meaning": "A table passes 5NF (also called PJNF) iff it cannot be losslessly decomposed into *any* smaller tables whose join reproduces it — unless each piece already contains a candidate key of $R$.",
+              "variables": [
+                {
+                  "symbol": "$R_1, \\dots, R_k$",
+                  "meaning": "Sub-schemas whose union equals $R$ (with $R_i \\neq R$ for non-trivial JD)"
+                },
+                {
+                  "symbol": "$k = 2$",
+                  "meaning": "Special case reducing straight back to a Multivalued Dependency (4NF!)"
+                }
+              ],
+              "tip": "Shortcut rule: a table in 4NF whose candidate keys are ALL single-attribute (or an all-key 2-column table) is **already in 5NF** — you need at least 3 columns for a non-trivial 3-way JD!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.2 — 4NF Yet NOT 5NF: The Classic `Supply(S, P, J)` 3-Way Join",
+              "problem": "Table `Supply(S, P, J)` holds 4 rows: `(S1, P1, J2)`, `(S1, P2, J1)`, `(S2, P1, J1)`, and `(S1, P1, J1)`. Compare:\n(a) Joining just **2** projections `SP ⋈ PJ` (testing whether a 2-way MVD split works).\n(b) Joining all **3** projections `SP ⋈ PJ ⋈ SJ` (testing the 3-way JD `⋈[SP, PJ, SJ]`).\n(c) What happens if row `(S1, P1, J1)` is **removed** from `Supply`?",
+              "walkthrough": [
+                "Compute projections of the 4-row `Supply`: `SP = {(S1,P1), (S1,P2), (S2,P1)}`, `PJ = {(P1,J2), (P2,J1), (P1,J1)}`, `SJ = {(S1,J2), (S1,J1), (S2,J1)}`.",
+                "**Part (a) — 2-way join `SP ⋈ PJ`:** pairs matching on `P` produce **5 rows**, inventing spurious tuple **`(S2, P1, J2)`**! (Also `S1 ->-> P` fails because swapping `J` between `(S1,P1,J2)` and `(S1,P2,J1)` would require `(S1,P2,J2)`, which is absent!) So `Supply` is in **4NF** (no MVD split works!).",
+                "**Part (b) — 3-way join `(SP ⋈ PJ) ⋈ SJ`:** filter those 5 rows by membership in `SJ`. Pair `(S2, J2)` is **NOT** in `SJ`, dropping spurious `(S2, P1, J2)`! Remaining = **exact 4 original rows**! Thus `⋈[SP, PJ, SJ]` holds losslessly — decompose into `SP`, `PJ`, `SJ` to reach **5NF**!",
+                "**Part (c) — If `(S1, P1, J1)` is absent:** projections `SP, PJ, SJ` stay identical, so `SP ⋈ PJ ⋈ SJ` *still* outputs **`(S1, P1, J1)`** — a spurious row! That proves a 3-way split is ONLY lossless when the cyclic 3-way JD business rule truly holds!"
+              ],
+              "answer": "(a) `SP ⋈ PJ` gives **5 rows** (spurious `(S2, P1, J2)`); (b) `SP ⋈ PJ ⋈ SJ` gives **exact 4 rows** → **5NF** decomposition `{SP, PJ, SJ}`; (c) Removing `(S1, P1, J1)` breaks the JD (spurious `(S1, P1, J1)` appears!).",
+              "takeaway": "In practice (Korth p. 361), verifying arbitrary JDs is hard and there is no sound-and-complete axiom system for JDs — so most real schemas stop at BCNF or 4NF."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Run **Bernstein's 3NF Synthesis** step-by-step on $R(A, B, C, D, E)$ with $F = \\{A \\to B,\\; BC \\to D,\\; C \\to B,\\; D \\to E,\\; A \\to E\\}$. Show $F_c$, the merged tables, whether any table is subsumed, whether a CK table must be added, and the final schema!",
+              "hint": "Look closely at `BC -> D` — is `B` extraneous because of `C -> B`? Also check which attributes never appear on any RHS!",
+              "solution": "- **Step 1 ($F_c$):** in `BC -> D`, `C+ = {C, B, D, E}` contains `D`, so **`B` is extraneous** → becomes **`C -> D`**! No remaining FD is redundant (`C->D->E` gives `C->E`, NOT `A->E`!). So `F_c = {A->B, C->D, C->B, D->E, A->E}`.\n- **Step 2 (Merge by LHS):** `R1(A, B, E)` (from `A -> BE`), `R2(B, C, D)` (from `C -> BD`), `R3(D, E)` (from `D -> E`).\n- **Step 3 (Subsumption):** none of `{ABE, BCD, DE}` is a subset of another!\n- **Step 4 (CK check):** neither `A` nor `C` is on any RHS, and `(AC)+ = R` → unique CK = **`AC`**. No table contains `AC`, so **ADD `R4(A, C)`**!\n- **Final 3NF schema:** **`{ABE, BCD, DE, AC}`** (4 tables — lossless, dep-preserving, all 3NF!)."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests Bernstein's 3NF synthesis step-by-step (especially catching whether a CK table must be added!) and 1-mark conceptual questions distinguishing **4NF** (multivalued dependencies, independent repeating pairs, lossless binary theorem!) from **5NF / PJNF** (join dependencies, 3-way cyclic decomposition when no MVD holds, and noting 5NF is stronger than 4NF)."
         },
         {
           "topic_id": "file_org_indexing_b_bplus_trees",
-          "number": "7",
+          "number": "16",
           "title": "File Organization, Indexing & B / B+ Trees",
           "difficulty": "High-Scoring",
           "est_minutes": 22,
@@ -1496,6 +2572,27 @@
               "type": "explain",
               "heading": "Classic B-Tree vs B+ Tree node-capacity equations (the #1 GATE formula!)",
               "body": "Static multi-level indexes get messy when lots of inserts and deletes arrive. A **B-tree** and a **B+ tree** stay perfectly balanced automatically — every leaf sits at the exact same depth, so lookup speed never degrades!\n\nHere is the single difference that explains **every** formula between them: a **classic B-tree** keeps record pointers ($P_r$) inside *both* internal nodes and leaves (so you might get lucky and hit your record right at the root!), whereas a **B+ tree** strips record pointers out of internal nodes completely — internal nodes hold *only* search keys and child block pointers ($P_b$), while leaves hold all `(key, P_r)` pairs linked together like a train with a next-leaf block pointer ($P_b$)! Because B+ internal nodes don't waste space on $P_r$, they achieve a much higher **order (fan-out)** $p$, making the tree **shorter** and range queries (`BETWEEN 100 AND 500`) blindingly fast — just descend once to `100` and ride the linked leaf chain!"
+            },
+            {
+              "type": "formula",
+              "title": "B+ Tree (Internal & Leaf) vs Classic B-Tree Node Order Equations",
+              "latex": "$$p P_b + (p-1)K \\le B, \\qquad p_{\\text{leaf}}(K + P_r) + P_b \\le B, \\qquad p_B P_b + (p_B-1)(K + P_r) \\le B$$",
+              "meaning": "Solve each block-budget inequality for the largest integer using `floor()`: B+ internal nodes drop record pointers $P_r$ to maximize fan-out $p$, B+ leaves reserve $+P_b$ for the next-leaf link, and classic B-trees pack $P_r$ into every node.",
+              "variables": [
+                {
+                  "symbol": "$B, K$",
+                  "meaning": "Usable disk block size (subtract header $H$ first!) and search-key size in bytes"
+                },
+                {
+                  "symbol": "$P_b, P_r$",
+                  "meaning": "Block pointer size (child/next-leaf) and record/data pointer size in bytes"
+                },
+                {
+                  "symbol": "$p, p_{\\text{leaf}}, p_B$",
+                  "meaning": "B+ internal order (max ptrs), B+ leaf entries, and classic B-tree order"
+                }
+              ],
+              "tip": "If leaves are **doubly linked** (prev + next pointers), replace $+P_b$ with $+2P_b$ in the B+ leaf equation!"
             },
             {
               "type": "table",
@@ -1569,11 +2666,233 @@
               "solution": "1. **Internal order $p$:** $p(6) + (p-1)(10) \\le 4096 \\implies 16p \\le 4106 \\implies p = \\lfloor 256.625 \\rfloor =$ **`256`**.\n2. **Leaf capacity $p_{\\text{leaf}}$:** $p_{\\text{leaf}}(10 + 10) + 6 \\le 4096 \\implies 20\\,p_{\\text{leaf}} \\le 4090 \\implies p_{\\text{leaf}} = \\lfloor 204.5 \\rfloor =$ **`204`**.\n3. **Blocks per level:**\n- Level 1 (leaves): $\\lceil 200{,}000 / 204 \\rceil =$ **`981` blocks**\n- Level 2 (internal): $\\lceil 981 / 256 \\rceil =$ **`4` blocks**\n- Level 3 (root): $\\lceil 4 / 256 \\rceil =$ **`1` block**\nTotal index levels = **3**, so point search + 1 data block = **`4` disk I/Os**!"
             }
           ],
-          "how_gate_asks_it": "B and B+ Tree problems appear almost every single year (32 PYQs + 15 Indexing PYQs!). Check the wording carefully: does 'order $p$' mean max **pointers** (standard Elmasri/Navathe/Korth!) or max **keys**? Read the exact sentence! Never confuse $P_b$ with $P_r$, never omit the $+P_b$ next-leaf pointer in a B+ leaf, always subtract any header $H$ from $B$, and plug your final integer back into the byte equation before marking the bubble."
+          "how_gate_asks_it": "B and B+ Tree problems appear almost every single year (32 PYQs + 15 Indexing PYQs!). Check the wording carefully: does 'order $p$' mean max **pointers** (standard Elmasri/Navathe/Korth!) or max **keys**? Read the exact sentence! Never confuse $P_b$ with $P_r$, never omit the $+P_b$ next-leaf pointer in a B+ leaf, always subtract any header $H$ from $B$, and plug your final integer back into the byte equation before marking the bubble.",
+          "textbook_ref": "Korth 6th Ed, Ch. 10.5-10.6 & Ch. 11.1-11.3 (File Organization, Ordered Indices & B+-Trees), pp. 451-462, 475-499"
+        },
+        {
+          "topic_id": "file_storage_and_multilevel_indexes",
+          "number": "17",
+          "title": "File Storage (Unspanned/Spanned) & Multi-Level Indexes",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Unspanned vs Spanned, Blocking Factor, Block Header, Primary Clustering Secondary Index, Dense vs Sparse, Multi-Level Index I/O",
+          "textbook_ref": "Korth 6th Ed, Ch. 10.5-10.6 & Ch. 11.2 (Record Organization, Sparse/Dense & Multilevel Indices), pp. 451-462, 476-485",
+          "big_idea": "Disk I/O dominates database latency because every lookup moves a whole block at a time — choosing unspanned vs spanned layout and stacking a tiny multi-level index on top slashes search cost from thousands of reads down to 3 or 4!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Fixed vs variable records, slotted pages & unspanned vs spanned layout",
+              "body": "Inside each disk block of size $B$ bytes (minus any block header $H$ bytes), fixed-length records of size $R$ bytes sit side-by-side simply as slot `0, 1, 2, ...`. For **variable-length records** (e.g., names or strings), Korth (Ch. 10.5.2, p. 453) describes the **slotted-page structure**: a header at the front holds an array of `(offset, length)` pointers growing forward, while actual record bodies pack from the *end* of the block backward so external record pointers never break when rows move inside the page!\n\nFor fixed-length files, **unspanned organization** keeps every record wholly inside one block (faster reads, small leftover waste per block), whereas **spanned organization** lets a record spill across a block boundary into the next block (zero wasted bytes at the end, slightly slower reads if a split record needs 2 I/Os)."
+            },
+            {
+              "type": "formula",
+              "title": "Unspanned vs Spanned Block Count & Internal Waste",
+              "latex": "$$bfr = \\left\\lfloor \\frac{B - H}{R} \\right\\rfloor, \\qquad b_{\\text{unspanned}} = \\left\\lceil \\frac{r}{bfr} \\right\\rceil, \\qquad b_{\\text{spanned}} = \\left\\lceil \\frac{r \\cdot R}{B - H} \\right\\rceil$$",
+              "meaning": "Subtract any block header $H$ first to get usable block bytes; unspanned takes the floor per block before rounding total blocks up, whereas spanned packs raw bytes continuously across blocks.",
+              "variables": [
+                {
+                  "symbol": "$B, H$",
+                  "meaning": "Total block size and per-block header size in bytes (set $H=0$ if omitted)"
+                },
+                {
+                  "symbol": "$R, r$",
+                  "meaning": "Fixed record size (bytes) and total number of records in the file"
+                }
+              ],
+              "tip": "Wasted space per block (unspanned) $= (B - H) - bfr \\cdot R$ bytes. On a **sorted** file with $b$ blocks, binary search costs $\\lceil \\log_2 b \\rceil$ block I/Os (vs avg $b/2$, worst $b$ for linear search on a heap file!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 17.1 — Header Overhead, Unspanned vs Spanned & Binary Search",
+              "problem": "A sorted data file stores $r = 80{,}000$ fixed records of size $R = 260\\text{ B}$ in blocks of $B = 4096\\text{ B}$ with a header $H = 96\\text{ B}$. Key size $K = 12\\text{ B}$, block pointer $P_b = 8\\text{ B}$. Find:\n(a) $bfr$, wasted bytes/block, unspanned blocks $b_{\\text{un}}$, and spanned blocks $b_{\\text{sp}}$.\n(b) Disk I/Os for binary search directly on the data file vs a **2-level sparse primary index**.",
+              "walkthrough": [
+                "Usable block bytes: $B_{\\text{eff}} = 4096 - 96 = 4000\\text{ B}$.",
+                "**(a) Data file:** $bfr = \\lfloor 4000 / 260 \\rfloor = \\mathbf{15}$ records/block. Wasted bytes/block $= 4000 - 15 \\times 260 = 4000 - 3900 = \\mathbf{100\\text{ B}}$. Total unspanned blocks $b_{\\text{un}} = \\lceil 80{,}000 / 15 \\rceil = \\lceil 5333.33 \\rceil = \\mathbf{5334}$ blocks! Spanned blocks $b_{\\text{sp}} = \\lceil (80{,}000 \\times 260) / 4000 \\rceil = \\mathbf{5200}$ blocks (saves 134 blocks!).",
+                "**(b) Direct binary search:** $\\lceil \\log_2 5334 \\rceil = \\mathbf{13}$ disk I/Os (since $2^{12}=4096 < 5334 \\le 8192 = 2^{13}$).",
+                "**Primary index blocking factor:** entry size $= K + P_b = 12 + 8 = 20\\text{ B}$ → $bfr_i = \\lfloor 4000 / 20 \\rfloor = \\mathbf{200}$ entries/block.",
+                "Level 1 blocks: $\\lceil 5334 / 200 \\rceil = \\mathbf{27}$ blocks. Level 2 (root): $\\lceil 27 / 200 \\rceil = \\mathbf{1}$ block. Total I/Os = 2 index levels + **1 data block** = **3 disk I/Os** (over 4× faster than binary search!)."
+              ],
+              "answer": "(a) `bfr=15`, waste `100 B/block`, $b_{\\text{un}}=5334$, $b_{\\text{sp}}=5200$; (b) Binary search = **13 I/Os** vs Primary index = **3 I/Os**.",
+              "takeaway": "Always double-check whether the problem says 'header applies to index blocks too' — here we used $B_{\\text{eff}} = 4000$ for both!"
+            },
+            {
+              "type": "explain",
+              "heading": "Multi-level sparse vs dense index construction & range-query cost",
+              "body": "When even the first-level index spans hundreds of blocks, binary-searching it still takes $\\lceil \\log_2 b_1 \\rceil$ reads. Why not build a **sparse index on top of the first-level index**, repeating until the top level fits in **1 single block**? That stack is a **multi-level index** (Korth p. 483)! Notice a subtle detail for **level 2 and above**: because level 1 is *already physically sorted by key*, **every upper level (2, 3, ..., $t$) is ALWAYS sparse** with entry size $(K + P_b)$ — even when level 1 is a dense secondary index storing $(K + P_r)$!\n\nWhere do **Primary/Clustering** and **Secondary** diverge dramatically? On **range queries** (`BETWEEN a AND b` for $k$ matching rows): because the data file is sorted in Primary order, those $k$ rows sit packed together inside roughly $\\lceil k / bfr \\rceil$ adjacent data blocks! In an *unsorted* Secondary index, those $k$ rows can scatter onto $k$ completely different disk blocks — causing up to **$k$ random disk I/Os**!"
+            },
+            {
+              "type": "formula",
+              "title": "Multi-Level Index Block Recursion & Total Point-Search I/O",
+              "latex": "$$b_1 = \\left\\lceil \\frac{r_1}{bfr_{1}} \\right\\rceil, \\qquad b_j = \\left\\lceil \\frac{b_{j-1}}{bfr_{\\text{up}}} \\right\\rceil \\;\\;(j \\ge 2 \\text{ until } b_t = 1), \\qquad \\text{I/O}_{\\text{point}} = t + 1$$",
+              "meaning": "Compute level 1 using the right density ($r_1 = b$ for Primary, $d$ for Clustering, $r$ for Secondary), then repeatedly divide by the upper sparse blocking factor until reaching 1 root block, and add +1 to fetch the actual data block!",
+              "variables": [
+                {
+                  "symbol": "$bfr_1$",
+                  "meaning": "$\\lfloor (B-H)/(K+P_b) \\rfloor$ for Primary/Clustering, or $\\lfloor (B-H)/(K+P_r) \\rfloor$ for dense Secondary"
+                },
+                {
+                  "symbol": "$bfr_{\\text{up}}$",
+                  "meaning": "$\\lfloor (B-H)/(K+P_b) \\rfloor$ (upper levels are ALWAYS sparse block pointers!)"
+                },
+                {
+                  "symbol": "$t$",
+                  "meaning": "Number of index levels; point search reads $t$ index blocks + 1 data block"
+                }
+              ],
+              "tip": "Never skip the iterative `ceil`! Taking `ceil(log_{bfr}(b1))` can occasionally differ by 1 from iterative ceilings on boundary numbers — always compute $b_1, b_2, \\dots, b_t$ explicitly."
+            },
+            {
+              "type": "table",
+              "heading": "Single-Level vs Multi-Level Index Rules at a Glance",
+              "headers": [
+                "Index Type",
+                "Level-1 Entries ($r_1$)",
+                "Level-1 Pointer",
+                "Upper Levels (2..$t$)",
+                "Range Scan of $k$ Rows (Data I/Os)"
+              ],
+              "rows": [
+                [
+                  "**Primary** (sorted key)",
+                  "$b$ (data blocks)",
+                  "$P_b$ (sparse)",
+                  "Sparse ($K + P_b$)",
+                  "$\\approx \\lceil k / bfr \\rceil$ (contiguous!)"
+                ],
+                [
+                  "**Clustering** (sorted non-key)",
+                  "$d$ (distinct values)*",
+                  "$P_b$ (sparse)",
+                  "Sparse ($K + P_b$)",
+                  "$\\approx \\lceil k / bfr \\rceil$ (contiguous!)"
+                ],
+                [
+                  "**Secondary** (unsorted/other)",
+                  "$r$ (total records)",
+                  "$P_r$ (dense!)",
+                  "Sparse ($K + P_b$)",
+                  "Up to **$k$** (worst-case scattered!)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 17.2 — Sparse Primary vs Dense Secondary (Storage + Range I/O)",
+              "problem": "A file stores $r = 200{,}000$ records ($R = 128\\text{ B}$, $B = 4096\\text{ B}$, no header). Key $K = 16\\text{ B}$, block ptr $P_b = 8\\text{ B}$, record ptr $P_r = 12\\text{ B}$. Compare a **multi-level Primary index** and a **multi-level Secondary index** on: (a) index blocks at every level + total index blocks, (b) point-search I/O, and (c) worst-case I/O for a range query returning $k = 500$ records.",
+              "walkthrough": [
+                "Data file: $bfr = \\lfloor 4096 / 128 \\rfloor = 32$ records/block → $b = \\lceil 200{,}000 / 32 \\rceil = \\mathbf{6250}$ data blocks.",
+                "Index blocking factors: upper/primary $bfr_{\\text{up}} = \\lfloor 4096 / (16+8) \\rfloor = \\lfloor 4096 / 24 \\rfloor = \\mathbf{170}$; dense secondary leaf $bfr_{\\text{sec}} = \\lfloor 4096 / (16+12) \\rfloor = \\lfloor 4096 / 28 \\rfloor = \\mathbf{146}$.",
+                "**Primary index (sparse, $r_1 = b = 6250$):** $b_1 = \\lceil 6250 / 170 \\rceil = 37$, $b_2 = \\lceil 37 / 170 \\rceil = 1$. Total = **38 blocks** (2 levels → point I/O = $2 + 1 = \\mathbf{3}$).",
+                "**Secondary index (dense, $r_1 = r = 200{,}000$):** $b_1 = \\lceil 200{,}000 / 146 \\rceil = 1370$, $b_2 = \\lceil 1370 / 170 \\rceil = 9$, $b_3 = \\lceil 9 / 170 \\rceil = 1$. Total = **1380 blocks** (3 levels → point I/O = $3 + 1 = \\mathbf{4}$ — over 36× more storage!).",
+                "**Range query ($k = 500$):** Primary descends 2 index blocks and reads $\\lceil 500 / 32 \\rceil = 16$ contiguous data blocks = **18 I/Os**! Secondary descends 3 index blocks, scans $\\lceil 500 / 146 \\rceil = 4$ aligned leaf blocks (up to 5 if misaligned), and performs up to **500 random data-block reads** = **507 I/Os** (508 if misaligned)!"
+              ],
+              "answer": "Primary: `[37, 1]` (**38 blocks**, point **3 I/Os**, range **18 I/Os**). Secondary: `[1370, 9, 1]` (**1380 blocks**, point **4 I/Os**, worst-case range **507–508 I/Os**).",
+              "takeaway": "A dense secondary index is nearly as fast for *point* queries (4 vs 3 I/Os) — but 28× slower for large *range* scans when records sit scattered across disk!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A file has $r = 120{,}000$ records ($R = 180\\text{ B}$), $B = 2048\\text{ B}$ with header $H = 48\\text{ B}$, $K = 10\\text{ B}$, $P_b = 6\\text{ B}$, $P_r = 10\\text{ B}$, and a sorted non-key `dept` field with $d = 3000$ distinct values. Compare a multi-level **Clustering Index** (1 entry per distinct value) against a multi-level **Secondary Index** (dense): find exact blocks per level and total point-lookup I/Os for each.",
+              "hint": "Subtract `H = 48` first (`B_eff = 2000`), and remember upper levels of the secondary index still use `K + P_b = 16 B`!",
+              "solution": "- $B_{\\text{eff}} = 2000\\text{ B}$, data $bfr = \\lfloor 2000/180 \\rfloor = 11$, $b = \\lceil 120000/11 \\rceil = 10910$ blocks.\n- Sparse/upper $bfr_{\\text{up}} = \\lfloor 2000 / 16 \\rfloor = 125$; dense leaf $bfr_{\\text{sec}} = \\lfloor 2000 / 20 \\rfloor = 100$.\n- **Clustering ($r_1 = 3000$):** `L1 = ceil(3000/125) = 24`, `L2 = ceil(24/125) = 1` → **2 levels, 25 blocks, `3` point I/Os**!\n- **Secondary ($r_1 = 120000$):** `L1 = ceil(120000/100) = 1200`, `L2 = ceil(1200/125) = 10`, `L3 = ceil(10/125) = 1` → **3 levels, 1211 blocks, `4` point I/Os**!"
+            }
+          ],
+          "how_gate_asks_it": "GATE LOVES multi-level index numericals — check these 4 switches carefully: (1) unspanned vs spanned, (2) any block header $H$, (3) `r1` = `b` (primary) vs `d` (clustering) vs `r` (secondary dense), and (4) switching from `P_r` at level 1 of a secondary index to `P_b` at level 2+! Also check whether the question counts **index accesses only** ($t$) or **total disk accesses including data block** ($t + 1$)."
+        },
+        {
+          "topic_id": "btree_bplus_orders_splits_deletions",
+          "number": "18",
+          "title": "B-Tree vs B+ Tree Orders, Splits, Deletions & Disk Math",
+          "difficulty": "High-Scoring",
+          "est_minutes": 21,
+          "pyq_focus": "B+ Tree Order, B-Tree Order, Min Max Records, Height Bounds, Deletion Borrow Merge, Root Collapse, Range Scan Disk I/O",
+          "textbook_ref": "Korth 6th Ed, Ch. 11.3-11.4 (B+-Tree Capacity, Splits, Deletion & Extensions), pp. 485-505",
+          "big_idea": "A B+ tree guarantees every single leaf sits at the same depth $h$ with every node at least half full — so even 10 million records fit in just 3 or 4 disk reads, while borrowing and merging keep deletions balanced automatically!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Height bounds and exact minimum/maximum record equations",
+              "body": "Always read the question's **height convention** before computing! We define **root at level 0** and **leaves at level $h$** (so a point search reads **$h + 1$** index blocks, plus 1 data block if unclustered). In a B+ tree with internal order $p$ (max $p$ pointers, $p - 1$ keys) and leaf capacity $p_{\\text{leaf}}$ (max $p_{\\text{leaf}}$ key-record pairs), the **tallest** tree happens when every node sits at its minimum fill (root has just 2 children; non-root internals have $\\lceil p/2 \\rceil$ children; leaves have $\\lceil p_{\\text{leaf}}/2 \\rceil$ entries — Korth's convention!), while the **shortest** tree packs every node completely full.\n\nCompare that to a classic **B-tree** of order $p_B$: because classic B-trees keep search keys (and record pointers $P_r$) in internal nodes too, **no key repeats in leaves**, and the max keys at leaves-at-level-$h$ is $p_B^{h+1} - 1$ (while minimum keys is $2 \\lceil p_B/2 \\rceil^h - 1$)."
+            },
+            {
+              "type": "formula",
+              "title": "B+ Tree Record Bounds & Height Inequality (Root = Level 0, Leaves = Level $h$)",
+              "latex": "$$2 \\left\\lceil \\frac{p}{2} \\right\\rceil^{h-1} \\left\\lceil \\frac{p_{\\text{leaf}}}{2} \\right\\rceil \\;\\le\\; N \\;\\le\\; p^{h} \\cdot p_{\\text{leaf}} \\qquad (h \\ge 1)$$",
+              "meaning": "The left side gives the fewest records a legal height-$h$ B+ tree can hold (half-full everywhere, 2-child root); the right side gives the most records (100% full everywhere).",
+              "variables": [
+                {
+                  "symbol": "$p, p_{\\text{leaf}}$",
+                  "meaning": "Max internal child pointers and max leaf `(key, P_r)` entries"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Tree height measured in edges from root (0) to leaf ($h$); index reads = $h + 1$"
+                },
+                {
+                  "symbol": "$N$",
+                  "meaning": "Total number of search-key records stored in the leaves"
+                }
+              ],
+              "tip": "To find the **minimum** height for $N$ records, pick the smallest $h$ where $N_{\\max}(h) \\ge N$. To find the **maximum** height, pick the largest $h$ where $N_{\\min}(h) \\le N$!"
+            },
+            {
+              "type": "explain",
+              "heading": "B+ tree deletion: borrow first, merge second — and stale internal keys!",
+              "body": "Deleting key $K$ from a B+ tree leaf is easy while the leaf stays at or above its minimum key count ($\\lceil (n-1)/2 \\rceil$ in Korth p. 488; note some problems use $\\lceil p_{\\text{leaf}}/2 \\rceil$ — for even $n = 4$, both equal **2 keys**!). **Korth's famous detail (p. 497):** if $K$ happens to appear inside an *internal* node as a routing separator and the leaf does not underflow, **you do NOT need to erase $K$ from the internal node!** It still splits left (`< K`) and right (`>= K`) cleanly!\n\nIf deletion causes **underflow**, follow two strict steps:\n1. **Borrow (Redistribute):** if an adjacent sibling (same parent!) has strictly more than the minimum keys, borrow 1 key across — updating the separator key in the parent to equal the *new* smallest key of the right leaf! (No cascading up!)\n2. **Merge (Coalesce):** if adjacent siblings sit at the minimum too, concatenate both leaves into one node and **delete the separator key + child pointer from the parent**. If that parent internal node now underflows (fewer than $\\lceil n/2 \\rceil$ pointers), recursively **borrow** a child subtree from its sibling (rotating the grandparent separator down and pulling a sibling separator up!) or **merge** the internal nodes (pulling the grandparent separator down!). If the **root** ends up with only 1 child pointer, delete the root — **tree height shrinks by 1**!"
+            },
+            {
+              "type": "formula",
+              "title": "B+ Tree Range Query `[a, b]` Disk I/O Cost (Returning $k$ Keys)",
+              "latex": "$$\\text{I/O}_{\\text{leaf+int}} = (h + 1) + \\left(\\left\\lceil \\frac{k}{p_{\\text{leaf}}} \\right\\rceil - 1\\right) \\;\\;(\\text{+1 extra leaf if range straddles boundary})$$",
+              "meaning": "Descend once from root to the leaf holding `a` ($h + 1$ block reads), then walk next-leaf pointers horizontally across the remaining leaves holding the $k$ matching keys.",
+              "variables": [
+                {
+                  "symbol": "$h + 1$",
+                  "meaning": "Root-to-first-leaf disk reads (depth + 1)"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of matching search keys in the requested range `[a, b]`"
+                }
+              ],
+              "tip": "If records are stored *inside* the B+ leaves (clustered primary organization), no extra data reads are needed! If secondary (unclustered), add up to $k$ data-block reads!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.1 — Complete B+ Tree Deletion Trace (All 4 Cases!)",
+              "problem": "Start with a valid order-$n = 4$ B+ tree (max 3 keys, min **2 keys/leaf**, min **2 pointers/internal**; verified in Python):\n- Root: `[40]`\n- Left internal `[20, 30]` → leaves `[5, 10, 15]`, `[20, 25]`, `[30, 35]`\n- Right internal `[50]` → leaves `[40, 45]`, `[50, 55, 60]`\nDelete **`50`**, then **`20`**, then **`40`**, then **`5`** — showing the exact tree after each step!",
+              "walkthrough": [
+                "**Delete `50` (plain delete + stale separator!):** leaf `[50, 55, 60]` becomes `[55, 60]` (2 keys ≥ min 2, OK!). Notice **`50` stays inside right internal `[50]`** — routing `< 50` left (`[40, 45]`) and `>= 50` right (`[55, 60]`) still works perfectly!",
+                "**Delete `20` (leaf borrow from left sibling!):** leaf `[20, 25]` becomes `[25]` (underflow!). Left sibling `[5, 10, 15]` has 3 keys (> 2), so borrow **`15`**: leaves become `[5, 10]` and `[15, 25]`, and parent separator updates `20 -> 15` → Left internal is `[15, 30]`.",
+                "**Delete `40` (leaf merge + internal borrow!):** leaf `[40, 45]` becomes `[45]` (underflow!). Right sibling `[55, 60]` sits at min 2 — merge into **`[45, 55, 60]`** and delete separator `50` from right internal (now left with 0 keys, 1 child `[45,55,60]` — underflow!). Left internal `[15, 30]` has 3 children (> min 2), so **borrow child `[30, 35]`**: pull root `40` down into right internal `[40]`, push `30` up to new Root **`[30]`**! Left internal becomes `[15]` (children `[5,10], [15,25]`); Right internal becomes `[40]` (children `[30,35], [45,55,60]`).",
+                "**Delete `5` (leaf merge + internal merge + ROOT COLLAPSE!):** leaf `[5, 10]` becomes `[10]` (underflow); right `[15, 25]` has min 2 → merge into **`[10, 15, 25]`**. Left internal has 1 child (underflow); right internal `[40]` has min 2 children (cannot spare one!) → **merge both internals** with root separator `30`: single node **`[30, 40]`** with 3 leaves `[10,15,25]`, `[30,35]`, `[45,55,60]` becomes the **new Root**! Height drops from **$h = 2$ to $h = 1$**!"
+              ],
+              "answer": "Final tree (height **1**, 2 levels): Root **`[30, 40]`** → leaves `[10, 15, 25]`, `[30, 35]`, `[45, 55, 60]` (every invariant verified in Python!).",
+              "takeaway": "Leaf borrow copies/replaces a leaf key inside the parent; internal borrow **rotates** the grandparent separator down and pulls the sibling's separator up!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.2 — B+ Tree vs Classic B-Tree Height & Range I/O for $10^7$ Records",
+              "problem": "Disk block $B = 4096\\text{ B}$, key $K = 16\\text{ B}$, block pointer $P_b = 8\\text{ B}$, record pointer $P_r = 12\\text{ B}$ (singly linked leaves, no header). For $N = 10^7$ records: (a) find $p$, $p_{\\text{leaf}}$, and $p_B$, (b) find the exact min and max height $h$ of the B+ tree (and point I/O = $h + 1$), and (c) find worst-case index I/Os for a range query returning $k = 10{,}000$ keys.",
+              "walkthrough": [
+                "**(a) Orders:**\n- B+ internal $p = \\lfloor (4096 + 16) / (8 + 16) \\rfloor = \\lfloor 4112 / 24 \\rfloor = \\mathbf{171}$.\n- B+ leaf $p_{\\text{leaf}} = \\lfloor (4096 - 8) / (16 + 12) \\rfloor = \\lfloor 4088 / 28 \\rfloor = \\mathbf{146}$.\n- Classic B-tree $p_B = \\lfloor (4096 + 28) / (8 + 28) \\rfloor = \\lfloor 4124 / 36 \\rfloor = \\mathbf{114}$ (much smaller than 171!).",
+                "**(b) B+ height bounds for $N = 10^7$:**\n- $h = 2$: $N_{\\max} = 171^2 \\times 146 = 4{,}269{,}186 < 10^7$ (too small!).\n- $h = 3$: $N_{\\min} = 2 \\times \\lceil 171/2 \\rceil^2 \\times \\lceil 146/2 \\rceil = 2 \\times 86^2 \\times 73 = \\mathbf{1{,}079{,}816} \\le 10^7 \\le 171^3 \\times 146 = \\mathbf{730{,}030{,}806}$!\n- So **both** min AND max height are strictly **$h = 3$** → EVERY lookup costs **4 index I/Os**!",
+                "**(c) Range query ($k = 10{,}000$):** descend 3 internal nodes to the first leaf + walk $\\lceil 10{,}000 / 146 \\rceil = 69$ aligned leaf blocks = **$3 + 69 = 72$** index block I/Os (up to **73** if misaligned across a leaf boundary!)."
+              ],
+              "answer": "(a) $p = 171$, $p_{\\text{leaf}} = 146$, $p_B = 114$; (b) Min = Max height = **$h = 3$** (**4** index I/Os); (c) **72–73** index I/Os.",
+              "takeaway": "Compare B-tree at $h = 3$: $K_{\\max} = 114^4 - 1 = 168.9\\text{M}$, $K_{\\min} = 370{,}385$ — still $h = 3$ here, yet classic B-trees cannot scan 10,000 keys along a linked leaf chain without climbing back up internal nodes!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A B+ tree has $B = 1024\\text{ B}$, $K = 12\\text{ B}$, $P_b = 8\\text{ B}$, $P_r = 8\\text{ B}$ (singly linked leaves, no header). Find (1) internal order $p$ and leaf capacity $p_{\\text{leaf}}$, and (2) exact minimum and maximum number of records stored when root is at level 0 and leaves are at level $h = 3$ (use Korth's $\\lceil p_{\\text{leaf}}/2 \\rceil$ leaf minimum).",
+              "hint": "Check `p * 8 + (p - 1) * 12 <= 1024` and `p_leaf * 20 + 8 <= 1024`, then remember root has min **2** children and level-1, level-2 internals each have min $\\lceil p/2 \\rceil$!",
+              "solution": "1. **Orders:** $p = \\lfloor 1036 / 20 \\rfloor =$ **`51`** (check: $51(8)+50(12)=1008 \\le 1024$); $p_{\\text{leaf}} = \\lfloor 1016 / 20 \\rfloor =$ **`50`**.\n2. **At $h = 3$:**\n- **$N_{\\max}$** $= 51^3 \\times 50 = 132{,}651 \\times 50 =$ **`6,632,550`** records.\n- **$N_{\\min}$** $= 2 \\times \\lceil 51/2 \\rceil^2 \\times \\lceil 50/2 \\rceil = 2 \\times 26^2 \\times 25 = 2 \\times 676 \\times 25 =$ **`33,800`** records!"
+            }
+          ],
+          "how_gate_asks_it": "Always verify three conventions in every B/B+ tree exam problem: (1) does 'order $p$' mean max *pointers* (standard) or max *keys*? (2) is height counted in *edges* (root=0) or *levels/nodes* (root=1)? (3) for minimum records, check Korth $\\lceil p_{\\text{leaf}}/2 \\rceil$ vs $\\lceil (p_{\\text{leaf}}-1)/2 \\rceil$! For deletions, never forget that a deleted key can legally remain as a routing key inside an internal node!"
         },
         {
           "topic_id": "transactions_acid_serializability",
-          "number": "8",
+          "number": "19",
           "title": "Transactions, ACID & Serializability",
           "difficulty": "High-Scoring",
           "est_minutes": 20,
@@ -1625,6 +2944,27 @@
               "type": "explain",
               "heading": "Counting schedules & Conflict Serializability (the precedence graph)",
               "body": "For $k$ transactions with $n_1, n_2, \\dots, n_k$ operations each (preserving each transaction's internal order), there are $\\frac{(n_1 + \\dots + n_k)!}{n_1!\\,n_2!\\cdots n_k!}$ possible schedules, of which $k!$ are **serial** (one finishes completely before the next starts). For example, 3 transactions of 2 ops each give $6! / (2!2!2!) = 90$ total schedules (6 serial, 84 non-serial).\n\nA non-serial schedule is **Conflict Serializable (CS)** if swapping adjacent **non-conflicting** operations transforms it into a serial schedule. Two operations **conflict** if and only if they satisfy ALL 3 conditions: **(1) different transactions, (2) SAME data item, and (3) at least one is a WRITE** (`R-W`, `W-R`, or `W-W` — `R-R` *never* conflicts!). Draw a **precedence graph** with one node per transaction and an arrow $T_i \\to T_j$ whenever an op of $T_i$ conflicts with a *later* op of $T_j$. **No cycle (DAG) $\\iff$ Conflict Serializable**, and every topological sort is an equivalent serial order!"
+            },
+            {
+              "type": "formula",
+              "title": "Schedule Counting & Conflict Operation Predicate",
+              "latex": "$$\\#\\text{Total} = \\frac{\\left(\\sum_{i=1}^{k} n_i\\right)!}{n_1!\\,n_2!\\cdots n_k!}, \\qquad \\#\\text{Serial} = k!, \\qquad \\text{Conflict}(o_i, o_j) \\iff (T_i \\neq T_j) \\land (Q_i = Q_j) \\land (W \\in \\{o_i, o_j\\})$$",
+              "meaning": "The multinomial formula counts all legal interleavings preserving each transaction's internal order (including $k!$ serial ones); two operations conflict and create a precedence edge iff they come from different transactions, touch the same item, and include at least one write.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of concurrent transactions in the schedule"
+                },
+                {
+                  "symbol": "$n_i$",
+                  "meaning": "Number of read/write operations inside transaction $T_i$"
+                },
+                {
+                  "symbol": "$Q_i, Q_j$",
+                  "meaning": "Data items accessed by operations $o_i$ and $o_j$"
+                }
+              ],
+              "tip": "Precedence graph has **NO cycle $\\iff$ Conflict Serializable** — and `R-R` pairs on the same item NEVER add an edge!"
             },
             {
               "type": "example",
@@ -1682,11 +3022,12 @@
               "solution": "1. **NOT Conflict Serializable:** Edges on `X` are `R1->W2` (`T1->T2`), `W2->W1` (`T2->T1`), `W2->R3` (`T2->T3`), `R3->W1` (`T3->T1`). Cycle `T1 <-> T2` (and `T1->T2->T3->T1`) exists!\n2. **NOT View Serializable:** Initial read of `X` is by `T1` (forces `T1` before `T2`), while final write of `X` is `W1(X)` (forces `T2` before `T1`) — direct contradiction!\n3. **Irrecoverable:** `T3` reads `X` written by `T2` (`W2(X)` then `R3(X)`), yet `C3` happens *before* `C2`!"
             }
           ],
-          "how_gate_asks_it": "Transaction questions (27 PYQs + 12 Conflict Serializability PYQs) love bundling two or three properties into one MCQ ('S1 is CS but not recoverable; S2 is strict and VS...'). Draw the precedence graph cleanly first (double-check R-R adds NO edge!). If cyclic, scan for a blind write before ruling out View Serializability — remember Initial Read + Reads-From + Final Write solves almost every 3-transaction VS problem in 20 seconds!"
+          "how_gate_asks_it": "Transaction questions (27 PYQs + 12 Conflict Serializability PYQs) love bundling two or three properties into one MCQ ('S1 is CS but not recoverable; S2 is strict and VS...'). Draw the precedence graph cleanly first (double-check R-R adds NO edge!). If cyclic, scan for a blind write before ruling out View Serializability — remember Initial Read + Reads-From + Final Write solves almost every 3-transaction VS problem in 20 seconds!",
+          "textbook_ref": "Korth 6th Ed, Ch. 14.1-14.8 (ACID, Isolation, Serializability & Recoverability), pp. 627-650"
         },
         {
           "topic_id": "concurrency_protocols_and_recovery",
-          "number": "9",
+          "number": "20",
           "title": "Concurrency Control Protocols & Crash Recovery",
           "difficulty": "Advanced Twist",
           "est_minutes": 22,
@@ -1757,6 +3098,23 @@
               "body": "Instead of locks, **Timestamp Ordering (TO)** stamps every transaction with a unique start number $TS(T_i)$ (older = smaller number!). Think of it like assigning ticket numbers at a deli counter: every data item $Q$ remembers `R-TS(Q)` (largest timestamp that successfully read $Q$) and `W-TS(Q)` (largest timestamp that successfully wrote $Q$). Basic TO forces the result to match the ticket-number order: if a transaction tries to read or write \"in the past\" relative to a younger ticket that already acted, **it aborts and restarts with a brand-new larger timestamp!**\n\n- **Read $R_i(Q)$:** if $TS(T_i) < W\\text{-TS}(Q)$, **ABORT $T_i$** (too late — a younger txn already overwrote $Q$!). Else read succeeds and `R-TS(Q) = max(R-TS(Q), TS(T_i))`.\n- **Write $W_i(Q)$:** if $TS(T_i) < R\\text{-TS}(Q)$, **ABORT $T_i$** (a younger txn already read the old value and needed it!). If $TS(T_i) < W\\text{-TS}(Q)$: **Basic TO ABORTS $T_i$**, while **Thomas Write Rule** simply **IGNORES** the outdated write (like tossing an old postcard arriving after a newer letter — preserving *View* Serializability, not always Conflict!).\n\nNotice: Basic TO is **deadlock-free** and **Conflict Serializable**, though **starvation** is possible and it is NOT automatically recoverable. For lock-based deadlock prevention using timestamps, remember the pair: **Wait-Die** (older *waits*, younger *dies* — non-preemptive) vs **Wound-Wait** (older *wounds/aborts* younger, younger *waits* — preemptive)."
             },
             {
+              "type": "formula",
+              "title": "Basic Timestamp Ordering & Thomas Write Rule",
+              "latex": "$$R_i(Q):\\; TS(T_i) < W\\text{-TS}(Q) \\Rightarrow \\text{ABORT} \\qquad W_i(Q):\\; TS(T_i) < R\\text{-TS}(Q) \\Rightarrow \\text{ABORT} \\;\\;|\\;\\; TS(T_i) < W\\text{-TS}(Q) \\Rightarrow \\begin{cases} \\text{ABORT} & \\text{(Basic TO)} \\\\ \\text{IGNORE} & \\text{(Thomas)} \\end{cases}$$",
+              "meaning": "A transaction may never read a value overwritten by a younger transaction or overwrite a value already read by a younger one; only when $TS(T_i) < W\\text{-TS}(Q)$ (and $\\ge R\\text{-TS}(Q)$) may Thomas Write Rule ignore the obsolete write safely.",
+              "variables": [
+                {
+                  "symbol": "$TS(T_i)$",
+                  "meaning": "Unique immutable timestamp assigned when $T_i$ begins (smaller = older)"
+                },
+                {
+                  "symbol": "$R\\text{-TS}(Q), W\\text{-TS}(Q)$",
+                  "meaning": "Largest timestamp of any transaction that successfully read or wrote item $Q$"
+                }
+              ],
+              "tip": "Always check `TS < R-TS(Q)` **FIRST** on a write! Thomas Write Rule cannot save a read-timestamp violation."
+            },
+            {
               "type": "example",
               "title": "Example 9.2 — Basic TO vs Thomas Write Rule Side-by-Side",
               "problem": "Transactions have timestamps `TS(T1)=10`, `TS(T2)=20`, `TS(T3)=30`. Initially `R-TS = W-TS = 0` for both `X` and `Y`. Trace schedule `R1(X); W3(X); W2(X); R3(Y); W2(Y)` under BOTH Basic TO and Thomas Write Rule.",
@@ -1804,7 +3162,158 @@
               "solution": "- `R2(A)`: `15 >= W-TS(A)=0` → **OK**, `R-TS(A) = 15`.\n- `W3(A)`: `25 >= R-TS(A)=15` and `>= 0` → **OK**, `W-TS(A) = 25`.\n- `W1(A)`: check read-TS first! **`TS(T1)=5 < R-TS(A)=15`**! Because `T2` already read the value that `T1` was supposed to have written, **NO — Thomas Write Rule does NOT save `T1`!** `T1` **aborts** under *both* Basic TO and Thomas Write Rule, and `R1(B)` is skipped."
             }
           ],
-          "how_gate_asks_it": "Protocol questions test exact properties in tables — especially 'Does Strict 2PL prevent deadlocks?' (NO!), 'Which 2PL guarantees serial order = commit order?' (Rigorous 2PL!), 'Difference between Wait-Die and Wound-Wait?' (older waits vs older wounds/aborts younger!), and 'Which transactions are undone vs redone after a `<CHECKPOINT L>` crash?' For Thomas Write Rule, GATE specifically sets up a transaction that fails `TS < R-TS` alongside `TS < W-TS` to catch students who blindly ignore *every* stale write!"
+          "how_gate_asks_it": "Protocol questions test exact properties in tables — especially 'Does Strict 2PL prevent deadlocks?' (NO!), 'Which 2PL guarantees serial order = commit order?' (Rigorous 2PL!), 'Difference between Wait-Die and Wound-Wait?' (older waits vs older wounds/aborts younger!), and 'Which transactions are undone vs redone after a `<CHECKPOINT L>` crash?' For Thomas Write Rule, GATE specifically sets up a transaction that fails `TS < R-TS` alongside `TS < W-TS` to catch students who blindly ignore *every* stale write!",
+          "textbook_ref": "Korth 6th Ed, Ch. 15.1-15.2, 15.4 & Ch. 16.3-16.5, 16.8 (2PL, Deadlocks, TO, WAL & ARIES), pp. 661-686, 726-742, 750-756"
+        },
+        {
+          "topic_id": "lock_protocols_deadlocks_and_aries",
+          "number": "21",
+          "title": "Lock Protocols, Deadlocks, Multiple Granularity & ARIES Deep Dive",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 21,
+          "pyq_focus": "Lock Upgrade Downgrade, Multiple Granularity IS IX SIX, Wait-Die Wound-Wait, Starvation, ARIES Analysis Redo Undo, CLR UndoNextLSN, DPT ATT",
+          "textbook_ref": "Korth 6th Ed, Ch. 15.1-15.3 & Ch. 16.8 (Lock-Based Protocols, Deadlocks, Multiple Granularity & ARIES), pp. 661-682, 750-756",
+          "big_idea": "Real engines like PostgreSQL, DB2, and SQL Server combine hierarchical locking (`IS`/`IX`/`SIX`) with timestamp deadlock prevention (`Wait-Die` / `Wound-Wait`) for speed — and recover from crashes cleanly in 3 idempotent passes using ARIES (`Analysis` → `Redo` → `Undo` with `CLR`s)!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Lock conversions & Multiple Granularity locking (`IS`, `IX`, `S`, `SIX`, `X`)",
+              "body": "Two-phase locking allows **lock conversions** (Korth p. 669): **upgrading** `S -> X` is allowed *only* during the **growing phase**, while **downgrading** `X -> S` is allowed *only* during the **shrinking phase**! Watch out for upgrade deadlocks: if both `T1` and `T2` grab `S(A)` and both try to upgrade to `X(A)`, neither can proceed — deadlock!\n\nWhat if `T1` wants to read one record while `T2` wants to back up the entire database? Locking 10 million individual rows is slow, while locking the whole DB kills concurrency! **Multiple Granularity Locking** (Korth Ch. 15.3, pp. 679-682) organizes data in a tree (`DB -> Area -> File -> Record`) and adds 3 **intention locks**: **`IS`** (intention-shared: plan to take `S` locks lower down), **`IX`** (intention-exclusive: plan to take `S`/`X` lower down), and **`SIX`** (read the *entire* subtree now via `S`, *plus* plan to modify a few children via `IX`!). Rule: always lock **root-to-leaf** (top-down), and unlock **leaf-to-root** (bottom-up)!"
+            },
+            {
+              "type": "table",
+              "heading": "Multiple Granularity 5×5 Compatibility Matrix (Korth Fig. 15.16, p. 681)",
+              "headers": [
+                "Requested / Held",
+                "`IS`",
+                "`IX`",
+                "`S`",
+                "`SIX`",
+                "`X`"
+              ],
+              "rows": [
+                [
+                  "**`IS`**",
+                  "OK",
+                  "OK",
+                  "OK",
+                  "OK",
+                  "NO"
+                ],
+                [
+                  "**`IX`**",
+                  "OK",
+                  "OK",
+                  "NO",
+                  "NO",
+                  "NO"
+                ],
+                [
+                  "**`S`**",
+                  "OK",
+                  "NO",
+                  "OK",
+                  "NO",
+                  "NO"
+                ],
+                [
+                  "**`SIX`**",
+                  "OK",
+                  "NO",
+                  "NO",
+                  "NO",
+                  "NO"
+                ],
+                [
+                  "**`X`**",
+                  "NO",
+                  "NO",
+                  "NO",
+                  "NO",
+                  "NO"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Deadlock prevention: Wait-Die vs Wound-Wait (and why TS is reused!)",
+              "body": "When `T_req` asks for a lock currently held incompatibly by `T_hold`, two timestamp-based schemes break any wait-for cycle *before* a deadlock can form (remember: **smaller timestamp = OLDER transaction**!):\n- **Wait-Die (non-preemptive):** if `T_req` is **older** than `T_hold`, `T_req` **waits**; if `T_req` is **younger**, `T_req` **dies** (aborts itself!).\n- **Wound-Wait (preemptive):** if `T_req` is **older** than `T_hold`, `T_req` **wounds** (forcibly aborts!) `T_hold` and takes the lock; if `T_req` is **younger**, `T_req` **waits**.\n\nWhy is **starvation impossible** in both? Because when an aborted transaction restarts, **it KEEPS its ORIGINAL timestamp** (unlike Basic TO, which gives a brand-new larger timestamp!). Eventually it becomes the oldest transaction in the system and can never die or be wounded again — and wait-for edges only ever point one direction in timestamp order, making cycles impossible!"
+            },
+            {
+              "type": "formula",
+              "title": "Wait-Die vs Wound-Wait Decision Rule (Smaller TS = Older!)",
+              "latex": "$$\\text{Wait-Die: } \\begin{cases} TS_{\\text{req}} < TS_{\\text{hold}} \\Rightarrow \\text{WAIT} \\\\ TS_{\\text{req}} > TS_{\\text{hold}} \\Rightarrow \\text{DIE (abort req)} \\end{cases} \\qquad \\text{Wound-Wait: } \\begin{cases} TS_{\\text{req}} < TS_{\\text{hold}} \\Rightarrow \\text{WOUND (abort hold)} \\\\ TS_{\\text{req}} > TS_{\\text{hold}} \\Rightarrow \\text{WAIT} \\end{cases}$$",
+              "meaning": "In Wait-Die, an older requester politely waits while a younger one commits suicide; in Wound-Wait, an older requester preempts the younger holder while a younger one politely waits.",
+              "variables": [
+                {
+                  "symbol": "$TS_{\\text{req}}$",
+                  "meaning": "Original timestamp of the transaction requesting the lock"
+                },
+                {
+                  "symbol": "$TS_{\\text{hold}}$",
+                  "meaning": "Original timestamp of the transaction currently holding the conflicting lock"
+                }
+              ],
+              "tip": "Notice **Wound-Wait triggers fewer rollbacks** in practice: in Wait-Die, a younger transaction waiting for an older one can die and restart repeatedly before the older finishes!"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.1 — Tracing Multiple Granularity + Wait-Die vs Wound-Wait",
+              "problem": "(a) On hierarchy `DB -> File F1 -> Record r1, r2`: `T1` reads all of `F1` (`IS(DB), S(F1)`). Can `T2` modify `r1` (`IX(DB), IX(F1), X(r1)`), and can `T3` read `r2` (`IS(DB), IS(F1), S(r2)`)? Also, if `T4` holds `SIX(F1)`, can `T5` take `IS(F1)` vs `IX(F1)`?\n(b) Three transactions have `TS(T1) = 10` (oldest), `TS(T2) = 20`, `TS(T3) = 30` (youngest). Determine the action under **Wait-Die** AND **Wound-Wait** for: (i) `T2` requests lock held by `T1`; (ii) `T1` requests lock held by `T3`; (iii) `T3` requests lock held by `T2`.",
+              "walkthrough": [
+                "**Part (a) — MG checks from matrix:**\n- `T2` vs `T1`: at `DB`, `IX` vs `IS` = OK; at `F1`, **`IX` vs `S` = NO** → `T2` **WAITS** at `F1`!\n- `T3` vs `T1`: at `DB`, `IS` vs `IS` = OK; at `F1`, **`IS` vs `S` = OK** → `T3` gets `S(r2)` concurrently with `T1`!\n- `T5` vs `T4` (`SIX` on `F1`): `IS` vs `SIX` = **OK** (a reader may read a child while `T4` modifies only *other* children!), whereas `IX` vs `SIX` = **NO** (two writers could collide!).",
+                "**Part (b) — Wait-Die vs Wound-Wait:**\n- (i) `T2(20)` requests lock held by `T1(10)` (`req > hold`, requester younger): **Wait-Die → DIE (`T2` aborts)**; **Wound-Wait → WAIT**.\n- (ii) `T1(10)` requests lock held by `T3(30)` (`req < hold`, requester older): **Wait-Die → WAIT**; **Wound-Wait → WOUND (`T3` aborts)**.\n- (iii) `T3(30)` requests lock held by `T2(20)` (`req > hold`, requester younger): **Wait-Die → DIE (`T3` aborts)**; **Wound-Wait → WAIT**."
+              ],
+              "answer": "(a) `T2` waits, `T3` proceeds; vs `SIX`, `IS` OK & `IX` blocked. (b) (i) WD: `T2` dies / WW: `T2` waits; (ii) WD: `T1` waits / WW: `T3` dies; (iii) WD: `T3` dies / WW: `T3` waits.",
+              "takeaway": "Wait-Die always lets edges point `older -> younger` (wait), while Wound-Wait always lets edges point `younger -> older` (wait) — neither can ever close a cycle!"
+            },
+            {
+              "type": "explain",
+              "heading": "ARIES fuzzy checkpoints, `RecLSN`, `PageLSN`, `CLR` & `UndoNextLSN`",
+              "body": "Classical checkpoints stall the whole database to flush dirty pages. **ARIES** (Korth Ch. 16.8, pp. 750-756) takes lightweight **fuzzy checkpoints** — it does *not* flush dirty pages! Instead, it writes just two tiny RAM tables to the log: the **Active Transaction Table (`ATT`)** storing `(txn, LastLSN)` and the **Dirty Page Table (`DPT`)** storing `(page, RecLSN)`, where **`RecLSN`** is the LSN of the *earliest* log record that might have dirtied that page since its last disk write!\n\nAfter a crash, ARIES runs **3 exact passes**:\n1. **Analysis (forward from last checkpoint):** load `ATT` and `DPT` from the checkpoint; on `UPDATE`, set `ATT[T] = LSN` and add `page -> LSN` to `DPT` *only if absent*; on `COMMIT`/`END`, remove `T` from `ATT`. At the end, `RedoLSN = min(DPT.RecLSN)`.\n2. **Redo (forward from `RedoLSN` — repeating history!):** replay *even uncommitted* updates so the DB matches the exact pre-crash state, **skipping** any page not needing disk work (filter below!).\n3. **Undo (backward from max `LastLSN` in `ATT`):** always undo the **highest pending LSN** across all loser transactions! For each undone update, append a **CLR (Compensation Log Record)** whose `UndoNextLSN = update.PrevLSN`. If recovery crashes *again*, seeing a CLR tells Undo to jump straight to `CLR.UndoNextLSN` — **never undoing an undo**!"
+            },
+            {
+              "type": "formula",
+              "title": "ARIES Redo Filter Condition (3 Checks Before Replaying an Update Log $L$)",
+              "latex": "$$\\text{Redo}(L) \\iff (L.\\text{page} \\in \\text{DPT}) \\;\\land\\; (L.\\text{LSN} \\ge \\text{DPT}[L.\\text{page}].\\text{RecLSN}) \\;\\land\\; (\\text{disk } p.\\text{PageLSN} < L.\\text{LSN})$$",
+              "meaning": "An update log record $L$ is physically replayed ONLY if its page is still in the Dirty Page Table, $L$ isn't older than `RecLSN` (both checked in RAM — zero disk read!), AND the on-disk page hasn't already recorded $L$'s LSN!",
+              "variables": [
+                {
+                  "symbol": "$\\text{RecLSN}$",
+                  "meaning": "Oldest possibly-unflushed log record LSN for that page in `DPT`"
+                },
+                {
+                  "symbol": "$\\text{PageLSN}$",
+                  "meaning": "LSN of the most recent update actually written onto that disk page"
+                }
+              ],
+              "tip": "The first two checks avoid even fetching the page from disk! Only if both pass does ARIES read the page to check `PageLSN < L.LSN` (ensuring idempotence!)."
+            },
+            {
+              "type": "code",
+              "label": "Example 21.2 — ARIES Log & Disk State at Crash (Verified in Python)",
+              "code": "LSN 10: <T1, UPDATE, P1, 100 -> 110, prev=NULL>\nLSN 20: <T2, UPDATE, P2, 200 -> 220, prev=NULL>\nLSN 30: <FUZZY CHECKPOINT: ATT={T1:10, T2:20}, DPT={P1:10, P2:20}>\nLSN 40: <T1, UPDATE, P3, 300 -> 330, prev=10>\nLSN 50: <T1, COMMIT>\nLSN 60: <T3, UPDATE, P2, 220 -> 250, prev=NULL>\nLSN 70: <T2, UPDATE, P4, 400 -> 440, prev=20>\nLSN 80: <T3, UPDATE, P1, 110 -> 150, prev=60>\n*** SYSTEM CRASH ***\nOn-disk (value, PageLSN): P1=(110, 10), P2=(250, 60), P3=(330, 40), P4=(400, 0)"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.2 — Complete 3-Pass ARIES Trace (`ATT`, `DPT`, Skip/Redo & `CLR`s)",
+              "problem": "Execute all 3 ARIES passes (**Analysis**, **Redo**, **Undo**) on the log and disk state above. Show the exact final `ATT`, `DPT`, `RedoLSN`, which LSNs are skipped vs redone, the exact `CLR`s written during Undo, and the final recovered disk values.",
+              "walkthrough": [
+                "**Pass 1 — Analysis (from LSN 30 forward):** start `ATT={T1:10, T2:20}`, `DPT={P1:10, P2:20}`. LSN 40: `ATT[T1]=40`, add `P3:40` to `DPT`. LSN 50: `T1` commits → remove `T1` from `ATT`! LSN 60: `ATT[T3]=60` (`P2` already in `DPT` at `20` — keep `20`!). LSN 70: `ATT[T2]=70`, add `P4:70`. LSN 80: `ATT[T3]=80` (`P1` stays `10`). **End of Analysis:** `ATT = {T2:70, T3:80}`, `DPT = {P1:10, P2:20, P3:40, P4:70}`, **`RedoLSN = min(10, 20, 40, 70) = 10`**!",
+                "**Pass 2 — Redo (forward from LSN 10):**\n- LSN 10 (`P1`, disk `PageLSN=10`): `10 >= 10` → **SKIP**.\n- LSN 20 (`P2`, disk `PageLSN=60`): `60 >= 20` → **SKIP**.\n- LSN 40 (`P3`, disk `PageLSN=40`): `40 >= 40` → **SKIP**.\n- LSN 60 (`P2`, disk `PageLSN=60`): `60 >= 60` → **SKIP**.\n- LSN 70 (`P4`, disk `PageLSN=0`): `0 < 70` → **REDO `P4 = 440` (`PageLSN = 70`)**!\n- LSN 80 (`P1`, disk `PageLSN=10`): `10 < 80` → **REDO `P1 = 150` (`PageLSN = 80`)**!",
+                "**Pass 3 — Undo (backward from pending set `{70, 80}`):** always pop the largest LSN!\n1. Pop **`80`** (`T3`, `P1`): restore `P1 = 110`, write **CLR 90** (`undoNextLSN = 60`), push `60`.\n2. Pop **`70`** (`T2`, `P4`): restore `P4 = 400`, write **CLR 100** (`undoNextLSN = 20`), push `20`.\n3. Pop **`60`** (`T3`, `P2`): restore `P2 = 220`, write **CLR 110** (`undoNextLSN = NULL`).\n4. Pop **`20`** (`T2`, `P2`): restore `P2 = 200`, write **CLR 120** (`undoNextLSN = NULL`).\nFinal recovered disk = **`P1=110, P2=200, P3=330, P4=400`**!"
+              ],
+              "answer": "`ATT={T2:70, T3:80}`, `DPT={P1:10, P2:20, P3:40, P4:70}`, `RedoLSN=10`; Redo executes **only LSN 70 & 80**; Final DB: **`P1=110, P2=200, P3=330, P4=400`** (verified by Python ARIES simulator!).",
+              "takeaway": "Notice why `RecLSN` starts `Redo` even *earlier* than the checkpoint LSN 30 — ARIES fuzzy checkpoints never flush dirty pages, so `LSN 10` can still be relevant!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(1) In Multiple Granularity locking, `T1` holds `IX(F1)`. Which of `{IS, IX, S, SIX, X}` can `T2` simultaneously acquire on `F1`?\n(2) Under **Wait-Die** vs **Wound-Wait**, `T_old (TS=5)` holds a lock and `T_new (TS=15)` requests a conflicting lock — what happens in each protocol, and what timestamp does a restarted transaction receive?",
+              "hint": "Check the `IX` row of Korth Fig. 15.16, and remember: Wait-Die is non-preemptive, Wound-Wait is preemptive!",
+              "solution": "1. From the `IX` column/row: only **`IS` and `IX`** are compatible with `IX`! (`S`, `SIX`, and `X` are all blocked.)\n2. Because requester `T_new (15)` is **younger** than holder `T_old (5)`:\n- **Wait-Die:** `T_new` **DIES (aborts)**.\n- **Wound-Wait:** `T_new` **WAITS**.\n- On restart after abort, **BOTH** schemes reuse the transaction's **ORIGINAL timestamp** (`TS=15`) so it cannot starve forever!"
+            }
+          ],
+          "how_gate_asks_it": "GATE tests 3 exact details from this lesson: (1) the `IS/IX/S/SIX/X` compatibility matrix (especially `SIX` vs `IS` = OK, `SIX` vs `IX` = NO!), (2) Wait-Die vs Wound-Wait table flips + **original timestamp reuse** preventing starvation, and (3) ARIES pass order (**Analysis → Redo → Undo**), `RedoLSN = min(RecLSN)`, skipping via `PageLSN >= LSN`, and why CLRs hold `UndoNextLSN`!"
         }
       ]
     }

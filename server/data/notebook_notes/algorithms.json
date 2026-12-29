@@ -617,6 +617,27 @@
               "body": "A constant **added** to an exponent is free, because $2^{n+1} = 2 \\cdot 2^n = \\Theta(2^n)$. A constant **multiplied** into an exponent changes the base entirely: $2^{2n} = 4^n$, and $4^n / 2^n = 2^n \\to \\infty$, so $2^{2n}$ is NOT $O(2^n)$!"
             },
             {
+              "type": "formula",
+              "title": "Formal Asymptotic Sandwich (O, Ω, Θ)",
+              "latex": "$$0 \\le c_1 g(n) \\le f(n) \\le c_2 g(n) \\qquad \\forall n \\ge n_0 \\iff f(n) = \\Theta(g(n))$$",
+              "meaning": "Once the input crosses a starting threshold $n_0$, Big-O gives the upper ceiling $c_2 g(n)$, Big-Omega gives the lower floor $c_1 g(n)$, and Big-Theta squeezes $f(n)$ between both.",
+              "variables": [
+                {
+                  "symbol": "$c_1, c_2$",
+                  "meaning": "Fixed positive constants independent of $n$"
+                },
+                {
+                  "symbol": "$n_0$",
+                  "meaning": "Starting threshold (behavior for $n < n_0$ is ignored)"
+                },
+                {
+                  "symbol": "$f(n), g(n)$",
+                  "meaning": "Asymptotically nonnegative running-time functions"
+                }
+              ],
+              "tip": "Remember: $2^{n+1} = 2 \\cdot 2^n = \\Theta(2^n)$, whereas $2^{2n} = 4^n \\neq O(2^n)$!"
+            },
+            {
               "type": "example",
               "title": "Example 1.1 — Proving Tight Bounds & Catching the Exponent Trap",
               "problem": "Decide whether each claim is True or False, and justify with constants $c, n_0$ or a limit: (a) $3n^2 + 5n + 2 = \\Theta(n^2)$, (b) $n = o(n^2)$, (c) $2^{n+1} = O(2^n)$, (d) $2^{2n} = O(2^n)$.",
@@ -638,6 +659,23 @@
               "type": "callout",
               "label": "Shortcut",
               "body": "Substitute $L = \\log_2 n$ (so $n = 2^L$) whenever exponents contain $\\log n$. Then $(\\log n)^k$ becomes $L^k$, $2^{\\sqrt{\\log n}}$ becomes $2^{\\sqrt{L}}$, and $n^\\epsilon$ becomes $2^{\\epsilon L}$. Taking one more $\\log_2$ turns them into $k \\log_2 L \\ll \\sqrt{L} \\ll \\epsilon L$!"
+            },
+            {
+              "type": "formula",
+              "title": "Log-Base Equivalence & Stirling Factorial Shortcut",
+              "latex": "$$\\log_a n = \\frac{\\log_b n}{\\log_b a} = \\Theta(\\log_b n), \\qquad \\log_2(n!) = \\Theta(n \\log n)$$",
+              "meaning": "Changing the base of a logarithm only multiplies by a constant factor (ignored in $\\Theta$), while taking $\\log_2$ of $n!$ immediately places $2^n \\ll n! \\ll n^n$.",
+              "variables": [
+                {
+                  "symbol": "$a, b$",
+                  "meaning": "Constant log bases strictly greater than $1$"
+                },
+                {
+                  "symbol": "$n!$",
+                  "meaning": "Factorial product $1 \\cdot 2 \\cdots n$"
+                }
+              ],
+              "tip": "Set $L = \\log_2 n$ (so $n = 2^L$) whenever exponents contain logs!"
             },
             {
               "type": "example",
@@ -682,11 +720,325 @@
               "solution": "Taking $\\log_2$ with $L = \\log_2 n$: $\\log_2 g_2 = 2\\log_2 L$, $\\log_2 g_3 = \\sqrt{2L}$, $\\log_2 g_1 = 0.5 L$, and $\\log_2 g_4 = L^2$. For large $L$, $2\\log_2 L \\ll \\sqrt{2L} \\ll 0.5L \\ll L^2$, so the order is **$g_2 \\ll g_3 \\ll g_1 \\ll g_4$**. (Even though $g_2$ beats $g_3$ at $L=64$, $g_3$ overtakes it by $L=256$!) For the loop, total iterations $= \\sum_{i=1}^n \\lfloor n/i \\rfloor \\approx n H_n = n \\ln n$, which is **$\\Theta(n \\log n)$**."
             }
           ],
-          "how_gate_asks_it": "GATE gives either four growth functions (often mixing $n^{\\log n}$, $(\\log n)^n$, $2^{\\sqrt{\\log n}}$, and $n!$) and asks which pair satisfies $O/\\Omega/\\Theta$, or shows a 6-line C loop with `i *= 2`, `j += i`, or `k = k*k` and asks for its exact asymptotic bound. Always watch for the clue word 'tight bound' ($\\Theta$) versus 'valid upper bound' ($O$, where a looser ceiling like $O(n^3)$ for an $n^2$ loop is technically still True!)."
+          "how_gate_asks_it": "GATE gives either four growth functions (often mixing $n^{\\log n}$, $(\\log n)^n$, $2^{\\sqrt{\\log n}}$, and $n!$) and asks which pair satisfies $O/\\Omega/\\Theta$, or shows a 6-line C loop with `i *= 2`, `j += i`, or `k = k*k` and asks for its exact asymptotic bound. Always watch for the clue word 'tight bound' ($\\Theta$) versus 'valid upper bound' ($O$, where a looser ceiling like $O(n^3)$ for an $n^2$ loop is technically still True!).",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 3.1 (Asymptotic notation), pp. 43-52; Ch. 3.2 (Standard notations and common functions), pp. 53-60"
+        },
+        {
+          "topic_id": "formal_asymptotic_proofs_and_loop_sums",
+          "number": "2",
+          "title": "Formal Asymptotic Proofs (O, Ω, Θ, o, ω) & Loop Sum Patterns",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Asymptotic Notations, Time Complexity, Loop Analysis, Summation Bounds",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 3.1 (Asymptotic notation, Theorem 3.1), pp. 43-52; Appendix A.1-A.2 (Summation formulas & bounding summations), pp. 1145-1155",
+          "big_idea": "Proving a bound is just picking witness constants $(c, n_0)$ that make an inequality hold forever, while analyzing nested loops is just translating `for`/`while` counters into a closed-form summation.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Proving O, Ω, Θ rigorously with witness constants (and Theorem 3.1)",
+              "body": "Informally we say 'drop constants and lower-order terms', yet GATE conceptual MCQs love testing the **formal quantifiers**. For $O(g(n))$ and $\\Omega(g(n))$, the quantifier is **there exists** ($\\exists c > 0, n_0 > 0$): you only need to exhibit *one* valid constant $c$ and starting point $n_0$.\n\nFor little-$o(g(n))$ and little-$\\omega(g(n))$, the quantifier flips to **for every** ($\\forall c > 0, \\exists n_0 > 0$): the inequality must beat *every* tiny (or huge) constant you throw at it! That matches the limit test: $\\lim_{n \\to \\infty} f(n)/g(n) = 0$ proves $o$, while $\\infty$ proves $\\omega$.\n\nCLRS **Theorem 3.1** links the big three together: $f(n) = \\Theta(g(n))$ if and only if both $f(n) = O(g(n))$ and $f(n) = \\Omega(g(n))$ hold. Notice that a function with a negative lower-order term like $\\frac{1}{2}n^2 - 3n$ still satisfies $\\Theta(n^2)$ — you just pick $n_0$ large enough that the positive term swallows the negative one!"
+            },
+            {
+              "type": "formula",
+              "title": "Limit Test & Witness-Constant Definitions",
+              "latex": "$$L = \\lim_{n \\to \\infty} \\frac{f(n)}{g(n)} \\implies \\begin{cases} L = 0 & f(n) = o(g(n)) \\text{ and } O(g(n)) \\\\ 0 < L < \\infty & f(n) = \\Theta(g(n)) \\\\ L = \\infty & f(n) = \\omega(g(n)) \\text{ and } \\Omega(g(n)) \\end{cases}$$",
+              "meaning": "Assuming the limit exists for positive functions, one single ratio check classifies $f$ against $g$ without juggling separate $c_1, c_2, n_0$ inequalities.",
+              "variables": [
+                {
+                  "symbol": "$f(n), g(n)$",
+                  "meaning": "Asymptotically positive growth functions compared as $n \\to \\infty$"
+                },
+                {
+                  "symbol": "$L$",
+                  "meaning": "Value of the ratio limit (may be $0$, a positive constant, or $\\infty$)"
+                },
+                {
+                  "symbol": "$c, n_0$",
+                  "meaning": "Positive witness constant and threshold where the bound locks in"
+                }
+              ],
+              "tip": "Warning: if $L$ oscillates (e.g., $f(n) = n(2 + \\sin n)$ vs $g(n) = n$), the limit does NOT exist — yet $1 \\cdot n \\le f(n) \\le 3 \\cdot n$ still proves $f(n) = \\Theta(n)$ using direct constants!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Direct Proof of n²/2 − 3n = Θ(n²) & Little-o Check",
+              "problem": "(a) Find explicit positive constants $c_1, c_2, n_0$ proving $\\frac{1}{2}n^2 - 3n = \\Theta(n^2)$ (CLRS 3.1). (b) Show that $n^{1.5} = o(n^{1.5} \\log n)$ and test whether $n^2 = o(n^2)$ is true.",
+              "walkthrough": [
+                "For (a), upper bound first: since $-3n < 0$ for all $n \\ge 1$, $\\frac{1}{2}n^2 - 3n \\le \\frac{1}{2}n^2$. Pick **$c_2 = 1/2$** (valid for $n \\ge 1$).",
+                "Lower bound: try **$c_1 = 1/4$**. We need $\\frac{1}{4}n^2 \\le \\frac{1}{2}n^2 - 3n$. Rearranging gives $3n \\le \\frac{1}{4}n^2$, so dividing by $n > 0$ yields $n \\ge 12$.",
+                "Sanity-check the boundary: at $n = 11$, $\\frac{1}{2}(121) - 33 = 27.5 < 30.25 = \\frac{1}{4}(121)$ (fails!). At $n = 12$, $\\frac{1}{2}(144) - 36 = 36 = \\frac{1}{4}(144)$ (holds!). So $(c_1, c_2, n_0) = (1/4, 1/2, 12)$ works — and note $n_0$ is not unique (e.g., $c_1 = 1/6, n_0 = 9$ also works).",
+                "For (b), $\\lim_{n \\to \\infty} \\frac{n^{1.5}}{n^{1.5} \\log n} = \\lim_{n \\to \\infty} \\frac{1}{\\log n} = 0$, so $n^{1.5} = o(n^{1.5} \\log n)$ is **True**. For $n^2$ vs $n^2$, the ratio limit is $1 \\neq 0$, so $n^2 = o(n^2)$ is **False** (little-$o$ is irreflexive!)."
+              ],
+              "answer": "(a) $c_1 = 1/4, c_2 = 1/2, n_0 = 12$ (Theorem 3.1 gives $\\Theta(n^2)$). (b) True; False.",
+              "takeaway": "Remember asymptotic trichotomy fails in general: two functions can be **incomparable** (like $n$ and $n^{1 + \\sin n}$), so neither $O$ nor $\\Omega$ holds between them."
+            },
+            {
+              "type": "explain",
+              "heading": "Translating tricky nested loops into CLRS Appendix A summations",
+              "body": "When analyzing dependent nested loops, never multiply the outer limit by the worst-case inner limit blindly — write the exact $\\sum$ expression first! Almost every GATE loop reduces to one of four classic sums from CLRS Appendix A.\n\nAn **arithmetic series** ($\\sum_{i=1}^n i = \\frac{n(n+1)}{2}$) and **power sum** ($\\sum_{i=1}^n i^p = \\Theta(n^{p+1})$ for $p > -1$) multiply the largest term by $n$. A **geometric series** ($\\sum_{k=0}^{m} r^k$) with ratio $r \\neq 1$ is dominated by its single biggest term (first term if $r < 1$, last term if $r > 1$).\n\nFinally, the **harmonic series** $H_n = \\sum_{k=1}^n \\frac{1}{k} = \\ln n + O(1) = \\Theta(\\log n)$ pops up whenever the inner step adds `i` (`j += i`), giving $n H_n = \\Theta(n \\log n)$. Even slower is the **iterated logarithm** $\\lg^* n$ (how many times you press $\\log_2$ until reaching $\\le 1$): $\\lg^*(2) = 1$, $\\lg^*(4) = 2$, $\\lg^*(16) = 3$, $\\lg^*(65536) = 4$, and $\\lg^*(2^{65536}) = 5$!"
+            },
+            {
+              "type": "formula",
+              "title": "The Four Golden Loop Summations",
+              "latex": "$$\\sum_{i=1}^n i^p = \\Theta(n^{p+1}), \\quad \\sum_{k=0}^{m} 2^k = 2^{m+1}-1, \\quad \\sum_{k=1}^n \\frac{1}{k} = \\Theta(\\log n), \\quad \\sum_{k=1}^n \\log k = \\Theta(n \\log n)$$",
+              "meaning": "Convert every nested loop counter into its exact sigma expression, match it to one of these four identities, and read off the tight $\\Theta$ bound immediately.",
+              "variables": [
+                {
+                  "symbol": "$p$",
+                  "meaning": "Fixed exponent with $p > -1$ (for $p=1$ gives $\\Theta(n^2)$; for $p=2$ gives $\\Theta(n^3)$)"
+                },
+                {
+                  "symbol": "$m$",
+                  "meaning": "Last exponent of a doubling loop (usually $m = \\lfloor \\log_2 n \\rfloor$, so $2^{m+1}-1 = \\Theta(n)$)"
+                },
+                {
+                  "symbol": "$H_n$",
+                  "meaning": "Harmonic sum $\\sum_{k=1}^n 1/k$, bounded between $\\ln(n+1)$ and $1 + \\ln n$"
+                }
+              ],
+              "tip": "For $r = 1/2$, $\\sum_{k=0}^{\\infty} (1/2)^k = 2$ — so even an infinite shrinking geometric series converges to a constant multiple of its first term!"
+            },
+            {
+              "type": "table",
+              "heading": "Asymptotic Relation Properties (GATE MSQ Checklist)",
+              "headers": [
+                "Property",
+                "$O / \\Omega$",
+                "$\\Theta$",
+                "$o / \\omega$"
+              ],
+              "rows": [
+                [
+                  "Reflexive ($f R f$)",
+                  "Yes",
+                  "Yes",
+                  "No (strict!)"
+                ],
+                [
+                  "Symmetric ($f R g \\iff g R f$)",
+                  "No",
+                  "Yes",
+                  "No"
+                ],
+                [
+                  "Transpose Sym. ($f=O(g) \\iff g=\\Omega(f)$)",
+                  "Yes",
+                  "Yes",
+                  "Yes ($f=o(g) \\iff g=\\omega(f)$)"
+                ],
+                [
+                  "Transitive",
+                  "Yes",
+                  "Yes",
+                  "Yes"
+                ],
+                [
+                  "Equivalence relation?",
+                  "No",
+                  "Yes",
+                  "No"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "C Example — Two Classic Dependent Loop Traps",
+              "code": "// Loop A: outer doubles, inner runs i times\nfor (int i = 1; i <= n; i *= 2)\n    for (int j = 1; j <= i; j++)\n        count++;\n\n// Loop B: triple dependent loop\nfor (int i = 1; i <= n; i++)\n    for (int j = i; j <= n; j++)\n        for (int k = 1; k <= j; k++)\n            count++;"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Exact Iteration Counts of Loop A & Loop B",
+              "problem": "Compute the exact value of `count` and the tight $\\Theta$ bound for both Loop A (at $n = 1024$) and Loop B (at $n = 10$ and $n = 20$) shown above.",
+              "walkthrough": [
+                "In **Loop A**, `i` takes powers of 2: $1, 2, 4, \\dots, n$. So `count` $= \\sum_{k=0}^{\\log_2 n} 2^k = 2^{\\log_2 n + 1} - 1 = 2n - 1$.",
+                "Verify at $n = 64$: $1 + 2 + 4 + 8 + 16 + 32 + 64 = 127 = 2(64) - 1$. At $n = 1024$: `count` $= 2(1024) - 1 = 2047$. Tight bound: **$\\Theta(n)$** (NOT $\\Theta(n \\log n)$!).",
+                "In **Loop B**, count how many times each `j` value appears! For fixed $j \\in \\{1..n\\}$, the outer index $i$ runs from $1$ to $j$ (so $j$ times), and the innermost `k` runs $j$ times. Total $= \\sum_{j=1}^n j \\cdot j = \\sum_{j=1}^n j^2 = \\frac{n(n+1)(2n+1)}{6}$.",
+                "Verify numerically: at $n = 10$, $\\frac{10 \\cdot 11 \\cdot 21}{6} = 385$. At $n = 20$, $\\frac{20 \\cdot 21 \\cdot 41}{6} = 2870$. Tight bound: **$\\Theta(n^3)$**."
+              ],
+              "answer": "Loop A: $2n - 1$ ($2047$ at $n=1024$), $\\Theta(n)$. Loop B: $\\frac{n(n+1)(2n+1)}{6}$ ($385$ at $n=10$, $2870$ at $n=20$), $\\Theta(n^3)$.",
+              "takeaway": "Swapping the order of summation in triple loops (`j` outside `i`) turns a messy double sum into an instant one-line power sum."
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Prove or disprove: if $f(n) = O(g(n))$, then $2^{f(n)} = O(2^{g(n)})$. (b) Find the exact value of `count` at $n = 10$ and tight $\\Theta$ bound for `for (i = 1; i <= n; i++) for (j = 1; j <= i*i; j++) count++;`.",
+              "hint": "For (a), try $f(n) = 2n$ and $g(n) = n$! For (b), the inner loop executes exactly $i^2$ times for each $i$.",
+              "solution": "(a) **FALSE!** Counterexample: $f(n) = 2n = O(n) = O(g(n))$, yet $2^{f(n)} = 2^{2n} = 4^n$, and $4^n / 2^n = 2^n \\to \\infty$, so $2^{2n} \\neq O(2^n)$. (Exponentiating magnifies constant factors into different bases!) (b) Exact count $= \\sum_{i=1}^n i^2 = \\frac{n(n+1)(2n+1)}{6}$. At $n = 10$, count $= \\frac{10 \\cdot 11 \\cdot 21}{6} =$ **385**, and the tight bound is **$\\Theta(n^3)$**."
+            }
+          ],
+          "how_gate_asks_it": "Expect MSQs checking properties of $O, \\Omega, \\Theta, o, \\omega$ (e.g., 'does $f = O(g) \\implies 2^f = O(2^g)$?' — NO, and 'does $f + g = \\Theta(\\max(f,g))$?' — YES for nonnegative functions!), plus short C loops with doubling/halving limits or $\\sum j^2$ / harmonic bounds asking for the exact iteration count or tight $\\Theta$ complexity."
+        },
+        {
+          "topic_id": "comparing_tricky_growth_functions_stirling",
+          "number": "3",
+          "title": "Comparing Tricky Growth Functions: Logs, Exponentials & Stirling",
+          "difficulty": "High-Scoring",
+          "est_minutes": 14,
+          "pyq_focus": "Identify Function, Asymptotic Notations, Growth Rate Ranking, Factorial Bounds",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 3.2 (Standard notations and common functions: polynomials, exponentials, logarithms, factorials & Stirling's approximation eqs. 3.19-3.21), pp. 53-60",
+          "big_idea": "Hidden algebraic identities make scary towers collapse — and when you cannot simplify directly, taking $\\log_2$ (twice if needed) exposes which function wins as $n \\to \\infty$, including factorials via Stirling's formula.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Three sneaky log-exponent identities that kill 80% of GATE traps",
+              "body": "Before ranking any list of functions, rewrite every expression using one identity: **$a^{\\log_b c} = c^{\\log_b a}$**. It immediately reveals disguises like $n^{1/\\log_2 n} = (2^{\\log_2 n})^{1/\\log_2 n} = 2 = \\Theta(1)$ (a constant!), and $(\\sqrt{2})^{\\log_2 n} = n^{\\log_2 \\sqrt{2}} = n^{1/2} = \\sqrt{n}$!\n\nEven more famous is **$(\\log_2 n)^{\\log_2 n}$ vs $n^{\\log_2 \\log_2 n}$**. Take $\\log_2$ of both: the first gives $\\log_2 n \\cdot \\log_2 \\log_2 n$, and the second gives $\\log_2 \\log_2 n \\cdot \\log_2 n$ — they are **IDENTICALLY equal**! Students routinely rank one above the other when they are $\\Theta$ of each other!\n\nAnd remember the golden rule of **polylog vs fractional powers** (CLRS Ch. 3.2): for *every* positive constant $b > 0$ (like $b = 100$) and *every* tiny positive $\\epsilon > 0$ (like $\\epsilon = 0.001$), $(\\log n)^b = o(n^\\epsilon)$. Even if $(\\log_2 n)^{20}$ looks gigantic at $n = 10^6$, $n^{0.01}$ inevitably overtakes it once $L = \\log_2 n$ passes $2^{15}$!"
+            },
+            {
+              "type": "formula",
+              "title": "Stirling's Approximation & Factorial Bounds (CLRS 3.2)",
+              "latex": "$$n! = \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^n e^{\\alpha_n}, \\qquad \\log_2(n!) = \\Theta(n \\log n), \\qquad 2^n = o(n!) \\text{ and } n! = o(n^n)$$",
+              "meaning": "Stirling's formula replaces the product $n!$ with a clean exponential-power expression, so taking $\\log_2$ turns factorials straight into $n \\log_2 n - n \\log_2 e + O(\\log n)$.",
+              "variables": [
+                {
+                  "symbol": "$e$",
+                  "meaning": "Euler's constant $\\approx 2.71828$ (so $n/e$ grows much faster than any fixed base $2$)"
+                },
+                {
+                  "symbol": "$\\alpha_n$",
+                  "meaning": "Tiny error term strictly bounded by $\\frac{1}{12n+1} < \\alpha_n < \\frac{1}{12n}$"
+                },
+                {
+                  "symbol": "$n!$",
+                  "meaning": "Factorial product $1 \\cdot 2 \\cdots n$, sitting strictly between $2^n$ and $n^n$"
+                }
+              ],
+              "tip": "Stirling's error shrinks fast: at $n = 20$, $\\log_2(20!) = 61.0774$ while $\\frac{1}{2}\\log_2(40\\pi) + 20\\log_2(20/e) = 61.0714$ — off by just $0.006$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Collapsing Disguised Twins & Polylog Crossover",
+              "problem": "(a) Determine the exact asymptotic relation ($\\Theta, o, \\omega$) between each pair: (i) $n^{1/\\log_2 n}$ vs $1000$, (ii) $(\\log_2 n)^{\\log_2 n}$ vs $n^{\\log_2\\log_2 n}$, (iii) $(\\sqrt{2})^{\\log_2 n}$ vs $\\log_2(n!)$. (b) Confirm with numbers that $n^{0.01}$ overtakes $(\\log_2 n)^{20}$ for large $n$.",
+              "walkthrough": [
+                "For (i), write $n = 2^{\\log_2 n}$, so $n^{1/\\log_2 n} = (2^{\\log_2 n})^{1/\\log_2 n} = 2^1 = 2$. Both $2$ and $1000$ are positive constants, so **$n^{1/\\log_2 n} = \\Theta(1000) = \\Theta(1)$**!",
+                "For (ii), apply $\\log_2$ to both sides: $\\log_2((\\log_2 n)^{\\log_2 n}) = \\log_2 n \\cdot \\log_2\\log_2 n = \\log_2(n^{\\log_2\\log_2 n})$. Since the logs are *identical*, the functions themselves are equal — hence **$\\Theta$**!",
+                "For (iii), $(\\sqrt{2})^{\\log_2 n} = (2^{1/2})^{\\log_2 n} = n^{1/2} = \\sqrt{n}$. Meanwhile by Stirling, $\\log_2(n!) = \\Theta(n \\log n)$. Since $\\sqrt{n} / (n \\log n) = 1 / (\\sqrt{n} \\log n) \\to 0$, we have **$(\\sqrt{2})^{\\log_2 n} = o(\\log_2(n!))$**.",
+                "For (b), take $\\log_2$ of both and set $L = \\log_2 n$: compare $20 \\log_2 L$ vs $0.01 L$. At $L = 2^{12} = 4096$, $20(12) = 240 > 40.96 = 0.01L$ (polylog temporarily leads!). At $L = 2^{15} = 32768$, $20(15) = 300 < 327.68 = 0.01L$ — **$n^{0.01}$ overtakes permanently** (and by $L = 2^{18}$, it is $2621.4$ vs $360$)!"
+              ],
+              "answer": "(a) (i) $\\Theta$, (ii) $\\Theta$, (iii) $o$. (b) Crossover occurs between $L = 2^{14}$ and $L = 2^{15}$.",
+              "takeaway": "Notice the huge crossover $n = 2^{32768}$: plugging in $n = 10^6$ gives the exact *wrong* ranking! Always use logs, never small numbers."
+            },
+            {
+              "type": "explain",
+              "heading": "Why constants inside logs matter less — and constants in bases matter hugely",
+              "body": "Compare **polynomial bases** versus **exponential bases** carefully. For polynomials, $n^3 = \\omega(n^2)$ — adding $1$ to the exponent multiplies by $n$. For exponentials, $3^n = \\omega(2^n)$ because $(3/2)^n \\to \\infty$! That means $2^n$ and $3^n$ are NOT $\\Theta$ of each other, even though $\\log_2 n$ and $\\log_3 n$ ARE $\\Theta$ of each other.\n\nWhat about the **super-exponential** tier above $2^n$? Compare $(\\log n)^n$, $n!$, $n^n$, and $2^{2^n}$ by taking $\\log_2$! We get $n \\log_2\\log_2 n \\ll n \\log_2 n \\ll n \\log_2 n$ — wait, look closely at $n!$ vs $n^n$! Both have $\\log_2 = \\Theta(n \\log n)$ (only differing by $-n \\log_2 e$!), yet **$\\log f$ differing by $-n \\log_2 e$ means the ratio $n^n / n! \\approx e^n / \\sqrt{2\\pi n} \\to \\infty$**!\n\nThat is the #1 subtle warning of the log trick: **if $\\log_2 f(n) = \\Theta(\\log_2 g(n))$, that does NOT prove $f(n) = \\Theta(g(n))$!** You must check the **difference** $\\log_2 f(n) - \\log_2 g(n)$: if the difference goes to $+\\infty$, then $f / g \\to \\infty$ ($f = \\omega(g)$)!"
+            },
+            {
+              "type": "formula",
+              "title": "The Safe Log-Difference Rule for Comparing f(n) vs g(n)",
+              "latex": "$$\\frac{f(n)}{g(n)} = 2^{\\,\\log_2 f(n) - \\log_2 g(n)} \\implies f = \\Theta(g) \\iff |\\log_2 f(n) - \\log_2 g(n)| = O(1)$$",
+              "meaning": "Two functions are tightly equal ($\\Theta$) only when their logs differ by a bounded constant — a constant *ratio* in their logs (like $2n$ vs $n$, or $n \\log n$ vs $n \\log(n/e)$) becomes a growing factor after exponentiating back!",
+              "variables": [
+                {
+                  "symbol": "$\\log_2 f - \\log_2 g$",
+                  "meaning": "Logarithmic gap; must stay $O(1)$ for $f = \\Theta(g)$"
+                },
+                {
+                  "symbol": "$n! \\text{ vs } n^n$",
+                  "meaning": "Log gap is $\\approx -n \\log_2 e \\to -\\infty$, so $n! = o(n^n)$ even though both logs are $\\Theta(n \\log n)$!"
+                },
+                {
+                  "symbol": "$(\\log n)^n \\text{ vs } 2^n$",
+                  "meaning": "Log gap is $n(\\log_2\\log_2 n - 1) \\to +\\infty$, so $2^n = o((\\log n)^n)$!"
+                }
+              ],
+              "tip": "Shortcut for $n^k$ vs $c^n$: for ANY constant $k > 0$ and ANY constant $c > 1$, $n^k = o(c^n)$ — even $(1.0001)^n$ crushes $n^{1000}$!"
+            },
+            {
+              "type": "table",
+              "heading": "Complete Super-Ladder (Slowest to Fastest, with log₂ Signature)",
+              "headers": [
+                "Tier",
+                "Example Function",
+                "$\\log_2 f(n)$ (with $L = \\log_2 n$)",
+                "GATE Trap Note"
+              ],
+              "rows": [
+                [
+                  "Constant",
+                  "$n^{1/\\log_2 n}$",
+                  "$1$",
+                  "Disguised constant $= 2$!"
+                ],
+                [
+                  "Sub-log",
+                  "$\\lg^* n,\\; \\log\\log n$",
+                  "$\\log_2\\log_2 L$",
+                  "$\\lg^* n \\le 5$ for all realistic $n$"
+                ],
+                [
+                  "Polylog",
+                  "$(\\log_2 n)^{100}$",
+                  "$100 \\log_2 L$",
+                  "Still loses to $n^{0.001}$"
+                ],
+                [
+                  "Quasi-log",
+                  "$2^{\\sqrt{\\log_2 n}}$",
+                  "$\\sqrt{L}$",
+                  "Between polylog and polynomial!"
+                ],
+                [
+                  "Polynomial",
+                  "$\\sqrt{n},\\; n,\\; n\\log n,\\; n^2$",
+                  "$0.5L,\\; L,\\; L+\\log_2 L,\\; 2L$",
+                  "$(\\sqrt{2})^{\\log n} = \\sqrt{n}$"
+                ],
+                [
+                  "Quasi-poly",
+                  "$(\\log_2 n)^{\\log_2 n} = n^{\\log_2\\log_2 n}$",
+                  "$L \\log_2 L$",
+                  "Identical twins ($\\Theta$)!"
+                ],
+                [
+                  "Strong Quasi",
+                  "$n^{\\log_2 n}$",
+                  "$L^2$",
+                  "Sits below $(\\log n)^{\\sqrt{n}}$!"
+                ],
+                [
+                  "Sub-exp",
+                  "$(\\log_2 n)^{\\sqrt{n}}$",
+                  "$\\sqrt{n}\\log_2 L = 2^{L/2}\\log_2 L$",
+                  "Beats $n^{\\log n}$, loses to $2^n$"
+                ],
+                [
+                  "Exponential",
+                  "$(3/2)^n,\\; 2^n,\\; (\\log_2 n)^n$",
+                  "$n\\log_2(3/2),\\; n,\\; n\\log_2 L$",
+                  "$(\\log n)^n$ beats $2^n$!"
+                ],
+                [
+                  "Factorial+",
+                  "$n!,\\; n^n,\\; 2^{2^n}$",
+                  "$n\\log_2(n/e),\\; nL,\\; 2^n$",
+                  "$n! = o(n^n)$ via Stirling"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Ranking Seven Monster Functions (With an Equal Pair!)",
+              "problem": "Arrange in non-decreasing asymptotic order and mark any $\\Theta$-equivalent pair: $f_1 = (\\log_2 n)^{\\sqrt{n}}$, $f_2 = n!$, $f_3 = (\\log_2 n)^n$, $f_4 = n^{\\log_2 n}$, $f_5 = (3/2)^n$, $f_6 = n^n$, $f_7 = 2^{n\\log_2\\log_2 n}$.",
+              "walkthrough": [
+                "Compute $\\log_2$ of each function (setting $L = \\log_2 n$): $\\log_2 f_4 = L^2$; $\\log_2 f_1 = \\sqrt{n}\\log_2 L = 2^{L/2}\\log_2 L$; $\\log_2 f_5 = n \\log_2(3/2) \\approx 0.585 n$.",
+                "Continue: $\\log_2 f_3 = n \\log_2 L$; $\\log_2 f_7 = n \\log_2\\log_2 n = n \\log_2 L$ — **identical to $\\log_2 f_3$!** So **$f_3 = \\Theta(f_7)$** (literally equal!).",
+                "For $f_2$ and $f_6$: by Stirling, $\\log_2 f_2 = n \\log_2 n - n \\log_2 e + O(\\log n)$, while $\\log_2 f_6 = n \\log_2 n$. Their difference $\\log_2 f_6 - \\log_2 f_2 \\approx n \\log_2 e \\to +\\infty$, so $f_2 = o(f_6)$!",
+                "Compare the logs cleanly: $L^2 \\ll 2^{L/2}\\log_2 L \\ll 0.585 n \\ll n \\log_2 L \\ll n(\\log_2 n - \\log_2 e) \\ll n \\log_2 n$. Check the tricky pair $f_1$ vs $f_5$: $\\sqrt{n}\\log_2\\log_2 n$ vs $0.585 n$ — divide by $\\sqrt{n}$ to get $\\log_2\\log_2 n \\ll 0.585\\sqrt{n}$, so $f_1 = o(f_5)$!"
+              ],
+              "answer": "$f_4 = n^{\\log n} \\;\\ll\\; f_1 = (\\log n)^{\\sqrt{n}} \\;\\ll\\; f_5 = (3/2)^n \\;\\ll\\; f_3 \\equiv f_7 \\;\\ll\\; f_2 = n! \\;\\ll\\; f_6 = n^n$.",
+              "takeaway": "When comparing $(\\log n)^n$ against $2^n$ or $(3/2)^n$, remember the base $\\log n$ eventually exceeds $2, 3, 1000$, and every constant — so $(\\log n)^n = \\omega(c^n)$ for ALL constants $c$!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compare each pair with $o$, $\\Theta$, or $\\omega$ (base-2 logs): (a) $2^{\\log_2 n}$ vs $n$, (b) $(\\log_2 n)!$ vs $n^2$, (c) $n^{1/\\log_2 n}$ vs $\\lg^* n$.",
+              "hint": "For (b), apply Stirling to $m!$ with $m = \\log_2 n$: $\\log_2(m!) = \\Theta(m \\log m)$ and compare against $\\log_2(n^2) = 2m$!",
+              "solution": "(a) $2^{\\log_2 n} = n$, so **$\\Theta$** (exact equality!). (b) Let $L = \\log_2 n$. By Stirling, $\\log_2(L!) = \\Theta(L \\log_2 L)$, while $\\log_2(n^2) = 2L$. Their difference $L\\log_2 L - 2L \\to +\\infty$, so **$n^2 = o((\\log_2 n)!)$**, i.e., **$(\\log_2 n)! = \\omega(n^2)$**! (c) $n^{1/\\log_2 n} = 2$ (constant!), while $\\lg^* n \\to \\infty$, so **$n^{1/\\log_2 n} = o(\\lg^* n)$**."
+            }
+          ],
+          "how_gate_asks_it": "Classic GATE PYQs throw $(\\log n)!$, $(\\log n)^{\\log n}$, $n^{\\log\\log n}$, $n^{1/\\log n}$, or $2^{\\sqrt{\\log n}}$ into a 4-function ranking question. Always apply $a^{\\log b} = b^{\\log a}$ first to spot disguised constants or $\\Theta$-twins, then take $\\log_2$ and check the *difference* $\\log_2 f - \\log_2 g$ — never trust just the asymptotic class of $\\log_2 f$!"
         },
         {
           "topic_id": "recurrence_relations_master_akra_bazzi",
-          "number": "2",
+          "number": "4",
           "title": "Recurrence Relations: Iteration, Recursion Trees & Master Theorem",
           "difficulty": "Core Exam",
           "est_minutes": 16,
@@ -775,6 +1127,27 @@
               "body": "In plain CLRS, there is a **gap** between Case 1 and Case 2 (e.g., $2T(n/2) + n/\\log n$) and between Case 2 and Case 3 (e.g., $2T(n/2) + n\\log n$), because a $\\log n$ factor is NOT a polynomial gap $n^\\epsilon$! Extended Case 2 handles $\\log^k n$ cleanly — notice $k = -1$ produces $\\log\\log n$ (from the harmonic sum $\\sum_{i=1}^{\\log n} 1/i$). And if $a$ depends on $n$ or regularity fails (like $2 - \\cos n$ oscillating between $1$ and $3$), do NOT force the Master Theorem!"
             },
             {
+              "type": "formula",
+              "title": "Master Theorem Watershed Comparison (with Extended Case 2)",
+              "latex": "$$T(n) = aT(n/b) + f(n), \\qquad w(n) = n^{\\log_b a}, \\qquad f(n) = \\Theta(w(n)\\log^k n) \\implies \\Theta(w(n)\\log^{k+1} n) \\;\\; (k > -1)$$",
+              "meaning": "Compare combine work $f(n)$ against total leaf work $n^{\\log_b a}$: if leaves win polynomially take $w(n)$; if root wins polynomially (with regularity) take $f(n)$; if they tie up to $\\log^k n$ use Extended Case 2!",
+              "variables": [
+                {
+                  "symbol": "$a, b$",
+                  "meaning": "Constants with $a \\ge 1$ recursive calls and shrink factor $b > 1$"
+                },
+                {
+                  "symbol": "$w(n)$",
+                  "meaning": "Watershed function $n^{\\log_b a}$ measuring total leaf work"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Log exponent in $f(n)/w(n)$: $k=-1$ yields $\\Theta(w(n)\\log\\log n)$!"
+                }
+              ],
+              "tip": "Always compute $n^{\\log_b a}$ in the first 5 seconds before picking any case."
+            },
+            {
               "type": "example",
               "title": "Example 2.2 — Master Theorem, Extended Case 2 & Change of Variable",
               "problem": "Solve: (a) $T(n) = 2T(n/2) + n/\\log_2 n$, (b) $T(n) = 3T(n/4) + n \\log_2 n$, (c) $T(n) = 2T(\\sqrt{n}) + \\log_2 n$.",
@@ -810,11 +1183,211 @@
               "solution": "(a) $a=4, b=2 \\implies n^{\\log_2 4} = n^2$. Here $f(n) = n^2 \\log_2^{-1} n$, so Extended Case 2 with $k = -1$ gives **$\\Theta(n^2 \\log\\log n)$**. (b) Substituting $m = \\log_2 n$ gives $S(m) = S(m/2) + \\log_2 m$. Plain Master Case 3 fails because $\\log_2 m$ is NOT polynomially larger than $m^{\\log_2 1} = 1$! Unrolling with $m = 2^k$: $S(2^k) = k + (k-1) + \\dots + 1 = k(k+1)/2 = \\Theta(k^2) = \\Theta(\\log^2 m) =$ **$\\Theta((\\log\\log n)^2)$**."
             }
           ],
-          "how_gate_asks_it": "Recurrence Relations is the #2 most tested GATE Algorithms topic (~36 PYQs). Expect three classic twists: a Master Theorem gap like $n/\\log n$ or $n(2-\\cos n)$, a root recurrence $T(\\sqrt{n})$ requiring $m = \\log n$, or an unequal split $T(n/3) + T(2n/3) + n$ asking for the tight bound. Always write $n^{\\log_b a}$ first before eliminating options!"
+          "how_gate_asks_it": "Recurrence Relations is the #2 most tested GATE Algorithms topic (~36 PYQs). Expect three classic twists: a Master Theorem gap like $n/\\log n$ or $n(2-\\cos n)$, a root recurrence $T(\\sqrt{n})$ requiring $m = \\log n$, or an unequal split $T(n/3) + T(2n/3) + n$ asking for the tight bound. Always write $n^{\\log_b a}$ first before eliminating options!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 4.3-4.5 (Substitution, Recursion trees & Master theorem, Theorem 4.1), pp. 83-96; Ch. 4 Notes (Akra-Bazzi), pp. 112-113"
+        },
+        {
+          "topic_id": "substitution_proofs_and_subtract_and_conquer",
+          "number": "5",
+          "title": "Substitution Proofs (Guess-and-Induct!) & Subtract-and-Conquer",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Recurrence Relation, Induction Proof, Subtract and Conquer, Exact Closed Form",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 4.3 (The substitution method for solving recurrences, incl. subtracting lower-order terms & changing variables), pp. 83-87",
+          "big_idea": "The substitution method guesses the shape of $T(n)$ and verifies it by mathematical induction — and when an induction falls just '$+1$' short, **subtracting a lower-order term** magically makes the proof click!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Two steps of substitution — and the famous '-d' strengthening trick",
+              "body": "In CLRS Ch. 4.3, the **substitution method** has two simple steps: (1) guess the form of the solution, and (2) use mathematical induction to prove the constants exist (and solve for them!). Unlike hand-wavy unrolling, induction handles messy floors/ceilings like $\\lfloor n/2 \\rfloor$ and $\\lceil n/2 \\rceil$ with total rigor.\n\nWatch out for the classic **off-by-a-constant failure**! Suppose $T(n) = T(\\lfloor n/2 \\rfloor) + T(\\lceil n/2 \\rceil) + 1$ and you guess $T(n) \\le cn$. Plugging in gives $T(n) \\le c\\lfloor n/2 \\rfloor + c\\lceil n/2 \\rceil + 1 = cn + 1$ — which is NOT $\\le cn$! You **cannot** absorb that leftover $+1$ inside $O(n)$ by picking a bigger $c$!\n\nThe fix feels paradoxical at first: **prove a slightly stronger (tighter) bound** by subtracting a lower-order term, $T(n) \\le cn - d$ (with $d > 0$)! Now plugging in gives $(c\\lfloor n/2 \\rfloor - d) + (c\\lceil n/2 \\rceil - d) + 1 = cn - 2d + 1 = (cn - d) - (d - 1) \\le cn - d$ for any $d \\ge 1$! Subtracting $d$ gives you extra room to pay the $+1$!"
+            },
+            {
+              "type": "formula",
+              "title": "Subtract-and-Conquer General Template: T(n) = aT(n − b) + f(n)",
+              "latex": "$$T(n) = aT(n - b) + \\Theta(n^k) \\implies \\begin{cases} \\Theta(n^{k+1}) & \\text{if } a = 1 \\\\ \\Theta(a^{n/b} \\cdot n^k) & \\text{if } a > 1 \\text{ (actually } \\Theta(a^{n/b}) \\text{ for poly } f(n)\\text{!)} \\end{cases}$$",
+              "meaning": "When each call shrinks $n$ by a constant step $b$ instead of dividing by $b$, the recursion tree has depth $n/b$. One branch ($a=1$) sums the work across $n/b$ steps; multiple branches ($a > 1$) explode exponentially as $a^{n/b}$!",
+              "variables": [
+                {
+                  "symbol": "$a$",
+                  "meaning": "Number of recursive calls per step ($a \\ge 1$)"
+                },
+                {
+                  "symbol": "$b$",
+                  "meaning": "Constant amount subtracted from $n$ per call ($b > 0$)"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Polynomial degree of non-recursive work $f(n) = \\Theta(n^k)$"
+                }
+              ],
+              "tip": "For $a > 1$ and any polynomial $f(n) = n^k$, the geometric growth of leaves $a^{n/b}$ dominates all internal polynomial work, so $T(n) = \\Theta(a^{n/b})$! (Verify: $T(n) = 2T(n-1) + n$ solves to $2^{n+1} - n - 2 = \\Theta(2^n)$!)"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Fixing a Failed Induction Proof & Finding Subtle Error",
+              "problem": "(a) Prove $T(n) = T(\\lfloor n/2 \\rfloor) + T(\\lceil n/2 \\rceil) + 1$ with $T(1) = 1$ satisfies $T(n) = O(n)$ using a strengthened inductive hypothesis. (b) Spot the famous **CLRS bug** in 'proving' $T(n) = 2T(\\lfloor n/2 \\rfloor) + n = O(n)$.",
+              "walkthrough": [
+                "For (a), guessing $T(n) \\le cn$ fails because $cn + 1 \\not\\le cn$. Strengthen to **$T(n) \\le cn - d$** (for $c, d > 0$).",
+                "Inductive step ($n \\ge 2$): $T(n) \\le (c\\lfloor n/2 \\rfloor - d) + (c\\lceil n/2 \\rceil - d) + 1 = cn - 2d + 1$ (using $\\lfloor n/2 \\rfloor + \\lceil n/2 \\rceil = n$). Choose **$d = 1$**: then $cn - 2(1) + 1 = cn - 1 \\le cn - d$ holds exactly!",
+                "Base case ($n = 1$): we need $T(1) = 1 \\le c(1) - 1 \\implies c \\ge 2$. Pick **$c = 2, d = 1$**! Sanity-check exact values: $T(1)=1, T(2)=3, T(3)=5, T(4)=7$ — indeed $T(n) = 2n - 1$ identically for all $n \\ge 1$!",
+                "For (b), someone writes: 'assume $T(k) \\le ck$; then $T(n) \\le 2c\\lfloor n/2 \\rfloor + n \\le cn + n = (c+1)n = O(n)$!' **ERROR:** induction requires the *exact same constant $c$* in the conclusion as in the hypothesis! Growing $c \\to c+1$ at each level lets $c$ blow up to $\\log n$, so the true answer is $\\Theta(n \\log n)$, NOT $O(n)$!"
+              ],
+              "answer": "(a) Proved with $T(n) \\le 2n - 1$ (exact!). (b) Invalid because $(c+1)n$ changed the inductive constant $c$.",
+              "takeaway": "In every induction proof, check two things: (1) the final constant matches the *exact* hypothesis constant $c$, and (2) you verify base cases large enough that the inductive step only references already-proved values."
+            },
+            {
+              "type": "explain",
+              "heading": "Solving subtract-and-conquer recurrences cleanly (even with steps of 2 or mixed terms)",
+              "body": "Many GATE recursion C functions decrement by `2` (`f(n-2)`) or add a growing cost like `+ n` or `+ log n`. Always unroll 3-4 steps carefully, keep the exact indices, and stop at the base case — especially for **even vs odd $n$** when the step is `n - 2`!\n\nFor $T(n) = T(n-1) + \\log_2 n$, unrolling produces $\\log_2 1 + \\log_2 2 + \\dots + \\log_2 n = \\log_2(n!) = \\Theta(n \\log n)$ (not $O(n)$!). For $T(n) = 2T(n-1) + n$, the extra $+n$ sits *inside* the sum $\\sum_{i=0}^{n-1} 2^i (n - i)$, which still sums to $\\Theta(2^n)$ — check by substituting the guess $T(n) = A \\cdot 2^n + Bn + C$ and matching coefficients!\n\nAnd remember the **exact vs asymptotic** distinction: $T(n) = T(n-2) + n$ grows quadratically ($\\Theta(n^2)$), while its exact value for even $n$ is $\\frac{n(n+2)}{4}$ — half the size of $T(n-1) + n = \\frac{n(n+1)}{2}$, yet still $\\Theta(n^2)$!"
+            },
+            {
+              "type": "formula",
+              "title": "Exact Unrolled Forms for Classic Subtract-and-Conquer Recurrences",
+              "latex": "$$T(n) = T(n-1) + \\log n = \\log(n!), \\qquad T(n) = 2T(n-1) + n \\implies T(n) = 2^{n+1} - n - 2$$",
+              "meaning": "When $a=1$, subtracting $b$ accumulates all step costs into a sum; when $a=2$, multiplying by $2$ at each step turns even a linear per-step cost $+n$ into a pure $\\Theta(2^n)$ exponential.",
+              "variables": [
+                {
+                  "symbol": "$T(0) = 0$",
+                  "meaning": "Base condition fixing the exact closed form $2^{n+1} - n - 2$"
+                },
+                {
+                  "symbol": "$\\log(n!)$",
+                  "meaning": "Equals $\\Theta(n \\log n)$ by Stirling's approximation"
+                },
+                {
+                  "symbol": "$a^{n/b}$",
+                  "meaning": "Exponential base-height term when $a > 1$ and step size is $b$"
+                }
+              ],
+              "tip": "Always plug in $n = 3, 4, 5$ to test your closed-form formula! For $2T(n-1)+n$ with $T(0)=0$: $0, 1, 4, 11, 26, 57$ matches $2^{n+1}-n-2$ at every step."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Step-by-2 & Exponential-Linear Mixed Recurrences",
+              "problem": "Find exact closed forms and $\\Theta$ bounds for: (a) $T(n) = T(n-2) + n$ with $T(0) = 0, T(1) = 1$; (b) $T(n) = 2T(n-1) + n$ with $T(0) = 0$ (verify via substitution induction!).",
+              "walkthrough": [
+                "For (a), split into even and odd cases. For **even $n = 2m$**: $T(2m) = 2 + 4 + 6 + \\dots + 2m = 2 \\cdot \\frac{m(m+1)}{2} = m(m+1) = \\frac{n(n+2)}{4}$. Check $n = 8$: $2+4+6+8 = 20 = \\frac{8 \\cdot 10}{4}$!",
+                "For **odd $n = 2m - 1$**: $T(2m-1) = 1 + 3 + 5 + \\dots + (2m-1) = m^2 = \\left(\\frac{n+1}{2}\\right)^2 = \\frac{(n+1)^2}{4}$. Check $n = 9$: $1+3+5+7+9 = 25 = \\frac{100}{4}$! Both give **$\\Theta(n^2)$**.",
+                "For (b), guess $T(n) = A \\cdot 2^n + Bn + C$ and plug into $T(n) = 2T(n-1) + n$: $A 2^n + Bn + C = 2(A 2^{n-1} + B(n-1) + C) + n = A 2^n + (2B+1)n + (2C - 2B)$.",
+                "Match coefficients: $B = 2B + 1 \\implies B = -1$; $C = 2C - 2(-1) \\implies C = -2$. Base case $T(0) = A - 2 = 0 \\implies A = 2$. So **$T(n) = 2^{n+1} - n - 2 = \\Theta(2^n)$**! Verify: $T(5) = 2(26)+5 = 57$, and $2^6 - 5 - 2 = 64 - 7 = 57$!"
+              ],
+              "answer": "(a) Even: $n(n+2)/4$; Odd: $(n+1)^2/4$; both $\\Theta(n^2)$. (b) $T(n) = 2^{n+1} - n - 2 = \\Theta(2^n)$.",
+              "takeaway": "The method of undetermined coefficients ($A \\cdot a^n + Bn + C$) solves ANY linear recurrence like $2T(n-1) + n$ faster and more safely than messy double-sums!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "For $T(n) = T(n-1) + T(n-2) + 1$ (Fibonacci-like), unrolling is awkward — use the characteristic equation $r^2 - r - 1 = 0 \\implies r = \\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$, giving **$\\Theta(\\phi^n)$** (strictly smaller than $\\Theta(2^n)$, though still $O(2^n)$!)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Solve $T(n) = 3T(n-2) + 1$ for even $n \\ge 0$ with $T(0) = 1$: find (a) the exact value of $T(6)$, (b) the exact closed form for even $n$, and (c) the tight $\\Theta$ bound.",
+              "hint": "Let $m = n/2$ and define $S(m) = T(2m)$, so $S(m) = 3S(m-1) + 1$ with $S(0) = 1$. Unroll the geometric series $1 + 3 + 3^2 + \\dots + 3^m$!",
+              "solution": "(a) Compute step-by-step: $T(0) = 1$, $T(2) = 3(1)+1 = 4$, $T(4) = 3(4)+1 = 13$, $T(6) = 3(13)+1 =$ **40**. (b) Unrolling $S(m) = 1 + 3 + \\dots + 3^m = \\frac{3^{m+1} - 1}{3 - 1} = \\frac{3^{m+1} - 1}{2}$, so for even $n$: **$T(n) = \\frac{3^{n/2 + 1} - 1}{2}$** (check $n=6$: $(3^4 - 1)/2 = 80/2 = 40$!). (c) Tight bound is **$\\Theta(3^{n/2}) = \\Theta((\\sqrt{3})^n)$** — note it is NOT $\\Theta(3^n)$ because the step is `n - 2`!"
+            }
+          ],
+          "how_gate_asks_it": "GATE loves two subtract-and-conquer traps: (1) writing `f(n-2)` instead of `f(n-1)` so the exponent becomes $n/2$ ($\\Theta(3^{n/2})$, NOT $\\Theta(3^n)$!), and (2) testing whether you know $T(n) = 2T(n-1) + n$ is $\\Theta(2^n)$ (not $\\Theta(n 2^n)$) and $T(n) = T(n-1) + T(n-2)$ is $\\Theta(\\phi^n)$, not tight $\\Theta(2^n)$."
+        },
+        {
+          "topic_id": "recursion_trees_change_of_var_master_gaps_akra_bazzi",
+          "number": "6",
+          "title": "Recursion Trees, Change of Variable, Master Gaps & Akra-Bazzi",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Master Theorem, Recursion Tree, Change of Variable, Akra-Bazzi, Log Gap",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 4.4 (Recursion-tree method), pp. 88-92; Ch. 4.5 (Master method, Theorem 4.1), pp. 93-96; Ch. 4.3 (Variable substitution), p. 86; Ch. 4 Notes (Akra-Bazzi), pp. 112-113",
+          "big_idea": "When plain CLRS Master Theorem hits a gap — non-polynomial gaps, weird splits, or $T(\\sqrt{n})$ — recursion trees show the level-by-level sum visually, change of variable flattens roots into halving, and Akra-Bazzi solves any unequal linear split in one equation.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Recursion trees: add across each level, then down the levels",
+              "body": "A **recursion tree** (CLRS Ch. 4.4) makes guessing effortless. At depth $d = 0$, the single root has problem size $n$ and non-recursive cost $f(n)$. At depth $d$, an equal-split recurrence $T(n) = aT(n/b) + f(n)$ creates $a^d$ nodes, each of size $n/b^d$, costing $a^d f(n/b^d)$ total at that level!\n\nThe tree ends at depth $h = \\log_b n$ with $a^{\\log_b n} = n^{\\log_b a}$ leaves costing $\\Theta(n^{\\log_b a})$. Once you write the level-by-level sum $\\sum_{d=0}^{\\log_b n - 1} a^d f(n/b^d)$, you immediately *see* one of three patterns: **increasing geometrically** (leaves dominate), **constant/polynomial per level** (tie — sum all levels!), or **decreasing geometrically** (root dominates)!\n\nBonus tip: even if a problem falls into a **Master Theorem gap** (like $2T(n/2) + n \\log n$ or $2T(n/2) + n / \\log n$), the recursion tree nails it on the first try — because each level gives $n(k - d)$ or $n/(k - d)$ where $k = \\log_2 n$!"
+            },
+            {
+              "type": "formula",
+              "title": "Recursion-Tree Total Work & Gap-Case Exact Sums",
+              "latex": "$$T(n) = \\Theta\\!\\left(n^{\\log_b a}\\right) + \\sum_{d=0}^{\\log_b n - 1} a^d f\\!\\left(\\frac{n}{b^d}\\right)$$",
+              "meaning": "Total work equals the leaf work plus the sum of non-recursive costs over all internal tree levels $d = 0, 1, \\dots, \\log_b n - 1$ — working even when Master Theorem cases 1, 2, and 3 do not apply.",
+              "variables": [
+                {
+                  "symbol": "$d$",
+                  "meaning": "Depth below root ($d = 0$ is root; $d = \\log_b n$ is leaves)"
+                },
+                {
+                  "symbol": "$a^d$",
+                  "meaning": "Number of subproblems at depth $d$"
+                },
+                {
+                  "symbol": "$n/b^d$",
+                  "meaning": "Size of each subproblem at depth $d$"
+                }
+              ],
+              "tip": "For $2T(n/2) + n\\log_2 n$ with $n = 2^k$: level $d$ costs $n(k-d)$, summing to $n \\cdot \\frac{k(k+1)}{2} = \\Theta(n \\log^2 n)$! For $2T(n/2) + n/\\log_2 n$: level $d$ costs $n/(k-d)$, giving $n H_k = \\Theta(n \\log\\log n)$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — Level-by-Level Tree Sum for T(n) = 3T(n/4) + n²",
+              "problem": "Expand the recursion tree for $T(n) = 3T(n/4) + n^2$ ($T(1) = 1$) exactly at $n = 64$, and compute the exact geometric ratio as $n \\to \\infty$.",
+              "walkthrough": [
+                "Level 0: $1$ node of size $64$, work $= 64^2 = 4096$. Level 1: $3$ nodes of size $16$, work $= 3 \\cdot 16^2 = 768$.",
+                "Level 2: $9$ nodes of size $4$, work $= 9 \\cdot 4^2 = 144$. Level 3 (leaves): $27$ nodes of size $1$, work $= 27 \\cdot 1 = 27$. Exact total at $n = 64$: $4096 + 768 + 144 + 27 = 5035$.",
+                "Look at the level ratio: $\\frac{768}{4096} = \\frac{144}{768} = \\frac{3}{16} < 1$! In general, level $d$ costs $\\left(\\frac{3}{16}\\right)^d n^2$.",
+                "Summing the shrinking geometric series gives $< n^2 \\cdot \\frac{1}{1 - 3/16} = \\frac{16}{13} n^2 \\approx 1.2308\\, n^2$. Check our ratio at $n = 64$: $5035 / 4096 = 1.2292$, sitting right under $1.2308$! Tight bound: **$\\Theta(n^2)$**."
+              ],
+              "answer": "Exact $T(64) = 5035$ ($\\approx 1.2292\\, n^2$); geometric cap $= \\frac{16}{13} n^2$; tight bound $\\Theta(n^2)$.",
+              "takeaway": "Checking the ratio between level 1 and level 0 ($\\frac{a f(n/b)}{f(n)}$) is literally the Master Case 3 regularity condition in disguise!"
+            },
+            {
+              "type": "explain",
+              "heading": "Changing variables, non-constant gaps & the Akra-Bazzi equation",
+              "body": "Some recurrences look non-linear until a clever **change of variable** makes them standard divide-and-conquer! For $T(n) = aT(n^{1/b}) + f(n)$ (square roots, cube roots), set **$m = \\log_2 n$** so $n = 2^m$ and $n^{1/b} = 2^{m/b}$, turning $T$ into $S(m) = aS(m/b) + f(2^m)$! For a rare recurrence like $T(n) = T(n/\\log n) + 1$, just track the size ratio: each step shrinks $n$ by roughly $\\log n$ (so $\\Theta(\\frac{\\log n}{\\log\\log n})$ steps — slower than $\\log n$ yet much faster than $\\sqrt{n}$!).\n\nWhen the subproblem sizes are **unequal constants** like $T(n) = 2T(n/3) + 4T(n/9) + n$, the **Akra-Bazzi theorem** gives an exact $\\Theta$ bound in two steps: (1) solve $\\sum_{i=1}^k a_i b_i^p = 1$ for the unique real exponent $p$, then (2) evaluate $n^p(1 + \\int_1^n g(u)/u^{p+1}\\,du)$.\n\nWith polynomial combine work $g(n) = \\Theta(n^q)$, you don't even need the integral! Just compare **$q$ versus $p$**: if $q > p$ (root wins) $\\Rightarrow \\Theta(n^q)$; if $q = p$ (exact tie) $\\Rightarrow \\Theta(n^p \\log n)$; if $q < p$ (leaves win) $\\Rightarrow \\Theta(n^p)$!"
+            },
+            {
+              "type": "formula",
+              "title": "Akra-Bazzi Shortcut for Polynomial Combine Work g(n) = Θ(n^q)",
+              "latex": "$$\\sum_{i=1}^k a_i b_i^p = 1 \\;\\implies\\; T(n) = \\begin{cases} \\Theta(n^p) & q < p \\\\ \\Theta(n^p \\log n) & q = p \\\\ \\Theta(n^q) & q > p \\end{cases}$$",
+              "meaning": "The unique exponent $p$ generalizes $\\log_b a$ to unequal splits — just compare the degree $q$ of the combine work against $p$ to classify leaves-win, tie, or root-win instantly.",
+              "variables": [
+                {
+                  "symbol": "$a_i, b_i$",
+                  "meaning": "Branch count $a_i > 0$ and shrink factor $0 < b_i < 1$ of branch $i$"
+                },
+                {
+                  "symbol": "$p$",
+                  "meaning": "Unique real root of $\\sum a_i b_i^p = 1$ (always test $p = 0, 1, q$ first!)"
+                },
+                {
+                  "symbol": "$q$",
+                  "meaning": "Degree of polynomial combine work $g(n) = \\Theta(n^q)$"
+                }
+              ],
+              "tip": "You almost never need to solve for $p$ numerically! Just plug $p = q$ into $\\sum a_i b_i^q$: since the sum strictly *decreases* with $p$, if $\\sum a_i b_i^q < 1$ then $p < q$ ($\\Theta(n^q)$); if $= 1$ then $p = q$ ($\\Theta(n^q \\log n)$); if $> 1$ then $p > q$ ($\\Theta(n^p)$)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Akra-Bazzi Quadratic Root & Master-Gap Verification",
+              "problem": "(a) Solve $T(n) = 2T(n/3) + 4T(n/9) + n$ using Akra-Bazzi. (b) Solve $T(n) = T(\\sqrt{n}) + \\log_2 n$ (with $T(2) = 1$) using change of variable. (c) Explain why Master Case 3 fails on $T(n) = 2T(n/2) + n(2 - \\cos n)$.",
+              "walkthrough": [
+                "For (a), plug $q = 1$ into the Akra-Bazzi sum: $2(1/3)^1 + 4(1/9)^1 = \\frac{2}{3} + \\frac{4}{9} = \\frac{10}{9} \\approx 1.111 > 1$! So $p > 1$ (leaves win!).",
+                "Solve $2(1/3)^p + 4(1/9)^p = 1$ by setting $y = (1/3)^p > 0$: $4y^2 + 2y - 1 = 0 \\implies y = \\frac{-2 + \\sqrt{20}}{8} \\approx 0.3090$. Thus $p = -\\log_3(y) \\approx 1.0690$ (verify: $2(1/3)^{1.069} + 4(1/9)^{1.069} = 1.000$!). Tight bound: **$\\Theta(n^{1.069})$** (NOT $\\Theta(n \\log n)$!).",
+                "For (b), set $m = \\log_2 n$ and $S(m) = T(2^m)$: $S(m) = S(m/2) + m$. Here $a=1, b=2 \\implies m^{\\log_2 1} = 1$, while $f(m) = m$ wins polynomially (regularity: $1 \\cdot (m/2) \\le \\frac{1}{2}m$!). Case 3 gives $S(m) = \\Theta(m) =$ **$\\Theta(\\log n)$** (verify: $S(2^k) = 2^{k+1}-1$!).",
+                "For (c), $n^{\\log_2 2} = n$, and $f(n) = n(2 - \\cos n)$ oscillates between $n$ and $3n$. It is NOT $\\Omega(n^{1+\\epsilon})$ AND regularity fails (since $\\cos(n/2)$ can be $-1$ while $\\cos n = +1$, giving $2 \\cdot \\frac{n}{2}(3) / (n \\cdot 1) = 3 > 1$)! However, since $n \\le f(n) \\le 3n$, direct sandwiching with $2T(n/2) + cn$ gives **$\\Theta(n \\log n)$**!"
+              ],
+              "answer": "(a) $\\Theta(n^p)$ with $p \\approx 1.069$. (b) $\\Theta(\\log n)$. (c) Master Case 3 fails, yet sandwiching proves $\\Theta(n \\log n)$.",
+              "takeaway": "Notice part (a) used $y = (1/3)^p$ because $1/9 = (1/3)^2$ — a favorite GATE algebra trick whenever two branch fractions are powers of one base!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Solve $T(n) = T(n/2) + T(n/4) + n$ using Akra-Bazzi (compute the exact golden-ratio-based exponent $p$). (b) Solve $T(n) = 2T(n/2) + n \\log_2 n$ exactly for $n = 1024$ (with $T(1) = 0$) and state its tight $\\Theta$ bound.",
+              "hint": "For (a), check $q=1$ first: $1/2 + 1/4 = 3/4 < 1$! For (b), write $n = 2^k$ ($k = 10$ for $1024$) and sum level costs $n(k + (k-1) + \\dots + 1)$.",
+              "solution": "(a) Testing $p = 1$: $(1/2) + (1/4) = 0.75 < 1$, so $p < 1$ and the linear root wins: **$T(n) = \\Theta(n)$**! (Solving $(1/2)^p + (1/4)^p = 1$ with $x = (1/2)^p$ gives $x^2 + x - 1 = 0 \\implies x = \\frac{\\sqrt{5}-1}{2} \\approx 0.6180$, so $p = -\\log_2 x \\approx 0.6942 < 1$.) (b) At $n = 2^k$, exact sum $= n \\cdot \\frac{k(k+1)}{2}$. For $n = 1024$ ($k = 10$): $1024 \\times 55 =$ **56,320**. Tight bound: **$\\Theta(n \\log^2 n)$** (matches Extended Case 2 with $k = 1$!)."
+            }
+          ],
+          "how_gate_asks_it": "Expect questions pairing an unequal split like $T(n/3) + T(2n/3) + n$ or $T(n/2) + T(n/4) + n$ with a sneaky gap recurrence like $2T(n/2) + n\\log n$ or $2T(n/2) + n/\\log n$, or asking 'for which of the following does the Master Theorem NOT apply?' (non-constant $a$, $b \\le 1$, oscillating $f(n)$, or gap cases!)."
         },
         {
           "topic_id": "searching_and_elementary_sorts",
-          "number": "3",
+          "number": "7",
           "title": "Searching & Elementary Sorts: Invariants, Swaps & Stability",
           "difficulty": "Foundational",
           "est_minutes": 12,
@@ -830,6 +1403,23 @@
               "type": "code",
               "label": "C Example — Iterative Binary Search with Invariant",
               "code": "int binarySearch(int a[], int n, int target) {\n    int low = 0, high = n - 1;\n    // Invariant: if target is in a[], it lies in a[low..high]\n    while (low <= high) {\n        int mid = low + (high - low) / 2; // prevents overflow\n        if (a[mid] == target) return mid;\n        else if (a[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}"
+            },
+            {
+              "type": "formula",
+              "title": "Binary Search Recurrence & Worst-Case Probes",
+              "latex": "$$T(n) = T(n/2) + \\Theta(1) = \\Theta(\\log n), \\qquad P_{\\text{worst}}(n) = \\lfloor \\log_2 n \\rfloor + 1$$",
+              "meaning": "Each iteration discards half of the sorted range `[low, high]`, so even a missing key finishes in at most $\\lfloor \\log_2 n \\rfloor + 1$ midpoint inspections.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Number of elements in the sorted input array"
+                },
+                {
+                  "symbol": "$P_{\\text{worst}}(n)$",
+                  "meaning": "Maximum loop iterations (midpoint checks) on any hit or miss"
+                }
+              ],
+              "tip": "Write `mid = low + (high - low) / 2` to prevent integer overflow on huge indices."
             },
             {
               "type": "example",
@@ -906,6 +1496,23 @@
               "body": "Why is **Selection Sort NOT stable**? Try $[4_a, 4_b, 1]$! Pass 1 selects the minimum `1` and swaps it straight with index 0 (`4_a`), producing $[1, 4_b, 4_a]$ — the long-distance swap jumped `4_a` past `4_b`! Also remember: the **minimum number of swaps** to sort *any* array of $n$ distinct keys using arbitrary swaps is $n - (\\text{\\# cycles in the permutation})$, not necessarily Selection Sort's count."
             },
             {
+              "type": "formula",
+              "title": "Inversions, Bubble/Insertion Cost & Minimum Arbitrary Swaps",
+              "latex": "$$I_{\\max} = \\binom{n}{2}, \\qquad T_{\\text{insertion}} = \\Theta(n + I), \\qquad S_{\\min} = n - (\\#\\text{cycles})$$",
+              "meaning": "Inversion count $I$ equals the exact adjacent swaps in Bubble Sort and shifts in Insertion Sort; arbitrary long-distance swaps sort any distinct array in $n - (\\text{number of permutation cycles})$ swaps.",
+              "variables": [
+                {
+                  "symbol": "$I$",
+                  "meaning": "Count of pairs $(i, j)$ with $i < j$ and $A[i] > A[j]$"
+                },
+                {
+                  "symbol": "$S_{\\min}$",
+                  "meaning": "Global minimum swaps when swapping any two positions is allowed"
+                }
+              ],
+              "tip": "Average inversions of a random permutation is exactly $\\frac{n(n-1)}{4}$ — half of $I_{\\max}$."
+            },
+            {
               "type": "example",
               "title": "Example 3.2 — Inversions, Swaps, Passes & Cycle-Minimum Swaps",
               "problem": "For $A = [5, 2, 4, 1, 3]$: (a) count all inversions, (b) find Bubble Sort's exact swaps and state after 2 passes, (c) find Insertion Sort's exact shifts, comparisons, and state after 2 passes (inserting index 1 and index 2), (d) find Selection Sort's swaps and the *minimum possible* swaps to sort $A$.",
@@ -925,11 +1532,12 @@
               "solution": "(a) Inversions: `(3,1), (3,2), (5,1), (5,4), (5,2), (4,2)` $\\implies$ **6 inversions** (so Bubble Sort performs **6 adjacent swaps**). (b) Pass 1 (`key = 5`): `[3, 5, 1, 4, 2]`. Pass 2 (`key = 1`): **`[1, 3, 5, 4, 2]`**. (c) Sorted positions: index 0 has `3` (belongs at index 2, where `1` sits, and `1` belongs at index 0) $\\Rightarrow$ cycle `(3, 1)`; index 1 has `5` (belongs at index 4, where `2` sits) $\\Rightarrow$ cycle `(5, 2)`; index 3 has `4` (fixed point `(4)`). That is 3 cycles, so min swaps $= 5 - 3 =$ **2 swaps** (swap `3` with `1`, and swap `5` with `2`)."
             }
           ],
-          "how_gate_asks_it": "Expect quick NATs asking for the number of inversions, Bubble Sort swaps, or minimum swaps to sort an array, alongside MSQs mixing stability, adaptiveness, and pass-by-pass snapshots (e.g., 'after 2 passes, which algorithm could produce this array?'). Also watch Binary Search edge questions: missing element, duplicate keys (first/last occurrence), or choosing the exact comparison count when a precondition like 'distinct' or 'sorted' holds."
+          "how_gate_asks_it": "Expect quick NATs asking for the number of inversions, Bubble Sort swaps, or minimum swaps to sort an array, alongside MSQs mixing stability, adaptiveness, and pass-by-pass snapshots (e.g., 'after 2 passes, which algorithm could produce this array?'). Also watch Binary Search edge questions: missing element, duplicate keys (first/last occurrence), or choosing the exact comparison count when a precondition like 'distinct' or 'sorted' holds.",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 2.1 (Insertion sort), pp. 16-22; Ch. 2.3 Ex. 2.3-5 (Binary search), p. 39; Problem 2-2 (Bubblesort) & Problem 2-4 (Inversions), pp. 40-42"
         },
         {
           "topic_id": "divide_and_conquer_sorts_and_order_stats",
-          "number": "4",
+          "number": "8",
           "title": "Divide & Conquer: Merge Sort, Quick Sort & Order Statistics",
           "difficulty": "High-Scoring",
           "est_minutes": 17,
@@ -940,6 +1548,23 @@
               "type": "explain",
               "heading": "Merge Sort, inversion counting & merging k sorted lists",
               "body": "**Merge Sort** splits the array into two halves, sorts each half recursively, and merges the two sorted halves in linear time. Its recurrence is always $T(n) = 2T(n/2) + \\Theta(n) \\implies \\Theta(n \\log n)$ in best, average, *and* worst cases! It is **stable** (use `<=` when picking from the left half on a tie) and requires $\\Theta(n)$ auxiliary memory for the merge buffer.\n\nTo **merge two sorted lists** of lengths $m$ and $n$, the *best case* uses $\\min(m, n)$ comparisons (all elements of the shorter list finish first), while the *worst case* uses $m + n - 1$ comparisons (when the lists interleave right up to the last two elements!). And you can **count inversions in $O(n \\log n)$** inside Merge: whenever `R[j] < L[i]`, every remaining element in the sorted left half `L[i..mid]` is also greater than `R[j]`, so add `mid - i + 1` inversions at once!\n\nWhat about **merging $k$ sorted lists** with $N$ total elements? Merging them one by one sequentially can cost $O(Nk)$ if you repeatedly merge into a growing giant list. Using a **min-heap of size $k$** (or balanced pairwise merging) drops the time to $O(N \\log k)$ — and when list lengths are unequal, always merge the **two shortest lists first** (the exact same greedy idea as Huffman coding!)."
+            },
+            {
+              "type": "formula",
+              "title": "Merge Sort Recurrence & Optimal 2-List Merge Cost",
+              "latex": "$$T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n), \\qquad C_{\\text{merge}}(m, n) \\in [\\min(m, n),\\; m + n - 1]$$",
+              "meaning": "Merge Sort always runs in $\\Theta(n \\log n)$ time with $\\Theta(n)$ extra buffer space; merging two sorted lists finishes early when one runs out, or takes $m + n - 1$ comparisons when they interleave.",
+              "variables": [
+                {
+                  "symbol": "$m, n$",
+                  "meaning": "Lengths of the two sorted input lists being merged"
+                },
+                {
+                  "symbol": "$C_{\\text{merge}}$",
+                  "meaning": "Exact element comparisons performed by the merge step"
+                }
+              ],
+              "tip": "For $k$ sorted lists of unequal sizes, always merge the two smallest lists first (just like Huffman!)."
             },
             {
               "type": "example",
@@ -988,6 +1613,23 @@
               "body": "Why can no comparison sort run faster than $\\Omega(n \\log n)$ in the worst case? Draw a binary **decision tree** where each node asks `A[i] < A[j]?`. There are $n!$ possible permutations to distinguish, so the tree needs at least $n!$ leaves. A binary tree of height $h$ has at most $2^h$ leaves, forcing $2^h \\ge n! \\implies h \\ge \\lceil \\log_2(n!) \\rceil = \\Omega(n \\log n)$ (by Stirling's approximation).\n\nTwo classic comparison-count formulas save huge time on GATE NATs. Finding **both min and max together** takes $2n - 2$ naively, but comparing elements in **pairs** first and sending each pair's winner only to `max` and loser only to `min` takes just $3$ comparisons per pair — totaling **$\\lceil 3n/2 \\rceil - 2$ comparisons**! Finding the **2nd smallest** uses a knockout tournament tree: finding the champion takes $n - 1$ matches, and the runner-up *must* have lost directly to the champion, so play a mini-tournament among those $\\lceil \\log_2 n \\rceil$ losers for **$n + \\lceil \\log_2 n \\rceil - 2$ comparisons**!\n\nTo find the **$k$-th smallest** element (order statistic) without sorting the whole array, **Quickselect** partitions and recurses on *only one side* — averaging $\\Theta(n)$ time, but $\\Theta(n^2)$ worst-case. **Median-of-Medians** groups elements into **5s** (not 3s!), takes the median of their medians as pivot, and guarantees discarding at least $\\frac{3}{10}n$ elements, giving $T(n) \\le T(n/5) + T(7n/10) + O(n) = \\Theta(n)$ worst-case! Groups of 3 fail because $T(n/3) + T(2n/3) + O(n) = \\Theta(n \\log n)$."
             },
             {
+              "type": "formula",
+              "title": "Lower Bound, Min-Max, 2nd Smallest & Quick Sort Pair Probability",
+              "latex": "$$C_{\\text{min+max}} = \\lceil 3n/2 \\rceil - 2, \\qquad C_{\\text{2nd}} = n + \\lceil \\log_2 n \\rceil - 2, \\qquad \\Pr[z_i \\text{ cmp } z_j] = \\frac{2}{j - i + 1}$$",
+              "meaning": "Pairing elements saves $n/2$ comparisons for simultaneous min-and-max; knockout tournaments find the runner-up in $\\log_2 n$ extra matches; and Randomized Quick Sort compares the $i$-th and $j$-th smallest keys only if one of them is picked first among $\\{z_i \\dots z_j\\}$.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total number of distinct elements"
+                },
+                {
+                  "symbol": "$i < j$",
+                  "meaning": "Sorted ranks of two elements in the array"
+                }
+              ],
+              "tip": "Summing $\\frac{2}{j-i+1}$ over all pairs directly produces Randomized Quick Sort's $\\approx 1.386\\,n \\log_2 n$ comparisons!"
+            },
+            {
               "type": "example",
               "title": "Example 4.3 — Simultaneous Min-Max, 2nd Smallest & Quick Sort Pair Probability",
               "problem": "Compute: (a) minimum worst-case comparisons for simultaneous min and max when $n = 9$ and $n = 10$, (b) minimum comparisons for the 2nd smallest of $n = 16$ distinct keys, and (c) the probability that the 2nd smallest and 5th smallest keys are compared in Randomized Quick Sort.",
@@ -1007,11 +1649,152 @@
               "solution": "(a) Merge `5+10=15` ($14$ comps), then `15+15=30` ($29$ comps), then `30+25=55` ($54$ comps). Total $= 14 + 29 + 54 =$ **97 comparisons** (total element moves $= 15 + 30 + 55 = 100$). (b) $\\lceil 300/2 \\rceil - 2 = 150 - 2 =$ **148 comparisons** (first pair = 1 comp, remaining 49 pairs $\\times$ 3 = 147 comps). (c) Since $1/100 + 99/100 = 1$, every recursion tree level does $cn$ work up to depth $\\Theta(\\log n)$, so the complexity stays **$\\Theta(n \\log n)$**!"
             }
           ],
-          "how_gate_asks_it": "Quick Sort is a top-10 PYQ favorite (~15 PYQs): expect questions on worst-case inputs (sorted array with first/last pivot), constant-ratio splits ($9:1$ or $n/10$), counting comparisons when a pivot always yields a fixed split, or tracing Lomuto/Hoare partition output after one pass. Pair that with Merge Sort inversion counts, merging $k$ sorted lists, and $\\lceil 3n/2 \\rceil - 2$ min-max NATs!"
+          "how_gate_asks_it": "Quick Sort is a top-10 PYQ favorite (~15 PYQs): expect questions on worst-case inputs (sorted array with first/last pivot), constant-ratio splits ($9:1$ or $n/10$), counting comparisons when a pivot always yields a fixed split, or tracing Lomuto/Hoare partition output after one pass. Pair that with Merge Sort inversion counts, merging $k$ sorted lists, and $\\lceil 3n/2 \\rceil - 2$ min-max NATs!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 2.3 (Merge sort), pp. 29-37; Ch. 7.1-7.4 (Quicksort, Lomuto/Hoare Problem 7-1), pp. 170-186; Ch. 8.1 (Decision tree lower bound), pp. 191-193; Ch. 9.1-9.3 (Min/Max & Selection), pp. 213-223"
+        },
+        {
+          "topic_id": "linear_time_sorts_external_merge_lower_bound",
+          "number": "9",
+          "title": "Linear-Time Sorts (Counting, Radix, Bucket), External Merge & Lower Bound",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Counting Sort, Radix Sort, Bucket Sort, External Sort, Sorting Lower Bound",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 8.1 (Lower bounds for sorting, Theorem 8.1 & Corollary 8.2), pp. 191-193; Ch. 8.2 (Counting sort), pp. 194-197; Ch. 8.3 (Radix sort, Lemmas 8.3-8.4), pp. 197-200; Ch. 8.4 (Bucket sort), pp. 200-204",
+          "big_idea": "Comparison sorts hit an unbreakable $\\Omega(n \\log n)$ wall because binary yes/no answers can only sort $n!$ orders in $\\lceil \\log_2(n!) \\rceil$ questions — so linear-time sorts cheat legally by **peeking inside the keys** (values, digits, or buckets) instead of comparing pairs!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why comparison sorts cannot beat Ω(n log n) (CLRS Theorem 8.1)",
+              "body": "Any sorting algorithm that only learns about elements by asking `A[i] <= A[j]?` can be drawn as a binary **decision tree**. Each internal node is one comparison; each branch is Yes or No; each **leaf** is one valid output permutation of the $n$ input elements.\n\nSince all $n!$ input permutations must be distinguishable, the tree needs **at least $n!$ leaves**. A binary tree of height $h$ (worst-case comparisons!) holds at most $2^h$ leaves, forcing $2^h \\ge n!$, so $h \\ge \\lceil \\log_2(n!) \\rceil$.\n\nBy Stirling's approximation, $\\log_2(n!) = n \\log_2 n - n \\log_2 e + O(\\log n) = \\Omega(n \\log n)$. Thus Merge Sort and Heap Sort are **asymptotically optimal** comparison sorts (CLRS Corollary 8.2) — no clever tweak to comparisons alone can ever reach $O(n)$ worst-case!"
+            },
+            {
+              "type": "formula",
+              "title": "Decision-Tree Lower Bound & Radix-Sort Bit-Slicing Complexity",
+              "latex": "$$C_{\\text{worst}} \\ge \\lceil \\log_2(n!) \\rceil = \\Omega(n \\log n), \\qquad T_{\\text{radix}}(n, b, r) = \\Theta\\!\\left(\\frac{b}{r}\\,(n + 2^r)\\right)$$",
+              "meaning": "The left inequality bounds *every* comparison sort from below; the right formula (CLRS Lemma 8.4) gives the running time of Radix Sort on $n$ numbers of $b$ bits each, grouped into $r$-bit digits (so $k = 2^r$ values per digit).",
+              "variables": [
+                {
+                  "symbol": "$n!$",
+                  "meaning": "Minimum number of leaves needed to distinguish all $n$ distinct keys"
+                },
+                {
+                  "symbol": "$b$",
+                  "meaning": "Bit-width of each integer key (e.g., $b = 32$ bits, or $b = c \\log_2 n$)"
+                },
+                {
+                  "symbol": "$r$",
+                  "meaning": "Bits processed per Counting-Sort pass ($1 \\le r \\le b$; optimal $r \\approx \\log_2 n$)"
+                }
+              ],
+              "tip": "Key GATE result from Lemma 8.4: sorting $n$ integers in range $[0, n^c - 1]$ (so $b = c \\log_2 n$) with $r = \\log_2 n$ takes $\\Theta(c(n + n)) = \\Theta(n)$ time — even though $n^c$ is polynomial, NOT $O(n)$!"
+            },
+            {
+              "type": "explain",
+              "heading": "Counting Sort, Radix Sort & Bucket Sort — why stability is non-negotiable",
+              "body": "**Counting Sort** works when keys are integers in $\\{0, 1, \\dots, k\\}$. It builds a frequency array `C[0..k]`, turns `C` into a **prefix sum** (`C[v]` = how many elements are $\\le v$), and walks input `A` **from right to left** (`n-1` down to `0`) placing `A[i]` at `B[C[A[i]] - 1]` and decrementing `C[A[i]]`. Walking right-to-left makes Counting Sort **stable**! Time and space are $\\Theta(n + k)$ — linear when $k = O(n)$, terrible if $k = 10^9$ on 5 elements!\n\n**Radix Sort** sorts $d$-digit numbers **from least significant digit (LSD) to most significant digit (MSD)** using a *stable* subroutine (usually Counting Sort) on each digit. Why LSD-to-MSD and why *stable*? If a later pass ties on the hundreds digit (say `436` vs `457`), stability preserves the tens-digit order already established! Time is $\\Theta(d(n + k))$ (CLRS Lemma 8.3).\n\n**Bucket Sort** assumes input numbers are drawn **uniformly at random** from $[0, 1)$. It scatters $n$ keys into $n$ equal-width buckets, sorts each tiny bucket with Insertion Sort, and concatenates. Expected time is **$\\Theta(n)$** (because each bucket has expected size $1$, and even $E[n_i^2] = 2 - 1/n = O(1)$!), while worst-case is $\\Theta(n^2)$ if all keys land in one bucket (unless each bucket uses Merge Sort $\\to O(n \\log n)$)."
+            },
+            {
+              "type": "example",
+              "title": "Example 9.1 — Complete Counting Sort & 3-Pass LSD Radix Sort Trace",
+              "problem": "(a) Trace Counting Sort ($k = 5$) on $A = [2, 5, 3, 0, 2, 3, 0, 3]$, showing raw `C`, prefix `C`, and sorted output `B`. (b) Trace LSD Radix Sort on `[329, 457, 657, 839, 436, 720, 355]` (CLRS Fig. 8.3).",
+              "walkthrough": [
+                "For (a), count frequencies of values `0..5` in $A$: `0` appears $2$ times, `1`: $0$, `2`: $2$, `3`: $3$, `4`: $0$, `5`: $1$. Raw `C = [2, 0, 2, 3, 0, 1]`.",
+                "Compute prefix sums (`C[i] += C[i-1]`): `C = [2, 2, 4, 7, 7, 8]`. This says the two `0`s end at position 2 (0-based idx 1), the two `2`s end at idx 3, the three `3`s end at idx 6, and `5` sits at idx 7.",
+                "Scan $A$ **backward** (`3, 0, 3, 2, 0, 3, 5, 2`): the rightmost `3` lands at idx `7-1=6` (decrement `C[3]` to 6); `0` lands at idx `2-1=1`; next `3` at idx 5; `2` at idx 3; `0` at idx 0; `3` at idx 4; `5` at idx 7; leftmost `2` at idx 2. Result: **`B = [0, 0, 2, 2, 3, 3, 3, 5]`** (stable!).",
+                "For (b), **Pass 1 (ones digit, stable)**: `[720, 355, 436, 457, 657, 329, 839]`. **Pass 2 (tens digit, stable)**: `[720, 329, 436, 839, 355, 457, 657]` (notice `457` stays before `657`!). **Pass 3 (hundreds digit, stable)**: **`[329, 355, 436, 457, 657, 720, 839]`**!"
+              ],
+              "answer": "(a) `raw C=[2,0,2,3,0,1]`, `prefix C=[2,2,4,7,7,8]`, `B=[0,0,2,2,3,3,3,5]`. (b) After 3 stable passes: `[329, 355, 436, 457, 657, 720, 839]`.",
+              "takeaway": "If Counting Sort iterated **forward** instead of backward, it would still produce a sorted array — yet it would NOT be stable, which silently breaks Radix Sort!"
+            },
+            {
+              "type": "explain",
+              "heading": "External Multi-Way Merge Sort: sorting data bigger than RAM",
+              "body": "When a file has $N$ disk pages and RAM holds only $M$ buffer frames ($N \\gg M$), RAM-based sorts thrash the disk. **External Multi-Way Merge Sort** minimizes expensive disk page I/Os in two phases!\n\nIn **Pass 0 (run creation)**, load $M$ pages at a time into RAM, sort them internally, and write back to disk — creating $R_0 = \\lceil N / M \\rceil$ sorted runs. In each **merge pass**, reserve **$M - 1$ frames for input runs** and **$1$ frame for the output buffer**, merging $M - 1$ runs into one longer sorted run!\n\nSo the number of merge passes is $\\lceil \\log_{M-1} R_0 \\rceil$, making **total passes $= 1 + \\lceil \\log_{M-1} \\lceil N/M \\rceil \\rceil$**. Because every pass reads all $N$ pages once and writes all $N$ pages once, **total disk I/O $= 2N \\times (\\text{total passes})$**!"
+            },
+            {
+              "type": "formula",
+              "title": "External Multi-Way Merge Sort Passes & Disk I/O",
+              "latex": "$$\\text{Passes} = 1 + \\left\\lceil \\log_{M-1}\\!\\left\\lceil \\frac{N}{M} \\right\\rceil \\right\\rceil, \\qquad \\text{Total Page I/Os} = 2N \\times \\text{Passes}$$",
+              "meaning": "Counts Pass 0 (creating initial runs of size $M$) plus how many $(M-1)$-way merge rounds are needed to collapse all runs down to a single sorted file.",
+              "variables": [
+                {
+                  "symbol": "$N$",
+                  "meaning": "Total number of data pages on disk"
+                },
+                {
+                  "symbol": "$M$",
+                  "meaning": "Number of RAM buffer frames available ($M \\ge 3$)"
+                },
+                {
+                  "symbol": "$M - 1$",
+                  "meaning": "Merge fan-in (1 frame must stay reserved as the output buffer!)"
+                }
+              ],
+              "tip": "Common trap: forgetting the $-1$ in the log base $\\log_{M-1}$! With $M = 11$ buffers, the merge factor is $10$, NOT $11$."
+            },
+            {
+              "type": "example",
+              "title": "Example 9.2 — External Merge I/O & Sorting n Numbers in Range [0, n³−1]",
+              "problem": "(a) A file has $N = 1000$ disk pages and RAM has $M = 11$ buffer frames. Compute initial runs, merge passes, total passes, and total disk page I/Os. (b) How fast can we sort $n$ integers in $\\{0, 1, \\dots, n^3 - 1\\}$? What is the minimum worst-case comparisons for *any* comparison sort on $n = 5$ and $n = 6$ distinct elements?",
+              "walkthrough": [
+                "For (a), Pass 0 produces $R_0 = \\lceil 1000 / 11 \\rceil = 91$ sorted runs (each up to 11 pages long).",
+                "Merge fan-in is $B = M - 1 = 10$. After merge pass 1: $\\lceil 91 / 10 \\rceil = 10$ runs. After merge pass 2: $\\lceil 10 / 10 \\rceil = 1$ sorted file! Check formula: $\\lceil \\log_{10} 91 \\rceil = 2$ merge passes.",
+                "Total passes $= 1 + 2 = 3$. Each pass reads $1000$ pages and writes $1000$ pages ($2000$ I/Os per pass), so total disk I/O $= 2 \\times 1000 \\times 3 = 6000$ page I/Os!",
+                "For (b), treat each integer in $[0, n^3 - 1]$ as a **3-digit base-$n$ number** ($d = 3, k = n$). Radix Sort with Counting Sort runs in $\\Theta(3(n + n)) = \\Theta(n)$ time! (Counting Sort alone would waste $\\Theta(n^3)$!) For decision trees: $n = 5 \\implies \\lceil \\log_2(120) \\rceil = 7$; $n = 6 \\implies \\lceil \\log_2(720) \\rceil = 10$ comparisons."
+              ],
+              "answer": "(a) 91 runs, 2 merge passes, 3 total passes, 6000 page I/Os. (b) $\\Theta(n)$ via base-$n$ Radix Sort; decision tree gives 7 ($n=5$) and 10 ($n=6$).",
+              "takeaway": "Base-$n$ Radix Sort solves every 'sort $n$ integers in $[0, n^k - 1]$ in $O(n)$ time' GATE question (for constant $k$)."
+            },
+            {
+              "type": "table",
+              "heading": "Non-Comparison Sorts Summary",
+              "headers": [
+                "Algorithm",
+                "Best / Avg Time",
+                "Worst Time",
+                "Extra Space",
+                "Stable?",
+                "Core Requirement"
+              ],
+              "rows": [
+                [
+                  "Counting Sort",
+                  "$\\Theta(n + k)$",
+                  "$\\Theta(n + k)$",
+                  "$\\Theta(n + k)$",
+                  "Yes",
+                  "Integer keys in $[0, k]$"
+                ],
+                [
+                  "Radix Sort (LSD)",
+                  "$\\Theta(d(n + k))$",
+                  "$\\Theta(d(n + k))$",
+                  "$\\Theta(n + k)$",
+                  "Yes",
+                  "Stable digit sort; $d$ digits"
+                ],
+                [
+                  "Bucket Sort",
+                  "$\\Theta(n)$ (exp.)",
+                  "$\\Theta(n^2)$",
+                  "$\\Theta(n)$",
+                  "Yes",
+                  "Uniform distribution on $[0, 1)$"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) An external merge sort operates on $N = 500$ pages using $M = 6$ RAM buffer frames. Find the number of initial runs, total passes, and total page I/Os. (b) Can we use Counting Sort (directly, single pass) to sort $n$ keys in $[0, n^2 - 1]$ in $O(n)$ time? If not, how do you fix it?",
+              "hint": "For (a), merge factor is $M - 1 = 5$; compare $R_0$ against powers of $5$ ($5^2 = 25, 5^3 = 125$). For (b), direct Counting Sort needs $k = n^2$!",
+              "solution": "(a) Pass 0 creates $R_0 = \\lceil 500/6 \\rceil =$ **84 runs**. With fan-in $5$: $5^2 = 25 < 84 \\le 125 = 5^3$, so $\\lceil \\log_5 84 \\rceil = 3$ merge passes! Total passes $= 1 + 3 =$ **4 passes**. Total page I/Os $= 2 \\times 500 \\times 4 =$ **4,000 I/Os**. (b) **NO** — direct Counting Sort takes $\\Theta(n + n^2) = \\Theta(n^2)$ time and space. Fix it with **2-pass LSD Radix Sort in base $n$** (each key is $(k \\text{ div } n, k \\bmod n)$), which runs in $\\Theta(2(n + n)) =$ **$\\Theta(n)$**!"
+            }
+          ],
+          "how_gate_asks_it": "Look for three recurring patterns: (1) 'sort $n$ integers from $1$ to $n^2$ (or $n^3$) in linear time' $\\to$ Radix Sort in base $n$, NOT single Counting Sort; (2) 'why must Radix Sort's inner sort be stable?' and 'what is the $\\Omega(n\\log n)$ lower bound proof?' (decision tree with $n!$ leaves); (3) External Multi-Way Merge Sort NATs where forgetting $M - 1$ or the factor of $2N$ is the #1 mistake!"
         },
         {
           "topic_id": "binary_heaps_and_heap_sort",
-          "number": "5",
+          "number": "10",
           "title": "Binary Heaps & Heap Sort: Index Math, O(n) Build-Heap & k-th Element",
           "difficulty": "Core Exam",
           "est_minutes": 13,
@@ -1065,6 +1848,23 @@
               ]
             },
             {
+              "type": "formula",
+              "title": "Complete Binary Heap Node Counts & 1-Based Array Mapping",
+              "latex": "$$\\text{parent}(i) = \\lfloor i/2 \\rfloor, \\quad \\text{left}(i) = 2i, \\quad \\text{right}(i) = 2i + 1, \\quad \\#\\text{leaves} = \\lceil n/2 \\rceil$$",
+              "meaning": "Storing a complete binary tree level-by-level eliminates all child pointers, and places every single leaf in the second half of the array $\\lfloor n/2 \\rfloor + 1 \\dots n$.",
+              "variables": [
+                {
+                  "symbol": "$i$",
+                  "meaning": "1-based array index of the current node ($1 \\le i \\le n$)"
+                },
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total active elements currently in the heap"
+                }
+              ],
+              "tip": "With 0-based indexing, shift formulas to `floor((i-1)/2)`, `2i+1`, and `2i+2`."
+            },
+            {
               "type": "example",
               "title": "Example 5.1 — Tracing Insert(45) and Extract-Max()",
               "problem": "Start with the valid max-heap $H = [50, 30, 40, 10, 20, 35, 25]$ (1-based indices $1 \\dots 7$). (a) Insert `45` and show the array after every swap. (b) On the resulting heap, run `Extract-Max()` and trace every swap.",
@@ -1081,6 +1881,23 @@
               "type": "explain",
               "heading": "Why Floyd's Build-Heap takes O(n), NOT O(n log n)",
               "body": "If you build a heap by calling `Insert` $n$ times in a row, an ascending input into a max-heap forces each new leaf to bubble all the way to the root, costing $\\sum_{i=1}^n \\log i = \\Theta(n \\log n)$! **Floyd's `Build-Max-Heap`** flips the direction: start at the last internal node $\\lfloor n/2 \\rfloor$, walk backward down to index $1$, and call `Max-Heapify` (sift-down) on each node.\n\nWhy is bottom-up magically faster? Look at how many nodes live at each **height $h$** (distance up from the leaves): **half** the nodes are leaves ($h = 0$, cost $0$!), a **quarter** are at $h = 1$ (at most 1 swap), an **eighth** are at $h = 2$ (at most 2 swaps), and only the single root sits at height $\\lfloor \\log_2 n \\rfloor$! Using $\\text{nodes at height } h \\le \\lceil n / 2^{h+1} \\rceil$, the total swaps are bounded by:\n\n$$\\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\frac{n}{2^{h+1}} \\cdot h \\;\\le\\; n \\sum_{h=0}^{\\infty} \\frac{h}{2^{h+1}} = n \\cdot \\frac{1}{2} \\cdot 2 = n = \\Theta(n)$$\n\nSince each sift-down level compares at most 2 keys (left vs right child, then winner vs parent), `Build-Heap` makes at most $2n$ comparisons in the worst case!"
+            },
+            {
+              "type": "formula",
+              "title": "Floyd's Linear-Time Build-Heap Summation",
+              "latex": "$$T_{\\text{build}}(n) = \\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil O(h) = \\Theta(n)$$",
+              "meaning": "Most nodes sit near the bottom with tiny height $h$, while only the root pays full $\\log_2 n$ — so bottom-up `Build-Heap` finishes in linear $\\Theta(n)$ time (at most $2n$ comparisons!).",
+              "variables": [
+                {
+                  "symbol": "$h$",
+                  "meaning": "Height of a node measured upward from the leaves ($h = 0$ at leaves)"
+                },
+                {
+                  "symbol": "$\\lceil n/2^{h+1} \\rceil$",
+                  "meaning": "Upper bound on how many nodes sit at height $h$"
+                }
+              ],
+              "tip": "Never confuse `Build-Heap` ($\\Theta(n)$) with calling `Insert` $n$ times in a row ($\\Theta(n \\log n)$ worst-case)!"
             },
             {
               "type": "example",
@@ -1160,11 +1977,205 @@
               "solution": "(a) `i=3` (`20`): swap with `7` (idx 6) $\\to [15, 8, 7, 3, 12, 20, 10]$. `i=2` (`8`): swap with `3` (idx 4) $\\to [15, 3, 7, 8, 12, 20, 10]$. `i=1` (`15`): swap with `3` (idx 2), then swap `15` with `8` (idx 4) $\\to$ **`[3, 8, 7, 15, 12, 20, 10]`**. (b) Number of leaves $= \\lceil 19/2 \\rceil = 10$, so worst-case comparisons $= 10 - 1 =$ **9 comparisons**. (c) $L = 3, R = 1$: $T(5) = \\binom{4}{3} T(3) T(1) = 4 \\times 2 \\times 1 =$ **8 distinct max-heaps**."
             }
           ],
-          "how_gate_asks_it": "Heaps generate crisp, fast-scoring questions: checking whether an array is a valid max-heap, tracing `Insert` / `Delete-Max` / `Build-Heap`, asking why `Build-Heap` is $\\Theta(n)$ while $n$ inserts is $\\Theta(n \\log n)$, finding the min in a max-heap ($\\lceil n/2 \\rceil - 1$ comparisons!), and counting distinct heaps with $T(n) = \\binom{n-1}{L}T(L)T(R)$. Never confuse a heap with a BST — in a heap, left child does NOT have to be smaller than right child!"
+          "how_gate_asks_it": "Heaps generate crisp, fast-scoring questions: checking whether an array is a valid max-heap, tracing `Insert` / `Delete-Max` / `Build-Heap`, asking why `Build-Heap` is $\\Theta(n)$ while $n$ inserts is $\\Theta(n \\log n)$, finding the min in a max-heap ($\\lceil n/2 \\rceil - 1$ comparisons!), and counting distinct heaps with $T(n) = \\binom{n-1}{L}T(L)T(R)$. Never confuse a heap with a BST — in a heap, left child does NOT have to be smaller than right child!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 6.1-6.4 (Heaps, Max-Heapify, Build-Max-Heap, Heapsort), pp. 151-160; Ch. 6.5 (Priority queues), pp. 162-166"
+        },
+        {
+          "topic_id": "heap_operations_delete_and_counting_heaps",
+          "number": "11",
+          "title": "Heap Operations: Heapify, Increase-Key, Delete-Arbitrary & Counting Heaps",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Binary Heap, Delete Arbitrary Node, Increase Key, Distinct Heaps Count",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 6.2 (Maintaining the heap property), pp. 154-156; Ch. 6.5 (Priority queues: Extract-Max, Increase-Key, Insert), pp. 162-166",
+          "big_idea": "Every heap mutation moves keys **one direction only** — `Max-Heapify` pushes down, `Increase-Key` bubbles up — EXCEPT deleting an arbitrary node, where the swapped-in last element might be bigger *or* smaller than its new parent!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Max-Heapify, Increase-Key, Insert & the Delete-Arbitrary subtlety",
+              "body": "`MAX-HEAPIFY(A, i)` assumes the left and right subtrees of `i` are already valid max-heaps — only node `i` itself might be too small. It swaps `A[i]` with its **larger child** and repeats downward until `i` settles (at most $h$ swaps, $O(\\log n)$ time, CLRS Ch. 6.2).\n\n`HEAP-INCREASE-KEY(A, i, key)` raises `A[i]` to a larger value (`key >= A[i]`). Because children were already $\\le$ old `A[i]`, they stay $\\le$ `key`! Only ancestors above `i` could be violated, so it swaps **upward** with `parent(i)` in $O(\\log n)$ time — and `MAX-HEAP-INSERT` simply appends $-\\infty$ and calls `HEAP-INCREASE-KEY`!\n\nNow watch the famous **Delete-Arbitrary-Node(`i`) trap**! To remove node `i` without leaving a hole, replace `A[i]` with the *last element* `A[n]` and shrink `heap_size` by 1. Students blindly call `MAX-HEAPIFY(A, i)` (sift-down) — **WRONG!** If `A[n]` came from a deep leaf in *another* subtree, it might be **strictly LARGER than `parent(i)`**! So you MUST compare with `parent(i)` first: sift-UP if larger, else sift-DOWN!"
+            },
+            {
+              "type": "formula",
+              "title": "Distinct Max-Heaps (or Min-Heaps) on n Distinct Keys",
+              "latex": "$$T(n) = \\binom{n - 1}{L} T(L)\\, T(R), \\qquad L = (2^{h-1} - 1) + \\min\\!\\left(2^{h-1},\\; n - (2^h - 1)\\right), \\qquad R = n - 1 - L$$",
+              "meaning": "The maximum key is forced to sit at the root; pick any $L$ of the remaining $n - 1$ keys for the left subtree (whose shape is uniquely fixed by completeness), and recursively count valid heaps inside both subtrees.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total number of distinct keys ($T(0) = T(1) = 1$)"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Height of the complete binary tree: $h = \\lfloor \\log_2 n \\rfloor$"
+                },
+                {
+                  "symbol": "$L, R$",
+                  "meaning": "Exact node counts in the left and right subtrees ($L + R = n - 1$)"
+                }
+              ],
+              "tip": "Notice you do NOT even care which specific keys go left vs right — any subset of size $L$ has the exact same count $T(L)$ of valid heaps! Memorize: $n=3 \\to 2$, $n=4 \\to 3$, $n=5 \\to 8$, $n=6 \\to 20$, $n=7 \\to 80$."
+            },
+            {
+              "type": "example",
+              "title": "Example 11.1 — Increase-Key Trace & Delete-Arbitrary Requiring Sift-UP!",
+              "problem": "(a) On 1-based max-heap $A = [16, 14, 10, 8, 7, 9, 3, 2, 4, 1]$, execute `Increase-Key(A, 9, 15)` (CLRS Ch. 6.5). (b) On 0-based max-heap $H = [100, 10, 90, 8, 2, 85, 80, 1, 1, 0, 1, 50]$ ($n=12$), delete **index 4** (value `2`) and show why calling only `Max-Heapify` fails!",
+              "walkthrough": [
+                "For (a), update `A[9]` from `4` to `15`: `[16, 14, 10, 8, 7, 9, 3, 2, 15, 1]`. Compare with parent at index $\\lfloor 9/2 \\rfloor = 4$ (`8`): `15 > 8`, swap $\\to$ `[16, 14, 10, 15, 7, 9, 3, 2, 8, 1]`.",
+                "Next parent is $\\lfloor 4/2 \\rfloor = 2$ (`14`): `15 > 14`, swap $\\to$ `[16, 15, 10, 14, 7, 9, 3, 2, 8, 1]`. Parent of `2` is `1` (`16 >= 15`) — stop! (Only 2 swaps!)",
+                "For (b), save/delete `H[4] = 2`, move last element `H[11] = 50` into index `4`, and shrink $n$ to `11`: `[100, 10, 90, 8, 50, 85, 80, 1, 1, 0, 1]`. Notice `50` is already $\\ge$ its children `0` (idx 9) and `1` (idx 10), so calling `Max-Heapify(4)` does **nothing** — leaving `50` under its parent `10` (index 1) — **BROKEN HEAP**!",
+                "Instead, compare `50` with `parent(4) = 1` (value `10`): `50 > 10`, so **sift UP**! Swap indices `4` and `1`: **`[100, 50, 90, 8, 10, 85, 80, 1, 1, 0, 1]`**. Now `parent(1) = 0` (`100 >= 50`), valid max-heap restored!"
+              ],
+              "answer": "(a) `[16, 15, 10, 14, 7, 9, 3, 2, 8, 1]`. (b) Delete-Arbitrary must sift-UP, giving `[100, 50, 90, 8, 10, 85, 80, 1, 1, 0, 1]`.",
+              "takeaway": "In a max-heap, `Delete(i)` takes $O(\\log n)$ time: move `A[n]` to `A[i]`, shrink `n`, then **if `A[i] > A[parent(i)]` sift-UP, else sift-DOWN**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Why Build-Heap and n Inserts can yield completely different heaps",
+              "body": "CLRS Problem 6-1 asks a favorite GATE conceptual question: do Floyd's bottom-up `BUILD-MAX-HEAP` and top-down repeated `MAX-HEAP-INSERT` produce the same heap on the same input? **NO!** Take `[1, 2, 3]`: Floyd's `BUILD-MAX-HEAP` swaps `1` and `3` at `i=1`, producing `[3, 2, 1]`. Inserting `1`, then `2` (swaps with `1` $\\to [2, 1]$), then `3` (swaps with `2` $\\to [3, 1, 2]$) produces **`[3, 1, 2]`** — both valid, totally different!\n\nAnd remember the **time gap**: `BUILD-MAX-HEAP` is always **$\\Theta(n)$** (worst-case $\\le 2n$ comparisons, exact bound in CLRS Ch. 6.3). Repeated `INSERT` takes **$\\Theta(n \\log n)$** worst-case (ascending input into a max-heap), though on a *random* array repeated insert averages $\\Theta(n)$ — wait, GATE tests the worst case, so **$\\Theta(n \\log n)$**!"
+            },
+            {
+              "type": "formula",
+              "title": "Build-Heap Exact Cost & Key-Comparison Bounds",
+              "latex": "$$T_{\\text{build}}(n) \\le \\sum_{h=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil \\cdot 2h = O(n), \\qquad C_{\\text{min in max-heap}} = \\lceil n/2 \\rceil - 1$$",
+              "meaning": "Each node at height $h$ costs at most $2h$ comparisons in `MAX-HEAPIFY`, and because node count halves every level up, the total cost converges linearly to $\\le 2n$ comparisons — whereas finding the global *minimum* in a max-heap still scans all leaves.",
+              "variables": [
+                {
+                  "symbol": "$h$",
+                  "meaning": "Height above leaves (leaves have $h=0$, so they do $0$ work!)"
+                },
+                {
+                  "symbol": "$\\lceil n/2^{h+1} \\rceil$",
+                  "meaning": "Maximum number of nodes residing at height $h$ in an $n$-node heap"
+                },
+                {
+                  "symbol": "$\\lceil n/2 \\rceil$",
+                  "meaning": "Exact count of leaves in an $n$-node complete binary tree"
+                }
+              ],
+              "tip": "Using $\\sum_{h=0}^{\\infty} h x^h = \\frac{x}{(1-x)^2}$ at $x = 1/2$ gives $\\sum_{h=0}^{\\infty} \\frac{h}{2^h} = 2$ — so $n \\sum \\frac{h}{2^{h+1}} = n \\cdot \\frac{1}{2} \\cdot 2 = n$ (times $2$ comparisons per level $= 2n$ worst-case comparisons!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 11.2 — Counting Distinct Max-Heaps for n = 6, 7, and 8",
+              "problem": "Compute the exact number of distinct max-heaps that can be built on (a) $n = 6$, (b) $n = 7$, and (c) $n = 8$ distinct keys.",
+              "walkthrough": [
+                "Base values: $T(1) = 1$, $T(2) = 1$, $T(3) = \\binom{2}{1} \\cdot 1 \\cdot 1 = 2$, $T(4) = \\binom{3}{2} \\cdot 1 \\cdot 1 = 3$.",
+                "For **(a) $n = 6$** ($h = 2$, bottom row has $6 - 3 = 3$ nodes, max half $= 2$): left subtree gets $1 + 2 = 3$ nodes, right gets $1 + 1 = 2$ nodes. $T(6) = \\binom{5}{3} T(3) T(2) = 10 \\times 2 \\times 1 = 20$.",
+                "For **(b) $n = 7$** (perfect binary tree, $h = 2$): $L = 3, R = 3$. $T(7) = \\binom{6}{3} T(3) T(3) = 20 \\times 2 \\times 2 = 80$!",
+                "For **(c) $n = 8$** ($h = 3$, bottom row has $8 - 7 = 1$ node, goes left!): $L = 3 + 1 = 4, R = 3$. $T(8) = \\binom{7}{4} T(4) T(3) = 35 \\times 3 \\times 2 = 210$!"
+              ],
+              "answer": "(a) $T(6) = 20$. (b) $T(7) = 80$. (c) $T(8) = 210$.",
+              "takeaway": "Check your left/right split every time: fill the bottom row strictly left-to-right up to $2^{h-1}$ into $L$, and put any overflow into $R$! (Always verify $L + R = n - 1$!)"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Compute the exact number of distinct **min-heaps** on $n = 9$ distinct keys. (b) Show that deleting a key from a heap via `Decrease-Key` to $-\\infty$ then `Extract-Min` fails in a *max-heap* — what is the right sentinel value in a max-heap?",
+              "hint": "For (a), by symmetry distinct min-heaps = distinct max-heaps! For $n = 9$ ($h = 3$), bottom row has $2$ nodes (both go left!), so $L = 5, R = 3$ — use $T(5) = 8$ and $T(3) = 2$!",
+              "solution": "(a) With $L = 5, R = 3$: $T(9) = \\binom{8}{5} T(5) T(3) = 56 \\times 8 \\times 2 =$ **896 distinct min-heaps**! (b) Setting a key to $-\\infty$ in a max-heap pushes it *down* to a leaf instead of up to the root, so `Extract-Max` would remove the *wrong* element! In a **max-heap**, use **`+∞`** via `Increase-Key` (bubbles to root) followed by `Extract-Max`, OR swap directly with `A[n]` and sift-up/sift-down as needed."
+            }
+          ],
+          "how_gate_asks_it": "Distinct-heap counting NATs ($n = 4, 5, 6, 7, 8, 9$) appear repeatedly in GATE — double-check $L$ and $R$ first! Also expect MCQs asking for the worst-case time of deleting an arbitrary index in a binary heap ($O(\\log n)$ — NOT $O(1)$!), deleting a node when given a pointer, or spotting why `Max-Heapify` alone fails after arbitrary deletion."
+        },
+        {
+          "topic_id": "d_ary_heaps_kth_bounds_merge_k_heapsort",
+          "number": "12",
+          "title": "d-ary Heaps, k-th Element Bounds, Merge-k Lists & Heap Sort Trace",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "d-ary Heap, Heap Sort, k-th Smallest/Largest, Merge k Sorted Lists",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 6.4 (The heapsort algorithm), pp. 159-160; Ch. 6.5 Ex. 6.5-9 (Merging k sorted lists), p. 166; Problem 6-2 (d-ary heaps), p. 167",
+          "big_idea": "Widening each heap node from $2$ children to $d$ children flattens the tree height by a factor of $\\log_2 d$ — making `Insert` and `Increase-Key` faster, at the exact price of scanning $d$ children at every `Extract-Max` step!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "d-ary heaps (CLRS Problem 6-2): shorter tree, wider sift-down",
+              "body": "A **$d$-ary heap** ($d \\ge 2$) is just like a binary heap, except every non-leaf node has up to **$d$ children** instead of $2$. Level $0$ holds $1$ node, level $1$ holds $d$ nodes, level $2$ holds $d^2$ nodes, so a complete $d$-ary heap of height $h$ holds at most $\\frac{d^{h+1} - 1}{d - 1}$ nodes!\n\nIn **0-based indexing**, `parent(i) = floor((i - 1) / d)` and the $d$ children of node `i` sit at `d*i + 1` through `d*i + d`. In **1-based indexing**, `parent(i) = ceil((i - 1) / d)` and the $j$-th child ($1 \\le j \\le d$) sits at `d*(i - 1) + j + 1`.\n\nLook at the trade-off! **`INSERT` and `INCREASE-KEY`** only compare with 1 parent per level, so they shrink to **$O(\\log_d n)$** (faster!). **`EXTRACT-MAX` / `HEAPIFY`** must scan all $d$ children to find the largest at each level, so they become **$O(d \\log_d n)$** (slower for large $d$!). That is why $d$-ary heaps shine in Dijkstra/Prim when `Decrease-Key` fires $E$ times and `Extract-Min` fires only $V$ times — picking $d = \\Theta(E/V)$ matches Fibonacci heaps on dense graphs!"
+            },
+            {
+              "type": "formula",
+              "title": "d-ary Heap Exact Height & Operation Complexities (CLRS Problem 6-2)",
+              "latex": "$$h = \\lceil \\log_d\\!\\big(n(d - 1) + 1\\big) \\rceil - 1 = \\Theta(\\log_d n), \\qquad T_{\\text{insert}} = O(\\log_d n), \\qquad T_{\\text{extract}} = O(d \\log_d n)$$",
+              "meaning": "Solving $\\frac{d^{h+1}-1}{d-1} \\ge n$ gives the exact height of a $d$-ary heap with $n$ nodes — trading $\\log_d n$ upward steps against $d$ child scans per downward step.",
+              "variables": [
+                {
+                  "symbol": "$d$",
+                  "meaning": "Branching factor (max children per node, $d \\ge 2$)"
+                },
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total number of elements stored in the heap"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Exact height (number of edges from root to deepest leaf; single node has $h = 0$)"
+                }
+              ],
+              "tip": "Sanity-check $d = 2$: $\\lceil \\log_2(n + 1) \\rceil - 1 = \\lfloor \\log_2 n \\rfloor$! Check $d = 3, n = 40$: $\\frac{3^4 - 1}{2} = 40 \\implies h = 3$, while $n = 41$ spills onto $h = 4$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.1 — 3-ary Heap Indexing, Height & Optimal Branching Factor",
+              "problem": "(a) For a 0-based **3-ary** heap with $n = 40$ and $n = 41$ nodes, find the exact heights, plus the parent and children of node `i = 4`. (b) A graph algorithm does $V$ calls to `Extract-Min` and $E = V^{1.5}$ calls to `Decrease-Key`. Which $d$ minimizes total time?",
+              "walkthrough": [
+                "For (a), level capacities for $d = 3$ are $1, 3, 9, 27, \\dots$. Cumulative max nodes: $h=0 \\to 1$, $h=1 \\to 4$, $h=2 \\to 13$, $h=3 \\to 40$! Formula check: at $n = 40$, $\\lceil \\log_3(40 \\cdot 2 + 1) \\rceil - 1 = \\lceil \\log_3 81 \\rceil - 1 = 4 - 1 = 3$. At $n = 41$, $\\lceil \\log_3 83 \\rceil - 1 = 5 - 1 = 4$!",
+                "For 0-based node `i = 4` ($d = 3$): `parent(4) = floor((4 - 1)/3) = 1`. Children are `3(4)+1, 3(4)+2, 3(4)+3` = **indices `13, 14, 15`**. Verify reverse: `parent(13) = (13-1)//3 = 4` and `parent(15) = (15-1)//3 = 4`!",
+                "For (b), total cost is $O(V d \\log_d V + E \\log_d V) = O((Vd + E) \\frac{\\log V}{\\log d})$. Setting $d = E/V = V^{0.5}$ balances the two terms: $Vd + E = 2 V^{1.5}$, and $\\frac{\\log V}{\\log(V^{0.5})} = \\frac{\\log V}{0.5 \\log V} = 2$ (a constant!) — yielding **linear-in-edges $O(E) = O(V^{1.5})$**!"
+              ],
+              "answer": "(a) Heights: $3$ ($n=40$), $4$ ($n=41$); `parent(4)=1`, children `{13, 14, 15}`. (b) $d = \\Theta(\\sqrt{V})$ gives $O(V^{1.5})$!",
+              "takeaway": "Notice that for **any** $\\epsilon$-dense graph ($E = V^{1+\\epsilon}$), picking $d = \\Theta(V^\\epsilon)$ beats Fibonacci heaps' $O(E + V\\log V)$ down to clean $O(E)$ (CLRS Problem 25-2 / 6-2)!"
+            },
+            {
+              "type": "explain",
+              "heading": "k-th smallest/largest bounds, Merge-k Sorted Lists & full Heap Sort trace",
+              "body": "How fast can you find the **$k$-th smallest** element inside an *existing* **min-heap** of $n$ keys? Do NOT scan all $n$ elements! Keep a second tiny auxiliary min-heap holding `(value, index)` starting with the root. Pop the minimum $k$ times, pushing its 2 children each time — total time is **$O(k \\log k)$**, completely **independent of $n$**! (In contrast, finding the *largest* in a min-heap still requires $\\lceil n/2 \\rceil - 1 = \\Theta(n)$ comparisons.)\n\nFor **merging $k$ sorted lists** containing $N$ total elements (CLRS Ex. 6.5-9), keep a **min-heap of size $k$** holding the current head of each non-empty list. Each of the $N$ extractions pops the smallest head and pushes the next element from that same list in $O(\\log k)$ time — total **$O(N \\log k)$ time and $O(k)$ extra space**!\n\nFinally, **Heap Sort** runs `Build-Max-Heap` ($O(n)$), then swaps root `A[0]` with the last active element `A[end]`, shrinks the active heap by 1, and calls `Max-Heapify(0, end)`. It is **in-place ($O(1)$ space)**, **$\\Theta(n \\log n)$ worst-case**, and **NOT stable** — even a 3-element array `[(5a), (5b), (3c)]` flips `(5b)` ahead of `(5a)`!"
+            },
+            {
+              "type": "formula",
+              "title": "Heap-Powered Selection & k-Way Merge Time Bounds",
+              "latex": "$$T_{k\\text{-th in min-heap}} = O(k \\log k), \\qquad T_{\\text{merge-}k} = O(N \\log k), \\qquad T_{\\text{top-}k\\text{ stream}} = O(n \\log k)$$",
+              "meaning": "Knowing *which* heap to maintain (size $k$ vs size $n$, min-heap vs max-heap) slashes query cost from $O(n \\log n)$ down to $O(k \\log k)$ or $O(n \\log k)$.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total elements in the original array or heap"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Rank requested (or number of sorted lists to merge)"
+                },
+                {
+                  "symbol": "$N$",
+                  "meaning": "Combined total elements across all $k$ sorted lists"
+                }
+              ],
+              "tip": "Golden rule for **streaming top-$k$ largest**: use a **min-heap** of size $k$ (so the weakest member of the top-$k$ sits at the root ready to be evicted!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 12.2 — Full Heap Sort Trace & Instability Counterexample",
+              "problem": "(a) Trace **Heap Sort** completely on `A = [10, 3, 7, 1, 9, 4]` (0-based), showing the array after `Build-Max-Heap` and after every `Extract-Max`. (b) Prove Heap Sort is **unstable** on `[(5, a), (5, b), (3, c)]`.",
+              "walkthrough": [
+                "First `Build-Max-Heap` (internal indices `2, 1, 0`): `i=2` (`7`) vs child `4` (ok); `i=1` (`3`) swaps with `9` (idx 4) $\\to [10, 9, 7, 1, 3, 4]$; `i=0` (`10`) $\\ge 9, 7$ (ok). Max-heap: **`[10, 9, 7, 1, 3, 4]`**.",
+                "Pass 1 (extract `10`): swap `10` & `4`, sift-down `4` (swaps with `9`) $\\to$ **`[9, 4, 7, 1, 3 | 10]`**. Pass 2 (extract `9`): swap `9` & `3`, sift-down `3` (swaps with `7`) $\\to$ **`[7, 4, 3, 1 | 9, 10]`**.",
+                "Pass 3 (extract `7`): swap `7` & `1`, sift-down `1` (swaps with `4`) $\\to$ **`[4, 1, 3 | 7, 9, 10]`**. Pass 4 (extract `4`): swap `4` & `3`, sift-down `3` (ok) $\\to$ **`[3, 1 | 4, 7, 9, 10]`**. Pass 5 (extract `3`): swap `3` & `1` $\\to$ **`[1, 3, 4, 7, 9, 10]`**!",
+                "For (b), `[(5a), (5b), (3c)]` is already a valid max-heap! Pass 1 swaps root `(5a)` with end `(3c)` $\\to [(3c), (5b), (5a)]$, then sift-down swaps `(3c)` with `(5b)` $\\to [(5b), (3c), (5a)]$. Pass 2 swaps `(5b)` with `(3c)` $\\to$ **`[(3c), (5b), (5a)]`** — `(5b)` now appears *before* `(5a)`, proving instability!"
+              ],
+              "answer": "(a) Build: `[10,9,7,1,3,4]`; sorted: `[1,3,4,7,9,10]`. (b) Output `[(3c),(5b),(5a)]` reverses equal keys `(5a, 5b)`.",
+              "takeaway": "Heap Sort's best-case vs worst-case: on $n$ **distinct** keys, Heap Sort is $\\Theta(n \\log n)$ in best, average, *and* worst cases — only all-equal keys collapse it to $\\Theta(n)$!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) What is the exact height of a **4-ary** heap with $n = 85$ nodes vs $n = 86$ nodes? (b) An array of $n$ elements contains $n = 1{,}000{,}000$ numbers; you want the **50th smallest** element from an already-built *min-heap*. Should you run `Extract-Min` 50 times or use an auxiliary heap, and what is the tight asymptotic bound in terms of $k$ and $n$?",
+              "hint": "For (a), compute $\\frac{4^{h+1} - 1}{3}$ for $h = 3$. For (b), compare $O(k \\log n)$ (modifying the heap) vs $O(k \\log k)$ (non-destructive auxiliary heap)!",
+              "solution": "(a) For $d = 4, h = 3$: max nodes $= \\frac{4^4 - 1}{4 - 1} = \\frac{255}{3} = 85$! So $n = 85$ has height **3**, and $n = 86$ spills into height **4**! (b) Calling `Extract-Min` $k = 50$ times on the main heap takes $O(k \\log n)$ and mutates the heap; using a tiny auxiliary min-heap of size $\\le k + 1$ takes **$O(k \\log k)$** (leaves the main heap untouched and does NOT even depend on $n$!)."
+            }
+          ],
+          "how_gate_asks_it": "Expect `d`-ary heap complexity comparisons (`Insert` = $O(\\log_d n)$, `Extract-Max` = $O(d \\log_d n)$), exact node/height NATs, Heap Sort snapshot-after-$k$-extractions questions, and trick questions asking whether finding the $k$-th smallest in a min-heap requires $\\Theta(n)$ (NO — $O(k \\log k)$!)."
         },
         {
           "topic_id": "hashing_and_collision_resolution",
-          "number": "6",
+          "number": "13",
           "title": "Hashing & Collision Resolution: Chaining, Probing & Double Hashing",
           "difficulty": "Core Exam",
           "est_minutes": 14,
@@ -1180,6 +2191,27 @@
               "type": "explain",
               "heading": "Open Addressing: Linear Probing, Quadratic Probing & Double Hashing",
               "body": "In **Open Addressing**, there are no linked lists — every key sits directly inside the table array, so $\\alpha \\le 1$ always. If slot $h(k, 0)$ is taken, we try a **probe sequence** $h(k, 0), h(k, 1), h(k, 2), \\dots$ until we find an empty slot:\n\n**Linear Probing**: $h(k, i) = (h'(k) + i) \\bmod m$. Super cache-friendly, yet suffers **primary clustering** — occupied slots clump into long contiguous blocks, and longer blocks have a higher chance of getting hit and growing even longer!\n\n**Quadratic Probing**: $h(k, i) = (h'(k) + c_1 i + c_2 i^2) \\bmod m$ (commonly $+ i^2$). Spreads probes out to eliminate primary clustering, but causes milder **secondary clustering** (two keys sharing the same initial slot walk the exact same jump pattern). With $+i^2$ and prime $m$, the first $\\lceil m/2 \\rceil$ probes are guaranteed distinct, so keep $\\alpha < 0.5$.\n\n**Double Hashing**: $h(k, i) = (h_1(k) + i \\cdot h_2(k)) \\bmod m$. Each key gets its *own* step size $h_2(k)$, eliminating both primary and secondary clustering! Crucially, we need **$h_2(k) \\neq 0$** (otherwise it spins forever on the same slot!) and **$\\gcd(h_2(k), m) = 1$** so the probe sequence visits all $m$ slots instead of looping over only $m / \\gcd(h_2(k), m)$ slots. Picking prime $m$ and $h_2(k) = 1 + (k \\bmod (m - 1))$ guarantees both automatically."
+            },
+            {
+              "type": "formula",
+              "title": "Load Factor & Three Open-Addressing Probe Sequences",
+              "latex": "$$\\alpha = \\frac{n}{m}, \\qquad h_{\\text{LP}} = (h' + i) \\bmod m, \\qquad h_{\\text{DH}} = (h_1(k) + i\\,h_2(k)) \\bmod m$$",
+              "meaning": "Load factor $\\alpha$ measures table fullness ($\\alpha \\le 1$ in open addressing); probing step index $i = 0, 1, 2, \\dots$ walks slots until an empty bucket appears.",
+              "variables": [
+                {
+                  "symbol": "$n, m$",
+                  "meaning": "Number of stored keys and total table array slots"
+                },
+                {
+                  "symbol": "$i$",
+                  "meaning": "Probe attempt counter starting at $i = 0$"
+                },
+                {
+                  "symbol": "$h_2(k)$",
+                  "meaning": "Key-specific step size; must satisfy $h_2(k) \\neq 0$ and $\\gcd(h_2(k), m) = 1$"
+                }
+              ],
+              "tip": "Linear Probing causes primary clustering; Double Hashing eliminates both primary and secondary clustering!"
             },
             {
               "type": "example",
@@ -1258,11 +2290,238 @@
               "solution": "(a) `10%7=3` $\\to$ slot 3; `17%7=3` (3 full) $\\to$ slot 4; `24%7=3` (3,4 full) $\\to$ slot 5; `12%7=5` (5 full) $\\to$ slot 6; `19%7=5` (5,6 full, wrap!) $\\to$ slot 0. Final table (indices 0..6): **`[19, empty, empty, 10, 17, 24, 12]`**. (b) With $1/(1-\\alpha) = 5$: Linear Probing unsuccessful $= \\frac{1}{2}(1 + 25) =$ **13 probes**; Uniform/Double Hashing unsuccessful $= 1/0.2 =$ **5 probes**."
             }
           ],
-          "how_gate_asks_it": "GATE Hashing questions are usually quick, high-accuracy wins: either tracing 5–7 insertions with Linear/Quadratic/Double Hashing and asking for a key's final slot (or count of valid input permutations that yield a given table!), checking why `DELETED` tombstones are needed, or computing expected probes from $\\alpha = n/m$. Always double-check whether the table uses 0-based indexing and wrap-around `mod m`!"
+          "how_gate_asks_it": "GATE Hashing questions are usually quick, high-accuracy wins: either tracing 5–7 insertions with Linear/Quadratic/Double Hashing and asking for a key's final slot (or count of valid input permutations that yield a given table!), checking why `DELETED` tombstones are needed, or computing expected probes from $\\alpha = n/m$. Always double-check whether the table uses 0-based indexing and wrap-around `mod m`!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 11.2 (Chaining, Theorems 11.1-11.2), pp. 256-261; Ch. 11.4 (Open addressing, Theorems 11.6 & 11.8), pp. 269-277"
+        },
+        {
+          "topic_id": "hash_functions_universal_hashing_and_chaining",
+          "number": "14",
+          "title": "Hash Functions (Division, Multiplication), Universal Hashing & Chaining",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Hash Functions, Multiplication Method, Universal Hashing, Separate Chaining",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 11.2 (Hash tables & chaining, Theorems 11.1-11.2), pp. 256-261; Ch. 11.3 (Division, Multiplication & Universal hashing, Theorems 11.3 & 11.5), pp. 262-268",
+          "big_idea": "A good hash function scatters real-world patterns evenly across slots — and when an adversary knows your fixed hash function, **universal hashing** picks one randomly at runtime so *every* input gets expected $O(1)$ collisions!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Division vs Multiplication hashing — and why bad m ruins Division",
+              "body": "The **division method** is simply $h(k) = k \\bmod m$. It is blindingly fast, yet table size $m$ matters hugely! Never pick $m = 2^p$ (it keeps only the lowest $p$ bits, ignoring all higher bits!) or $m = 10^p$ (keeps only the last digits, so `[20, 30, 40, 50]` all collide at slot `0`!). CLRS recommends a **prime $m$ not too close to an exact power of 2** (nor a power of 10).\n\nThe **multiplication method** frees you from picking a prime $m$! Compute $h(k) = \\lfloor m (kA \\bmod 1) \\rfloor$, where $0 < A < 1$ and '$x \\bmod 1$' means the fractional part $x - \\lfloor x \\rfloor$. Knuth recommends the golden-ratio conjugate **$A \\approx (\\sqrt{5} - 1)/2 \\approx 0.6180339887$**, which spreads consecutive keys (`61, 62, 63, 64...`) cleanly across the whole table even when **$m = 2^p$** (fast bit-shifts replace division!).\n\nNon-numeric keys like strings are converted to natural numbers first via radix notation (e.g., ASCII `'pt'` $\\to 112 \\cdot 128 + 116 = 14452$ in CLRS Ch. 11.3) before applying $h(k)$."
+            },
+            {
+              "type": "formula",
+              "title": "Multiplication Method & CLRS Universal Hash Family H_{p,m}",
+              "latex": "$$h_{\\text{mult}}(k) = \\lfloor m(kA \\bmod 1) \\rfloor, \\qquad h_{a,b}(k) = \\big((ak + b) \\bmod p\\big) \\bmod m$$",
+              "meaning": "The left equation extracts the fractional part of $kA$ and scales it into $[0, m-1]$; the right family picks random $(a, b)$ so two distinct keys collide with probability $\\le 1/m$.",
+              "variables": [
+                {
+                  "symbol": "$A$",
+                  "meaning": "Multiplier in $(0, 1)$; Knuth suggests $(\\sqrt{5} - 1)/2 \\approx 0.618034$"
+                },
+                {
+                  "symbol": "$p$",
+                  "meaning": "Prime strictly larger than every possible key in the universe ($p > k$)"
+                },
+                {
+                  "symbol": "$a, b$",
+                  "meaning": "Chosen uniformly at random with $a \\in \\{1, \\dots, p-1\\}$ and $b \\in \\{0, \\dots, p-1\\}$"
+                }
+              ],
+              "tip": "Notice $a$ CANNOT be $0$ (otherwise $h_{0,b}(k) = b \\bmod m$ maps *every* key to the same slot!), whereas $b$ CAN be $0$."
+            },
+            {
+              "type": "example",
+              "title": "Example 14.1 — Multiplication Hashing & Universal Collision Probability",
+              "problem": "(a) Using $m = 1000$ and Knuth's $A = (\\sqrt{5}-1)/2 \\approx 0.6180339887$, compute $h(k)$ for $k = 123456$ and consecutive keys `61, 62, 63, 64` (CLRS Ch. 11.3 style). (b) For the universal family $\\mathcal{H}_{17, 6}$ with $p = 17, m = 6$, compute $h_{3,4}(8)$ and $h_{3,4}(12)$, and verify $\\Pr[h(8) = h(12)] \\le 1/6$ over all $16 \\times 17 = 272$ pairs $(a, b)$.",
+              "walkthrough": [
+                "For (a), compute $123456 \\times 0.6180339887 = 76300.004115$. Drop the integer part: fractional part $= 0.004115$. Multiply by $m = 1000$ and floor: **`h(123456) = 4`**!",
+                "Now watch consecutive keys: `61`: $37.7001 \\to 700$; `62`: $38.3181 \\to 318$; `63`: $38.9361 \\to 936$; `64`: $39.5542 \\to 554$ — scattered widely across `[0, 999]` with zero clumping!",
+                "For (b), evaluate $h_{3,4}(8) = ((3 \\cdot 8 + 4) \\bmod 17) \\bmod 6 = (28 \\bmod 17) \\bmod 6 = 11 \\bmod 6 = 5$. And $h_{3,4}(12) = ((36 + 4) \\bmod 17) \\bmod 6 = (40 \\bmod 17) \\bmod 6 = 6 \\bmod 6 = 0$ (no collision!).",
+                "Because $(ak+b) \\bmod p$ maps distinct $k, \\ell$ uniformly to distinct pairs $(r, s) \\in \\mathbb{Z}_p^2$ ($r \\neq s$), there are $p(p-1) = 272$ pairs. Exactly **32** of those pairs satisfy $r \\equiv s \\pmod 6$, giving collision probability $32 / 272 \\approx 0.1176 \\le 1/6 \\approx 0.1667$!"
+              ],
+              "answer": "(a) `h(123456)=4`; `61->700, 62->318, 63->936, 64->554`. (b) `h(8)=5, h(12)=0`; $\\Pr[\\text{coll}] = 32/272 \\approx 0.118 \\le 1/6$.",
+              "takeaway": "Universal hashing beats adversarial inputs completely: even if an attacker designs the worst possible key list, they cannot know which random $(a, b)$ your program picked!"
+            },
+            {
+              "type": "explain",
+              "heading": "Separate Chaining analysis: exact CLRS Theorems 11.1, 11.2 & 11.3",
+              "body": "In **chaining**, slot $j$ holds a doubly linked list of all keys with $h(k) = j$, so the load factor $\\alpha = n/m$ can be $< 1$, $= 1$, or even $20$! Insert at the list head takes $O(1)$ worst-case; delete takes $O(1)$ given the node pointer (doubly linked). Only searching walks the chain.\n\nUnder **simple uniform hashing** (each key lands in any of the $m$ slots independently with probability $1/m$), CLRS **Theorem 11.1** proves an **unsuccessful search** takes average time $\\Theta(1 + \\alpha)$ (1 step to hash & check the slot + $\\alpha$ average chain elements).\n\nWhat about a **successful search** (CLRS **Theorem 11.2**)? When the $(i+1)$-st key is searched, it checks itself plus the expected number of *newer* keys that landed in the same slot — yielding exact expected element comparisons $1 + \\frac{\\alpha}{2} - \\frac{\\alpha}{2n} \\approx 1 + \\frac{\\alpha}{2}$! Notice: **even with chaining**, if $\\alpha = 20$, every lookup walks ~11–21 nodes — so to get true $O(1)$ expected time you still resize whenever $n = \\Theta(m)$ (keeping $\\alpha = O(1)$)!"
+            },
+            {
+              "type": "formula",
+              "title": "Separate Chaining Expected Probes & Universal Bound (CLRS Ch. 11)",
+              "latex": "$$E[U_{\\text{chain}}] = 1 + \\alpha, \\qquad E[S_{\\text{chain}}] = 1 + \\frac{\\alpha}{2} - \\frac{\\alpha}{2n}, \\qquad \\Pr_{h \\in \\mathcal{H}}[h(k) = h(\\ell)] \\le \\frac{1}{m}$$",
+              "meaning": "Separate chaining scales gracefully even past $\\alpha = 1$: expected search cost grows only linearly with the average chain length $\\alpha = n/m$.",
+              "variables": [
+                {
+                  "symbol": "$\\alpha = n/m$",
+                  "meaning": "Load factor (average keys stored per bucket; unbounded for chaining)"
+                },
+                {
+                  "symbol": "$n$",
+                  "meaning": "Total keys currently stored in the hash table"
+                },
+                {
+                  "symbol": "$m$",
+                  "meaning": "Number of buckets (slots) in the hash array"
+                }
+              ],
+              "tip": "If a GATE question says 'keys are uniformly distributed and counts *only* key comparisons (not slot access)', unsuccessful search is $\\alpha$ instead of $1 + \\alpha$ — read the wording closely!"
+            },
+            {
+              "type": "example",
+              "title": "Example 14.2 — Chaining Expected Probes & Worst-Case Bound",
+              "problem": "A chained hash table has $m = 100$ slots storing $n = 2000$ keys under simple uniform hashing. (a) Compute exact expected cost for unsuccessful and successful search (counting 1 hash lookup + list nodes examined). (b) If all $2000$ keys are stored with $n = 2000$ and NO universal hashing (fixed $h(k) = k \\bmod 100$), what is the worst-case search time? (c) How does universal hashing improve the *expected* time on that exact same adversarial key set?",
+              "walkthrough": [
+                "For (a), compute load factor $\\alpha = n / m = 2000 / 100 = 20$.",
+                "Unsuccessful search (Theorem 11.1): $1 + \\alpha = 1 + 20 = 21$ checks. Successful search (Theorem 11.2): $1 + \\frac{20}{2} - \\frac{20}{2 \\cdot 2000} = 1 + 10 - 0.005 = 10.995$ checks!",
+                "For (b), an adversary simply feeds `[0, 100, 200, 300, ...]` — all 2000 keys collide into slot `0`! Worst-case search drops straight to $\\Theta(n) = 2000$ comparisons!",
+                "For (c), by CLRS **Theorem 11.3**, picking $h$ randomly from a universal family guarantees expected chain length $\\le \\alpha$ for *every* key set (even the adversary's multiples of 100!), restoring expected search time to $\\Theta(1 + \\alpha) = \\Theta(21)$ (and $\\Theta(1)$ if $m = \\Theta(n)$)!"
+              ],
+              "answer": "(a) U $= 21$, S $= 10.995$ checks. (b) Worst-case $= 2000$ ($\\Theta(n)$). (c) Expected cost stays $\\le 1 + \\alpha$ even on adversarial input!",
+              "takeaway": "Remember **worst-case vs expected**: chaining + universal hashing guarantees $O(1)$ **expected** time for any input (when $m = \\Omega(n)$), while **FKS perfect hashing** (CLRS Ch. 11.5) achieves $O(1)$ **worst-case** lookup for a *static* set using $O(n)$ total space!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Using $\\mathcal{H}_{13, 5}$ ($h_{a,b}(k) = ((ak+b)\\bmod 13)\\bmod 5$) with $a = 2, b = 5$, compute $h(7)$ and $h(12)$ — do they collide? (b) A chained table holds $n$ keys across $m = n/4$ slots. What is the expected unsuccessful search cost (Theorem 11.1), and what happens if $m = n^2$?",
+              "hint": "For (b), compute $\\alpha = n/m$ directly! For $m = n^2$, notice $\\alpha = 1/n \\to 0$, so $1 + \\alpha = \\Theta(1)$ (great time, huge wasted memory!).",
+              "solution": "(a) $h(7) = ((14 + 5) \\bmod 13) \\bmod 5 = 6 \\bmod 5 = 1$. $h(12) = ((24 + 5) \\bmod 13) \\bmod 5 = (29 \\bmod 13) \\bmod 5 = 3 \\bmod 5 = 3$. **No collision** (`1 != 3`)! (b) For $m = n/4$: $\\alpha = 4$, so expected unsuccessful search $= 1 + 4 =$ **5 checks** ($\\Theta(1)$!). For $m = n^2$: $\\alpha = 1/n$, so expected unsuccessful search $= 1 + 1/n = \\Theta(1)$ — zero expected chain walks, though $\\Theta(n^2)$ space is wasteful."
+            }
+          ],
+          "how_gate_asks_it": "Expect quick conceptual checks on why $m = 2^p$ hurts division hashing, why Knuth's multiplication method handles $m = 2^p$ gracefully, calculating $h_{a,b}(k)$ or checking universal collision bounds ($\\le 1/m$), and plugging $\\alpha = n/m$ into $1 + \\alpha$ vs $1 + \\alpha/2$ for chaining!"
+        },
+        {
+          "topic_id": "open_addressing_probing_theorems_tombstones",
+          "number": "15",
+          "title": "Open Addressing Deep Dive: Probing, Clustering, Theorems & Tombstones",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Linear Probing, Quadratic Probing, Double Hashing, Probe Counting, Tombstones",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 11.4 (Open addressing: Linear, Quadratic, Double hashing; Theorems 11.6, 11.8 & Corollary 11.7), pp. 269-277",
+          "big_idea": "Open addressing packs every key directly inside the array (zero pointers, $\\alpha \\le 1$) — so choosing the probe step function decides whether collisions spread evenly or snowball into fatal clusters, and counting valid insertion orders turns into a crisp permutation puzzle.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why clustering hits Linear vs Quadratic vs Double Hashing differently",
+              "body": "In **Linear Probing**, $h(k, i) = (h'(k) + i) \\bmod m$: there are only **$m$ distinct probe sequences** total! Worse, a contiguous run of $r$ occupied slots has probability $(r + 1)/m$ of growing longer on the next random insert — creating **primary clustering**, where long blocks eat empty space exponentially faster!\n\nIn **Quadratic Probing**, $h(k, i) = (h'(k) + c_1 i + c_2 i^2) \\bmod m$: there are still only **$m$ distinct probe sequences**, causing milder **secondary clustering** (two keys with the same $h'(k)$ follow the exact same trail). Two crucial full-coverage facts: (1) with $+i^2$ and prime $m$, the first **$\\lceil m/2 \\rceil$** probes are distinct — after that they mirror! (2) With **triangular numbers** $c_1 = c_2 = 1/2$ (i.e. $+\\frac{i(i+1)}{2}$) and power-of-2 size **$m = 2^p$**, it visits **ALL $m$ slots**!\n\n**Double Hashing**, $h(k, i) = (h_1(k) + i h_2(k)) \\bmod m$, produces **$\\Theta(m^2)$ distinct probe sequences** (every $(h_1, h_2)$ pair!), practically matching idealized **uniform hashing** ($m!$ permutations) — as long as $\\gcd(h_2(k), m) = 1$ and $h_2(k) \\neq 0$!"
+            },
+            {
+              "type": "formula",
+              "title": "Uniform Hashing Open-Addressing Theorems (CLRS 11.6, 11.7 & 11.8)",
+              "latex": "$$E[U] \\le \\frac{1}{1 - \\alpha}, \\qquad E[\\text{Insert}] \\le \\frac{1}{1 - \\alpha}, \\qquad E[S] \\le \\frac{1}{\\alpha}\\ln\\!\\left(\\frac{1}{1 - \\alpha}\\right)$$",
+              "meaning": "Under uniform hashing with load factor $\\alpha < 1$, unsuccessful searches and insertions grow as $1/(1-\\alpha)$, while successful searches grow much more gently as the average of $1/(1 - i/m)$ from $i = 0$ to $n - 1$!",
+              "variables": [
+                {
+                  "symbol": "$\\alpha = n/m$",
+                  "meaning": "Load factor strictly less than $1$ (open addressing cannot exceed $100\\%$ full!)"
+                },
+                {
+                  "symbol": "$E[U], E[S]$",
+                  "meaning": "Expected probes in an unsuccessful search vs a successful search"
+                },
+                {
+                  "symbol": "$\\frac{1}{1-\\alpha}$",
+                  "meaning": "Geometric sum $1 + \\alpha + \\alpha^2 + \\dots$ representing prob. of colliding $0, 1, 2, \\dots$ times"
+                }
+              ],
+              "tip": "Notice how Theorem 11.8 comes directly from integrating Corollary 11.7: $\\frac{1}{n}\\sum_{i=0}^{n-1} \\frac{m}{m-i} \\le \\frac{1}{\\alpha} \\int_0^\\alpha \\frac{dx}{1-x} = \\frac{1}{\\alpha}\\ln\\frac{1}{1-\\alpha}$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.1 — Triangular QP Full Coverage vs +i² Mirroring & Double Hashing",
+              "problem": "(a) Compare the probe sequences starting at `h'(k) = 0` for: (i) $+i^2 \\bmod 11$ (prime), and (ii) triangular $+\\frac{i(i+1)}{2} \\bmod 8$ (power of 2). (b) Trace Double Hashing insertion of `[79, 69, 98, 72, 14, 50]` into $m = 13$ with $h_1(k) = k \\bmod 13$ and $h_2(k) = 1 + (k \\bmod 11)$ (CLRS Fig. 11.5 style).",
+              "walkthrough": [
+                "For (a)(i), compute $i^2 \\bmod 11$ for $i = 0..10$: `[0, 1, 4, 9, 5, 3, 3, 5, 9, 4, 1]`. Notice it hits only **$\\lceil 11/2 \\rceil = 6$** distinct slots `{0, 1, 3, 4, 5, 9}` and then mirrors backward! So insertion can fail if $\\alpha \\ge 0.5$!",
+                "For (a)(ii), compute $\\frac{i(i+1)}{2} \\bmod 8$ for $i = 0..7$: `[0, 1, 3, 6, 2, 7, 5, 4]`. ALL **8 out of 8** slots are visited with zero repeats! (Also check `h'(k) = 3`: `[3, 4, 6, 1, 5, 2, 0, 7]` — again all 8!)",
+                "For (b), trace each key with `(h1, h2)`: `79`: `(1, 3)` $\\to$ slot `1` (1 probe); `69`: `(4, 4)` $\\to$ slot `4` (1 probe); `98`: `(7, 11)` $\\to$ slot `7` (1 probe).",
+                "Now collisions strike! `72`: `(7, 7)` tries `7` (full), `(7+7)%13=1` (full), `(7+14)%13=8` $\\to$ **slot `8`** (3 probes). `14`: `(1, 4)` tries `1` (full), `(1+4)%13=5` $\\to$ **slot `5`** (2 probes). `50`: `(11, 7)` $\\to$ slot `11` (1 probe). Total $= 1+1+1+3+2+1 =$ **9 probes**!"
+              ],
+              "answer": "(a) $+i^2 \\bmod 11$: 6/11 unique slots; triangular $\\bmod 8$: 8/8 unique slots. (b) Total 9 probes; slots `{1:79, 4:69, 5:14, 7:98, 8:72, 11:50}`.",
+              "takeaway": "In Double Hashing, if $m$ is prime ($13$), $h_2(k) = 1 + (k \\bmod (m - 2))$ or $1 + (k \\bmod (m - 1))$ is guaranteed nonzero and coprime to $m$ — visiting every slot!"
+            },
+            {
+              "type": "explain",
+              "heading": "Counting valid Linear Probing permutations & the tombstone trap",
+              "body": "One of GATE CS's signature hashing questions shows a final Linear Probing table and asks: **'How many distinct insertion orders could produce this exact table?'** Solve it with pure precedence arrows! If key $x$ hashed to `h(x)` yet landed in a later slot `pos(x)`, then **every slot from `h(x)` up to `pos(x) - 1` (mod $m$) must already have been filled before $x$ arrived**!\n\nDraw a directed arrow `y -> x` whenever key `y` sits strictly between `h(x)` and `pos(x)` (including `h(x)` itself). Every valid insertion order is simply a **topological ordering** of that tiny dependency DAG! Count them carefully — do not forget keys that hashed directly to their own slot have *zero* incoming arrows!\n\nFinally, remember **deletion tombstones (`DELETED`)**: deleting a key by writing `EMPTY` breaks every search chain passing through that slot. Marking it `DELETED` lets searches keep probing past it, while inserts reuse it — yet beware! Under heavy deletions, **unsuccessful search time stays tied to `(keys + tombstones) / m`**, not just `keys / m`, so periodic rehashing is mandatory!"
+            },
+            {
+              "type": "formula",
+              "title": "Linear Probing Expected Probes (Knuth) & Precedence Rule",
+              "latex": "$$E[U_{\\text{LP}}] = \\frac{1}{2}\\!\\left(1 + \\frac{1}{(1-\\alpha)^2}\\right), \\qquad E[S_{\\text{LP}}] = \\frac{1}{2}\\!\\left(1 + \\frac{1}{1-\\alpha}\\right)$$",
+              "meaning": "Primary clustering adds a square in the denominator of unsuccessful Linear Probing searches — turning $\\alpha = 0.9$ from $10$ probes (double hashing) into a painful $50.5$ probes!",
+              "variables": [
+                {
+                  "symbol": "$\\alpha = n/m$",
+                  "meaning": "Fraction of table slots occupied (including tombstones if not rehashed!)"
+                },
+                {
+                  "symbol": "$h(x) \\to \\text{pos}(x)$",
+                  "meaning": "Precedence rule: every key sitting in `[h(x), pos(x)-1]` (mod $m$) was inserted *before* $x$"
+                }
+              ],
+              "tip": "Quick mental table: at $\\alpha = 0.5$, LP is $(2.5, 1.5)$ vs UH $(2.0, 1.39)$. At $\\alpha = 0.8$, LP jumps to $(13.0, 3.0)$ vs UH $(5.0, 2.01)$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.2 — Counting Valid Linear Probing Insertion Permutations",
+              "problem": "A Linear Probing hash table of size $m = 6$ holds 4 keys `{A, B, C, D}` where $h(A) = h(B) = 1$ and $h(C) = h(D) = 2$. Count the valid insertion orders producing: (a) `[_, A, B, C, D, _]`, and (b) `[_, A, C, B, D, _]` (slots 0..5).",
+              "walkthrough": [
+                "For **(a) `[_, A, B, C, D, _]`**: check each key's displacement! `A` is at `1` (`h=1`): no prerequisite. `B` is at `2` (`h=1`): slot `1` (`A`) must arrive first $\\implies$ `A -> B`. `C` is at `3` (`h=2`): slot `2` (`B`) must arrive first $\\implies$ `B -> C`. `D` is at `4` (`h=2`): slots `2, 3` (`B, C`) must arrive first $\\implies$ `C -> D` (implied by `B -> C -> D`).",
+                "That forms a single chain `A -> B -> C -> D`, so there is **EXACTLY 1** valid insertion order: **`ABCD`**! (Note: if `C` came before `B`, `C` would steal slot `2`!)",
+                "For **(b) `[_, A, C, B, D, _]`**: `A` at `1` (`h=1`, free); `C` at `2` (`h=2`, free!); `B` at `3` (`h=1`): slots `1, 2` (`A, C`) must precede `B` $\\implies$ `A -> B` and `C -> B`! `D` at `4` (`h=2`): slots `2, 3` (`C, B`) must precede `D` $\\implies$ `B -> D`!",
+                "Both `A` and `C` can arrive in either order before `B`, and `D` must be last! Valid orders: **`ACBD` and `CABD`** — **2** valid permutations!"
+              ],
+              "answer": "(a) 1 valid order (`ABCD`). (b) 2 valid orders (`ACBD`, `CABD`).",
+              "takeaway": "Never guess permutation counts by counting collisions — draw the exact `slot-blocker -> key` DAG and count its topological sorts!"
+            },
+            {
+              "type": "table",
+              "heading": "Open Addressing Methods Side-by-Side",
+              "headers": [
+                "Method",
+                "Distinct Sequences",
+                "Clustering",
+                "Full-Table Coverage Rule"
+              ],
+              "rows": [
+                [
+                  "Linear Probing ($+i$)",
+                  "$m$",
+                  "Primary + Secondary",
+                  "Always visits all $m$ slots"
+                ],
+                [
+                  "Quadratic ($+i^2$)",
+                  "$m$",
+                  "Secondary only",
+                  "Prime $m$: $\\lceil m/2 \\rceil$ slots ($\\alpha < 0.5$)"
+                ],
+                [
+                  "Quadratic ($+i(i+1)/2$)",
+                  "$m$",
+                  "Secondary only",
+                  "Power-of-2 $m = 2^p$: ALL $m$ slots"
+                ],
+                [
+                  "Double Hashing",
+                  "$\\Theta(m^2)$",
+                  "None (ideal-like)",
+                  "$\\gcd(h_2(k), m) = 1$ and $h_2(k) \\neq 0$"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) A table of size $m = 7$ uses Linear Probing ($h(k) = k \\bmod 7$). Insert `10, 17, 24`, then **delete `17`** with a tombstone (`DEL`), then search `24`, then insert `31`. Which slot does `31` land in? (b) Using CLRS Theorems 11.6 & 11.8, compute the expected upper bounds for unsuccessful and successful probes at $\\alpha = 0.8$ under uniform hashing.",
+              "hint": "In (a), `31 % 7 = 3` — search must check `3`, pass `DEL` at `4`, verify `24` at `5` isn't a duplicate, and remember the first `DEL` slot to reuse! In (b), $1 - 0.8 = 0.2$ and $\\ln 5 \\approx 1.6094$.",
+              "solution": "(a) `10 -> 3`, `17 -> 4`, `24 -> 5`. Delete `17` marks slot `4` as `DEL`. Searching `24` probes `3(10) -> 4(DEL, keep going!) -> 5(24, FOUND!)`. Inserting `31` (`31 % 7 = 3`) probes `3(10)`, notes `4(DEL)` as the reusable slot, continues to verify `31` isn't already at `5(24)`, hits empty slot `6`, and places **`31` into slot `4`** (reusing the tombstone!). (b) Unsuccessful $\\le 1/0.2 =$ **5.0 probes**. Successful $\\le \\frac{1}{0.8}\\ln(5) = 1.25 \\times 1.6094 \\approx$ **2.01 probes**."
+            }
+          ],
+          "how_gate_asks_it": "Counting valid insertion orders for a given Linear Probing table is a beloved 2-mark GATE question! Also drill: `gcd(h2, m) = 1` cycle lengths in Double Hashing, primary vs secondary clustering MSQs, `DELETED` tombstones, and comparing Knuth's LP formulas against Uniform Hashing at $\\alpha = 0.5, 0.75, 0.8, 0.9$."
         },
         {
           "topic_id": "greedy_algorithms",
-          "number": "7",
+          "number": "16",
           "title": "Greedy Algorithms: Choice Property, Huffman Coding & When Greedy Fails",
           "difficulty": "High-Scoring",
           "est_minutes": 15,
@@ -1304,6 +2563,27 @@
               "type": "explain",
               "heading": "Huffman Coding & Kraft-McMillan Inequality",
               "body": "Fixed-length codes (like 3 bits per letter) waste space because `'e'` appears far more often than `'z'`. **Huffman Coding** builds an optimal **prefix-free** binary code (no codeword is a prefix of another, so a decoder reads the bitstream left-to-right with zero ambiguity!). Greedily build a tree from the bottom up: using a min-heap, repeatedly **merge the two smallest frequencies** into a new internal node whose frequency is their sum ($O(n \\log n)$ time).\n\nFour facts solve 95% of Huffman GATE problems in seconds: (1) A binary Huffman tree on $n$ symbols is a *full* binary tree with **$n - 1$ internal nodes** and **$2n - 1$ total nodes**. (2) The **weighted path length (WPL)** $\\sum f_i l_i$ (total encoded bits!) equals the **exact sum of all internal node frequencies** — you don't even need to assign 0s and 1s! (3) Average length obeys $L_{\\text{avg}} \\ge H(X) = -\\sum p_i \\log_2 p_i$ (Shannon entropy). (4) **Kraft's Inequality**: codeword lengths $l_1, \\dots, l_n$ can form a $D$-ary prefix-free code if and only if $\\sum D^{-l_i} \\le 1$!\n\nTwo bonus twists: **Fibonacci frequencies** ($1, 1, 2, 3, 5, \\dots$) force the most skewed Huffman tree possible (maximum height $n - 1$). And for **$D$-ary Huffman** ($D \\ge 3$), pad with zero-frequency dummy leaves until $(n' - 1) \\equiv 0 \\pmod{D - 1}$ so the *first* merge absorbs the dummies and the root stays completely full."
+            },
+            {
+              "type": "formula",
+              "title": "Huffman Weighted Path Length, Entropy & Kraft Inequality",
+              "latex": "$$\\text{WPL} = \\sum_{i=1}^n f_i l_i = \\sum_{\\text{internal } u} f(u), \\qquad L_{\\text{avg}} \\ge H(X), \\qquad \\sum_{i=1}^n D^{-l_i} \\le 1$$",
+              "meaning": "The total encoded bits of a Huffman tree equal the sum of all internal node frequencies — and Kraft's inequality tests in seconds whether any codeword length list can form a prefix-free $D$-ary code.",
+              "variables": [
+                {
+                  "symbol": "$f_i, l_i$",
+                  "meaning": "Frequency and assigned codeword bit-length of symbol $i$"
+                },
+                {
+                  "symbol": "$H(X)$",
+                  "meaning": "Shannon entropy $-\\sum p_i \\log_2 p_i$ (theoretical lower bound on $L_{\\text{avg}}$)"
+                },
+                {
+                  "symbol": "$D$",
+                  "meaning": "Code alphabet base ($D = 2$ for binary codes)"
+                }
+              ],
+              "tip": "Don't assign 0s and 1s when asked only for WPL — just add the numbers created at every merge!"
             },
             {
               "type": "example",
@@ -1396,11 +2676,12 @@
               "solution": "(a) For `(1, 2, 3, 3)`: $1/2 + 1/4 + 1/8 + 1/8 = 1.0 \\le 1$ $\\Rightarrow$ **YES (realizable!)**. For `(1, 2, 2, 3)`: $1/2 + 1/4 + 1/4 + 1/8 = 1.125 > 1$ $\\Rightarrow$ **NO (impossible)**. (b) Merges: `2+3=5`, `5+5=10`, `7+10=17`, `11+17=28`. WPL $= 5 + 10 + 17 + 28 =$ **60 bits**. Total frequency $= 28$, so $L_{\\text{avg}} = 60/28 \\approx$ **2.143 bits/symbol**."
             }
           ],
-          "how_gate_asks_it": "Huffman Coding (~6 PYQs) loves asking for average bits per character, max codeword length (Fibonacci!), or checking whether a tree is valid/prefix-free via Kraft's inequality. Greedy conceptual MSQs love giving a problem (like 0/1 Knapsack, Coin Change, Activity Selection with start time, or MST) and asking 'does greedy always yield the global optimum?' — always test with a tiny 3-item counterexample before answering Yes!"
+          "how_gate_asks_it": "Huffman Coding (~6 PYQs) loves asking for average bits per character, max codeword length (Fibonacci!), or checking whether a tree is valid/prefix-free via Kraft's inequality. Greedy conceptual MSQs love giving a problem (like 0/1 Knapsack, Coin Change, Activity Selection with start time, or MST) and asking 'does greedy always yield the global optimum?' — always test with a tiny 3-item counterexample before answering Yes!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 16.1-16.3 (Activity selection, Greedy strategy & Huffman codes), pp. 414-436; Ch. 16.5 (Task scheduling), pp. 443-446"
         },
         {
           "topic_id": "dynamic_programming",
-          "number": "8",
+          "number": "17",
           "title": "Dynamic Programming: 0/1 Knapsack, MCM, LCS & Coin Change",
           "difficulty": "High-Scoring",
           "est_minutes": 18,
@@ -1411,6 +2692,27 @@
               "type": "explain",
               "heading": "Optimal substructure vs overlapping subproblems (DP vs D&C)",
               "body": "Why is Merge Sort *Divide & Conquer* while Fibonacci is *Dynamic Programming*? Both have **optimal substructure** (the answer for size $n$ is built cleanly from optimal answers for smaller sizes). The difference is **overlapping subproblems**! In Merge Sort, the left half and right half never overlap — you never solve the same subarray twice. In naive recursive Fibonacci, `fib(3)` gets recomputed dozens of times, blowing time up to $O(2^n)$!\n\nDP fixes that in two equivalent ways: **Memoization** (top-down recursion plus a cache checking 'did I already solve this?') and **Tabulation** (bottom-up nested loops filling a table from base cases up). Tabulation avoids recursion overhead and lets you shrink memory cleanly using rolling rows.\n\nOur first classic DP is **0/1 Knapsack** (items cannot be cut — take it `1` or leave it `0`). For item $i$ with weight $w_i$ and value $v_i$, and current capacity $w$: if $w_i > w$, you must skip it (`DP[i-1][w]`). Otherwise take the better of skipping (`DP[i-1][w]`) or taking (`v_i + DP[i-1][w - w_i]`). That fills an $(n+1) \\times (W+1)$ table in $\\Theta(nW)$ time!\n\nSubtle complexity fact: $\\Theta(nW)$ is **pseudo-polynomial**, NOT true polynomial time! Because the integer $W$ takes only $b = \\log_2 W$ bits to write down, $W = 2^b$ grows *exponentially* in the input size. 0/1 Knapsack is actually NP-Complete!"
+            },
+            {
+              "type": "formula",
+              "title": "0/1 Knapsack Optimal-Substructure Recurrence",
+              "latex": "$$DP[i][w] = \\begin{cases} DP[i-1][w] & w_i > w \\\\ \\max\\!\\big(DP[i-1][w],\\; v_i + DP[i-1][w - w_i]\\big) & w_i \\le w \\end{cases}$$",
+              "meaning": "At each item $i$ and capacity $w$, either skip item $i$ or take it once (paying weight $w_i$ and collecting value $v_i$ plus the best value from previous items in the leftover capacity $w - w_i$).",
+              "variables": [
+                {
+                  "symbol": "$i$",
+                  "meaning": "Item index prefix considered ($1 \\le i \\le n$)"
+                },
+                {
+                  "symbol": "$w$",
+                  "meaning": "Current knapsack capacity limit ($0 \\le w \\le W$)"
+                },
+                {
+                  "symbol": "$w_i, v_i$",
+                  "meaning": "Weight and value of item $i$"
+                }
+              ],
+              "tip": "Time $\\Theta(nW)$ is **pseudo-polynomial** — exponential in the bit-length $\\log_2 W$ of $W$!"
             },
             {
               "type": "example",
@@ -1449,6 +2751,23 @@
               "type": "explain",
               "heading": "Longest Common Subsequence (LCS) & Coin Change",
               "body": "A **subsequence** lets you skip characters while keeping relative order (`'ACE'` is a subsequence of `'ABCDE'`), whereas a **substring** must be contiguous (`'ACE'` is NOT a substring!). For LCS of strings $X[1..m]$ and $Y[1..n]$: if $X[i] = Y[j]$, match them diagonally ($1 + L[i-1, j-1]$); if they mismatch, drop one character from either string ($\\max(L[i-1, j], L[i, j-1])$). (For Longest Common *Substring*, reset to `0` on mismatch!)\n\nLCS powers three instant GATE conversions: **Shortest Common Supersequence (SCS)** length $= m + n - \\text{LCS}$; **minimum insertions + deletions** to turn $X$ into $Y$ $= m + n - 2\\cdot\\text{LCS}$; and **Longest Palindromic Subsequence (LPS)** of $X$ $= \\text{LCS}(X, X^R)$ (reverse of $X$). Finding length alone needs only 2 rolling rows ($\\Theta(\\min(m, n))$ space), while reconstructing the string needs the full $\\Theta(mn)$ table.\n\nFinally, **Minimum Coin Change** (unlimited copies of coins $c_i$ for target $S$) uses `dp[0] = 0` and `dp[s] = 1 + min(dp[s - c_i])` for all $c_i \\le s$ — running in $O(nS)$ time and fixing every case where greedy fails!"
+            },
+            {
+              "type": "formula",
+              "title": "LCS Transition & Shortest Common Supersequence Identity",
+              "latex": "$$L[i,j] = \\begin{cases} 1 + L[i-1,j-1] & X[i] = Y[j] \\\\ \\max(L[i-1,j],\\, L[i,j-1]) & X[i] \\neq Y[j] \\end{cases}, \\qquad |\\text{SCS}| = m + n - \\text{LCS}$$",
+              "meaning": "Matching characters extend the common subsequence diagonally by 1; mismatches keep the best score after dropping one character from either string — and subtracting LCS avoids double-counting shared letters in SCS!",
+              "variables": [
+                {
+                  "symbol": "$X, Y$",
+                  "meaning": "Input strings of lengths $m$ and $n$"
+                },
+                {
+                  "symbol": "$L[i,j]$",
+                  "meaning": "LCS length of prefixes $X[1..i]$ and $Y[1..j]$"
+                }
+              ],
+              "tip": "For Longest Common **Substring** (contiguous!), reset to `0` on mismatch instead of taking `max`."
             },
             {
               "type": "example",
@@ -1529,11 +2848,109 @@
               "solution": "(a) Final DP row `w=0..6`: `[0, 0, 3, 4, 5, 7, 8]`. Optimal value $=$ **8** (take items `(2, 3)` and `(4, 5)`, total weight 6). (b) $C_4 = \\frac{1}{5}\\binom{8}{4} = 70/5 =$ **14 parenthesizations**. (c) Filling the 5x5 table yields **LCS length $= 3$** (all three of `ATA`, `CTA`, `TAC` work!) and **SCS length $= 5 + 5 - 3 = 7$**."
             }
           ],
-          "how_gate_asks_it": "DP questions (~10+ PYQs) commonly ask for the final cell of a small 0/1 Knapsack, MCM, or LCS table, the exact time/space complexity ($\\Theta(n^3)$ for MCM, pseudo-polynomial $\\Theta(nW)$ for Knapsack!), or the number of subproblems/parenthesizations (Catalan $C_{n-1}$). Always watch whether the question asks for **subsequence** (can skip) or **substring** (contiguous)!"
+          "how_gate_asks_it": "DP questions (~10+ PYQs) commonly ask for the final cell of a small 0/1 Knapsack, MCM, or LCS table, the exact time/space complexity ($\\Theta(n^3)$ for MCM, pseudo-polynomial $\\Theta(nW)$ for Knapsack!), or the number of subproblems/parenthesizations (Catalan $C_{n-1}$). Always watch whether the question asks for **subsequence** (can skip) or **substring** (contiguous)!",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 15.2 (Matrix-chain multiplication), pp. 370-378; Ch. 15.3 (Elements of DP), pp. 378-389; Ch. 15.4 (LCS), pp. 390-396"
+        },
+        {
+          "topic_id": "classic_dp_patterns_and_max_flow_min_cut",
+          "number": "18",
+          "title": "Classic DP Extras (Rod Cutting, Edit Distance, Subset Sum) & Max-Flow Min-Cut",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Rod Cutting, Edit Distance, Subset Sum, Partition, Max-Flow Min-Cut",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 15.1 (Rod cutting, Fig. 15.1-15.2), pp. 360-369; Problem 15-5 (Edit distance), pp. 406-408; Ch. 26.1-26.2 (Flow networks, Theorem 26.6 Max-Flow Min-Cut, Theorem 26.8 Edmonds-Karp), pp. 709-731; Ch. 34.5.5 (Subset-sum), p. 1097",
+          "big_idea": "Three classic DP recurrences (Rod Cutting, Edit Distance, Subset Sum) cover almost every non-Knapsack DP sum in GATE — and the **Max-Flow Min-Cut Theorem** pairs every flow network with a bottleneck cut whose capacity equals the maximum flow *exactly*.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Rod Cutting, Edit Distance & Subset Sum / Partition",
+              "body": "**Rod Cutting** (CLRS Ch. 15.1) gives a price table $p[1..n]$ and asks how to slice a rod of length $n$ for maximum revenue. Make a *first cut* of length $i \\in \\{1..n\\}$ (selling it raw for $p[i]$) and optimally cut the remaining $n - i$ piece: $r[n] = \\max_{1 \\le i \\le n}(p[i] + r[n-i])$. There are $2^{n-1}$ ways to cut (each of the $n-1$ integer marks is cut or not!), yet bottom-up DP fills `r[0..n]` in **$\\Theta(n^2)$ time**! (Notice: this is literally Unbounded Knapsack where weights are $1..n$!)\n\n**Edit Distance** (Levenshtein, CLRS Problem 15-5) finds the minimum number of single-character **Insert**, **Delete**, or **Replace** operations (each cost $1$) to turn string $X[1..m]$ into $Y[1..n]$. If $X[i] = Y[j]$, cost is `0 + dp[i-1][j-1]`; otherwise take `1 + min(dp[i-1][j] (delete), dp[i][j-1] (insert), dp[i-1][j-1] (replace))` in $\\Theta(mn)$ time! (Compare with LCS: when replace costs $2$, Edit Distance collapses to $m + n - 2\\cdot\\text{LCS}$!)\n\n**Subset Sum** asks whether *some* subset of positive integers adds up to target $T$: `dp[i][s] = dp[i-1][s] OR dp[i-1][s - a[i]]`. Time is **$\\Theta(nT)$** (pseudo-polynomial — Subset Sum is NP-Complete!). **Equal Partition** reduces directly to Subset Sum: if total sum is odd, return `False` immediately; else ask Subset Sum for $T = \\text{sum}/2$!"
+            },
+            {
+              "type": "formula",
+              "title": "Rod Cutting & Levenshtein Edit Distance Recurrences",
+              "latex": "$$r[j] = \\max_{1 \\le i \\le j}\\big(p[i] + r[j - i]\\big), \\qquad E[i,j] = \\begin{cases} E[i-1,j-1] & X[i]=Y[j] \\\\ 1 + \\min(E[i-1,j],\\, E[i,j-1],\\, E[i-1,j-1]) & X[i] \\neq Y[j] \\end{cases}$$",
+              "meaning": "Rod Cutting maximizes over the length $i$ of the leftmost uncut piece; Edit Distance minimizes over the three single-character edits (delete from $X$, insert into $X$, or substitute).",
+              "variables": [
+                {
+                  "symbol": "$r[j]$",
+                  "meaning": "Best revenue obtainable from a rod of length $j$ ($r[0] = 0$)"
+                },
+                {
+                  "symbol": "$p[i]$",
+                  "meaning": "Market price of an uncut piece of length $i$"
+                },
+                {
+                  "symbol": "$E[i,j]$",
+                  "meaning": "Min edits converting prefix $X[1..i]$ to $Y[1..j]$ (base: $E[i,0]=i, E[0,j]=j$)"
+                }
+              ],
+              "tip": "Never forget the base cases for Edit Distance: converting a length-$i$ string to empty costs $i$ deletions (`E[i,0] = i`), NOT `0` (unlike LCS!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 18.1 — CLRS Rod Cutting, Edit Distance & Subset Sum Trace",
+              "problem": "(a) Using CLRS Fig. 15.1 prices $p[1..6] = [1, 5, 8, 9, 10, 17]$, compute `r[1..6]` and optimal cuts for length $n = 4$ and $n = 6$. (b) Compute the Edit Distance between `SUNDAY` and `SATURDAY`. (c) Check if `[2, 3, 7, 8]` has a subset summing to `11`, and check `14` on `[2, 3, 7, 8, 10]`.",
+              "walkthrough": [
+                "For (a), `r[0] = 0`, `r[1] = 1` (cut `1`), `r[2] = max(p[1]+r[1], p[2]+r[0]) = max(2, 5) = 5` (no cut), `r[3] = max(1+5, 5+1, 8+0) = 8` (no cut), `r[4] = max(1+8, 5+5, 8+1, 9+0) = 10` (cut **`2 + 2`**, beating uncut `9`!). `r[5] = max(1+10, 5+8, 8+5, 9+1, 10+0) = 13` (`2 + 3`). `r[6] = max(1+13, 5+10, 8+8, 9+5, 10+1, 17+0) = 17` (uncut `6`!).",
+                "For (b), fill the $7 \\times 9$ grid for `SUNDAY` (rows) vs `SATURDAY` (cols). Base row `0..8`, base col `0..6`. Follow the optimal edit path: `S==S` (0), insert `A` (+1), insert `T` (+1), `U==U`, replace `N` with `R` (+1), `D==D`, `A==A`, `Y==Y`! Bottom-right corner `E[6,8] = 3` (verified against full DP row 6: `[6, 5, 4, 4, 5, 5, 5, 4, 3]`).",
+                "For (c), track the **set of reachable sums** after each item of `[2, 3, 7, 8]`: start `{0}`. After `2`: `{0, 2}`. After `3`: `{0, 2, 3, 5}`. After `7`: `{0, 2, 3, 5, 7, 9, 10}`. After `8`: `{0, 2, 3, 5, 7, 8, 9, 10, 11}` (capped at $T=11$). **`11` is reachable** (`3 + 8`)!",
+                "On `[2, 3, 7, 8, 10]` for `T = 14`: notice subsets summing to `14` would need e.g. `10+4` (no 4), `8+6` (no 6), `7+7` (only one 7), or `8+3+2=13` / `10+3+2=15` — **`14` is FALSE**! (DP confirms `dp[5][14] = False`!)"
+              ],
+              "answer": "(a) `r[4]=10` (`2+2`), `r[6]=17` (uncut). (b) Edit Distance $= 3$. (c) `T=11`: True (`3+8`); `T=14`: False.",
+              "takeaway": "On small Subset Sum questions (4–5 numbers), tracking the set of reachable sums row-by-row (`S = S union (S + x)`) is 3x faster and less error-prone than filling a 2D boolean grid!"
+            },
+            {
+              "type": "explain",
+              "heading": "Max-Flow Min-Cut Theorem (CLRS Ch. 26): residual graphs & forward-only cuts",
+              "body": "Think of a directed **flow network** as water pipes from source `s` to sink `t`, where every pipe `(u, v)` has capacity $c(u, v) \\ge 0$. A valid flow $f$ obeys **capacity constraint** ($0 \\le f(u,v) \\le c(u,v)$) and **flow conservation** at every intermediate vertex (water in = water out!). The **residual network $G_f$** shows two options per edge: *push more forward* up to leftover capacity $c(u,v) - f(u,v)$, or *undo/cancel existing flow* along a backward edge `(v, u)` of capacity $f(u,v)$!\n\n**Ford-Fulkerson** repeatedly finds any $s$-to-$t$ path in $G_f$ (an **augmenting path**) and pushes its bottleneck capacity until none remain (taking $O(E |f^*|)$ time — bad if capacities are huge!). **Edmonds-Karp** (CLRS Theorem 26.8) simply chooses the **shortest augmenting path (fewest edges, via BFS)**, guaranteeing **$O(V E^2)$** time regardless of capacity values!\n\nAn **$s$-$t$ cut** $(S, T)$ splits vertices into two sets with $s \\in S$ and $t \\in T$. Its capacity $c(S, T)$ sums **ONLY forward edges pointing from $S$ to $T$** — backward edges from $T$ to $S$ contribute **$0$**! CLRS **Theorem 26.6 (Max-Flow Min-Cut)** proves the maximum possible flow value $|f^*|$ equals the capacity of the *smallest* $s$-$t$ cut — and once Ford-Fulkerson finishes, the set $S$ of vertices still reachable from `s` in the final residual graph $G_f$ IS a minimum cut!"
+            },
+            {
+              "type": "formula",
+              "title": "Max-Flow Min-Cut Theorem & Cut Capacity (CLRS Theorem 26.6)",
+              "latex": "$$\\max_{f} |f| = \\min_{(S, T)} c(S, T), \\qquad c(S, T) = \\sum_{u \\in S}\\sum_{v \\in T} c(u, v)$$",
+              "meaning": "No flow can ever exceed any $s$-$t$ cut (Corollary 26.5), and the maximum flow saturates the tightest bottleneck cut exactly — where backward edges $(v \\in T \\to u \\in S)$ are strictly ignored!",
+              "variables": [
+                {
+                  "symbol": "$|f|$",
+                  "meaning": "Net flow leaving source $s$ (equals net flow entering sink $t$)"
+                },
+                {
+                  "symbol": "$(S, T)$",
+                  "meaning": "Partition of $V$ with $s \\in S$, $t \\in T$, $S \\cap T = \\emptyset$, $S \\cup T = V$"
+                },
+                {
+                  "symbol": "$c(u, v)$",
+                  "meaning": "Capacity of forward pipe $(u, v)$ with $u \\in S$ and $v \\in T$"
+                }
+              ],
+              "tip": "In **net flow** across a cut, backward flow IS subtracted: $f(S,T) = \\sum_{S\\to T} f - \\sum_{T\\to S} f = |f|$. In **cut capacity** $c(S,T)$, backward capacity is NEVER subtracted and NEVER added!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.2 — CLRS Fig. 26.1 Edmonds-Karp Trace & Min-Cut Verification",
+              "problem": "On CLRS Fig. 26.1 network (`s->v1:16, s->v2:13, v1->v3:12, v2->v1:4, v2->v4:14, v3->v2:9, v3->t:20, v4->v3:7, v4->t:4`), run Edmonds-Karp (BFS augmenting paths) to find the maximum flow, then identify the minimum $s$-$t$ cut and verify the backward-edge rule.",
+              "walkthrough": [
+                "**Path 1 (BFS, 3 edges)**: `s -> v1 -> v3 -> t`. Residual capacities: `(16, 12, 20)` $\\implies$ bottleneck **`12`**. Push `12` (`v1->v3` becomes saturated, residual 0!). Total flow $= 12$.",
+                "**Path 2 (BFS, 3 edges)**: `s -> v2 -> v4 -> t`. Residual capacities: `(13, 14, 4)` $\\implies$ bottleneck **`4`**. Push `4` (`v4->t` saturated!). Total flow $= 16$.",
+                "**Path 3 (BFS, 4 edges)**: `s -> v2 -> v4 -> v3 -> t`. Residual capacities: `(9, 10, 7, 8)` $\\implies$ bottleneck **`7`**. Push `7` (`v4->v3` saturated!). Total flow $= 23$.",
+                "Check final residual reachability from `s`: `s->v1(4)` reaches `v1` (stuck: `v1->v3` is 0); `s->v2(2)` reaches `v2`, `v2->v4(3)` reaches `v4` (stuck: `v4->v3` and `v4->t` are 0!). So **`S = {s, v1, v2, v4}`** and **`T = {v3, t}`**! Forward edges `S -> T`: `(v1,v3)=12`, `(v4,v3)=7`, `(v4,t)=4` $\\implies$ sum $= 12 + 7 + 4 = 23$! Notice backward edge `(v3, v2) = 9` points `T -> S` and is **completely IGNORED**!"
+              ],
+              "answer": "Max flow $= 23$; min cut $S = \\{s, v_1, v_2, v_4\\}, T = \\{v_3, t\\}$ with capacity $23$ (backward edge `v3->v2` of 9 ignored).",
+              "takeaway": "Verify every max-flow answer in 5 seconds by finding an $s$-$t$ cut whose forward-edge sum equals your flow — if they match, your flow is 100% mathematically certified optimal!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) For the 4-vertex flow network `s->a:10, s->b:10, a->b:1, a->t:4, b->t:12`, find the maximum flow and the minimum $s$-$t$ cut $(S, T)$. (b) Can the array `[1, 5, 11, 5]` be partitioned into two subsets with equal sum? Show the target sum $T$ and the matching partition.",
+              "hint": "For (a), check the cut `S = {s, a}, T = {b, t}` — sum only edges going from `{s, a}` into `{b, t}`! For (b), total sum is $22$, so $T = 11$.",
+              "solution": "(a) Augment `s->a->t` by `4`, `s->b->t` by `10`, and `s->a->b->t` by `1`! Total max flow $= 4 + 10 + 1 =$ **15**. Verify cut `S = {s, a}, T = {b, t}`: forward edges are `(s,b)=10`, `(a,b)=1`, `(a,t)=4` $\\implies$ capacity $= 10 + 1 + 4 =$ **15** (exact match!). (b) **YES!** Total sum $= 22$ (even), so target $T = 11$. Running Subset Sum finds `{11}` and `{1, 5, 5}`, both summing to `11`!"
+            }
+          ],
+          "how_gate_asks_it": "Rod Cutting (`r[n]`), Edit Distance (`ins=del=sub=1` vs LCS), and Subset Sum / Partition appear in DP NATs and NP-Completeness conceptual MCQs (pseudo-polynomial $\\Theta(nT)$!). In Max-Flow, GATE loves drawing a 4–6 node graph with a juicy backward edge crossing the min cut — sum ONLY `S -> T` edges, never `T -> S`!"
         },
         {
           "topic_id": "graph_algorithms_traversal_mst_shortest_paths",
-          "number": "9",
+          "number": "19",
           "title": "Graph Algorithms: BFS, DFS, Topo Sort, SCC, MST & Shortest Paths",
           "difficulty": "High-Scoring",
           "est_minutes": 19,
@@ -1579,6 +2996,27 @@
               "type": "explain",
               "heading": "Shortest Paths: Dijkstra, Bellman-Ford, DAG-SSSP & Floyd-Warshall",
               "body": "Shortest-path algorithms all rely on **edge relaxation**: if going through `u` beats our current best distance to `v` (`d[u] + w(u,v) < d[v]`), update `d[v]`! Which algorithm you pick depends entirely on negative edges and cycles:\n\n**Dijkstra** (greedy, single-source) pops the unsettled vertex with smallest `d[u]` and **locks it forever**. Because a locked node can never shrink again, **negative edges break Dijkstra**! On a **DAG**, relaxing vertices once in **topological order** finds exact shortest paths in $\\Theta(V+E)$ — *even with negative weights*!\n\n**Bellman-Ford** (DP over hop count, single-source) runs $|V| - 1$ full passes relaxing every edge ($O(VE)$). It handles **negative weights** cleanly; if *any* edge still relaxes on pass $|V|$, a **reachable negative-weight cycle** exists! **Floyd-Warshall** (All-Pairs DP, $\\Theta(V^3)$) asks whether allowing vertex `k` as an intermediate stop shortens `i -> j`: $D^{(k)}[i,j] = \\min(D^{(k-1)}[i,j],\\; D^{(k-1)}[i,k] + D^{(k-1)}[k,j])$. **Loop `k` MUST be outermost!** Check the diagonal afterward: a negative cycle exists iff some $D^{(V)}[i,i] < 0$."
+            },
+            {
+              "type": "formula",
+              "title": "Edge Relaxation & Floyd-Warshall All-Pairs Transition",
+              "latex": "$$d[v] \\leftarrow \\min\\!\\big(d[v],\\; d[u] + w(u, v)\\big), \\qquad D^{(k)}[i,j] = \\min\\!\\big(D^{(k-1)}[i,j],\\; D^{(k-1)}[i,k] + D^{(k-1)}[k,j]\\big)$$",
+              "meaning": "Single-source algorithms (Dijkstra, Bellman-Ford, DAG-SSSP) repeatedly relax directed edges $(u, v)$; Floyd-Warshall checks every pair $(i, j)$ to see if routing through vertex $k$ yields a shorter path.",
+              "variables": [
+                {
+                  "symbol": "$d[u], d[v]$",
+                  "meaning": "Current upper-bound shortest distances from source $s$"
+                },
+                {
+                  "symbol": "$w(u, v)$",
+                  "meaning": "Weight of directed edge $(u, v)$ (may be negative for Bellman-Ford/DAG/FW)"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Highest intermediate vertex allowed (MUST be the outermost loop!)"
+                }
+              ],
+              "tip": "Negative edge? Never run Dijkstra — switch to Bellman-Ford ($O(VE)$) or DAG-SSSP ($\\Theta(V+E)$)!"
             },
             {
               "type": "example",
@@ -1673,7 +3111,202 @@
               "solution": "(a) $\\max(1, 3) =$ **3 edges** (connect each of the 3 sink SCCs back to the source SCC, eliminating all sources and sinks in one loop!). (b) After adding $+5$ to every edge: $P$ costs $10 + 3(5) = 25$, while $Q$ costs $14 + 1(5) = 19$! So the **shortest path flips from $P$ to $Q$**, whereas the **MST stays completely unchanged** because every spanning tree has exactly $V - 1$ edges and increases by the exact same amount $(V-1)\\cdot 5$."
             }
           ],
-          "how_gate_asks_it": "Graph Algorithms is the heaviest single block in GATE Algorithms (~80+ PYQs combined across MST, Graph Search, Shortest Path, Dijkstra, Topo Sort, and SCC!). Expect twisty conceptual MCQs on $+c$ shifts, negative edges in Dijkstra, duplicate weights in MST, DFS edge classification (no forward/cross in undirected!), and dense-graph complexity comparisons alongside quick hand-traces of Prim, Kruskal, or Floyd-Warshall."
+          "how_gate_asks_it": "Graph Algorithms is the heaviest single block in GATE Algorithms (~80+ PYQs combined across MST, Graph Search, Shortest Path, Dijkstra, Topo Sort, and SCC!). Expect twisty conceptual MCQs on $+c$ shifts, negative edges in Dijkstra, duplicate weights in MST, DFS edge classification (no forward/cross in undirected!), and dense-graph complexity comparisons alongside quick hand-traces of Prim, Kruskal, or Floyd-Warshall.",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 22.2-22.5 (BFS, DFS, Topo sort, SCC), pp. 594-623; Ch. 23.1-23.2 (MST, Kruskal & Prim), pp. 624-638; Ch. 24-25.2 (Dijkstra, Bellman-Ford, Floyd-Warshall), pp. 643-700"
+        },
+        {
+          "topic_id": "dfs_timestamps_parenthesis_topo_kosaraju_scc",
+          "number": "20",
+          "title": "DFS Timestamps, Parenthesis Theorem, Topo Counting & Kosaraju SCC",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Depth First Search, Timestamps, Edge Classification, Topological Sort, SCC",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 22.3 (DFS, Theorems 22.7 Parenthesis, 22.9 White-path, 22.10 Undirected edges, Lemma 22.11), pp. 603-612; Ch. 22.4 (Topological sort, Theorem 22.12), pp. 612-615; Ch. 22.5 (SCC, Theorem 22.16), pp. 615-623",
+          "big_idea": "Every vertex's DFS discovery and finish timestamps `(d[u], f[u])` behave like properly matched parentheses `(` and `)` — instantly unlocking edge types, DAG cycle checks, topological sorts, and Kosaraju's two-pass SCC algorithm!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Parenthesis Theorem & exact DFS edge classification from colors and timestamps",
+              "body": "DFS increments a global clock (running from `1` to `2|V|`) whenever it discovers a vertex (`d[u]`, turns **GRAY**) and whenever it finishes exploring all of `u`'s edges (`f[u]`, turns **BLACK**). CLRS **Theorem 22.7 (Parenthesis Theorem)** states that for *any* two vertices `u` and `v`, their intervals `[d[u], f[u]]` and `[d[v], f[v]]` are either **completely disjoint** (neither is a descendant of the other) or **strictly nested** (`v` is a descendant of `u` iff `d[u] < d[v] < f[v] < f[u]`, Corollary 22.8)!\n\nWhen exploring directed edge `(u, v)`, the **color of `v`** tells you the edge type immediately: **WHITE** = **Tree** edge; **GRAY** = **Back** edge (hits an active ancestor — including a self-loop `z -> z`!); **BLACK** = either **Forward** edge (if `d[u] < d[v]`, so `v` is a descendant) or **Cross** edge (if `d[u] > d[v]`, different branch!).\n\nIn an **undirected** graph, CLRS **Theorem 22.10** proves **NO forward or cross edges can ever exist** — every edge is strictly Tree or Back! Why? When the first endpoint `u` explores `(u, v)`, `v` cannot already be black (else `v` would have explored `(v, u)` earlier!)."
+            },
+            {
+              "type": "formula",
+              "title": "Parenthesis Nesting & Topological Sort Rule (CLRS Ch. 22.3-22.4)",
+              "latex": "$$v \\text{ descendant of } u \\iff d[u] < d[v] < f[v] < f[u], \\qquad (u,v) \\in E_{\\text{DAG}} \\implies f[u] > f[v]$$",
+              "meaning": "Interval nesting tests ancestor/descendant relations in $O(1)$ time, and in any DAG every directed edge points strictly from a higher finish time to a lower finish time — so reverse finish order IS a valid topological sort!",
+              "variables": [
+                {
+                  "symbol": "$d[u], f[u]$",
+                  "meaning": "DFS discovery and finish timestamps ($1 \\le d[u] < f[u] \\le 2|V|$)"
+                },
+                {
+                  "symbol": "$f[u] > f[v]$",
+                  "meaning": "Holds for every edge $(u,v)$ in a DAG (Theorem 22.12)"
+                },
+                {
+                  "symbol": "$\\frac{(n_1 + n_2)!}{n_1! n_2!}$",
+                  "meaning": "Exact count of valid topological sorts for two disjoint chains of lengths $n_1, n_2$"
+                }
+              ],
+              "tip": "Watch the self-loop trap: an edge `z -> z` hits `z` while `z` is GRAY, so it IS a **Back edge** (and proves the graph has a cycle of length 1)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 20.1 — CLRS Fig. 22.4 Timestamps, Edge Types & Topo Sort Counting",
+              "problem": "(a) Run DFS alphabetically on CLRS Fig. 22.4 (`u->v,x; v->y; w->y,z; x->v; y->x; z->z`). List `(d/f)` timestamps, verify Parenthesis Theorem, and classify every edge. (b) Count exact valid topological sorts for: (i) two disjoint chains `A->B->C` and `D->E`, and (ii) DAG `{(1,3),(2,3),(3,4),(4,5),(4,6)}`.",
+              "walkthrough": [
+                "For (a), start at `u` (`1`), go `v` (`2`), `y` (`3`), `x` (`4`). From `x`, edge **`x->v`** hits GRAY `v` (**Back edge**!). `x` finishes (`5`), `y` finishes (`6`), `v` finishes (`7`). Back at `u`, edge **`u->x`** hits BLACK `x` with `d[u]=1 < d[x]=4` (**Forward edge**!). `u` finishes (`8`).",
+                "Next unvisited is `w` (`9`). Edge **`w->y`** hits BLACK `y` with `d[w]=9 > d[y]=3` (**Cross edge**!). Go to `z` (`10`): self-loop **`z->z`** hits GRAY `z` (**Back edge**!). `z` finishes (`11`), `w` finishes (`12`).",
+                "Summary timestamps: `u(1/8), v(2/7), y(3/6), x(4/5), w(9/12), z(10/11)`. Tree edges: `(u,v), (v,y), (y,x), (w,z)`. Notice `[4,5] ⊂ [3,6] ⊂ [2,7] ⊂ [1,8]` and `[10,11] ⊂ [9,12]`, while `[1,8]` and `[9,12]` are completely disjoint!",
+                "For (b)(i), interleave a 3-node chain and a 2-node chain: $\\frac{5!}{3! 2!} = \\frac{120}{12} =$ **10** topological sorts. For (b)(ii), `{1, 2}` both precede `3` ($2$ orders: `1,2` or `2,1`), then `3`, then `4`, then `{5, 6}` both follow `4` ($2$ orders: `5,6` or `6,5`). Total $= 2 \\times 2 =$ **4** topological sorts!"
+              ],
+              "answer": "(a) 4 Tree, 2 Back (`x->v, z->z`), 1 Forward (`u->x`), 1 Cross (`w->y`). (b) (i) 10, (ii) 4 topo sorts.",
+              "takeaway": "A **forward edge** and **cross edge** can share the exact same BLACK target color — only comparing `d[u] < d[v]` (Forward) vs `d[u] > d[v]` (Cross) separates them!"
+            },
+            {
+              "type": "explain",
+              "heading": "Kosaraju's SCC algorithm: why reversing edges + finish order works (CLRS Theorem 22.16)",
+              "body": "Two vertices `u, v` belong to the same **Strongly Connected Component (SCC)** iff `u` reaches `v` AND `v` reaches `u`. A wonderful symmetry: **$G$ and its transpose $G^T$ (all edges reversed) have the EXACT same SCCs**! Only the edges *between* distinct SCCs flip direction.\n\nBy CLRS **Lemma 22.14**, if there is an edge from component $C$ to component $C'$ in $G$, then the **maximum finish time** satisfies **$f(C) > f(C')$**! Flipping edges in $G^T$ means the component with the *globally largest* Pass-1 finish time now has **NO outgoing edges to unvisited components** in $G^T$ — it is a sink SCC of $G^T$!\n\nSo running DFS on $G^T$ in **decreasing Pass-1 finish order** traps each DFS tree cleanly inside exactly ONE SCC without ever leaking into another! Total time is $\\Theta(V + E)$ (two DFS runs + building $G^T$). Remember: **BFS CANNOT be substituted for DFS** in Pass 1 because BFS has no finish-time nesting guarantee!"
+            },
+            {
+              "type": "formula",
+              "title": "SCC Condensation Edges & Strong-Connectivity Augmentation",
+              "latex": "$$(C \\to C') \\in G^{\\text{SCC}} \\implies f(C) > f(C'), \\qquad E_{\\text{min to SC}} = \\begin{cases} 0 & k = 1 \\\\ \\max(\\#\\text{sources},\\; \\#\\text{sinks}) & k > 1 \\end{cases}$$",
+              "meaning": "Lemma 22.14 guarantees the condensation graph $G^{\\text{SCC}}$ is a DAG ordered by decreasing finish time; turning it into a single strongly connected graph takes $\\max(\\#\\text{sources}, \\#\\text{sinks})$ added edges.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Total number of SCCs in directed graph $G$"
+                },
+                {
+                  "symbol": "$f(C)$",
+                  "meaning": "Maximum Pass-1 finish time among all vertices in component $C$"
+                },
+                {
+                  "symbol": "$\\#\\text{sources}, \\#\\text{sinks}$",
+                  "meaning": "Count of SCCs with indegree $0$ vs outdegree $0$ in the condensation DAG"
+                }
+              ],
+              "tip": "Remember the $k = 1$ edge case! If $G$ is already strongly connected, $G^{\\text{SCC}}$ is a single node (technically 1 source and 1 sink), yet you need **$0$ edges**, NOT $1$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 20.2 — Kosaraju SCC Trace on CLRS Fig. 22.9 (8 Vertices)",
+              "problem": "Run Kosaraju's algorithm on CLRS Fig. 22.9: `a->b; b->c,e,f; c->d,g; d->c,h; e->a,f; f->g; g->f,h; h->h` (Pass-1 starting alphabetically `a..h`). Find the decreasing finish order, all SCCs, and the condensation DAG edges.",
+              "walkthrough": [
+                "**Pass 1 on $G$** (alphabetical adjacency order): `a(1) -> b(2) -> c(3) -> d(4) -> h(5/6)`, back to `d(4/7)`, `c(3) -> g(8) -> f(9/10)`, `g` finishes (`11`), `c` finishes (`12`), `b(2) -> e(13/14)` (`e->a` back, `e->f` cross), `b` finishes (`15`), `a` finishes (`16`).",
+                "Decreasing finish order: **`[a(16), b(15), e(14), c(12), g(11), f(10), d(7), h(6)]`**.",
+                "**Pass 2 on $G^T$** (reversed edges): (1) Start at **`a`**: `a -> e -> b` (all other reversed edges from `a,e,b` stay inside) $\\implies$ SCC 0 = **`{a, b, e}`**. (2) Next unvisited **`c`**: `c -> d` (`c->b` already visited!) $\\implies$ SCC 1 = **`{c, d}`**. (3) Next unvisited **`g`**: `g -> f` (`g->c, f->b, f->e` visited!) $\\implies$ SCC 2 = **`{f, g}`**. (4) Last unvisited **`h`**: **`{h}`** (SCC 3).",
+                "Check condensation DAG: `0->1, 0->2, 1->2, 1->3, 2->3` — strictly forward, 1 source (`{a,b,e}`), 1 sink (`{h}`), so adding just **1 edge** (from `h` to `a`) makes all 8 nodes strongly connected!"
+              ],
+              "answer": "4 SCCs: `{a,b,e}`, `{c,d}`, `{f,g}`, `{h}`; min edges to make $G$ strongly connected $= \\max(1,1) = 1$.",
+              "takeaway": "Always watch the **condensation order**: Pass 2 discovers SCCs in **topological order of $G^{\\text{SCC}}$** (sources of $G$ first, sinks of $G$ last)!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Count the **exact** number of valid topological orderings of the 5-node DAG with edges `{(1,2), (1,3), (2,4), (3,4), (3,5)}` — list them all! (b) Can a DFS timestamp pair `(d[u], f[u]) = (2, 7)` and `(d[v], f[v]) = (5, 9)` ever occur in the *same* DFS run?",
+              "hint": "For (a), `1` must come first, and after picking `2` vs `3`, watch how `5` only depends on `3` (NOT on `4`!). For (b), check CLRS Theorem 22.7 (Parenthesis Theorem)!",
+              "solution": "(a) First place `1`. Remaining nodes `{2,3,4,5}` with `2->4, 3->4, 3->5`: if `2` comes second, `3` must come third, leaving `{4,5}` in either order (`12345, 12354`). If `3` comes second, we can place `2` or `5` third: `(13245, 13254, 13524)`. Total = **5 valid topological orderings**! (Careful — don't miss `1, 3, 5, 2, 4`!) (b) **NO!** `[2, 7]` and `[5, 9]` partially overlap (`2 < 5 < 7 < 9`), violating the Parenthesis Theorem (CLRS Theorem 22.7) — impossible in any DFS!"
+            }
+          ],
+          "how_gate_asks_it": "Expect timestamp-interval feasibility MCQs (Parenthesis Theorem!), edge-type questions (self-loops = back edges; undirected = NO forward/cross!), exact topological sort counting on small 5-6 node DAGs (always list carefully when branches are asymmetric!), and Kosaraju source/sink augmentation questions."
+        },
+        {
+          "topic_id": "mst_proofs_floyd_warshall_and_johnson",
+          "number": "21",
+          "title": "MST Proofs (Cut/Cycle & Uniqueness), Floyd-Warshall & Johnson's Algorithm",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Minimum Spanning Tree, Cut Property, Unique MST, Floyd-Warshall, Johnson's Algorithm",
+          "textbook_ref": "CLRS 3rd Ed, Ch. 23.1-23.2 (Cut property, Theorem 23.1, Corollary 23.2, Kruskal & Prim), pp. 624-638; Ch. 25.2 (Floyd-Warshall), pp. 693-700; Ch. 25.3 (Johnson's algorithm, Lemma 25.1), pp. 700-706",
+          "big_idea": "Cut and Cycle properties prove *every* greedy MST step by simple exchange arguments — and for All-Pairs Shortest Paths, Floyd-Warshall shines on dense graphs ($\\Theta(V^3)$) while **Johnson's reweighting** unlocks fast Dijkstra on **sparse graphs with negative edges**!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Cut Property, Cycle Property & the exact Unique-MST rule",
+              "body": "Why do BOTH Kruskal and Prim always build an optimal MST? Both obey CLRS **Theorem 23.1 (Cut Property)**: take *any* partition $(S, V - S)$ that no chosen edge crosses yet; any **lightest edge** `(u, v)` crossing that cut is **safe** (belongs to some MST)! Proof by 2-line exchange: if an MST $T$ skipped `(u, v)`, adding `(u, v)` creates a cycle crossing the cut again via some other edge `(x, y)` with $w(x,y) \\ge w(u,v)$; swap `(x, y)` out for `(u, v)` and total weight only stays same or drops!\n\nIts mirror twin is the **Cycle Property**: on *any* cycle $C$, if edge $e$ is the **strictly heaviest** edge on $C$, then $e$ belongs to **NO MST**! (If an MST contained $e$, deleting $e$ splits the tree into two components, and $C$ must contain a lighter edge crossing between them — swap to strictly lower weight!)\n\nCareful with **Unique MST** logic! **Distinct edge weights $\\implies$ Unique MST** (every cut has a unique lightest edge!). Is the converse true? **NO!** Take edges `AB(1), BC(2), CD(3), AD(5), AC(5)`: weight `5` is duplicated, yet the unique MST is `{AB, BC, CD}` (weight `6`) because both `5`s are strictly heavier than the other cycle edges! Exact necessary-and-sufficient rule: an MST is unique iff for **every non-MST edge `e`**, `w(e)` is **strictly greater** than every edge on the cycle formed by adding `e` to the MST!"
+            },
+            {
+              "type": "formula",
+              "title": "Cut Property Exchange Bound & Floyd-Warshall DP Transition",
+              "latex": "$$w(u, v) = \\min_{\\substack{x \\in S,\\, y \\notin S}} w(x, y) \\implies (u,v) \\text{ safe}, \\qquad D^{(k)}[i,j] = \\min\\!\\big(D^{(k-1)}[i,j],\\; D^{(k-1)}[i,k] + D^{(k-1)}[k,j]\\big)$$",
+              "meaning": "The lightest edge crossing any safe cut can always join an MST (Kruskal and Prim are just two ways to pick cuts!); Floyd-Warshall relaxes every pair $(i, j)$ by testing whether routing through intermediate vertex $k$ helps.",
+              "variables": [
+                {
+                  "symbol": "$(S, V-S)$",
+                  "meaning": "Cut respecting the already-chosen MST edge subset $A$"
+                },
+                {
+                  "symbol": "$D^{(k)}[i,j]$",
+                  "meaning": "Shortest path from $i$ to $j$ using only intermediate vertices in $\\{1..k\\}$"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Newly unlocked intermediate vertex (MUST be the outermost loop!)"
+                }
+              ],
+              "tip": "In Floyd-Warshall, space optimizes safely from $\\Theta(V^3)$ to $\\Theta(V^2)$ in-place — *unless* there is a negative cycle, which immediately shows up on the diagonal as **$D[i,i] < 0$**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.1 — Full 4-Vertex Floyd-Warshall Trace & Negative Cycle Check",
+              "problem": "(a) Run Floyd-Warshall step-by-step ($k = 1, 2, 3, 4$) on the directed weight matrix $D^{(0)} = [[0, 3, \\infty, 7], [8, 0, 2, \\infty], [5, \\infty, 0, 1], [2, \\infty, \\infty, 0]]$. (b) Show how the diagonal catches the negative cycle `1->2(1), 2->3(-4), 3->1(2)`.",
+              "walkthrough": [
+                "**`k = 1`** (allow vertex 1 in the middle): column 1 has `D[2,1]=8, D[3,1]=5, D[4,1]=2`; row 1 has `D[1,2]=3, D[1,4]=7`. Updates: `D[3,2] = min(inf, 5+3) = 8`; `D[4,2] = min(inf, 2+3) = 5`; `D[2,4] = min(inf, 8+7) = 15`. Matrix `D(1)`: `[[0, 3, inf, 7], [8, 0, 2, 15], [5, 8, 0, 1], [2, 5, inf, 0]]`.",
+                "**`k = 2`**: column 2 gives `D[1,2]=3, D[3,2]=8, D[4,2]=5`; row 2 gives `D[2,3]=2, D[2,4]=15`. Updates: `D[1,3] = 3+2 = 5`; `D[4,3] = 5+2 = 7`! Matrix `D(2)`: `[[0, 3, 5, 7], [8, 0, 2, 15], [5, 8, 0, 1], [2, 5, 7, 0]]`.",
+                "**`k = 3`**: updates `D[1,4] = min(7, 5+1) = 6`; `D[2,1] = min(8, 2+5) = 7`; `D[2,4] = min(15, 2+1) = 3`! Matrix `D(3)`: `[[0, 3, 5, 6], [7, 0, 2, 3], [5, 8, 0, 1], [2, 5, 7, 0]]`.",
+                "**`k = 4`**: updates `D[2,1] = min(7, 3+2) = 5`; `D[3,1] = min(5, 1+2) = 3`; `D[3,2] = min(8, 1+5) = 6`! Final `D(4)`: **`[[0, 3, 5, 6], [5, 0, 2, 3], [3, 6, 0, 1], [2, 5, 7, 0]]`**. For (b), on `1->2(1), 2->3(-4), 3->1(2)`: after all 3 passes, diagonal becomes **`[-1, -1, -2]`** — negative entries scream 'negative cycle exists!'!"
+              ],
+              "answer": "(a) `D(4) = [[0,3,5,6],[5,0,2,3],[3,6,0,1],[2,5,7,0]]`. (b) Diagonal `[-1, -1, -2] < 0` proves negative cycle.",
+              "takeaway": "Hand-tracing shortcut for Floyd-Warshall step `k`: **row `k` and column `k` never change** during iteration `k` (no negative cycle)! Just cross-add `col[i,k] + row[k,j]` for every cell `(i, j)`."
+            },
+            {
+              "type": "explain",
+              "heading": "Johnson's Algorithm: beating Floyd-Warshall on sparse graphs with negative edges",
+              "body": "What if a graph is **sparse** ($E = O(V)$) AND contains **negative edges** (no negative cycles)? Floyd-Warshall takes $\\Theta(V^3)$, and running Bellman-Ford from every vertex takes $O(V^2 E) = O(V^3)$! Can we run **Dijkstra** from every vertex after shifting weights positive?\n\n**Naive shift fails!** Adding $+c$ to every edge changes shortest paths (a 3-edge path pays $+3c$ while a 1-edge path pays $+c$!). **Johnson's Reweighting** (CLRS **Lemma 25.1**) uses vertex potentials $h(v)$: define **$\\hat{w}(u, v) = w(u, v) + h(u) - h(v)$**! Along *any* path $p = v_0 \\to v_1 \\to \\dots \\to v_k$, the intermediate potentials **telescope and cancel**, leaving $\\hat{w}(p) = w(p) + h(v_0) - h(v_k)$! Every $s$-$t$ path shifts by the *same* constant $h(s) - h(t)$, so shortest paths are **100% preserved**!\n\nHow do we pick $h(v)$ so ALL $\\hat{w}(u, v) \\ge 0$? Add a dummy vertex `q` with $0$-weight edges to all vertices, and run **Bellman-Ford once** from `q` to set $h(v) = \\delta(q, v)$! By the triangle inequality, $h(v) \\le h(u) + w(u,v) \\implies \\hat{w}(u,v) \\ge 0$! Now run Dijkstra $|V|$ times on $\\hat{w}$ and unshift $\\delta(s, t) = \\hat{\\delta}(s, t) - h(s) + h(t)$. Total time: **$O(VE + V^2 \\log V)$** (Fibonacci heap) or **$O(VE \\log V)$** (binary heap) — crushing $\\Theta(V^3)$ on sparse graphs!"
+            },
+            {
+              "type": "formula",
+              "title": "Johnson's Telescoping Reweighting & Recovery (CLRS Lemma 25.1)",
+              "latex": "$$\\hat{w}(u, v) = w(u, v) + h(u) - h(v) \\ge 0, \\qquad \\delta(s, t) = \\hat{\\delta}(s, t) - h(s) + h(t)$$",
+              "meaning": "Vertex potentials $h(v)$ computed by one Bellman-Ford pass make every edge nonnegative while canceling out on all internal vertices of every path — and they even vanish completely around every cycle!",
+              "variables": [
+                {
+                  "symbol": "$h(v)$",
+                  "meaning": "Shortest distance $\\delta(q, v)$ from an added zero-edge dummy source $q$"
+                },
+                {
+                  "symbol": "$\\hat{w}(u,v)$",
+                  "meaning": "Nonnegative reweighted edge weight fed to $|V|$ runs of Dijkstra"
+                },
+                {
+                  "symbol": "$\\delta(s,t)$",
+                  "meaning": "True shortest distance in the original graph after removing $h(s) - h(t)$"
+                }
+              ],
+              "tip": "Cycles have $\\hat{w}(C) = w(C)$ identically (every vertex's $+h$ and $-h$ cancels!), so Johnson detects a negative cycle right inside its single Bellman-Ford step!"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.2 — Complete Johnson's Reweighting Trace (With Negative Edge)",
+              "problem": "On directed graph `{1,2,3,4}` with edges `1->2(3), 1->3(8), 2->4(1), 3->2(4), 4->1(2), 4->3(-5)`, compute potentials $h(v)$, reweight every edge $\\hat{w}$, verify all $\\hat{w} \\ge 0$, and recover true shortest distance `1 -> 3` via Dijkstra!",
+              "walkthrough": [
+                "Add dummy source `q` with `0`-weight edges to `1, 2, 3, 4` (so `h` starts at `{1:0, 2:0, 3:0, 4:0}`). Run Bellman-Ford passes over the original edges: edge `4->3(-5)` drops `h[3]` to **`-5`**! Then edge `3->2(4)` drops `h[2]` to `-5 + 4 =` **`-1`**! Further passes change nothing, so **`h = {1:0, 2:-1, 3:-5, 4:0}`**.",
+                "Compute $\\hat{w}(u,v) = w(u,v) + h[u] - h[v]$ for every edge: `1->2`: $3 + 0 - (-1) = 4$; `1->3`: $8 + 0 - (-5) = 13$; `2->4`: $1 + (-1) - 0 = 0$; `3->2`: $4 + (-5) - (-1) = 0$; `4->1`: $2 + 0 - 0 = 2$; `4->3`: $-5 + 0 - (-5) = 0$! **ALL 6 edges are $\\ge 0$!**",
+                "Run Dijkstra from `s = 1` on $\\hat{w}$: `1(0) -> 2(4) -> 4(4) -> 3(4)` (so $\\hat{\\delta}(1, 3) = 4$ via path `1->2->4->3`, beating direct `1->3` of `13`!).",
+                "Recover true distance: $\\delta(1, 3) = \\hat{\\delta}(1, 3) - h[1] + h[3] = 4 - 0 + (-5) =$ **`-1`**! Verify directly in original graph: `1->2(3) + 2->4(1) + 4->3(-5) = -1` — exact match!"
+              ],
+              "answer": "`h = {1:0, 2:-1, 3:-5, 4:0}`; reweighted edges `[4, 13, 0, 0, 2, 0]`; true $\\delta(1, 3) = -1$ (path `1->2->4->3`).",
+              "takeaway": "Compare APSP choices: dense graph ($E = \\Theta(V^2)$) $\\to$ **Floyd-Warshall** $\\Theta(V^3)$; sparse graph + neg edges $\\to$ **Johnson** $O(VE + V^2\\log V)$; sparse graph + non-neg $\\to$ $|V| \\times$ **Dijkstra** $O(VE \\log V)$!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Give a 4-vertex connected undirected graph that has **duplicate edge weights** yet still has a **UNIQUE MST** — prove why using the Cycle Property! (b) If a graph has $V = 1000$ vertices and $E = 2000$ edges including some negative weights (no negative cycle), which APSP algorithm is asymptotically faster: Floyd-Warshall or Johnson (binary heap)?",
+              "hint": "For (a), duplicate the *heaviest* unused edges! For (b), plug $V = 10^3, E = 2 \\cdot 10^3$ into $V^3$ vs $VE \\log_2 V$.",
+              "solution": "(a) Take `{A, B, C, D}` with edges `AB(1), BC(2), CD(3), AD(5), AC(5)`. Weight `5` is duplicated, yet on cycle `A-B-C-A`, `AC(5)` is **strictly heaviest** (excluded by Cycle Property!), and on cycle `A-B-C-D-A`, `AD(5)` is **strictly heaviest** (excluded too!). The only remaining spanning tree is **`{AB, BC, CD}` (weight `6`)** — completely **unique**! (b) **Johnson's algorithm** wins massively! Floyd-Warshall takes $V^3 = 10^9$ operations, whereas Johnson (binary heap) takes $VE \\log_2 V \\approx 10^3 \\cdot 2\\cdot 10^3 \\cdot 10 = 2 \\times 10^7$ (~50x faster!)."
+            }
+          ],
+          "how_gate_asks_it": "Expect true/false conceptual MSQs on 'duplicate weights $\\implies$ multiple MSTs' (**FALSE**!), 'unique MST $\\implies$ distinct weights' (**FALSE**!), 'heaviest edge on a cycle is never in any MST' (**TRUE only if *strictly* heaviest!**), plus Floyd-Warshall matrix updates and Johnson's reweighting formula $\\hat{w}(u,v) = w(u,v) + h(u) - h(v)$ (watch the sign order of $h(u) - h(v)$!)."
         }
       ]
     }

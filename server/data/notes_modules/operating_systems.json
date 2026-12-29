@@ -18,6 +18,14 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "processes_threads_syscalls_fork"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "process_lifecycle_schedulers_ipc"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "threads_signals_zombie_fork_exec"
         }
       ],
       "formulas": [
@@ -70,6 +78,14 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "cpu_scheduling_algorithms"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "non_preemptive_scheduling_deep_dive"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "preemptive_mlfq_realtime_scheduling"
         }
       ],
       "formulas": [
@@ -126,6 +142,14 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "sync_mutex_semaphores_classics"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "hardware_sync_spinlocks_monitors"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "classic_sync_problems_precedence"
         }
       ],
       "formulas": [
@@ -172,6 +196,14 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "deadlocks_rag_bankers"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "coffman_prevention_rag_reduction"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "bankers_detection_recovery"
         }
       ],
       "formulas": [
@@ -241,6 +273,10 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "multilevel_inverted_paging_tlb"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "segmentation_optimal_page_size_tlb_cache"
         }
       ],
       "formulas": [
@@ -306,6 +342,14 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "virtual_memory_page_replacement"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "demand_paging_cow_pff"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "stack_alg_belady_clock_thrashing"
         }
       ],
       "formulas": [
@@ -371,6 +415,10 @@
         {
           "chapter_id": "operating_systems_ch05_operating_system",
           "topic_id": "file_systems_inodes_io_protection"
+        },
+        {
+          "chapter_id": "operating_systems_ch05_operating_system",
+          "topic_id": "raid_freespace_dualmode_rings"
         }
       ],
       "formulas": [

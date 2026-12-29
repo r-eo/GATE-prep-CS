@@ -18,6 +18,14 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_layers_delays_switching"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_osi_encapsulation_nyquist_shannon"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_switching_queuing_optimal_packet"
         }
       ],
       "formulas": [
@@ -73,6 +81,14 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_framing_error_control"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_framing_stuffing_internet_checksum"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_hamming_secded_crc_proofs"
         }
       ],
       "formulas": [
@@ -119,6 +135,14 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_flow_control_sliding_window"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_stop_and_wait_arq_piggybacking"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_gbn_sr_windows_loss_traces"
         }
       ],
       "formulas": [
@@ -170,6 +194,14 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_mac_ethernet_switching"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_aloha_csma_backoff_derivation"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_ethernet_switches_stp_vlans"
         }
       ],
       "formulas": [
@@ -247,6 +279,10 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_ipv4_header_frag_protocols"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_nat_dhcp_arp_icmp_refrag"
         }
       ],
       "formulas": [
@@ -333,6 +369,14 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_routing_algorithms_protocols"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_dv_rip_poison_reverse_cti"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_ospf_dijkstra_bgp_path_vector"
         }
       ],
       "formulas": [
@@ -393,6 +437,10 @@
         {
           "chapter_id": "computer_networks_ch02_computer_networks",
           "topic_id": "cn_tcp_congestion_app_layer"
+        },
+        {
+          "chapter_id": "computer_networks_ch02_computer_networks",
+          "topic_id": "cn_app_layer_http_dns_mail_sockets"
         }
       ],
       "formulas": [

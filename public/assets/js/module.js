@@ -345,6 +345,28 @@
         </aside>
       `;
     }
+    if (type === "formula") {
+      const vars = Array.isArray(block.variables) ? block.variables : [];
+      return `
+        <div class="tb-formula-box">
+          <div class="tb-formula-head">
+            <span class="tb-formula-badge">Key Formula</span>
+            ${block.title ? `<h4 class="tb-formula-title">${formatInline(block.title)}</h4>` : ""}
+          </div>
+          ${block.latex ? `<div class="tb-formula-math">${G.escapeHtml(String(block.latex))}</div>` : ""}
+          ${block.meaning ? `<p class="tb-formula-meaning">${formatInline(String(block.meaning))}</p>` : ""}
+          ${vars.length
+            ? `<div class="tb-formula-vars">${vars
+                .map(
+                  (v) =>
+                    `<div class="tb-formula-var"><span class="tb-var-sym">${formatInline(String(v.symbol || ""))}</span><span class="tb-var-desc">${formatInline(String(v.meaning || ""))}</span></div>`
+                )
+                .join("")}</div>`
+            : ""}
+          ${block.tip ? `<div class="tb-formula-tip"><strong>Quick tip:</strong> ${formatInline(String(block.tip))}</div>` : ""}
+        </div>
+      `;
+    }
     if (type === "code") {
       return `
         <div class="tb-code-wrap">
@@ -454,7 +476,10 @@
                   </summary>
                   <div class="tb-topic-body">
                     ${t.big_idea ? `<p class="tb-big-idea"><strong>The big idea:</strong> ${formatInline(t.big_idea)}</p>` : ""}
-                    ${t.pyq_focus ? `<div class="tb-pyq-focus"><span>Covers PYQ subtopics:</span> ${G.escapeHtml(t.pyq_focus)}</div>` : ""}
+                    <div class="tb-topic-meta-strip">
+                      ${t.textbook_ref ? `<span class="tb-textbook-ref"><strong>Textbook:</strong> ${G.escapeHtml(t.textbook_ref)}</span>` : ""}
+                      ${t.pyq_focus ? `<span class="tb-pyq-focus"><strong>Covers PYQ subtopics:</strong> ${G.escapeHtml(t.pyq_focus)}</span>` : ""}
+                    </div>
                     <div class="tb-blocks">${blocks.map(renderTextbookBlock).join("")}</div>
                     ${t.how_gate_asks_it
                       ? `

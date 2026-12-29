@@ -308,7 +308,7 @@ def test_notes_modules_endpoints():
     assert len(subs) == 12
     assert all(6 <= s["module_count"] <= 7 for s in subs)
     assert sum(s["module_count"] for s in subs) == 81
-    assert sum(s["topic_count"] for s in subs) == 143
+    assert sum(s["topic_count"] for s in subs) == 229
 
     # Verify every single subject's module index and every single module page API resolves cleanly
     for s in subs:

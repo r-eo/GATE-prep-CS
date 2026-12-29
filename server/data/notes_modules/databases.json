@@ -18,6 +18,14 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "er_model_and_tables"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "er_attributes_and_isa_hierarchies"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "weak_entities_aggregation_ternary"
         }
       ],
       "formulas": [],
@@ -55,6 +63,14 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "relational_algebra_and_calculus"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "ra_joins_semijoin_and_division"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "trc_drc_quantifiers_and_safety"
         }
       ],
       "formulas": [
@@ -111,6 +127,14 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "sql_queries_nulls_subqueries"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "sql_grouping_aggregates_and_null_logic"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "sql_subqueries_outer_joins_views_cascades"
         }
       ],
       "formulas": [],
@@ -179,6 +203,14 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "functional_dependencies_and_keys"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "armstrong_axioms_and_candidate_keys"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "fd_equivalence_minimal_cover_superkeys"
         }
       ],
       "formulas": [
@@ -235,6 +267,10 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "lossless_decomposition_and_chase"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "mvd_4nf_jd_5nf_and_3nf_synthesis"
         }
       ],
       "formulas": [
@@ -320,6 +356,14 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "file_org_indexing_b_bplus_trees"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "file_storage_and_multilevel_indexes"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "btree_bplus_orders_splits_deletions"
         }
       ],
       "formulas": [
@@ -392,6 +436,10 @@
         {
           "chapter_id": "databases_ch03_databases",
           "topic_id": "concurrency_protocols_and_recovery"
+        },
+        {
+          "chapter_id": "databases_ch03_databases",
+          "topic_id": "lock_protocols_deadlocks_and_aries"
         }
       ],
       "formulas": [

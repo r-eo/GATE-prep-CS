@@ -18,6 +18,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "isa_format_expanding_opcodes"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "address_code_translation_registers"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "expanding_opcodes_alignment_risc_cisc"
         }
       ],
       "formulas": [],
@@ -55,6 +63,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "addressing_modes_effective_address"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "addressing_modes_trace_memory_accesses"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "pc_relative_endianness_pic"
         }
       ],
       "formulas": [
@@ -97,6 +113,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "datapath_control_cpu_performance"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "bus_datapath_hardwired_microprogrammed"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "iron_law_mips_mflops_amdahl"
         }
       ],
       "formulas": [
@@ -153,6 +177,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "instruction_pipelining_speedup"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "balanced_unbalanced_optimal_stages"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "bottleneck_splitting_superscalar_spacetime"
         }
       ],
       "formulas": [
@@ -195,6 +227,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "pipeline_hazards_forwarding"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "structural_data_hazards_cycle_tables"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "load_use_branch_prediction_delay_slots"
         }
       ],
       "formulas": [
@@ -251,6 +291,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "cache_mapping_write_policies"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "cache_address_split_word_byte_tag_sram"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "write_policies_3c_thrashing_vipt"
         }
       ],
       "formulas": [
@@ -324,6 +372,14 @@
         {
           "chapter_id": "computer_organization_ch01_co_architecture",
           "topic_id": "amat_multilevel_dram_disk_io"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "multilevel_amat_split_cache_inclusive_exclusive"
+        },
+        {
+          "chapter_id": "computer_organization_ch01_co_architecture",
+          "topic_id": "interleaved_dram_disk_interrupts_dma"
         }
       ],
       "formulas": [

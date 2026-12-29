@@ -18,6 +18,14 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "alphabets_strings_finite_automata"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "language_operations_mealy_moore"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "product_automata_divisibility_counting"
         }
       ],
       "formulas": [
@@ -69,6 +77,14 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "regex_arden_subset_construction"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "epsilon_nfa_subset_reachability"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "state_elimination_arden_regex_equiv"
         }
       ],
       "formulas": [
@@ -110,6 +126,10 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "regular_pumping_lemma_closure"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "myhill_nerode_proofs_unary_periodicity"
         }
       ],
       "formulas": [
@@ -169,6 +189,14 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "cfg_derivations_ambiguity_normal_forms"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "cfg_simplification_left_recursion"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "cnf_gnf_cyk_inherent_ambiguity"
         }
       ],
       "formulas": [
@@ -211,6 +239,14 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "pda_npda_dpda_cfl_properties"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "pda_equivalence_dpda_design"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "cfl_pumping_adversary_closure_proofs"
         }
       ],
       "formulas": [
@@ -271,6 +307,10 @@
         {
           "chapter_id": "theory_of_computation_ch06_theory_of_computation",
           "topic_id": "decidability_rice_reductions_countability"
+        },
+        {
+          "chapter_id": "theory_of_computation_ch06_theory_of_computation",
+          "topic_id": "mapping_reductions_rice_traps_pcp_countability"
         }
       ],
       "formulas": [

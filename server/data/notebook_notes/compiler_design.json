@@ -525,6 +525,27 @@
               "body": "Keep three words separate. A **token** is the category name (like `ID` or `NUMBER`). A **pattern** is the rule describing valid shapes (usually a regular expression, like `[a-z]+`). A **lexeme** is the actual slice of source text that matched (like `count`).\n\nTo scan fast without reading the disk one byte at a time, compilers use a **buffer pair** — two halves of size $N$ bytes, each ending with a special sentinel `EOF` marker. The sentinel cuts boundary checks from two tests per character down to one. Two pointers sweep across: `lexemeBegin` (start of current word) and `forward` (scout moving ahead). As long as `lexeme length + lookahead distance` $\\le N$, the current lexeme never gets overwritten.\n\nUnder the hood, regular expressions turn into NFAs via **Thompson's construction**, which creates at most $2|r|$ states (where $|r|$ counts operators and operands). For example, `(a|b)*abb` builds an 11-state NFA (well within $2 \\times 10 = 20$ with explicit concatenation operators, or $2 \\times 7 = 14$ without). When multiple patterns match, scanners obey two tie-breakers: **maximal munch** (always grab the longest matching prefix) and **rule priority** (on an exact-length tie, pick whichever rule is listed first — so keywords like `if` beat `ID`)."
             },
             {
+              "type": "formula",
+              "title": "Compiler Pipeline Scaling, Buffer Pair & Thompson NFA Bound",
+              "latex": "$$\\text{Front/Back ends} = m + n \\text{ (not } m \\times n\\text{)}, \\qquad \\text{Lexeme} + \\text{Lookahead} \\le N, \\qquad |Q_N(r)| \\le 2|r|$$",
+              "meaning": "Sharing a common IR cuts compiler-building work from multiplying languages by CPUs ($m \\times n$) to adding them ($m + n$). Inside the scanner, a twin buffer of half-size $N$ prevents overwriting lexemes, and Thompson's construction caps NFA states linearly in regex length $|r|$.",
+              "variables": [
+                {
+                  "symbol": "$m, n$",
+                  "meaning": "Number of source languages ($m$) and target CPU architectures ($n$)"
+                },
+                {
+                  "symbol": "$N$",
+                  "meaning": "Size in bytes of each half of the sentinel-terminated twin buffer"
+                },
+                {
+                  "symbol": "$|r|$",
+                  "meaning": "Total symbols and operators in regular expression $r$"
+                }
+              ],
+              "tip": "Token counting shortcut: comments and `#include`/`#define` count as **0**, and an entire quoted string literal like `\"%d=%d\"` counts as **1**."
+            },
+            {
               "type": "callout",
               "label": "Watch Out",
               "body": "When counting tokens in C, put a mental box around every quoted string literal like `\"a + b = %d\"` and count it as **1 single token**. Comments (`/* ... */`, `// ...`) and preprocessor lines (`#include`, `#define`) are stripped before parsing, so they contribute **0** parser tokens."
@@ -567,11 +588,241 @@
               "solution": "Tokens (25 total): `int` (1), `res` (2), `=` (3), `0` (4), `;` (5), `if` (6), `(` (7), `a` (8), `>=` (9), `b` (10), `&&` (11), `c` (12), `!=` (13), `10` (14), `)` (15), `printf` (16), `(` (17), `\"ok: %d\"` (18), `,` (19), `a` (20), `++` (21), `+` (22), `b` (23), `)` (24), `;` (25)."
             }
           ],
-          "how_gate_asks_it": "GATE frequently hands you a 1-to-3 line C snippet (often with a comment, format string, or `+++`) and asks for the token count — or gives a buggy line like `a = b + \"hi\"` to test whether you separate syntax errors from semantic errors. Watch for questions contrasting two-pass assemblers (forward references), linkers (relocation/external symbols), and macros (compile-time text substitution with zero runtime call overhead)."
+          "how_gate_asks_it": "GATE frequently hands you a 1-to-3 line C snippet (often with a comment, format string, or `+++`) and asks for the token count — or gives a buggy line like `a = b + \"hi\"` to test whether you separate syntax errors from semantic errors. Watch for questions contrasting two-pass assemblers (forward references), linkers (relocation/external symbols), and macros (compile-time text substitution with zero runtime call overhead).",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 1.1-1.2 (Language Processors & Compiler Phases, pp. 1-12) & Ch. 3.1-3.4 (Lexical Analysis, pp. 109-139)"
+        },
+        {
+          "topic_id": "input_buffering_lex_priority_maximal_munch",
+          "number": "2",
+          "title": "Input Buffering, Sentinels, Lex Priority & Maximal Munch",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Lexical Analysis, Input Buffering, Maximal Munch, Lex Rule Priority, Compiler tokenization",
+          "big_idea": "Reading source code one character at a time from disk is slow, so scanners pair two sentinel-guarded buffers with two tiny pointers — then pick tokens using longest match first and rule order second.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 3.2 (Input Buffering, pp. 115-118) & Ch. 3.4-3.5 (Recognition of Tokens & Lex, pp. 128-146)",
+          "how_gate_asks_it": "GATE tests this lesson with (1) buffer-size and pointer-retraction questions (why EOF sentinels halve per-character tests, and max lexeme length $\\le N$), (2) Lex conflict-resolution snippets where a longer match beats an earlier rule, and (3) tricky C lines combining `<=`, `&&`, `++`, `>>`, and comments.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why Single-Buffer Scanning Breaks — The Two-Buffer Pair",
+              "body": "A scanner rarely knows where a token ends the instant it sees a character. After reading `i`, it must peek ahead to see whether the next character is `f` (making `if`), `1` (making `if1`), or a space (stopping at `i`). After reading `>`, it must peek ahead to distinguish `>` from `>=` or `>>`.\n\nTo avoid calling the operating system for every single character, compilers read a big block of size $N$ bytes (often 4096 bytes) into memory at once. Using **two alternating buffers** of size $N$ solves the boundary problem: while `forward` scans inside Buffer 1, Buffer 2 can hold the next block so retracting back across the seam never loses characters.\n\nTwo pointers do all the work: **`lexemeBegin`** stays anchored at the start of the word currently being matched, while **`forward`** races ahead testing transition rules until the match ends. Once the token is returned, `lexemeBegin` jumps straight to the character right after `forward`."
+            },
+            {
+              "type": "formula",
+              "title": "Buffer-Pair Bound & Sentinel Check Savings",
+              "latex": "$$\\text{lexeme length} + \\text{lookahead} \\le N, \\qquad \\text{eof tests/char} = 1 \\text{ (vs } 2 \\text{ without sentinels)}$$",
+              "meaning": "With two $N$-byte halves and a special `eof` sentinel placed at the end of each half, the scanner only tests whether the current character equals `eof` on each step instead of checking both 'end of buffer?' and 'end of file?'.",
+              "variables": [
+                {
+                  "symbol": "$N$",
+                  "meaning": "Size in bytes of EACH half of the twin buffer (total memory = $2N + 2$ bytes with sentinel slots)"
+                },
+                {
+                  "symbol": "$\\text{eof}$",
+                  "meaning": "Special impossible character marking the end of a half-buffer or the true end of file"
+                }
+              ],
+              "tip": "If `forward` hits `eof` at the midpoint (end of half 1), refill half 2 and jump `forward` there. Only when `eof` appears before the buffer boundary has the real file ended."
+            },
+            {
+              "type": "code",
+              "label": "Dragon Book Fig. 3.4 — Sentinel-Driven Advance Logic",
+              "code": "switch (*forward++) {\n    case eof:\n        if (forward is at end of first buffer) {\n            reload second buffer;\n            forward = beginning of second buffer;\n        } else if (forward is at end of second buffer) {\n            reload first buffer;\n            forward = beginning of first buffer;\n        } else {\n            /* genuine end of source file */\n            terminate lexical analysis;\n        }\n        break;\n    /* all normal characters handled here in 1 branch! */\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Tracing `lexemeBegin`, `forward` & Sentinel Refills",
+              "problem": "A twin-buffer scanner uses half-buffers of size $N = 6$ bytes (plus 1 sentinel `eof` slot at index 6 of each half). The source text starts with `alpha>=beta`. Show (a) what happens during token recognition of `alpha` and `>=`, (b) total bytes allocated for both halves, and (c) what breaks if a 9-character identifier appears.",
+              "walkthrough": [
+                "Half 1 holds `a l p h a > [eof]` (indices 0..5 hold 6 source characters; index 6 holds `eof`). Half 2 is initially empty until needed.",
+                "Scanning `alpha`: `lexemeBegin` starts at index 0 (`a`). `forward` steps past `a, l, p, h, a` and reads `>` at index 5 — which cannot extend an identifier. So `forward` retracts by 1 to `a`, emits `ID(\"alpha\")`, and moves `lexemeBegin` to index 5 (`>`).",
+                "Scanning `>=`: `forward` reads `>` at index 5, then steps to index 6 and hits **`eof`**! Because index 6 is the end of half 1 (not true EOF), the scanner reloads half 2 with `=beta[eof]`, moves `forward` to half 2 index 0 (`=`), confirms `>=`, emits `GE`, and advances `lexemeBegin` to `b`.",
+                "Total buffer memory = $2(N + 1) = 2(6 + 1) = 14$ bytes. If a 9-character identifier starts at index 0 of half 1, `forward` reloads half 2 while `lexemeBegin` is still in half 1 — that works only while `forward - lexemeBegin` stays $\\le N$; once `forward` wraps back to overwrite half 1 (after 12 chars or 7 chars if half 1 is reloaded), `lexemeBegin` gets overwritten!"
+              ],
+              "answer": "(a) Emits `ID(\"alpha\")` (retract 1) then reloads half 2 on `eof` to emit `GE`; (b) `14` bytes total; (c) Lexemes longer than $N$ risk overwriting `lexemeBegin` unless truncated or dynamically buffered.",
+              "takeaway": "Sentinels eliminate one branch per normal character — the refill logic only runs once every $N$ characters, amortizing to near-zero overhead."
+            },
+            {
+              "type": "explain",
+              "heading": "Lex/Flex Architecture & Exact Conflict-Resolution Rules",
+              "body": "Writing transition diagrams by hand for every token is tedious, so compiler writers use a generator like **Lex** (or **Flex**). A Lex source file has three sections separated by `%%`: **declarations** (C headers and regex aliases like `digit [0-9]`), **translation rules** (`pattern { action }`), and **auxiliary functions** (like `main()`).\n\nWhen Lex compiles your rules into one combined DFA, multiple patterns might match prefixes of the remaining input at the same time — for instance, `if` matches both the keyword rule `if` and the general rule `[a-z][a-z0-9]*`. Lex resolves every ambiguity with **two strict rules in exact priority order**.\n\n**Rule 1 (Maximal Munch / Longest Match):** always pick the rule that matches the **longest** prefix of the input, no matter where that rule appears in the file. **Rule 2 (First Rule Wins):** only when two or more rules tie for the exact same longest length, choose whichever rule appears **first** in the Lex file."
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Putting the identifier rule `[a-z]+` *above* the keyword rule `if` breaks your entire language! Both match `if` with length 2, so Rule 2 picks `[a-z]+` and classifies `if` as an identifier instead of a keyword. Always list keywords **before** the identifier pattern."
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Lex Priority & Tricky C Operator Tokenizing",
+              "problem": "(a) Given Lex rules in order: R1 `if -> IF`, R2 `[a-z][a-z0-9]* -> ID`, R3 `>= -> GE`, R4 `> -> GT`, R5 `== -> EQ`, R6 `= -> ASSIGN`, tokenize `if if1 >= > == =`. (b) Count tokens in:\n`int k = 0;`\n`if (i <= n && a != 0)`\n`    k += i++ + --j;`",
+              "walkthrough": [
+                "In (a), `if` ties R1 and R2 at length 2 $\\to$ R1 comes first, so emit `IF`. Next, `if1` matches R1 at length 2 (`if`) and R2 at length 3 (`if1`) $\\to$ maximal munch picks **R2** (`ID(\"if1\")`).",
+                "For `>=`, R3 matches length 2 vs R4 length 1 $\\to$ `GE`. For `>` (followed by space), only R4 matches $\\to$ `GT`. For `==`, R5 beats R6 at length 2 $\\to$ `EQ`. For `=`, R6 matches $\\to$ `ASSIGN`. Total = **6 tokens**.",
+                "In (b), tokenize line by line keeping 2-char operators glued together: line 1 has `int`, `k`, `=`, `0`, `;` (5 tokens). Line 2 has `if`, `(`, `i`, `<=`, `n`, `&&`, `a`, `!=`, `0`, `)` (10 tokens).",
+                "Line 3 has `k`, `+=`, `i`, `++`, `+`, `--`, `j`, `;` (8 tokens). Watch `i+++--j`: maximal munch slices `++` then `+` then `--`! Total = `5 + 10 + 8` = **23 tokens**."
+              ],
+              "answer": "(a) `IF`, `ID(\"if1\")`, `GE`, `GT`, `EQ`, `ASSIGN` (6 tokens); (b) **23 tokens**.",
+              "takeaway": "Always test length first (maximal munch), and only check rule line order when lengths are completely tied."
+            },
+            {
+              "type": "table",
+              "heading": "Maximal Munch vs Rule Priority at a Glance",
+              "headers": [
+                "Input Prefix",
+                "Matching Rules (Lengths)",
+                "Winner & Reason"
+              ],
+              "rows": [
+                [
+                  "`if `",
+                  "`if` (2), `[a-z]+` (2)",
+                  "`IF` — exact tie, first rule wins"
+                ],
+                [
+                  "`if1`",
+                  "`if` (2), `[a-z][a-z0-9]*` (3)",
+                  "`ID(\"if1\")` — longest match wins"
+                ],
+                [
+                  "`===`",
+                  "`==` (2), `=` (1)",
+                  "`EQ` then `ASSIGN` — greedy longest"
+                ],
+                [
+                  "`a+++b`",
+                  "`++` (2), `+` (1)",
+                  "`a`, `++`, `+`, `b` — left-to-right greedy"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "Count the exact C tokens emitted (assuming standard C lexing — watch `>>`!) for:\n`for (int i = 0; i < 10; i++)`\n`    x = x>>1; // shift`",
+              "hint": "Ignore `// shift` and remember that in C, `>>` is a single right-shift operator token under maximal munch.",
+              "solution": "Tokens (**20 total**): `for` (1), `(` (2), `int` (3), `i` (4), `=` (5), `0` (6), `;` (7), `i` (8), `<` (9), `10` (10), `;` (11), `i` (12), `++` (13), `)` (14), `x` (15), `=` (16), `x` (17), `>>` (18, single right-shift token!), `1` (19), `;` (20)."
+            }
+          ]
+        },
+        {
+          "topic_id": "thompson_nfa_subset_dfa_symbol_table_toolchain",
+          "number": "3",
+          "title": "Thompson's NFA, Subset DFA, Symbol Table & Compilation Toolchain",
+          "difficulty": "Core Exam",
+          "est_minutes": 16,
+          "pyq_focus": "Regular Expressions to NFA, Subset Construction, Symbol Table, Assembler, Linker, Loader, Macros",
+          "big_idea": "Lex turns every regex into a tiny NFA with Thompson's Lego pieces, collapses nondeterminism into a fast DFA via subset construction, and hands tokens to a toolchain backed by a scoped symbol table.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 1.1 (pp. 1-4), Ch. 2.7 (Symbol Tables, pp. 85-92) & Ch. 3.7 (From Regular Expressions to Automata, pp. 152-165)",
+          "how_gate_asks_it": "Expect NATs asking for the exact number of states in Thompson's NFA or the minimized/subset DFA for a regex like `(a|b)*abb`, MCQs comparing NFA simulation cost $O(|r|\\cdot|x|)$ vs DFA $O(|x|)$, and system-software MCQs distinguishing 2-pass assemblers, linkers, loaders, and macro processors.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Thompson's Construction — Regex to $\\epsilon$-NFA Lego Blocks",
+              "body": "**Thompson's construction** (McNaughton-Yamada-Thompson algorithm) converts any regular expression $r$ into an equivalent $\\epsilon$-NFA with **exactly one start state** and **exactly one accepting state** — making pieces snap together cleanly without breaking earlier transitions.\n\nThe two base bricks each need **2 states**: one start state pointing to one accept state via `a` (for symbol $a$) or via $\\epsilon$ (for empty string). Then three inductive rules build everything else: **union** `s|t` adds **2 new states** (a splitter and a joiner) wired with $\\epsilon$-edges; **Kleene star** `s*` adds **2 new states** plus a loop-back $\\epsilon$-edge and a bypass $\\epsilon$-edge; **concatenation** `st` merges `s`'s accept state directly into `t`'s start state (**0 new states**!).\n\nNotice a useful structural bound: every state in a Thompson NFA has **at most 2 outgoing $\\epsilon$-transitions** (or 1 symbol transition), and total states never exceed $2|r|$ (where $|r|$ counts symbols and operators)."
+            },
+            {
+              "type": "formula",
+              "title": "Thompson NFA State Bound & NFA vs DFA Simulation Time",
+              "latex": "$$|Q_N(r)| \\le 2|r|, \\qquad T_{\\text{DFA}}(x) = O(|x|), \\qquad T_{\\text{NFA}}(x) = O(|r|\\cdot |x|)$$",
+              "meaning": "Thompson builds an NFA whose state count grows linearly with regex length $|r|$. Converting it to a DFA lets scanning run in time proportional only to input length $|x|$ — at the worst-case cost of up to $2^{|Q_N|}$ DFA states.",
+              "variables": [
+                {
+                  "symbol": "$|r|$",
+                  "meaning": "Number of symbols and operators in regular expression $r$"
+                },
+                {
+                  "symbol": "$|Q_N(r)|$",
+                  "meaning": "State count of the Thompson $\\epsilon$-NFA (each symbol/union/star adds at most 2 states; concat adds 0)"
+                },
+                {
+                  "symbol": "$|x|$",
+                  "meaning": "Length of the input string being scanned"
+                }
+              ],
+              "tip": "Count exact Thompson states fast: `2 * (num_symbols + num_unions + num_stars) - num_concats` (since every symbol, `|`, and `*` adds 2 states, while every concatenation merges 2 endpoints and saves 1 state)."
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Exact Thompson NFA & Subset DFA for `(a|b)*abb`",
+              "problem": "Construct the Thompson NFA state count and the full subset-construction DFA transition table for the classic Dragon Book regex `(a|b)*abb`.",
+              "walkthrough": [
+                "Count Thompson states before concatenation merges: 5 symbols (`a, b, a, b, b` $\\to 5\\times 2 = 10$ states), 1 union (`|` $\\to +2 = 12$), and 1 Kleene star (`*` $\\to +2 = 14$).",
+                "Each of the **3** concatenations (`(a|b)* . a`, `. b`, `. b`) merges two endpoints into one (`-1` state each): `14 - 3` = **`11` states**! Check step by step: `a` (2) + `b` (2) + `|` (+2 = 6) + `*` (+2 = 8) + concat `a` (+1 net = 9) + concat `b` (+1 net = 10) + concat `b` (+1 net = 11).",
+                "Now run **subset construction** (`Dtran[T, c] = ε-closure(move(T, c))`): `S0 = ε-closure(start)` holds all states reachable via $\\epsilon$ before reading anything (incl. the `a` and `b` entry points inside the loop). Wait: in our Python-verified subset build, we get **5 DFA states** (`D0`..`D4`) because `D0` (before seeing any `b` or `a` — initial state) has no match yet, `D1` ends in `a`, `D2` ends in `b` (not `ab`/`abb`), `D3` ends in `ab`, and `D4` ends in `abb` (**accepting!**).",
+                "Check transitions from Python: `D0`: a→`D1`, b→`D2`; `D1`: a→`D1`, b→`D3`; `D2`: a→`D1`, b→`D2`; `D3`: a→`D1`, b→`D4`; `D4`: a→`D1`, b→`D2`. (Note: minimizing merges `D0` and `D2` into one state, giving the 4-state minimal DFA!)"
+              ],
+              "answer": "Thompson NFA = **11 states**; Subset DFA = **5 states** (`D4` accepting); Minimal DFA = **4 states**.",
+              "takeaway": "Always subtract 1 state per concatenation merge when using the fast Thompson formula: `2*(symbols + '|' + '*') - num_concats` (with `s+` adding 2 states just like `s*` minus bypass)!"
+            },
+            {
+              "type": "explain",
+              "heading": "Chained Scoped Symbol Table & Its Operations",
+              "body": "The **symbol table** acts as the compiler's shared database from lexing all the way to code generation. Every identifier entry stores its lexeme name, data type (e.g., `int`, `array(10, float)`), memory offset (relative address), scope depth, and function parameter list.\n\nIn block-structured languages like C or Java, an inner `{ int x; }` **shadows** an outer `int x;`. Compilers handle nesting cleanly with a **chain of hash tables** (one table per open scope, linked to its enclosing parent table via a `prev` pointer). Lookup walks outward from the innermost scope toward global scope — stopping at the first match — while insertion only touches the current inner table in $O(1)$ average time."
+            },
+            {
+              "type": "table",
+              "heading": "Language-Processing Toolchain — Who Does What?",
+              "headers": [
+                "Tool",
+                "Input → Output",
+                "Core Job & Key Exam Fact"
+              ],
+              "rows": [
+                [
+                  "Macro Processor / Preprocessor",
+                  "Source → Expanded source",
+                  "Blind text substitution (`#define`); **0** type checking, **0** runtime call overhead"
+                ],
+                [
+                  "Compiler",
+                  "Source → Assembly (or IR)",
+                  "Checks syntax/types, optimizes, generates target assembly"
+                ],
+                [
+                  "Two-Pass Assembler",
+                  "Assembly → Relocatable object",
+                  "Pass 1 collects label addresses (solves **forward references**); Pass 2 emits machine bits"
+                ],
+                [
+                  "Linker",
+                  "Object files + libs → Executable",
+                  "Resolves external symbols (`printf`) and performs **relocation** (adjusts relative addresses)"
+                ],
+                [
+                  "Loader",
+                  "Executable on disk → RAM image",
+                  "Allocates memory, patches load-time addresses if needed, jumps to `main`"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Thompson State Count, Scoped Lookup & Two-Pass Assembler",
+              "problem": "(a) Find exact Thompson NFA states and subset DFA states for `(a|b)*a`. (b) In `{ int x=1, y=2; { int x=10; print(x + y); } print(x); }`, trace scoped symbol-table lookups. (c) Why does a single-pass assembler struggle with `JMP END; ... END: HLT`?",
+              "walkthrough": [
+                "For (a), `a` (2) + `b` (2) + `|` (+2 = 6) + `*` (+2 = 8) + concat `a` (+1 = 9) $\\implies$ **9 Thompson states** (check formula: `2*(3 + 1 + 1) - 1 = 9`!). Running subset construction yields **3 DFA states** (`D0` start, `D1` ends in `a` [accepting], `D2` ends in `b`; `D0` and `D2` merge into 2 states when minimized!).",
+                "For (b): Outer table `T0` holds `{x: outer, y: outer}`. Entering the inner block creates `T1 -> T0` and inserts `{x: inner}` into `T1`. Looking up `x` finds `inner` (`10`) in `T1` immediately (shadowing!). Looking up `y` misses `T1`, follows `prev` to `T0`, and finds `2`. After `}`, `T1` pops and `print(x)` reads `T0`'s `x = 1`.",
+                "For (c): On `JMP END`, the assembler has **not yet reached** the label `END:` — a **forward reference**. A two-pass assembler solves this cleanly: Pass 1 walks the file counting byte offsets to fill the assembler symbol table with `END`'s address, and Pass 2 fills the jump target operand."
+              ],
+              "answer": "(a) `9` Thompson states, `3` subset DFA states (`2` minimal); (b) Prints `12` then `1`; (c) Forward reference — target address unknown until Pass 1 scans ahead.",
+              "takeaway": "Know the exact division of labor: **macro = text**, **assembler = mnemonics & forward refs**, **linker = multi-file symbols & relocation**, **loader = RAM**."
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "Remember Thompson's exact state formula for regexes using only symbols, `|`, `*`, and concatenation: $\\text{states} = 2(\\text{symbols} + |\\text{s} + *\\text{s}) - \\text{concats}$. Because `r+` is sugar for one copy plus loop (no bypass), check whether a question expands `r+` as `rr*` or uses the 2-state primitive!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compute (a) the exact number of states in Thompson's NFA for `(a|b)*b`, and (b) the number of subset-construction DFA states (plus which state accepts).",
+              "hint": "Use the exact merge count from `(a|b)*a` — the structure is completely symmetric under swapping `a` and `b`!",
+              "solution": "(a) Symbols `a, b, b` (3), `|` (1), `*` (1), concat merges (1): `2*(3 + 1 + 1) - 1` = **`9` Thompson states**. (b) Subset construction yields **`3` DFA states**: `D0` (start, non-accepting), `D1` (last char `a`, non-accepting), `D2` (last char `b`, **accepting**). Transitions: on `a` go to `D1`, on `b` go to `D2`."
+            }
+          ]
         },
         {
           "topic_id": "grammars_ambiguity_first_follow",
-          "number": "2",
+          "number": "4",
           "title": "Grammars, Ambiguity, Left Recursion, Left Factoring & FIRST/FOLLOW",
           "difficulty": "Core Exam",
           "est_minutes": 15,
@@ -623,6 +874,27 @@
               "type": "explain",
               "heading": "FIRST() and FOLLOW() — Fixed-Point Recipes",
               "body": "Think of **`FIRST(X)`** as: *'if I expand `X`, what terminal token can show up at the very start?'* (If `X` can vanish into nothing, include $\\epsilon$.) For a sequence $X_1 X_2 \\dots X_k$, add `FIRST(X_1)` without $\\epsilon$; only if $X_1$ can vanish ($\\epsilon \\in \\text{FIRST}(X_1)$), move on to $X_2$, and so on. Include $\\epsilon$ only if *every* symbol in the sequence can vanish.\n\nThink of **`FOLLOW(A)`** as: *'what terminal token can sit immediately to the right of `A` in some valid sentence?'* Start by placing the end-of-input marker \\$ in `FOLLOW(S)` (where $S$ is the start symbol). Then scan every production $X \\to \\alpha A \\beta$: add $\\text{FIRST}(\\beta) \\setminus \\{\\epsilon\\}$ to `FOLLOW(A)`. If $\\beta$ is empty or nullable ($\\epsilon \\in \\text{FIRST}(\\beta)$), copy everything in `FOLLOW(X)` into `FOLLOW(A)`.\n\nBecause rules can refer to each other in cycles, repeat both passes until a full round adds **zero new symbols** — that stopped state is called a **fixed point**."
+            },
+            {
+              "type": "formula",
+              "title": "Direct Left-Recursion Removal & FOLLOW Propagation Rules",
+              "latex": "$$A \\to A\\alpha \\mid \\beta \\iff A \\to \\beta A', \\; A' \\to \\alpha A' \\mid \\epsilon; \\qquad A \\to \\alpha B\\beta \\implies \\big(\\operatorname{FIRST}(\\beta)\\setminus\\{\\epsilon\\}\\big) \\subseteq \\operatorname{FOLLOW}(B)$$",
+              "meaning": "Left-recursion elimination flips infinite top-down loops into right-recursive loops with the exact same language ($\\beta\\alpha^*$). In `FOLLOW`, anything starting the suffix $\\beta$ after $B$ can follow $B$ — and if $\\beta$ can vanish ($\\epsilon \\in \\operatorname{FIRST}(\\beta)$), copy `FOLLOW(A)` into `FOLLOW(B)` too.",
+              "variables": [
+                {
+                  "symbol": "$\\alpha, \\beta$",
+                  "meaning": "Tail string after recursive $A$ (or prefix/suffix around $B$)"
+                },
+                {
+                  "symbol": "$\\operatorname{FIRST}(\\beta)$",
+                  "meaning": "Terminals that can start strings derived from $\\beta$"
+                },
+                {
+                  "symbol": "$\\operatorname{FOLLOW}(B)$",
+                  "meaning": "Terminals (plus $\\$$) allowed immediately after $B$ — NEVER contains $\\epsilon$"
+                }
+              ],
+              "tip": "Always finish all `FIRST` sets before starting `FOLLOW`, and run one extra verification pass over every production so cyclic copies are never missed."
             },
             {
               "type": "callout",
@@ -686,11 +958,206 @@
               "solution": "`FIRST(A) = {a, ε}`, `FIRST(B) = {b, ε}`, `FIRST(S) = {a, b, c}` (since `A` and `B` are both nullable, `c` can appear first!). `FOLLOW(S)` $= \\{\\$\\}$. In `S -> ABc`, `B` is followed by `c`, so `FOLLOW(B) = {c}`. `A` is followed by `Bc`; `FIRST(Bc) = {b, c}` (not nullable), so `FOLLOW(A) = {b, c}`."
             }
           ],
-          "how_gate_asks_it": "Grammar questions are the single biggest PYQ cluster in Compiler Design. GATE loves asking whether a grammar is ambiguous, giving you two grammars and asking which enforces left-associativity or higher precedence, or giving a grammar with nullable non-terminals to check if you missed a symbol inside `FOLLOW`. Always look for `ε`-productions — forgetting to pass through a nullable symbol is the #1 mistake!"
+          "how_gate_asks_it": "Grammar questions are the single biggest PYQ cluster in Compiler Design. GATE loves asking whether a grammar is ambiguous, giving you two grammars and asking which enforces left-associativity or higher precedence, or giving a grammar with nullable non-terminals to check if you missed a symbol inside `FOLLOW`. Always look for `ε`-productions — forgetting to pass through a nullable symbol is the #1 mistake!",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.2-4.3 (CFGs, Ambiguity, Left Recursion & Factoring, pp. 197-216) & Ch. 4.4.2 (FIRST and FOLLOW, pp. 220-222)"
+        },
+        {
+          "topic_id": "ambiguity_proofs_precedence_indirect_left_recursion",
+          "number": "5",
+          "title": "Ambiguity Proofs, Precedence Layers & Indirect Left Recursion",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Ambiguous Grammar, Operator Precedence Grammar, Left Recursion Elimination",
+          "big_idea": "Proving ambiguity takes just one string with two parse trees — and removing hidden left recursion across multiple rules follows one foolproof ordered substitution loop.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.2.5-4.2.7 (Ambiguity, pp. 203-208) & Ch. 4.3.1-4.3.3 (Eliminating Ambiguity & Left Recursion, pp. 209-214)",
+          "how_gate_asks_it": "GATE loves asking: (1) which of 4 grammars enforces a weird custom precedence/associativity (e.g., `+` higher than `*`, or right-associative `-`), (2) whether a grammar is ambiguous (hint: look for $A \\to AA$ or two ways to derive $\\epsilon$!), and (3) what rules result after eliminating **indirect** left recursion under a specific non-terminal order.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Proving Ambiguity Formally (and Why It Is Undecidable)",
+              "body": "A CFG $G$ is **ambiguous** if there exists at least one terminal string $w \\in L(G)$ with **two distinct parse trees**. Equivalently, $w$ has **two distinct Leftmost Derivations (LMDs)** OR **two distinct Rightmost Derivations (RMDs)**. Notice a subtle trap: having both an LMD and an RMD for the same string does **NOT** prove ambiguity — they are just two orders of drawing the same tree!\n\nEven harder: there is **no general algorithm** that takes any arbitrary CFG and says 'yes, ambiguous' or 'no, unambiguous' — grammar ambiguity is **undecidable**. And some CFLs (called **inherently ambiguous** languages, like $\\{a^i b^j c^k : i = j \\text{ or } j = k\\}$) have *zero* unambiguous grammars!\n\nIn exams, you prove ambiguity constructively: hunt for a short witness string (like `id + id + id`, `ab`, or `a`), then write down two genuinely different LMDs (or draw two differently shaped parse trees)."
+            },
+            {
+              "type": "formula",
+              "title": "Precedence / Associativity Grammar Template & Left-Recursion Rule",
+              "latex": "$$A_i \\to A_j \\gamma \\;\\;(j < i) \\xrightarrow{\\text{substitute}} A_i \\to \\delta \\gamma, \\qquad A \\to A\\alpha \\mid \\beta \\iff A \\to \\beta A', \\; A' \\to \\alpha A' \\mid \\epsilon$$",
+              "meaning": "Algorithm 4.19 removes BOTH direct and indirect left recursion by ordering non-terminals $A_1, \\dots, A_n$, substituting earlier $A_j$ ($j < i$) into $A_i$'s leading position, and then applying the direct elimination rewrite to $A_i$.",
+              "variables": [
+                {
+                  "symbol": "$A_1, \\dots, A_n$",
+                  "meaning": "Arbitrary fixed ordering of all non-terminals in the grammar"
+                },
+                {
+                  "symbol": "$A_j \\gamma$",
+                  "meaning": "Production of $A_i$ starting with an earlier non-terminal $j < i$"
+                },
+                {
+                  "symbol": "$\\alpha, \\beta$",
+                  "meaning": "Recursive tails ($\\alpha$) and non-left-recursive base prefixes ($\\beta$)"
+                }
+              ],
+              "tip": "Assumes no cycles ($A \\Rightarrow^+ A$) and no $\\epsilon$-productions in the textbook proof — watch out when a hidden $\\epsilon$-rule exposes indirect left recursion!"
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Designing Custom Precedence & Proving Ambiguity",
+              "problem": "(a) Write an unambiguous grammar over `{id, +, ^, -, (, )}` where unary `-` has highest precedence, `^` is middle and **right-associative**, and `+` is lowest and **left-associative**. (b) Prove that $S \\to SS \\mid a \\mid \\epsilon$ is ambiguous.",
+              "walkthrough": [
+                "Layer non-terminals from **lowest precedence at the top (root)** to **highest precedence at the bottom (leaves)**: $E$ (for `+`), $P$ (for `^`), $U$ (for unary `-`), $F$ (for `(E)` and `id`).",
+                "Make `+` left-associative using **left recursion**: $E \\to E + P \\mid P$. Make `^` right-associative using **right recursion**: $P \\to U \\text{ ^ } P \\mid U$.",
+                "Add unary minus and atoms: $U \\to -U \\mid F$ and $F \\to (E) \\mid \\text{id}$. Check `id + -id ^ id ^ id`: parses unambiguously as `id + ((-id) ^ (id ^ id))`!",
+                "For (b), take the tiny witness string **`aa`** (even **`a`** works!). LMD 1: $S \\Rightarrow SS \\Rightarrow aS \\Rightarrow aa$. LMD 2: $S \\Rightarrow SS \\Rightarrow SSS \\Rightarrow aSS \\Rightarrow a\\epsilon S \\Rightarrow aa$ (or even simpler: $S \\Rightarrow a$ vs $S \\Rightarrow SS \\Rightarrow aS \\Rightarrow a$!). Two distinct LMDs prove ambiguity immediately."
+              ],
+              "answer": "(a) $E \\to E + P \\mid P,\\; P \\to U \\text{ ^ } P \\mid U,\\; U \\to -U \\mid F,\\; F \\to (E) \\mid \\text{id}$; (b) Witness `a` has two LMDs ($S \\Rightarrow a$ and $S \\Rightarrow SS \\Rightarrow aS \\Rightarrow a$).",
+              "takeaway": "Rule of thumb: **lowest precedence near $S$, highest near leaves**; **left recursion = left-associative**, **right recursion = right-associative**."
+            },
+            {
+              "type": "explain",
+              "heading": "Why Ordering Matters in Indirect Left Recursion (Algorithm 4.19)",
+              "body": "Sometimes a grammar hides left recursion across a loop of rules: `S` starts with `A`, and `A` starts with `S`. Neither rule looks left-recursive alone, yet expanding `S -> Aa -> Sda` loops forever!\n\nAlgorithm 4.19 kills every such loop systematically. Pick an order $A_1, A_2, \\dots, A_n$. For each $i$ from $1$ to $n$: (1) for each $j$ from $1$ to $i - 1$, replace every production $A_i \\to A_j \\gamma$ by $A_i \\to \\delta_1 \\gamma \\mid \\delta_2 \\gamma \\mid \\dots$ (substituting all current rules of $A_j$); (2) eliminate any **direct** left recursion among the current $A_i$ productions.\n\nNotice how the ordering you choose changes the resulting grammar's *shape* (and which non-terminal gets primed!), even though both orders generate the **exact same language**."
+            },
+            {
+              "type": "code",
+              "label": "Dragon Book Algorithm 4.19 — General Left-Recursion Removal",
+              "code": "Arrange nonterminals in some order A1, A2, ..., An.\nfor i = 1 to n:\n    for j = 1 to i - 1:\n        replace each production  Ai -> Aj γ\n        with  Ai -> δ1 γ | δ2 γ | ... | δk γ\n        where  Aj -> δ1 | δ2 | ... | δk  are ALL current Aj rules.\n    eliminate immediate left recursion among the Ai-productions."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Full Walkthrough of Dragon Book Example 4.19",
+              "problem": "Eliminate all left recursion from $S \\to Aa \\mid b$, $A \\to Ac \\mid Sd \\mid \\epsilon$ using the non-terminal order $(S, A)$, and verify strings up to length 4.",
+              "walkthrough": [
+                "`i = 1` (`S`): no earlier non-terminal ($j < 1$ is empty) and no direct left recursion in $S \\to Aa \\mid b$. Keep $S$ unchanged.",
+                "`i = 2` (`A`), `j = 1` (`S`): rule $A \\to Sd$ starts with earlier non-terminal $S$. Substitute $S \\to Aa \\mid b$ into $A \\to Sd$ to get $A \\to Aad \\mid bd$. Together with the other $A$-rules, $A$ is now: $A \\to Ac \\mid Aad \\mid bd \\mid \\epsilon$.",
+                "Now eliminate **direct** left recursion on $A$: recursive tails are $\\alpha_1 = c$ and $\\alpha_2 = ad$; base prefixes are $\\beta_1 = bd$ and $\\beta_2 = \\epsilon$.",
+                "Rewrite $A$ and introduce $A'$: $A \\to bdA' \\mid A'$ and $A' \\to cA' \\mid adA' \\mid \\epsilon$. Notice that $\\beta_2 A' = \\epsilon A' = A'$! (And Python verified both grammars produce the **exact same** 10 strings of length $\\le 4$: `{\"a\", \"ada\", \"adca\", \"b\", \"bda\", \"bdca\", \"ca\", \"cada\", \"cca\", \"ccca\"}`!)"
+              ],
+              "answer": "$S \\to Aa \\mid b$, $A \\to bdA' \\mid A'$, $A' \\to cA' \\mid adA' \\mid \\epsilon$.",
+              "takeaway": "Always double-check whether any rule has $\\beta = \\epsilon$ — it yields $A \\to A'$ cleanly without losing empty-base strings like `a` or `ca`!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Two rules can create hidden left recursion via a **nullable prefix**! In $A \\to BA \\mid a$ and $B \\to \\epsilon$, substituting $B = \\epsilon$ turns $A \\to BA$ into $A \\to A$ — an infinite loop! Always eliminate $\\epsilon$-rules or watch nullable prefixes carefully before applying Algorithm 4.19."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Eliminate all left recursion from $X \\to Y0 \\mid 1$, $Y \\to X1 \\mid 0$ using the ordering $(X, Y)$.",
+              "hint": "Keep $X$ as-is for `i = 1`, substitute $X$'s rules into $Y \\to X1$, and collect all recursive tails $\\alpha$ and non-recursive prefixes $\\beta$ of $Y$.",
+              "solution": "`i = 1`: $X \\to Y0 \\mid 1$ (unchanged). `i = 2`, substitute $X$ into $Y \\to X1$: $Y \\to Y01 \\mid 11 \\mid 0$. Eliminate direct left recursion ($\\alpha = 01$, $\\beta = 11, 0$): **$Y \\to 11Y' \\mid 0Y'$** and **$Y' \\to 01Y' \\mid \\epsilon$**. (Python verified identical language for all strings of length $\\le 5$!)"
+            }
+          ]
+        },
+        {
+          "topic_id": "left_factoring_first_follow_fixed_point_epsilon",
+          "number": "6",
+          "title": "Left Factoring, FIRST/FOLLOW Fixed-Point Proofs & Tricky ε-Cases",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Left Factoring, First and Follow, Epsilon Productions, Fixed-Point Computation",
+          "big_idea": "`FIRST` and `FOLLOW` are monotone growing sets — they always converge in finite passes — and nearly every exam slip happens when an `ε` quietly lets a token slip right through a nullable chain.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.3.4 (Left Factoring, pp. 214-216) & Ch. 4.4.2 (FIRST and FOLLOW, pp. 220-222)",
+          "how_gate_asks_it": "GATE gives small 3-to-5-production grammars packed with **nullable chains** ($S \\to ABCD$, where $A, B, C, D \\Rightarrow^* \\epsilon$) or **cyclic `FOLLOW` rules** ($A \\to BC, B \\to Ad, C \\to eA$), then asks for exact elements of `FIRST(S)` or `FOLLOW(B)` — or asks which left-factored form handles nested common prefixes.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Iterative Left Factoring (Algorithm 4.21)",
+              "body": "When two productions of $A$ start with the same prefix — say $A \\to abC \\mid abD \\mid aE \\mid f$ — a predictive parser looking at just 1 token (`a`) gets stuck. **Left factoring** extracts the **longest common prefix** $\\alpha$ shared by two or more alternatives, rewriting $A \\to \\alpha \\beta_1 \\mid \\alpha \\beta_2 \\mid \\gamma$ into $A \\to \\alpha A' \\mid \\gamma$ and $A' \\to \\beta_1 \\mid \\beta_2$.\n\nNotice one pass might not finish the job! In $A \\to abC \\mid abD \\mid aE \\mid f$, factoring the longest prefix `ab` between the first two rules yields $A \\to abA' \\mid aE \\mid f$ and $A' \\to C \\mid D$. Now `abA'` and `aE` still share `a`, so run a **second pass** to get $A \\to aA'' \\mid f$ and $A'' \\to bA' \\mid E$!"
+            },
+            {
+              "type": "formula",
+              "title": "Exact Monotone Fixed-Point Equations for FIRST & FOLLOW",
+              "latex": "$$\\operatorname{FOLLOW}(B) \\supseteq \\big(\\operatorname{FIRST}(\\beta)\\setminus\\{\\epsilon\\}\\big) \\;\\cup\\; \\begin{cases} \\operatorname{FOLLOW}(A) & \\text{if } \\epsilon \\in \\operatorname{FIRST}(\\beta) \\\\ \\emptyset & \\text{otherwise} \\end{cases}$$",
+              "meaning": "Both `FIRST` and `FOLLOW` are computed by least fixed-point iteration: start small (endmarker \\$ in `FOLLOW(S)`, terminals in their own `FIRST`), repeatedly apply every production rule to grow the sets, and stop when a full pass adds zero new elements.",
+              "variables": [
+                {
+                  "symbol": "$A \\to \\alpha B \\beta$",
+                  "meaning": "Every occurrence of non-terminal $B$ on the right-hand side of any production"
+                },
+                {
+                  "symbol": "$\\operatorname{FIRST}(\\beta)$",
+                  "meaning": "Leading terminals of the suffix $\\beta$ right after $B$ (equals $\\{\\epsilon\\}$ if $\\beta$ is empty)"
+                },
+                {
+                  "symbol": "$\\epsilon$",
+                  "meaning": "Nullability flag — triggers copying `FOLLOW(A)` into `FOLLOW(B)`, never inserted into `FOLLOW` itself"
+                }
+              ],
+              "tip": "Convergence proof (Knaster-Tarski intuition): sets only **grow** (monotonic), and the universe $\\Sigma \\cup \\{\\$, \\epsilon\\}$ is **finite**, so iteration MUST terminate in at most $|V| \\cdot (|\\Sigma| + 2)$ updates!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — The 4-Nullable Chain Trap (`S -> ABCD`)",
+              "problem": "Compute `FIRST` and `FOLLOW` for every non-terminal in:\n$S \\to ABCD$, $A \\to a \\mid \\epsilon$, $B \\to b \\mid \\epsilon$, $C \\to c \\mid D$, $D \\to d \\mid \\epsilon$.",
+              "walkthrough": [
+                "**`FIRST` sets** (careful — `C -> D` passes `ε` upward!): `FIRST(D) = {d, ε}`. Because $C \\to c \\mid D$, `FIRST(C) = {c} ∪ FIRST(D) = {c, d, ε}`. `FIRST(B) = {b, ε}`, `FIRST(A) = {a, ε}`.",
+                "For `S -> ABCD`: `A`, `B`, `C`, and `D` are **ALL** nullable! So `FIRST(S) = {a, b, c, d, ε}` (do NOT forget `ε`!).",
+                "**`FOLLOW` sets** (start with `FOLLOW(S)` $= \\{\\$\\}$): `D` sits at the end of `S -> ABCD`, so `FOLLOW(D)` gets \\$. Also, `D` sits at the end of `C -> D`, so `FOLLOW(C) ⊆ FOLLOW(D)`! Check `C` first: `C` is followed by `D`, so `FOLLOW(C)` gets `FIRST(D) \\ {ε} = {d}`, AND since `D` is nullable, `FOLLOW(S)` $= \\{\\$\\}$ $\\implies$ `FOLLOW(C)` $= \\{d, \\$\\}$!",
+                "Because `C -> D` copies `FOLLOW(C)` into `FOLLOW(D)`, **`FOLLOW(D)` $= \\{d, \\$\\}$** too! (Many students forget `d` can follow `D` via `S -> ABCD =>* CD => DD => dd`!)",
+                "`B` is followed by `CD`: `FIRST(CD) = {c, d, ε}` (nullable!), so `FOLLOW(B)` $= \\{c, d, \\$\\}$. `A` is followed by `BCD`: `FIRST(BCD) = {b, c, d, ε}`, so `FOLLOW(A)` $= \\{b, c, d, \\$\\}$."
+              ],
+              "answer": "`FIRST`: `S={a,b,c,d,ε}`, `A={a,ε}`, `B={b,ε}`, `C={c,d,ε}`, `D={d,ε}`. `FOLLOW`: `S={`\\$`}`, `A={b,c,d,`\\$`}`, `B={c,d,`\\$`}`, `C={d,`\\$`}`, `D={d,`\\$`}`.",
+              "takeaway": "Hidden indirect nullability (`C -> D`, `D -> ε`) silently copies `d` right into **`FOLLOW(D)`** — verify every production once more after the first pass!"
+            },
+            {
+              "type": "explain",
+              "heading": "Cyclic `FOLLOW` Dependencies — Why 1 Pass Is Never Enough",
+              "body": "In simple arithmetic grammars, computing `FOLLOW` top-down from $S$ finishes in a single sweep. Real exam grammars include **mutual tail recursion**, like $A \\to BC$, $B \\to Ad \\mid \\epsilon$, $C \\to eA \\mid \\epsilon$: `FOLLOW(A)` pushes into `FOLLOW(B)`, which pushes back into `FOLLOW(A)`!\n\nIf you stop after one sweep, whichever rule you visited second never feeds back into the rule you visited first. Always write down a clean pass table (Pass 1, Pass 2, Pass 3) and **stop only after a complete pass adds zero symbols** to any set."
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Cyclic `FOLLOW` Fixed-Point Table",
+              "problem": "Compute `FIRST` and `FOLLOW` until convergence for:\n$S \\to Aa \\mid b$, $A \\to BC \\mid c$, $B \\to Ad \\mid \\epsilon$, $C \\to eA \\mid \\epsilon$.",
+              "walkthrough": [
+                "First find `FIRST` iteratively: `FIRST(C) = {e, ε}`, `FIRST(B)` needs `FIRST(A)`, and `FIRST(A)` needs `FIRST(B)`! Seed `FIRST(A) = {c}`, `FIRST(B) = {ε}`. Pass 1: `A -> BC` adds `FIRST(B)\\{ε}` (none) + `FIRST(C) = {e, ε}` $\\to$ `FIRST(A) = {c, e, ε}`. Pass 2: `B -> Ad` adds `FIRST(A)\\{ε} = {c, e}` and (since `A` is nullable!) **`d`** $\\to$ `FIRST(B) = {c, d, e, ε}`. Pass 3: `A -> BC` adds `d` to `FIRST(A)` $\\to$ `FIRST(A) = {c, d, e, ε}`. Converged!",
+                "Now trace **`FOLLOW` pass by pass**: Init `FOLLOW(S)` $= \\{\\$\\}$.",
+                "**Pass 1**: `S -> Aa` gives `FOLLOW(A) = {a}`. `A -> BC` gives `FOLLOW(B) ⊇ FIRST(C)\\{ε} ∪ FOLLOW(A) = {e, a}` and `FOLLOW(C) ⊇ FOLLOW(A) = {a}`. `B -> Ad` adds **`d`** to `FOLLOW(A) = {a, d}`! `C -> eA` adds `FOLLOW(C) ⊇ {a, d}`.",
+                "**Pass 2**: Now that `FOLLOW(A) = {a, d}`, re-check `A -> BC`: both `FOLLOW(B)` and `FOLLOW(C)` absorb `d` $\\implies$ `FOLLOW(B) = {a, d, e}`, `FOLLOW(C) = {a, d}`. **Pass 3**: zero changes anywhere — fixed point reached!"
+              ],
+              "answer": "`FIRST`: `S={a,b,c,d,e}`, `A,B={c,d,e,ε}`, `C={e,ε}`. `FOLLOW`: `S={`\\$`}`, `A={a,d}`, `B={a,d,e}`, `C={a,d}`.",
+              "takeaway": "Wait — did you catch `d ∈ FIRST(B)`?! Because `A` derives `ε` via `A -> BC -> εε`, `B -> Ad` starts directly with **`d`**! Python caught it cleanly too."
+            },
+            {
+              "type": "table",
+              "heading": "Why Each Iteration Step Works (Fixed-Point Sanity Check)",
+              "headers": [
+                "Property",
+                "Guaranteed?",
+                "Why It Matters on Exams"
+              ],
+              "rows": [
+                [
+                  "Order of visiting rules affects final answer?",
+                  "NO (same least fixed point)",
+                  "Pick any order; just repeat until no set grows"
+                ],
+                [
+                  "`$` enters `FIRST(A)`?",
+                  "NO (unless `$` is a terminal)",
+                  "`$` belongs exclusively in `FOLLOW` sets"
+                ],
+                [
+                  "`ε` enters `FOLLOW(A)`?",
+                  "NEVER",
+                  "If you write `ε` in `FOLLOW`, erase it instantly"
+                ],
+                [
+                  "Stopping when 1 pass adds nothing",
+                  "Exact termination",
+                  "Guarantees zero missed cyclic propagations"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compute `FIRST` and `FOLLOW` for every non-terminal in:\n$S \\to ABd$, $A \\to aA \\mid \\epsilon$, $B \\to bB \\mid C$, $C \\to c \\mid \\epsilon$.",
+              "hint": "Check whether `B` is nullable (via `B -> C -> ε`) before deciding which tokens belong in `FIRST(S)` and `FOLLOW(A)`!",
+              "solution": "`FIRST(C) = {c, ε}`, `FIRST(B) = {b, c, ε}` (nullable via `C`!), `FIRST(A) = {a, ε}`, `FIRST(S) = {a, b, c, d}`. `FOLLOW(S)` $= \\{\\$\\}$. From `S -> ABd`: `FOLLOW(B) = {d}`, `FOLLOW(C) = FOLLOW(B) = {d}`, and `FOLLOW(A) = FIRST(Bd) \\ {ε} = {b, c, d}` (not nullable because of `d`, so \\$ does NOT enter `FOLLOW(A)`!)."
+            }
+          ]
         },
         {
           "topic_id": "top_down_recursive_descent_ll1",
-          "number": "3",
+          "number": "7",
           "title": "Top-Down Parsing: Recursive Descent & LL(1) Parsing",
           "difficulty": "Core Exam",
           "est_minutes": 14,
@@ -711,6 +1178,23 @@
               "type": "explain",
               "heading": "What LL(1) Means & Building Parsing Table M[A, a]",
               "body": "The name **`LL(1)`** decodes neatly: the first **L** scans input **L**eft-to-right, the second **L** constructs a **L**eftmost derivation, and **(1)** peeks at **1** lookahead token at a time. A grammar is LL(1) if and only if every cell `M[A, a]` of its parsing table holds **at most one** production.\n\nFilling `M[A, a]` takes two easy rules for each production $A \\to \\alpha$: (1) for every terminal $a \\in \\text{FIRST}(\\alpha)$ (ignoring $\\epsilon$), write $A \\to \\alpha$ in cell `M[A, a]`. (2) If $\\alpha$ can derive $\\epsilon$ ($\\epsilon \\in \\text{FIRST}(\\alpha)$), write $A \\to \\alpha$ in cell `M[A, b]` for every $b \\in \\text{FOLLOW}(A)$ (including \\$ if present).\n\nEquivalently, for any two alternatives $A \\to \\alpha \\mid \\beta$: $\\text{FIRST}(\\alpha) \\cap \\text{FIRST}(\\beta) = \\emptyset$, both cannot derive $\\epsilon$, and if $\\alpha \\Rightarrow^* \\epsilon$ then $\\text{FIRST}(\\beta) \\cap \\text{FOLLOW}(A) = \\emptyset$. Just like LR parsers, LL(1) has the **viable-prefix (valid-prefix) property**: it detects a syntax error the instant the next token cannot legally extend the prefix seen so far."
+            },
+            {
+              "type": "formula",
+              "title": "LL(1) Parsing Table Conditions (Zero Collisions Rule)",
+              "latex": "$$A \\to \\alpha \\mid \\beta \\text{ is } LL(1) \\iff \\operatorname{FIRST}(\\alpha)\\cap\\operatorname{FIRST}(\\beta)=\\emptyset \\;\\land\\; \\big(\\alpha\\Rightarrow^*\\epsilon \\Rightarrow \\operatorname{FIRST}(\\beta)\\cap\\operatorname{FOLLOW}(A)=\\emptyset\\big)$$",
+              "meaning": "Every cell `M[A, a]` holds at most one rule when competing alternatives never share a starting terminal — and whenever one alternative can disappear ($\\epsilon$), the other cannot start with any token allowed immediately after $A$.",
+              "variables": [
+                {
+                  "symbol": "$M[A, a]$",
+                  "meaning": "LL(1) table entry for non-terminal $A$ on lookahead terminal $a$"
+                },
+                {
+                  "symbol": "$\\alpha, \\beta$",
+                  "meaning": "Distinct right-hand sides for the same non-terminal $A$ (never BOTH nullable!)"
+                }
+              ],
+              "tip": "Productions deriving $\\epsilon$ NEVER get an $\\epsilon$-column — insert them in `M[A, b]` for every $b \\in \\operatorname{FOLLOW}(A)$ (including endmarker \\$)."
             },
             {
               "type": "callout",
@@ -817,11 +1301,235 @@
               "solution": "`FIRST(A) = {c, ε}`, `FOLLOW(A) = {a}` (since `a` follows `A` in `S -> Aa`). For `S`: `FIRST(Aa) = {a, c}`, `FIRST(b) = {b}` — disjoint! For `A`: `FIRST(c) = {c}` and `FOLLOW(A) = {a}` — disjoint! Filled cells (all unique, so **YES, it IS LL(1)**): `M[S, a] = S -> Aa`, `M[S, c] = S -> Aa`, `M[S, b] = S -> b`, `M[A, c] = A -> c`, `M[A, a] = A -> ε`."
             }
           ],
-          "how_gate_asks_it": "GATE tests LL(1) in two classic styles: (1) give 4 grammars and ask which one IS (or is NOT) LL(1) — check left recursion, common prefixes, and `ε`-conflicts first to eliminate options in seconds; and (2) ask how many entries or which exact cell of `M[A, a]` has a conflict, or which derivation order (leftmost!) LL(1) produces."
+          "how_gate_asks_it": "GATE tests LL(1) in two classic styles: (1) give 4 grammars and ask which one IS (or is NOT) LL(1) — check left recursion, common prefixes, and `ε`-conflicts first to eliminate options in seconds; and (2) ask how many entries or which exact cell of `M[A, a]` has a conflict, or which derivation order (leftmost!) LL(1) produces.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.4.1 & 4.4.3-4.4.4 (Recursive Descent & LL(1) Parsing Tables, pp. 217-228)"
+        },
+        {
+          "topic_id": "recursive_descent_backtracking_left_recursion_loops",
+          "number": "8",
+          "title": "Recursive Descent Code, Backtracking Costs & Infinite Loops",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Recursive Descent Parsing, Backtracking, Left Recursion, Associativity in Top-Down",
+          "big_idea": "Recursive descent writes the grammar directly as mutually recursive functions — fast $O(n)$ without backtracking, exponential $O(2^n)$ with naive backtracking, and instant stack overflow on left recursion.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.4.1 (Recursive-Descent Parsing, pp. 217-220) & Ch. 5.4.4 (Eliminating Left Recursion from SDTs, pp. 328-331)",
+          "how_gate_asks_it": "GATE gives a small C-like recursive descent parser and asks (1) what language it recognizes or what happens on a malformed input, (2) why a backtracking parser slows exponentially on nested rules, or (3) how to keep **left-associativity** (e.g., `10 - 3 - 2 = 5`, NOT `9`!) after eliminating left recursion.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Translating Grammar Rules Straight into Parser Functions",
+              "body": "A **recursive-descent parser** is the cleanest hand-written parser in computer science: create one function `parseA()` for every non-terminal `A`, and keep one global `lookahead` token plus a helper `match(t)` that verifies `lookahead == t` and advances to the next token.\n\nWhen `A` has alternatives chosen cleanly by disjoint lookahead tokens (no backtracking needed!), it is called a **predictive recursive-descent parser**. Every call either consumes input tokens or immediately returns on an $\\epsilon$-rule — reading an input of length $n$ in linear **$O(n)$** time (assuming bounded rule overhead) and stack depth bounded by parse-tree height."
+            },
+            {
+              "type": "formula",
+              "title": "Backtracking Worst-Case Cost vs Predictive LL(1) Time",
+              "latex": "$$T_{\\text{backtrack}}(n) = O(k^n) \\text{ (worst case)}, \\qquad T_{\\text{predictive LL(1)}}(n) = O(n)$$",
+              "meaning": "Without disjoint lookaheads, a backtracking parser tries up to $k$ alternatives at each recursion point and rewinds input on failure — blowing up exponentially. Predictive LL(1) chooses the unique rule in $O(1)$ per step, finishing in linear time.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Number of input tokens"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Branching factor (number of overlapping alternatives per non-terminal)"
+                }
+              ],
+              "tip": "Watch the sneaky **order-of-alternatives** bug in backtracking parsers: for $S \\to cAd$, $A \\to ab \\mid a$ on input `cad`, trying `ab` first succeeds then fails at `d`, rewinds to `a`, matches `a`, then matches `d`!"
+            },
+            {
+              "type": "code",
+              "label": "Complete Predictive Recursive Descent Parser (Arithmetic Expressions)",
+              "code": "void match(Token t) {\n    if (lookahead == t) lookahead = nextToken();\n    else error(\"syntax error\");\n}\nvoid E()  { T(); Eprime(); }\nvoid Eprime() {\n    if (lookahead == '+')      { match('+'); T(); Eprime(); }\n    else if (lookahead == '-') { match('-'); T(); Eprime(); }\n    /* else: ε-production (return only if lookahead in {')', '$'}) */\n}\nvoid T()  { F(); Tprime(); }\nvoid Tprime() {\n    if (lookahead == '*')      { match('*'); F(); Tprime(); }\n    /* else: ε-production */\n}\nvoid F() {\n    if (lookahead == '(')      { match('('); E(); match(')'); }\n    else if (lookahead == ID)  { match(ID); }\n    else error(\"expected id or '('\");\n}"
+            },
+            {
+              "type": "example",
+              "title": "Example 8.1 — Tracing Infinite Left Recursion & Backtracking Rewind",
+              "problem": "(a) Trace the call stack when running naive recursive descent on `E -> E - T | T` for input `9 - 5`. (b) Trace Dragon Book's backtracking example `S -> cAd`, `A -> ab | a` on input `cad`.",
+              "walkthrough": [
+                "In (a), `main()` calls `E()` with `lookahead = 9`. The very first line of `E()` (for rule `E -> E - T`) calls `E()` **again** before calling `match()`! Call 2 calls `E()`, Call 3 calls `E()`, ... Input pointer **never moves off `9`**, exhausting stack frames until **stack overflow**.",
+                "Even indirect left recursion crashes the same way: for `A -> Ba`, `B -> Ac`, `A()` calls `B()` calls `A()` forever with `lookahead` frozen at token 0!",
+                "In (b), start at `S()`, match `c` (input ptr now at `a`), call `A()`. Try alternative 1 (`A -> ab`): match `a`, match `b` (ptr now at `d`). Return to `S()`, try `match('d')` — **it matches!** Now wait: what if input were `cabd`? Works immediately. On **`cad`**, `match('b')` fails at `d`!",
+                "So `A()` rewinds the input pointer back to `a` and tries alternative 2 (`A -> a`): matches `a`, returns to `S()`, and `match('d')` succeeds! Notice the rewind penalty — nested copies multiply rewinds exponentially."
+              ],
+              "answer": "(a) Infinite call cycle `E() -> E() -> E() -> ...` with 0 tokens consumed (stack overflow); (b) Backtracks from failed `A -> ab` to `A -> a`, then matches `d`.",
+              "takeaway": "A function can safely recurse only *after* consuming at least 1 token (or descending into a strictly lower non-terminal)."
+            },
+            {
+              "type": "explain",
+              "heading": "Warning: Right-Recursive Rewrite Flips Parse-Tree Associativity!",
+              "body": "When you eliminate left recursion from `E -> E - T | T` into `E -> T E'`, `E' -> - T E' | ε`, you stop infinite loops — **but you also flip the tree shape!** A naive bottom-up calculation on the right-leaning tree groups `10 - 3 - 2` as `10 - (3 - 2) = 9`, which is **mathematically wrong**!\n\nTo keep **left-associativity** (`(10 - 3) - 2 = 5`) inside recursive descent, pass the running total **forward as a parameter** (an inherited attribute!): `Eprime(acc)` computes `acc - T()` *before* calling `Eprime(acc - T())`, and returns `acc` on the $\\epsilon$-branch. In C, that even turns straight into a fast `while` loop (`int val = T(); while (lookahead == '-') { match('-'); val -= T(); }`)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 8.2 — Keeping `10 - 3 - 2 = 5` in Predictive Recursive Descent",
+              "problem": "Trace `int E()` with accumulator `int Eprime(int acc)` on input `10 - 3 - 2` and compare with naive right-recursive evaluation.",
+              "walkthrough": [
+                "Naive right-recursive returns `10 - (3 - 2)`: `T(10)=10`, inner `E'` computes `3 - 2 = 1`, outer returns `10 - 1 = 9` (**WRONG** — subtraction is left-associative!).",
+                "With accumulator `acc`: `E()` calls `T()` $\\to$ `10`, then calls `Eprime(10)`.",
+                "`Eprime(10)` sees `-`, matches `-`, calls `T()` $\\to$ `3`, computes **`10 - 3 = 7`**, and tail-calls `Eprime(7)`.",
+                "`Eprime(7)` sees `-`, matches `-`, calls `T()` $\\to$ `2`, computes **`7 - 2 = 5`**, and tail-calls `Eprime(5)`. At endmarker \\$, `Eprime(5)` returns **`5`**!"
+              ],
+              "answer": "Accumulator trace returns **`5`** (correct left-associative result); naive right-recursion returns `9` (wrong!).",
+              "takeaway": "Tail-recursion with an accumulator parameter `Eprime(acc)` turns right-recursive syntax back into left-associative math — and compiles to a simple `while` loop."
+            },
+            {
+              "type": "callout",
+              "label": "Tip",
+              "body": "Always check the `else` branch of a nullable rule like `Eprime()`: do not silently accept garbage! Check `if (lookahead == ')' || lookahead == EOF) return; else error();` (where `EOF` represents endmarker \\$) — otherwise `10 + 3 xyz` pretends parsing succeeded on `10 + 3`."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A student implements `S -> aSb | ab` using recursive descent: `if (la=='a') { match('a'); S(); match('b'); } else if (la=='a') { match('a'); match('b'); }`. What goes wrong on input `ab` (even ignoring the dead second branch)?",
+              "hint": "Trace every call on input `a b`! Does the parser have a base case when `lookahead` is `'b'`?",
+              "solution": "First `S()` matches `'a'`, leaving `lookahead = 'b'`, and calls `S()` recursively. The inner `S()` checks `la == 'a'` (false!) — there is **no `else` branch for `'b'`**! Without left-factoring (`S -> aS'`, `S' -> Sb | b`), the parser **errors out** on `'ab'` (and in fact fails on *every* string in $a^n b^n$!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "ll1_disjointness_error_recovery_dangling_else",
+          "number": "9",
+          "title": "LL(1) Disjointness Theorems, Panic-Mode Recovery & Dangling Else",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Ll Parser, First and Follow, Error Recovery, Dangling Else, Panic Mode",
+          "big_idea": "LL(1) reduces to one airtight disjointness theorem per non-terminal — and when real code has syntax errors, panic-mode sync sets let the parser skip just enough tokens to keep catching later bugs.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.3.2 (Dangling Else, pp. 210-212), Ch. 4.4.3 (LL(1) Grammars, pp. 221-225) & Ch. 4.4.5 (Error Recovery, pp. 228-231)",
+          "how_gate_asks_it": "GATE tests subtle LL(1) edge cases: (1) a grammar where `FIRST(α) ∩ FIRST(β) = ∅` holds, yet it **still fails LL(1)** because `α` is nullable and `FIRST(β) ∩ FOLLOW(A) ≠ ∅`, (2) why dangling-else fails even after left-factoring (and how `matched`/`open` resolves it unambiguously), and (3) how **sync** entries work in panic-mode recovery.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The Exact LL(1) Disjointness Theorem (All 3 Conditions Unified)",
+              "body": "A grammar $G$ is **LL(1)** if and only if for every non-terminal $A$ with any two distinct productions $A \\to \\alpha \\mid \\beta$, three things hold: (1) no terminal appears in both `FIRST(α)` and `FIRST(β)`, (2) **at most one** of $\\alpha$ and $\\beta$ can derive $\\epsilon$, and (3) if $\\alpha \\Rightarrow^* \\epsilon$, then `FIRST(β)` and `FOLLOW(A)` must be disjoint (and symmetrically if $\\beta \\Rightarrow^* \\epsilon$).\n\nWhy does condition (2) matter? If *both* $\\alpha \\Rightarrow^* \\epsilon$ and $\\beta \\Rightarrow^* \\epsilon$, then `A` can vanish in two different ways — making `M[A, b]` hold both rules for every `b ∈ FOLLOW(A)` (and making the grammar ambiguous!). Notice all three conditions collapse cleanly into **one single formula**: compare `FIRST(α · FOLLOW(A))` against `FIRST(β · FOLLOW(A))`!"
+            },
+            {
+              "type": "formula",
+              "title": "Unified LL(1) Disjointness Criterion (Theorem 4.4.3)",
+              "latex": "$$A \\to \\alpha \\mid \\beta \\text{ is } LL(1) \\iff \\operatorname{FIRST}\\big(\\alpha \\cdot \\operatorname{FOLLOW}(A)\\big) \\cap \\operatorname{FIRST}\\big(\\beta \\cdot \\operatorname{FOLLOW}(A)\\big) = \\emptyset$$",
+              "meaning": "The lookahead set that triggers rule $A \\to \\alpha$ (when followed by any legal token in `FOLLOW(A)`) must share zero terminals with the lookahead set triggering $A \\to \\beta$ — automatically enforcing disjoint `FIRST`s, at-most-one nullable rule, and disjoint `FIRST`/`FOLLOW`!",
+              "variables": [
+                {
+                  "symbol": "$\\alpha, \\beta$",
+                  "meaning": "Any two distinct RHS alternatives for the same non-terminal $A$"
+                },
+                {
+                  "symbol": "$\\operatorname{FOLLOW}(A)$",
+                  "meaning": "Set of terminals (plus $\\$$) allowed immediately after $A$ (always non-empty for reachable $A$)"
+                },
+                {
+                  "symbol": "$\\operatorname{FIRST}(\\alpha \\cdot \\operatorname{FOLLOW}(A))$",
+                  "meaning": "Equals `FIRST(α)` if $\\alpha$ is not nullable, else `(FIRST(α) \\ {ε}) ∪ FOLLOW(A)`"
+                }
+              ],
+              "tip": "If two rules are BOTH nullable, `FOLLOW(A)` sits in both sets — and since `FOLLOW(A)` is non-empty for every reachable non-terminal, their intersection is never empty!"
+            },
+            {
+              "type": "example",
+              "title": "Example 9.1 — Catching a Subtle Nullable LL(1) Failure",
+              "problem": "Test whether $S \\to Aa \\mid b$, $A \\to Bc \\mid d \\mid \\epsilon$, $B \\to b \\mid \\epsilon$ is LL(1) using the unified criterion.",
+              "walkthrough": [
+                "Compute `FIRST`: `FIRST(B) = {b, ε}`. Since `B` is nullable, `FIRST(Bc) = {b, c}`! So `FIRST(A) = {b, c, d, ε}` (check all 3 alternatives of `A` first: `FIRST(Bc) = {b, c}`, `FIRST(d) = {d}`, `FIRST(ε) = {ε}`).",
+                "Compute `FOLLOW`: `FOLLOW(S)` $= \\{\\$\\}$, `FOLLOW(A) = {a}` (from `S -> Aa`), `FOLLOW(B) = {c}` (from `A -> Bc`).",
+                "Check **`A`'s three rules**: `FIRST(Bc·{a}) = {b, c}`, `FIRST(d·{a}) = {d}`, `FIRST(ε·{a}) = {a}`. All pairwise intersections are **empty** — `A` is fine!",
+                "Now check **`S`'s two rules** (`S -> Aa` and `S -> b`): $\\operatorname{FIRST}(Aa\\{\\$\\}) = \\{b, c, d, a\\}$ (because `A` is nullable, `a` peeks through!) and $\\operatorname{FIRST}(b\\{\\$\\}) = \\{b\\}$. Their intersection is **`{b}`** $\\ne \\emptyset$! Cell `M[S, b]` holds **both** `S -> Aa` and `S -> b`!"
+              ],
+              "answer": "**NOT LL(1)** — collision at `M[S, b]` containing both `S -> Aa` and `S -> b` (caused by `b` hiding inside `B` inside `A`!).",
+              "takeaway": "Always expand `FIRST` through *every* nested nullable non-terminal — `b` sat two hops away inside `B -> b`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Dangling-Else: Why Left-Factoring Still Fails LL(1)",
+              "body": "Consider the classic C `if-then-else` grammar: $S \\to iEtS \\mid iEtSeS \\mid a$, $E \\to b$. Left-factoring the shared prefix `iEtS` gives $S \\to iEtSS' \\mid a$ and $S' \\to eS \\mid \\epsilon$. Notice there is **no left recursion** and **no common prefix** left!\n\nYet build the LL(1) table and watch cell **`M[S', e]`**: `S' -> eS` enters `M[S', e]` because `e ∈ FIRST(eS)`, AND `S' -> ε` **also** enters `M[S', e]` because `e ∈ FOLLOW(S) = FOLLOW(S')`! In plain English, seeing `else` after the inner `if`, the grammar cannot decide whether that `else` closes the inner `if` (pick `eS`) or skips out to close the outer `if` (pick `ε`).\n\nIn real compilers (like GCC and Python parsers), we break the tie manually by choosing `S' -> eS` (binding every `else` to the **nearest unmatched `if`**). And to prove the language itself is unambiguous, rewrite `stmt` into `matched_stmt` (every `if` has an `else`) and `open_stmt` (at least one unmatched `if`)!"
+            },
+            {
+              "type": "explain",
+              "heading": "Error Recovery in Predictive LL(1) Parsing — Panic Mode & Sync Sets",
+              "body": "A great compiler does not crash on the very first missing semicolon — it reports the mistake, **recovers cleanly**, and keeps finding remaining bugs in the same compile! In LL(1) table parsing, **panic-mode recovery** fills selected blank error cells with the keyword **`synch`** (synchronizing token).\n\nDragon Book heuristic: put every token in **`FOLLOW(A)`** into `A`'s synchronizing set (plus high-level delimiters like `;` and keywords like `if`/`while` if helpful). At runtime, when `M[A, a]` is **blank (error)**, **skip input tokens** until a token in `synch(A)` arrives. When `M[A, a]` is **`synch`**, **pop non-terminal `A`** from the stack and resume parsing! (If `a` on input mismatches a terminal `t` on stack top, pop `t` and emit an error — pretending `t` was inserted.)"
+            },
+            {
+              "type": "table",
+              "heading": "LL(1) Panic-Mode Table With `synch` Entries (Expression Grammar)",
+              "headers": [
+                "Non-terminal",
+                "`id`",
+                "`+`",
+                "`*`",
+                "`(`",
+                "`)`",
+                "$\\text{\\$}$"
+              ],
+              "rows": [
+                [
+                  "`E`",
+                  "`E -> TE'`",
+                  "—",
+                  "—",
+                  "`E -> TE'`",
+                  "`synch`",
+                  "`synch`"
+                ],
+                [
+                  "`E'`",
+                  "—",
+                  "`E' -> +TE'`",
+                  "—",
+                  "—",
+                  "`E' -> ε`",
+                  "`E' -> ε`"
+                ],
+                [
+                  "`T`",
+                  "`T -> FT'`",
+                  "`synch`",
+                  "—",
+                  "`T -> FT'`",
+                  "`synch`",
+                  "`synch`"
+                ],
+                [
+                  "`T'`",
+                  "—",
+                  "`T' -> ε`",
+                  "`T' -> *FT'`",
+                  "—",
+                  "`T' -> ε`",
+                  "`T' -> ε`"
+                ],
+                [
+                  "`F`",
+                  "`F -> id`",
+                  "`synch`",
+                  "`synch`",
+                  "`F -> (E)`",
+                  "`synch`",
+                  "`synch`"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 9.2 — Panic-Mode Recovery Trace on `+ id * + id`",
+              "problem": "Using the `synch` table above (adapted from Dragon Book Fig. 4.22), trace how panic-mode LL(1) recovers from the broken input `+ id * + id` \\$.",
+              "walkthrough": [
+                "Start: Stack `E` \\$, Input `+ id * + id` \\$. Cell `M[E, +]` is **blank (error)** $\\to$ report an error and **skip input token `+`**. Remaining input is `id * + id` \\$.",
+                "Stack `E` \\$ expands `E -> TE' -> FT'E' -> id T'E'`, matching `id`. Stack is `T' E'` \\$, Input `* + id` \\$.",
+                "Cell `M[T', *]` expands `T' -> *FT'`, matching `*`. Now Stack is **`F T' E'`** \\$, Input is **`+ id`** \\$.",
+                "Cell `M[F, +]` is **`synch`** (since `+ ∈ FOLLOW(F)`!) $\\to$ emit error 'missing operand', **pop `F`** (leaving `+` in the input!). Now `M[T', +] = T' -> ε` pops `T'`, `M[E', +] = E' -> +TE'` matches `+` and `id`, reduces `ε` on \\$, and finishes cleanly!"
+              ],
+              "answer": "Skips stray leading `+` (blank cell), pops missing `F` on `synch` at `M[F, +]`, and finishes parsing `+ id` cleanly!",
+              "takeaway": "**Blank cell = skip input token**; **`synch` cell = pop non-terminal from stack** — that two-rule recovery handles both extra tokens and missing operands!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Check whether $S \\to aB \\mid \\epsilon$, $B \\to bC \\mid \\epsilon$, $C \\to c$ is LL(1). Be careful with `S -> aB | ε` — compute every cell of `M[S, ·]`, `M[B, ·]`, and `M[C, ·]`.",
+              "hint": "Find `FOLLOW(S)`, `FOLLOW(B)`, and check if `a` clashes with \\$ (or if `b` clashes with \\$)!",
+              "solution": "`FIRST(C) = {c}`, `FIRST(B) = {b, ε}`, `FIRST(S) = {a, ε}`. `FOLLOW(S)` $= \\{\\$\\}$, `FOLLOW(B) = FOLLOW(S)` $= \\{\\$\\}$, `FOLLOW(C) = FOLLOW(B)` $= \\{\\$\\}$. Check rules: for `S`, `FIRST(aB` $\\cdot \\{\\$\\})$ $= \\{a\\}$ vs `FIRST(`$\\epsilon \\cdot \\{\\$\\})$ $= \\{\\$\\}$ (disjoint!). For `B`, `FIRST(bC` $\\cdot \\{\\$\\})$ $= \\{b\\}$ vs `FIRST(`$\\epsilon \\cdot \\{\\$\\})$ $= \\{\\$\\}$ (disjoint!). For `C`, single rule `M[C, c] = C -> c`. **YES, it IS LL(1)** (5 unique cells: `M[S,a]`, `M[S,`\\$`]`, `M[B,b]`, `M[B,`\\$`]`, `M[C,c]`)!"
+            }
+          ]
         },
         {
           "topic_id": "bottom_up_lr_parsers_hierarchy",
-          "number": "4",
+          "number": "10",
           "title": "Bottom-Up Parsing: LR(0), SLR(1), LALR(1), CLR(1) & Operator Precedence",
           "difficulty": "High-Scoring",
           "est_minutes": 18,
@@ -861,6 +1569,23 @@
               "type": "explain",
               "heading": "CLR(1) Lookaheads, LALR(1) State Merging & the Power Hierarchy",
               "body": "Sometimes `FOLLOW(A)` is still too broad — a terminal `=` might follow `A` *somewhere* in the grammar, yet NOT in the specific state we are standing in! **CLR(1)** (Canonical LR(1)) fixes this by tagging every item with its **exact valid 1-token lookahead**: `[A -> α • β, a]`. During closure of `[A -> α • B β, a]`, each added `[B -> • γ, b]` gets lookahead $b \\in \\text{FIRST}(\\beta a)$. That makes CLR(1) super powerful, but tracking lookaheads splits similar states apart, exploding table size!\n\n**LALR(1)** (Look-Ahead LR, used by `yacc`/`bison`) shrinks CLR(1) back down to the exact size of LR(0)/SLR(1) by **merging CLR(1) states that share the same LR(0) core** (same items, ignoring lookaheads) and taking the union of their lookahead sets.\n\nCrucial theorem: merging two states with the same LR(0) core **CAN introduce a brand-new Reduce-Reduce (R-R) conflict**, but **can NEVER introduce a new Shift-Reduce (S-R) conflict**! Why? Suppose the merged state had a shift on `a` and a reduce `[B -> β •, a]`. Because merged states share the *exact same* LR(0) core, the original CLR(1) state that held `[B -> β •, a]` *already* had the shift item on `a` — so CLR(1) would already have had that S-R conflict!"
+            },
+            {
+              "type": "formula",
+              "title": "LR Parser Power & Canonical State-Count Hierarchy",
+              "latex": "$$LR(0) \\subsetneq SLR(1) \\subsetneq LALR(1) \\subsetneq CLR(1), \\qquad |LR(0)| = |SLR(1)| = |LALR(1)| \\le |CLR(1)|$$",
+              "meaning": "Grammar recognition power grows strictly from LR(0) to CLR(1), yet SLR(1) and LALR(1) keep the exact same smaller DFA state count as LR(0). Merging CLR(1) states by core can introduce new R-R conflicts, never new S-R conflicts.",
+              "variables": [
+                {
+                  "symbol": "$|P|$",
+                  "meaning": "Number of canonical LR(0) item-set states (shared by SLR(1) and LALR(1))"
+                },
+                {
+                  "symbol": "$\\subsetneq$",
+                  "meaning": "Strict inclusion of grammar classes (all 3 LR(1) parsers still cover ALL DCFLs!)"
+                }
+              ],
+              "tip": "Famous GATE trap: **`LL(1)` is a subset of `CLR(1)`, NOT of `SLR(1)` or `LALR(1)`!**"
             },
             {
               "type": "callout",
@@ -953,11 +1678,277 @@
               "solution": "(a) **SLR(1) = 12 states** and **LALR(1) = 12 states** (both use the exact same LR(0) cores as the 12-state LR(0) automaton). (b) **Only Reduce-Reduce (R-R) conflicts** can appear — merging identical LR(0) cores can NEVER introduce a new Shift-Reduce (S-R) conflict."
             }
           ],
-          "how_gate_asks_it": "LR parsing is a guaranteed GATE goldmine (20+ PYQs). Expect: (1) instant NAT questions giving LR(0) and CLR(1) state counts and asking for LALR(1) states, (2) True/False MCQs about `LL(1) ⊂ SLR(1)` (false!) and whether LALR merging can cause S-R conflicts (false!), and (3) identifying a conflict inside one exact item set or checking if a grammar is an operator-precedence grammar."
+          "how_gate_asks_it": "LR parsing is a guaranteed GATE goldmine (20+ PYQs). Expect: (1) instant NAT questions giving LR(0) and CLR(1) state counts and asking for LALR(1) states, (2) True/False MCQs about `LL(1) ⊂ SLR(1)` (false!) and whether LALR merging can cause S-R conflicts (false!), and (3) identifying a conflict inside one exact item set or checking if a grammar is an operator-precedence grammar.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.5-4.7 (Bottom-Up, SLR, CLR(1) & LALR(1), pp. 233-277) & Ch. 4.8 (Precedence, pp. 278-282)"
+        },
+        {
+          "topic_id": "shift_reduce_handles_viable_prefixes_operator_precedence",
+          "number": "11",
+          "title": "Shift-Reduce Parsing, Handles, Viable Prefixes & Operator Precedence",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Shift-Reduce Parsing, Handles, Viable Prefix, Operator Precedence Grammar",
+          "big_idea": "Every valid LR stack holds a viable prefix — a partial rightmost derivation that never runs past the handle — while operator-precedence parsing skips states altogether using just `<·`, `·=`, and `·>`.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.5 (Bottom-Up Parsing, pp. 233-240) & Ch. 4.8.1 (Using Precedence — historical Dragon Book 1st Ed Ch. 4.6 operator-precedence relations)",
+          "how_gate_asks_it": "GATE tests (1) identifying the **exact handle** at step $k$ of a rightmost derivation, (2) checking which strings are **viable prefixes** (remember: a string past the right end of the handle is NOT viable!), and (3) verifying operator-grammar rules plus computing precedence relations (`<·`, `·=`, `·>`) and precedence functions $f(a), g(b)$.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Rightmost Derivations in Reverse & What a Handle Really Is",
+              "body": "A bottom-up parser builds the parse tree from leaves up to the root by repeatedly finding a substring on top of the stack that matches a rule's right-hand side and replacing it with the left-hand side. If we do this correctly, the sequence of reductions produces a **Rightmost Derivation (RMD) in exact reverse**!\n\nA **handle** of a right-sentential form $\\gamma = \\alpha\\beta w$ (where $w$ contains **only terminals**) is a production $A \\to \\beta$ together with its position in $\\gamma$ such that replacing $\\beta$ by $A$ gives the previous step of the RMD. Crucially, for any **unambiguous** grammar, every right-sentential form has **exactly ONE unique handle** — never reduce a matching substring blindly if doing so skips the rightmost handle!"
+            },
+            {
+              "type": "formula",
+              "title": "Viable Prefix & Operator Precedence Function Encoding",
+              "latex": "$$\\gamma = \\alpha\\beta w \\text{ is a handle step} \\implies \\text{viable prefixes } = \\{\\text{prefixes of } \\alpha\\beta\\}; \\qquad a \\lessdot b \\iff f(a) < g(b)$$",
+              "meaning": "A viable prefix is any prefix of a right-sentential form that stops at or before the right end of its handle — it never spills into the unshifted terminal tail $w$. For operator precedence, two numeric functions $f, g$ compress the $n \\times n$ relation matrix into $2n$ integers.",
+              "variables": [
+                {
+                  "symbol": "$\\alpha\\beta$",
+                  "meaning": "Stack content right before reducing handle $\\beta$ (with $w \\in \\Sigma^*$ still unread in input)"
+                },
+                {
+                  "symbol": "$f(a), g(b)$",
+                  "meaning": "Stack-top precedence $f(a)$ and incoming-token precedence $g(b)$; $f(a) > g(b) \\implies a \\gtrdot b$ (reduce), $f(a) = g(b) \\implies a \\doteq b$"
+                }
+              ],
+              "tip": "The set of ALL viable prefixes of ANY context-free grammar is always a **REGULAR language** — that is the exact theorem explaining why a finite automaton (DFA) can drive every LR parser stack!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.1 — Spotting Handles & Testing Viable Prefixes",
+              "problem": "For $E \\to E + T \\mid T$, $T \\to T * F \\mid F$, $F \\to (E) \\mid \\text{id}$, trace the exact RMD of `id + id * id`, list the handle at every reverse step, and decide whether `E + T *` and `E + T * id +` are viable prefixes.",
+              "walkthrough": [
+                "Forward **RMD**: $E \\Rightarrow E + T \\Rightarrow E + T * F \\Rightarrow E + T * \\text{id} \\Rightarrow E + F * \\text{id} \\Rightarrow E + \\text{id} * \\text{id} \\Rightarrow T + \\text{id} * \\text{id} \\Rightarrow \\text{id} + \\text{id} * \\text{id}$.",
+                "Reverse those steps to get the **handle** at each right-sentential form: in `id + id * id`, the handle is the **first** `id` ($F \\to \\text{id}$), NOT the second `id` — reducing it leads backward through `F + id * id`, `T + id * id`, and `E + id * id`!",
+                "In `E + T * id`, handle is `id` ($F \\to \\text{id}$). In `E + T * F`, handle is `T * F` ($T \\to T * F$). In `E + T`, handle is `E + T` ($E \\to E + T$).",
+                "Test viable prefixes: **`E + T *`** is a prefix of `E + T * F` (stops before handle's right end `F`) $\\implies$ **YES, viable**! **`E + T * id +`** runs *past* the right end of handle `id` in `E + T * id` (it cannot be extended legally to a handle!) $\\implies$ **NO, NOT viable**!"
+              ],
+              "answer": "Reverse handles: `id` (1st), `F`, `T`, `id` (2nd), `F`, `id` (3rd), `F`, `T * F`, `E + T`; `E + T *` = **viable**, `E + T * id +` = **NOT viable**.",
+              "takeaway": "A shift-reduce parser with the viable-prefix property catches an error the moment shifting one more token leaves the stack **outside** the viable-prefix DFA."
+            },
+            {
+              "type": "explain",
+              "heading": "Operator Precedence Relations & Precedence Functions `f`, `g`",
+              "body": "Recall the two strict rules of an **operator grammar**: **no $\\epsilon$-productions** and **no two adjacent non-terminals** ($A \\to BC$ is banned). Given three relations between terminals — **`a <· b`** (`a` yields to `b`, shift), **`a ·= b`** (equal, shift), and **`a ·> b`** (`a` beats `b`, reduce handle back to the nearest `<·`) — parsing simply compares the top terminal on the stack against the next input token.\n\nTo shrink the $n \\times n$ matrix into $2n$ integers, build a directed graph with vertices $f(a)$ and $g(b)$ for every terminal: add edge $f(a) \\to g(b)$ if $a \\gtrdot b$, add $g(b) \\to f(a)$ if $a \\lessdot b$, and **merge** $f(a)$ with $g(b)$ if $a \\doteq b$. If the graph has **no cycle**, set $f(a)$ and $g(b)$ to the length of the **longest outgoing path** from that vertex! (Warning: precedence functions **lose error detection** on originally blank cells like `(id, id)`!)"
+            },
+            {
+              "type": "table",
+              "heading": "Operator Precedence Matrix & Verified Functions (`+`, `*`, `id`, `$`)",
+              "headers": [
+                "Stack top \\ Input",
+                "`id` (`g=5`)",
+                "`+` (`g=1`)",
+                "`*` (`g=3`)",
+                "$\\text{\\$}$ (`g=0`)"
+              ],
+              "rows": [
+                [
+                  "`id` (`f=4`)",
+                  "**err** (blank)",
+                  "`·>`",
+                  "`·>`",
+                  "`·>`"
+                ],
+                [
+                  "`+` (`f=2`)",
+                  "`<·`",
+                  "`·>`",
+                  "`<·`",
+                  "`·>`"
+                ],
+                [
+                  "`*` (`f=4`)",
+                  "`<·`",
+                  "`·>`",
+                  "`·>`",
+                  "`·>`"
+                ],
+                [
+                  "$\\text{\\$}$ (`f=0`)",
+                  "`<·`",
+                  "`<·`",
+                  "`<·`",
+                  "**accept**"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 11.2 — Computing Precedence Functions `f` and `g`",
+              "problem": "Using the table above (both `+` and `*` left-associative, `*` higher than `+`), derive valid precedence functions $f$ and $g$, verify every non-blank cell, and explain the `(id, id)` caveat.",
+              "walkthrough": [
+                "Write directed edges ($u \\to v$ means $u > v$): from `·>` cells, $f(\\text{id}) \\to g(+), g(*), g(\\$)$; $f(*) \\to g(+), g(*), g(\\$)$; $f(+) \\to g(+), g(\\$)$. From `<·` cells, $g(\\text{id}) \\to f(+), f(*), f(\\$)$; $g(*) \\to f(+)$; $g(+) \\to f(\\$)$; and $g(*) \\to f(\\$)$.",
+                "Find longest outgoing path lengths from sinks upward: $f(\\$) = 0$, $g(\\$) = 0$. $g(+) \\to f(\\$)$ gives `g(+) = 1`. `f(+) -> g(+)` gives `f(+) = 2`. `g(*) -> f(+)` gives `g(*) = 3`.",
+                "`f(*) -> g(*)` gives `f(*) = 4`, and `f(id) -> g(*)` gives `f(id) = 4`. Finally `g(id) -> f(*)` gives `g(id) = 5`! Zero cycles exist, so precedence functions succeed.",
+                "Check every valid cell: `f(+) = 2 < 3 = g(*)` gives `+ <· *`; `f(*) = 4 > 1 = g(+)` gives `* ·> +`; `f(+) = 2 > 1 = g(+)` gives `+ ·> +`; `f(id) = 4 > 3 = g(*)` gives `id ·> *`. Notice the caveat: blank cell **`(id, id)`** now evaluates `f(id)=4 < 5=g(id)` (`<·`), delaying error detection!"
+              ],
+              "answer": "`f`: `(id:4, *:4, +:2, `\\$`:0)`; `g`: `(id:5, *:3, +:1, `\\$`:0)` — valid on all non-blank entries; loses blank-cell check on `(id, id)`.",
+              "takeaway": "Precedence functions exist **if and only if** the constructed directed precedence graph is **acyclic** (a DAG) — if a cycle exists, no `f, g` exist!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Two classic shift-reduce myths: (1) **Shift-reduce parsers do NOT always check the full stack** — they track viable prefixes using a single DFA state on top of the stack. (2) **Operator-precedence parsers do NOT have the valid-prefix property** — they can reduce a bogus string like `id + +` partly before failing!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "For grammar $S \\to aSb \\mid ab$, list **every** viable prefix for the derivation step right before reducing `ab` in `aaabbb`, and decide whether `aaSb` is a viable prefix.",
+              "hint": "Write the right-sentential form holding handle `ab` (`aa[ab]bb`), then check every prefix stopping at or before the end of `[ab]` — and also check the next step `aaSbb`!",
+              "solution": "Right-sentential form is `aa[ab]bb` (handle `ab`), so prefixes ending at or before handle's end are: `ε`, `a`, `aa`, `aaa`, **`aaab`**. Next step is `a[aSb]b` (handle `aSb`), so prefixes include `a`, `aa`, **`aaS`**, **`aaSb`**! Therefore `aaSb` **IS** a viable prefix (it reduces next to `S`!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "lr_item_sets_slr_lalr_merging_clr_conflicts",
+          "number": "12",
+          "title": "Full LR Item-Set Walkthrough: LR(0) vs SLR(1) vs LALR(1) vs CLR(1)",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "LR Parser, SLR(1), LALR(1), CLR(1), State Merging, Reduce-Reduce Conflicts",
+          "big_idea": "Build the `CLR(1)` states once and you immediately see the entire LR hierarchy: merging identical cores shrinks `10 -> 7` (or `22 -> 12`) cleanly, can trigger brand-new R-R conflicts, and can NEVER trigger a new S-R conflict.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 4.6 (Simple LR, pp. 241-258) & Ch. 4.7 (Canonical LR(1) & LALR(1), pp. 259-277)",
+          "how_gate_asks_it": "This is the #1 hardest-looking (yet easiest once mastered!) Compiler topic on GATE: expect (1) exact CLR(1) vs LALR(1) vs LR(0) state counts, (2) identifying the exact merged state that creates an R-R conflict, and (3) proving **`LL(1)` is NOT a subset of `LALR(1)`** or **`SLR(1)`**!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Computing `CLOSURE1` and `GOTO1` for Canonical LR(1) Items",
+              "body": "An **`LR(1)` item** adds one exact lookahead terminal to an LR(0) item: **`[A -> α • B β, a]`**. Read it as: *'if we finish matching `α B β` and reduce it to `A`, the very next token in the input is guaranteed to be `a`.'*\n\nThat single extra symbol changes `CLOSURE` sharply. Whenever `•` sits right before non-terminal `B` in `[A -> α • B β, a]`, add `[B -> • γ, b]` for **every** production $B \\to \\gamma$ and **every** terminal $b \\in \\operatorname{FIRST}(\\beta a)$! (Notice if $\\beta$ is empty, $b = a$; if $\\beta$ is nullable, `b` includes both `FIRST(β) \\ {ε}` and `a`.)\n\n`GOTO1(I, X)` works identically to LR(0): keep the exact same lookahead `a` when advancing the dot past `X` in `[A -> α • X β, a]`, then run `CLOSURE1`."
+            },
+            {
+              "type": "formula",
+              "title": "LR(1) Closure Lookahead Rule & Core-Merge Conflict Theorem",
+              "latex": "$$[A \\to \\alpha \\bullet B\\beta, a] \\implies [B \\to \\bullet \\gamma, b] \\;\\;\\forall b \\in \\operatorname{FIRST}(\\beta a); \\qquad \\text{LALR merge} \\Rightarrow \\Delta(\\text{S-R}) = 0, \\;\\; \\Delta(\\text{R-R}) \\ge 0$$",
+              "meaning": "Each LR(1) closure step computes exact valid lookaheads from the suffix $\\beta$ followed by parent lookahead $a$. When LALR(1) merges CLR(1) states sharing the exact same LR(0) core (same dotted rules ignoring lookaheads), zero new Shift-Reduce conflicts can ever appear — only new Reduce-Reduce conflicts are possible.",
+              "variables": [
+                {
+                  "symbol": "$a$",
+                  "meaning": "Lookahead terminal valid after parent reduction $A \\to \\alpha B \\beta$"
+                },
+                {
+                  "symbol": "$\\Delta(\\text{S-R})$",
+                  "meaning": "Number of NEW Shift-Reduce conflicts introduced by merging identical LR(0) cores (ALWAYS 0!)"
+                },
+                {
+                  "symbol": "$\\Delta(\\text{R-R})$",
+                  "meaning": "Number of NEW Reduce-Reduce conflicts introduced by merging (can be $> 0$!)"
+                }
+              ],
+              "tip": "Proof why $\\Delta(\\text{S-R}) = 0$: suppose merged state $M = C_1 \\cup C_2$ has shift `[A -> α • t β, x]` and reduce `[B -> γ •, t]`. That reduce came from some $C_i$, and since $C_i$ has the **exact same LR(0) core**, $C_i$ ALREADY had `[A -> α • t β, y]` — so CLR(1) already had that S-R conflict!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.1 — Complete 10-State CLR(1) → 7-State LALR(1) Merge (`S -> CC`)",
+              "problem": "For Dragon Book Example 4.54 ($S \\to CC$, $C \\to cC \\mid d$), list all 10 CLR(1) states, merge identical LR(0) cores into the 7 LALR(1) states, and verify zero conflicts across all four LR parsers.",
+              "walkthrough": [
+                "Start `C0 = CLOSURE1({[S' -> •S, `\\$`]})`: adds `[S -> •CC, `\\$`]`, then `FIRST(C`\\$`) = {c, d}` adds `[C -> •cC, c/d]` and `[C -> •d, c/d]`.",
+                "Compute `GOTO1` from `C0`: on `S` $\\to$ `C1 = {[S'->S•, `\\$`]}`; on **`C`** $\\to$ **`C2 = {[S->C•C, `\\$`], [C->•cC, `\\$`], [C->•d, `\\$`]}`** (notice lookahead is \\$ now, NOT `c/d`!); on `c` $\\to$ `C3 = {[C->c•C, c/d], [C->•cC, c/d], [C->•d, c/d]}`; on `d` $\\to$ `C4 = {[C->d•, c/d]}`.",
+                "From `C2`: on `C` $\\to$ `C5 = {[S->CC•, `\\$`]}`; on `c` $\\to$ `C6 = {[C->c•C, `\\$`], [C->•cC, `\\$`], [C->•d, `\\$`]}`; on `d` $\\to$ `C7 = {[C->d•, `\\$`]}`. From `C3` on `C` $\\to$ `C8 = {[C->cC•, c/d]}`; from `C6` on `C` $\\to$ `C9 = {[C->cC•, `\\$`]}`. Total = **10 CLR(1) states**.",
+                "Now **merge identical LR(0) cores**: `(C3, C6)` merge into **`L3`** (lookaheads \\$/`c`/`d`); `(C4, C7)` merge into **`L4`** (\\$/`c`/`d`); `(C8, C9)` merge into **`L6`** (\\$/`c`/`d`). `C0, C1, C2, C5` keep unique cores! Total = `10 - 3` = **7 LALR(1) states** — matching LR(0) (`7`) and SLR(1) (`7`)!"
+              ],
+              "answer": "10 CLR(1) states merge pairwise `(C3,C6)`, `(C4,C7)`, `(C8,C9)` into **7 LALR(1) states**; **0 conflicts** in LR(0), SLR(1), LALR(1), and CLR(1).",
+              "takeaway": "Wait — notice that `C0` and `C2` do NOT merge because their LR(0) cores differ (`S' -> •S` vs `S -> C•C`); merging only compares dotted items, ignoring lookaheads."
+            },
+            {
+              "type": "explain",
+              "heading": "Why Compilers Prefer LALR(1) — Error Detection & Table Compression",
+              "body": "Look at the Python-verified table below: real programming languages (C, Java, SQL) rarely hit artificial R-R core-merge conflicts, so **LALR(1)** handles almost every practical grammar while shrinking CLR(1)'s states dramatically (for example, C needs a few hundred LALR states instead of thousands of CLR states!). That is why `yacc` and `bison` generate LALR(1) tables by default.\n\nOne subtle downside of merging is **slightly delayed error reporting** — never missing an error, just executing extra reductions first! Before flagging a syntax error on an unexpected token `a`, LALR(1) may perform a couple of extra *reduce* steps (because `a` joined the merged lookahead union), though it will **never shift** `a` past the bad token. Both CLR(1) and LALR(1) still preserve the **viable-prefix property**!"
+            },
+            {
+              "type": "table",
+              "heading": "Side-by-Side State & Conflict Verification (Python-Verified)",
+              "headers": [
+                "Classic Grammar",
+                "LR(0)/SLR/LALR States",
+                "CLR(1) States",
+                "LL(1)",
+                "LR(0)",
+                "SLR(1)",
+                "LALR(1)",
+                "CLR(1)"
+              ],
+              "rows": [
+                [
+                  "`S->CC, C->cC|d`",
+                  "7",
+                  "10",
+                  "OK",
+                  "OK",
+                  "OK",
+                  "OK",
+                  "OK"
+                ],
+                [
+                  "`E->E+T|T, T->T*F|F, F->(E)|id`",
+                  "12",
+                  "22",
+                  "Fail (LR)",
+                  "Fail (S-R)",
+                  "OK",
+                  "OK",
+                  "OK"
+                ],
+                [
+                  "`S->L=R|R, L->*R|id, R->L`",
+                  "10",
+                  "14",
+                  "Fail",
+                  "Fail (S-R)",
+                  "Fail (S-R)",
+                  "OK",
+                  "OK"
+                ],
+                [
+                  "`S->aAd|bBd|aBe|bAe, A->c, B->c`",
+                  "13",
+                  "14",
+                  "Fail",
+                  "Fail",
+                  "Fail (R-R)",
+                  "Fail (R-R)",
+                  "OK"
+                ],
+                [
+                  "`S->(X|E]|F), X->E)|F], E->A, F->A, A->ε`",
+                  "13",
+                  "14",
+                  "**OK!**",
+                  "Fail",
+                  "Fail (R-R)",
+                  "**Fail (R-R)**",
+                  "OK"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 12.2 — Proving `CLR(1) > LALR(1)` AND `LL(1) ⊄ LALR(1)`",
+              "problem": "(a) Trace the exact CLR(1) states that merge to create an R-R conflict in $S \\to aAd \\mid bBd \\mid aBe \\mid bAe$, $A \\to c$, $B \\to c$. (b) Prove directly why $S \\to (X \\mid E] \\mid F)$, $X \\to E) \\mid F]$, $E \\to A$, $F \\to A$, $A \\to \\epsilon$ is **LL(1)** yet **NOT LALR(1)**!",
+              "walkthrough": [
+                "In (a), CLR(1) builds 14 states with **zero conflicts**. Two states share the exact core `{A -> c•, B -> c•}`: **`C6 = {[A->c•, d], [B->c•, e]}`** (reached after `ac`) and **`C9 = {[A->c•, e], [B->c•, d]}`** (reached after `bc`).",
+                "Merging `C6` and `C9` creates **`L6 = {[A->c•, d/e], [B->c•, d/e]}`** — now on lookahead `d`, BOTH `A->c` and `B->c` want to reduce, and on `e`, BOTH want to reduce! That is **2 R-R conflicts** in LALR(1) (13 states total).",
+                "In (b), check **LL(1)**: `FIRST(S)` branches are `(` vs `]` vs `)` (disjoint!). `FIRST(X)` branches are `)` vs `]` (disjoint!). `E, F, A` each have 1 rule! Zero conflicts $\\implies$ **IS LL(1)**!",
+                "Now check **CLR(1) vs LALR(1)** on (b): `C5 = {[E->A•, ]], [F->A•, )]}` (valid initially, 0 conflicts!) and `C9 = {[E->A•, )], [F->A•, ]]}` (valid after `(`, 0 conflicts!). Merging `C5` and `C9` produces **`L5 = {[E->A•, )/]], [F->A•, )/]]}`** — **R-R conflict on both `)` and `]`**! Thus LL(1) is **NOT** a subset of LALR(1) or SLR(1)!"
+              ],
+              "answer": "(a) Merging `C6` and `C9` causes R-R conflicts on `d` and `e` in `L6`; (b) Grammar is **LL(1) and CLR(1)**, yet fails **SLR(1) and LALR(1)** due to R-R conflict in `L5`!",
+              "takeaway": "Draw the real Venn diagram: `LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1)` and `LL(1) ⊂ CLR(1)`, with `LL(1)` **crossing over** `SLR/LALR`!"
+            },
+            {
+              "type": "callout",
+              "label": "Shortcut",
+              "body": "Instant check for ambiguous vs LR(k): **NO ambiguous grammar** can be in LR(k) for any $k$. Converse is FALSE — unambiguous palindrome grammar $S \\to aSa \\mid bSb \\mid \\epsilon$ is **not** DCFL, so it is not in CLR(1) or LL(1) either!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Dragon Book Exercise 4.7.2: For $S \\to Aa \\mid bAc \\mid Bc \\mid bBa$, $A \\to d$, $B \\to d$ (13 CLR(1) states, 12 LR(0)/LALR(1) states), write the two CLR(1) states that merge into a conflict, and state the exact conflict type and lookahead tokens.",
+              "hint": "Find the items ending in `d•` reachable after `ε` (prefix `d`) vs after `b` (prefix `bd`).",
+              "solution": "CLR(1) builds 13 conflict-free states. After `d`, **`C5 = {[A->d•, a], [B->d•, c]}`** (no conflict!). After `bd`, **`C9 = {[A->d•, c], [B->d•, a]}`** (no conflict!). Merging them produces **`L5 = {[A->d•, a/c], [B->d•, a/c]}`** — creating **2 Reduce-Reduce (R-R) conflicts** on terminals **`a`** and **`c`**, so it is **CLR(1) but NOT LALR(1)**!"
+            }
+          ]
         },
         {
           "topic_id": "sdt_s_attributed_l_attributed",
-          "number": "5",
+          "number": "13",
           "title": "Syntax-Directed Translation: S-Attributed vs L-Attributed",
           "difficulty": "Core Exam",
           "est_minutes": 12,
@@ -1016,6 +2007,23 @@
               "body": "To figure out which attribute must be calculated before another, draw arrows from every input attribute to the attribute it computes — that directed graph is the **dependency graph**. A parse tree can be evaluated cleanly whenever its dependency graph has **no cycles** (a DAG), by running actions in any **topological order**.\n\nFor **S-attributed** SDDs, every arrow points strictly upward from children to parent, so a simple **bottom-up post-order walk** (evaluate children first, then parent) always succeeds with zero cycles — matching a bottom-up LR parser's reductions perfectly! For **L-attributed** SDDs, arrows only point down, left-to-right, or up, so a single **left-to-right depth-first walk** computes every value on the fly without revisiting nodes."
             },
             {
+              "type": "formula",
+              "title": "L-Attributed Inherited Dependency Rule & Inclusion",
+              "latex": "$$A \\to X_1 \\dots X_j \\dots X_n: \\; X_j.\\text{inh} = f\\big(A.\\text{inh}, X_1.\\text{any}, \\dots, X_{j-1}.\\text{any}\\big), \\qquad \\text{S-attr} \\subsetneq \\text{L-attr}$$",
+              "meaning": "In an L-attributed definition, any inherited attribute on child $X_j$ may read only from parent $A$'s inherited attributes or from siblings strictly to the LEFT ($X_1$ through $X_{j-1}$). Every S-attributed definition uses zero inherited attributes, so it is automatically L-attributed.",
+              "variables": [
+                {
+                  "symbol": "$A.\\text{inh}$",
+                  "meaning": "Inherited attribute passed down from the parent LHS $A$"
+                },
+                {
+                  "symbol": "$X_1 \\dots X_{j-1}$",
+                  "meaning": "Siblings strictly to the left of $X_j$ (reading $X_{j+1}..X_n$ disqualifies L-attributed!)"
+                }
+              ],
+              "tip": "Only check rules defining **inherited** attributes — parent synthesized rules like `A.s = B.s + C.s` are always allowed in both S-attr and L-attr."
+            },
+            {
               "type": "example",
               "title": "Example 5.1 — Desk Calculator (S-Attr) vs Type Declaration (L-Attr)",
               "problem": "Classify each SDD as S-attributed, L-attributed-only, or neither, and evaluate: (a) $E \\to E_1 + T \\;\\{E.val = E_1.val + T.val\\}$, $T \\to T_1 * F \\;\\{T.val = T_1.val \\times F.val\\}$, $F \\to \\text{num} \\;\\{F.val = \\text{num.lexval}\\}$ on `2 + 3 * 4`. (b) $D \\to T L \\;\\{L.in = T.type\\}$, $T \\to \\text{int} \\;\\{T.type = \\text{int}\\}$, $L \\to L_1, \\text{id} \\;\\{L_1.in = L.in;\\; \\text{addType}(\\text{id}, L.in)\\}$.",
@@ -1057,11 +2065,237 @@
               "solution": "Output: **`a + b * c`** (exact infix order — `F(a)` prints `a`, match `+` prints `+`, `F(b)` prints `b`, match `*` prints `*`, `F(c)` prints `c`). Because the actions sit in the *middle* of rules (`+ {act} T`), an LR parser cannot execute them directly without replacing them by marker non-terminals (`M -> ε {act}`)."
             }
           ],
-          "how_gate_asks_it": "GATE almost always gives 1 or 2 SDT questions asking you to either (a) evaluate what a quirky `{print(...)}` SDT outputs for an input string (be careful whether the action is at the start, middle, or end of the rule!), or (b) identify whether a set of attribute equations is S-attributed, L-attributed, or neither — watch out for right-sibling references AND remember that evaluating a non-left-recursive grammar's `-` or `/` needs an inherited attribute to keep left-associativity!"
+          "how_gate_asks_it": "GATE almost always gives 1 or 2 SDT questions asking you to either (a) evaluate what a quirky `{print(...)}` SDT outputs for an input string (be careful whether the action is at the start, middle, or end of the rule!), or (b) identify whether a set of attribute equations is S-attributed, L-attributed, or neither — watch out for right-sibling references AND remember that evaluating a non-left-recursive grammar's `-` or `/` needs an inherited attribute to keep left-associativity!",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 5.1-5.2 (SDDs, S-Attributed & L-Attributed, pp. 304-316) & Ch. 5.4 (SDTs, pp. 324-335)"
+        },
+        {
+          "topic_id": "synthesized_inherited_dependency_graphs_topological",
+          "number": "14",
+          "title": "Synthesized vs Inherited Attributes, Dependency Graphs & Topological Order",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Syntax Directed Translation, Dependency Graph, Inherited Attributes, Topological Order",
+          "big_idea": "Every attribute equation draws a directed arrow inside the parse tree — as long as those arrows never form a cycle, ANY topological sort computes every attribute cleanly in one shot.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 5.1 (Syntax-Directed Definitions, pp. 304-309) & Ch. 5.2.1-5.2.2 (Dependency Graphs & Evaluation Orders, pp. 310-312)",
+          "how_gate_asks_it": "GATE tests this lesson with (1) tricky SDDs on binary numbers, declarations, or non-left-recursive subtraction asking for the final root attribute value, (2) asking how many valid evaluation orders exist from a dependency graph (topological sorts!), and (3) spotting **circular** SDDs that cannot be evaluated at all.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why Both Synthesized AND Inherited Attributes Exist",
+              "body": "If every grammar rule were left-recursive and context-free, **synthesized** attributes (flowing strictly upward from children to parent) would handle almost everything. Yet real compilers hit two situations where **inherited** attributes (flowing down from parent or sideways from siblings) shine.\n\nFirst, **declarations** like `float a, b, c;`: the type `float` lives in a sibling subtree (`T`) to the left of the identifier list (`L`), so it must pass *across* from `T` to `L` and *down* through `L` into every variable. Second, **LL(1) arithmetic after left-recursion removal**: `E -> T E'`, `E' -> - T E' | ε` leans right, so carrying the left operand forward into `E'.inh` preserves left-associativity (`10 - 3 - 2 = 5`)!"
+            },
+            {
+              "type": "formula",
+              "title": "Inherited-Attribute Preservation for Left-Associative Operators",
+              "latex": "$$E \\to T E' \\;\\{E'.\\text{inh} = T.\\text{val};\\; E.\\text{val} = E'.\\text{syn}\\}, \\qquad E' \\to - T E'_1 \\;\\{E'_1.\\text{inh} = E'.\\text{inh} - T.\\text{val};\\; E'.\\text{syn} = E'_1.\\text{syn}\\}$$",
+              "meaning": "Instead of subtracting on the way *back up* (which would falsely group right-to-left), the inherited attribute `E'.inh` carries the partial result *downward* as each term arrives, and the base rule `E' -> ε` copies `E'.inh` into `E'.syn` to return it up.",
+              "variables": [
+                {
+                  "symbol": "$E'.\\text{inh}$",
+                  "meaning": "Accumulated value of everything parsed to the LEFT of $E'$"
+                },
+                {
+                  "symbol": "$E'.\\text{syn}$",
+                  "meaning": "Final computed value bubbling back UP from the $\\epsilon$ base case"
+                }
+              ],
+              "tip": "Notice `E'.inh` depends only on `E'.inh` (parent) and `T.val` (left sibling) — so this classic rewrite is **L-attributed** (NOT S-attributed)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 14.1 — Binary-to-Decimal SDD (`110.01_2`) & Inherited `10 - 3 - 2`",
+              "problem": "(a) Using the purely S-attributed binary-fraction SDD $N \\to L \\text{.} R \\;\\{N.v = L.v + R.v\\}$, $L \\to L_1 B \\;\\{L.v = 2 L_1.v + B.v\\} \\mid B \\;\\{L.v = B.v\\}$, $R \\to B R_1 \\;\\{R.v = B.v/2 + R_1.v/2\\} \\mid B \\;\\{R.v = B.v/2\\}$, evaluate `110.01_2`. (b) Trace `10 - 3 - 2` using the inherited-attribute formula above.",
+              "walkthrough": [
+                "For (a), evaluate the integer part `L = 110` left-to-right (bottom-up): `B(1)=1` $\\to$ `L(11) = 2(1)+1 = 3` $\\to$ `L(110) = 2(3)+0 = 6`.",
+                "Evaluate the fractional part `R = 01` right-to-left (bottom-up): `R(1) = 1/2 = 0.5`; `R(01) = 0/2 + 0.5/2 = 0.25`. Root `N.v = L.v + R.v = 6 + 0.25` = **`6.25`**! (Double-check: $1\\cdot 4 + 1\\cdot 2 + 0\\cdot 1 + 0\\cdot 0.5 + 1\\cdot 0.25 = 6.25$!)",
+                "For (b) on `10 - 3 - 2`: `E -> T(10) E'`, setting `E'.inh = 10`. Next `E' -> - T(3) E1'`, setting `E1'.inh = 10 - 3 = 7`. Next `E1' -> - T(2) E2'`, setting `E2'.inh = 7 - 2 = 5`.",
+                "Base rule `E2' -> ε` fires: `E2'.syn = E2'.inh = 5`. Synthesized `.syn` copies straight back up: `E1'.syn = 5`, `E'.syn = 5`, `E.val = 5`!"
+              ],
+              "answer": "(a) `110.01_2 = 6.25` (purely S-attributed using `R.v = B.v/2 + R1.v/2`!); (b) `10 - 3 - 2 = 5` (L-attributed!).",
+              "takeaway": "Fun trick: reversing the fractional division (`B.v/2 + R1.v/2`) even turns binary fractions purely S-attributed — zero `.len` attribute needed!"
+            },
+            {
+              "type": "explain",
+              "heading": "Dependency Graphs, Cycles & Topological Evaluation Order",
+              "body": "For any given parse tree, build its **dependency graph**: create one vertex for every attribute instance `(node, attr)`, and draw a directed edge **`x -> y`** whenever computing `y` uses `x` (read `x -> y` as *'`x` must be computed before `y`'*).\n\nA valid evaluation order is simply a **topological ordering** of that directed graph — any linear list of vertices where every arrow points left-to-right! If the dependency graph has **zero cycles**, at least one topological order always exists (computed via Kahn's algorithm or DFS finish order). If the graph contains a **directed cycle** (for example `A.i = B.s` and `B.s = A.i + 1`), the SDD is **circular** and has **no valid evaluation order**."
+            },
+            {
+              "type": "table",
+              "heading": "SDD Classes & Cycle Guarantees",
+              "headers": [
+                "SDD Class",
+                "Dependency Graph Shape",
+                "Guaranteed Acyclic?",
+                "Evaluation Order"
+              ],
+              "rows": [
+                [
+                  "S-Attributed",
+                  "Arrows point strictly child → parent",
+                  "**Yes** (always!)",
+                  "Post-order (bottom-up)"
+                ],
+                [
+                  "L-Attributed",
+                  "Down, left→right, or up only",
+                  "**Yes** (always!)",
+                  "Left-to-right DFS"
+                ],
+                [
+                  "General Non-Circular",
+                  "Arbitrary, but no cycles in any parse tree",
+                  "Yes (undecidable to test in general!)",
+                  "Any topological sort"
+                ],
+                [
+                  "Circular SDD",
+                  "Contains cycle `x -> ... -> x` in some tree",
+                  "**NO** (unsolvable)",
+                  "None exists"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 14.2 — Counting Valid Topological Orders & Detecting a Cycle",
+              "problem": "(a) In production `S -> A B` with rules `A.i = S.i`, `B.i = S.i + 2`, `A.s = A.i + 1`, `B.s = B.i + 3`, `S.s = A.s + B.s`, suppose `S.i` is already known. List the dependency edges and count the valid topological orders for `{A.i, B.i, A.s, B.s, S.s}`. (b) Is `A -> B { B.i = A.s; A.s = B.s + 1 }` with `B -> b { B.s = B.i }` circular?",
+              "walkthrough": [
+                "In (a), `S.s` must ALWAYS be last (it needs both `A.s` and `B.s`). The two chains `A.i -> A.s` and `B.i -> B.s` are completely **independent** of each other!",
+                "How many ways can we interleave two ordered 2-element chains (`A.i` before `A.s`, and `B.i` before `B.s`)? Choose which 2 of the 4 slots hold the `A`-chain: $\\binom{4}{2} = \\mathbf{6}$ valid interleavings! (Each ends with `S.s`.)",
+                "Double-check by listing them: `(Ai,As,Bi,Bs)`, `(Ai,Bi,As,Bs)`, `(Ai,Bi,Bs,As)`, `(Bi,Bs,Ai,As)`, `(Bi,Ai,Bs,As)`, `(Bi,Ai,As,Bs)` — all followed by `S.s`!",
+                "In (b), trace the edges: `A.s -> B.i` (from `B.i = A.s`), `B.i -> B.s` (from `B.s = B.i`), and `B.s -> A.s` (from `A.s = B.s + 1`). That forms the closed 3-cycle **`A.s -> B.i -> B.s -> A.s`** — **circular!**"
+              ],
+              "answer": "(a) **`6`** valid topological evaluation orders; (b) **Circular** (3-node cycle `A.s -> B.i -> B.s -> A.s`).",
+              "takeaway": "Two independent chains of lengths $p$ and $q$ always yield $\\binom{p+q}{p}$ valid topological orders — a fast combinatorics shortcut!"
+            },
+            {
+              "type": "callout",
+              "label": "Tip",
+              "body": "Notice a subtle fact from Dragon Book p. 312: even if a grammar is **neither** S-attributed nor L-attributed (e.g., `B.i = C.s` flows right-to-left!), it can still be **non-circular and evaluable** as long as no arrow loops back around into a cycle!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Using the pure S-attributed binary-fraction rule $R \\to B R_1 \\;\\{R.v = B.v/2 + R_1.v/2\\}$, $R \\to B \\;\\{R.v = B.v/2\\}$, $L \\to L_1 B \\;\\{L.v = 2 L_1.v + B.v\\}$, $L \\to B \\;\\{L.v = B.v\\}$, evaluate `101.11_2` step by step.",
+              "hint": "Evaluate `L = 101` left-to-right (bottom-up), and evaluate `R = 11` from the rightmost bit back toward the decimal point!",
+              "solution": "`L = 101`: `L(1)=1`, `L(10)=2(1)+0=2`, `L(101)=2(2)+1` = **`5`**. `R = 11`: rightmost `R(1)=1/2=0.5`; outer `R(11)=1/2 + 0.5/2 = 0.5 + 0.25` = **`0.75`**. Root `N.v = 5 + 0.75` = **`5.75`** (check: $4 + 1 + 0.5 + 0.25 = 5.75$!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "embedded_action_markers_l_attributed_type_checking",
+          "number": "15",
+          "title": "Embedded Action Markers, L-Attributed LR SDTs & Type Checking Rules",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Syntax Directed Translation, Action Markers, Type Checking, Type Equivalence, Widening",
+          "big_idea": "Replacing a mid-rule action `{act}` with an empty marker `M -> ε {act}` tricks a bottom-up LR parser into firing actions mid-production — and type checking uses those exact same rules to catch mismatches before code gen.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 5.4.3-5.4.5 (SDTs with Actions & L-Attributed SDTs, pp. 327-335) & Ch. 6.3.2, 6.5 (Type Equivalence & Type Checking, pp. 372, 386-391)",
+          "how_gate_asks_it": "Expect (1) rewriting an L-attributed SDT with **mid-production actions** into marker non-terminals (and predicting how the LR stack reads a left sibling's attribute at negative offset `stack[top - k]`), (2) spotting when a marker introduces an LR conflict, and (3) **type-checking** MCQs on structural vs name equivalence, widening coercions, and function-type constructors.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why Bottom-Up LR Needs Marker Non-Terminals (`M -> ε`)",
+              "body": "A bottom-up LR parser only fires a semantic action at the exact moment it **reduces** a complete rule (`A -> β`). That makes **postfix SDTs** (actions strictly at the right end) effortless — every attribute of `β` already sits right on top of the parser stack.\n\nIf an L-attributed rule hides an action *in the middle*, like `A -> B { B.i = f(A.i) } C`, the LR parser cannot wait until `C` finishes! The fix is a **marker non-terminal**: move `{act}` into a brand-new rule **`M -> ε {act}`** and write `A -> B M C`. Even better, because `B`'s synthesized attributes (and anything to the left of `M`) sit right **below `top`** on the LR stack at known negative offsets, `M`'s reduction action can simply read them from `stack[top - k]`!"
+            },
+            {
+              "type": "formula",
+              "title": "LR Marker Rewrite & Type-Checking Inference Rule Schema",
+              "latex": "$$A \\to \\alpha \\{a\\} \\beta \\;\\Longrightarrow\\; A \\to \\alpha M \\beta,\\;\\; M \\to \\epsilon \\{a\\}; \\qquad \\frac{\\Gamma \\vdash E_1 : T_1 \\quad \\Gamma \\vdash E_2 : T_2}{\\Gamma \\vdash E_1 + E_2 : \\max(T_1, T_2)}$$",
+              "meaning": "The marker transformation isolates any embedded action into an $\\epsilon$-reduction so an LR parser executes it right after recognizing $\\alpha$. In type checking, a horizontal inference rule says: if subexpressions $E_1, E_2$ have compatible types under symbol table $\\Gamma$, the combined expression takes their widened common type $\\max(T_1, T_2)$.",
+              "variables": [
+                {
+                  "symbol": "$M$",
+                  "meaning": "Fresh marker non-terminal with sole rule $M \\to \\epsilon$ executing action `{a}`"
+                },
+                {
+                  "symbol": "$\\Gamma$",
+                  "meaning": "Type environment (symbol table mapping each identifier to its type expression)"
+                },
+                {
+                  "symbol": "$\\max(T_1, T_2)$",
+                  "meaning": "Widening lattice join (e.g., `char -> int -> float -> double` — never silently narrows!)"
+                }
+              ],
+              "tip": "If `A -> B {act} C` relies on an inherited attribute *of `B`* computed **before `B`**, put the marker *before `B`* (`M -> ε`), so `M`'s result sits right underneath `B` on the LR stack at `stack[top - 1]` when `B` reduces!"
+            },
+            {
+              "type": "code",
+              "label": "Translating L-Attributed Action to Bottom-Up LR Stack Offsets",
+              "code": "/* Original:  D -> T { L.in = T.type } L  */\n/* Rewrite:   D -> T M L,   M -> ε      */\n\n/* LR Stack right when reducing  M -> ε :   [ ... | T (val: T.type) ] <- top */\n/*   (M pushes nothing before reading!)     top points to T!               */\nM -> ε   { M.in = stack[top].type; }   /* reads T.type at offset 0 */\n\n/* Later when reducing  L -> L1 , id  (stack = [ ... | T | L1 | ',' | id ]): */\n/*   L1 sits at top-2, ',' at top-1, id at top, and M/T sits deeper!         */\n/*   So copying an inherited attr from left sibling uses a fixed negative offset. */"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.1 — Mid-Production Markers & LR Conflict Hazard",
+              "problem": "(a) Convert the infix printer $E \\to E_1 + \\{\\text{print}('+')\\} T \\mid T$ to a postfix-only SDT for an LR parser, and check if it causes any conflict. (b) Show a grammar that IS LL(1)/LR(0) cleanly, yet gains a **conflict** when you add a marker `M -> ε`.",
+              "walkthrough": [
+                "In (a), introduce marker $M \\to \\epsilon \\;\\{\\text{print}('+')\\}$ and rewrite $E \\to E_1 + M T \\mid T$. Right after shifting `+` on `E -> E1 + • M T`, the parser immediately reduces `M -> ε` (printing `+`!) before shifting the first token of `T` (`id` or `(`). Because no other rule competes at `+ •`, zero conflicts occur!",
+                "In (b), consider the clean LR(0) grammar `S -> a b | a c` — it shifts `a`, then chooses `b` vs `c` with **zero conflicts**.",
+                "Now attach an embedded action to only one prefix: **`S -> a {act1} b | a b`** (or **`S -> a M b | a b`**, with **`M -> ε {act1}`**)! Notice the underlying language `{ab}` still looks harmless at a glance.",
+                "After shifting `a`, the LR(0)/SLR(1) state holds **`{S -> a • M b, M -> •, S -> a • b}`**! On lookahead **`b`**, the parser cannot tell whether to **reduce `M -> ε`** (firing `{act1}`) or **shift `b`** — instant **Shift-Reduce conflict**!"
+              ],
+              "answer": "(a) $E \\to E_1 + M T \\mid T,\\; M \\to \\epsilon \\;\\{\\text{print}('+')\\}$ (conflict-free); (b) `S -> a M b | a b` creates an **S-R conflict on `b`** right after shifting `a`!",
+              "takeaway": "Adding markers changes the *grammar itself*: two identical prefixes with different actions (`a {act1} b` vs `a b`) force the LR parser to decide *before* reading `b`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Static Type Checking: Widening Coercions & Equivalence",
+              "body": "During semantic analysis, the compiler checks **type rules** (Dragon Book Ch. 6.5). Every base type (`int`, `float`, `char`, `boolean`) combines via type constructors like **`array(n, T)`**, **`pointer(T)`**, **`record(...)`**, and function **`T1 -> T2`**.\n\nWhen an operator sees mismatched operands like `int + float`, **widening (implicit coercion)** safely promotes `int` to `float` (zero information loss: `char -> int -> long -> float -> double`), returning `float`. **Narrowing** (`float` to `int`) loses precision and triggers a warning or explicit cast requirement.\n\nWhen deciding whether two variable types `T1` and `T2` are 'the same', languages split into two rules: **Name Equivalence** (two types are equal only if they share the exact same **declared type name** — stricter, used for `struct` in C!) vs **Structural Equivalence** (two types are equal if their **expanded shapes** match identically — e.g., same field types in the same order, or same array bounds and element type!)."
+            },
+            {
+              "type": "table",
+              "heading": "Structural vs Name Equivalence on C-Style Declarations",
+              "headers": [
+                "Type Pair",
+                "Name Equivalence",
+                "Structural Equivalence"
+              ],
+              "rows": [
+                [
+                  "`typedef int Age; Age a; int b;`",
+                  "Depends (in C `typedef` is an alias $\\to$ **Equal**!)",
+                  "**Equal** (both `int`)"
+                ],
+                [
+                  "`struct A { int x; } a; struct B { int x; } b;`",
+                  "**NOT equal** (`A ≠ B`)",
+                  "**Equal** (both `record(x: int)`)"
+                ],
+                [
+                  "`struct A { int x; } a1, a2;`",
+                  "**Equal** (same declaration)",
+                  "**Equal**"
+                ],
+                [
+                  "`typedef int Arr[10]; Arr p; int q[10];`",
+                  "Strict: distinct if non-alias; C: **Equal**",
+                  "**Equal** (both `array(10, int)`)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 15.2 — Type Expression Inference & Error Detection",
+              "problem": "Given declarations `int i; float x; int a[10]; int *f(float);`, determine the exact result type (or compile-time type error!) of: (a) `a[i] + x`, (b) `f(i)`, (c) `f(x) + a`, and (d) `(*f(i)) + x`.",
+              "walkthrough": [
+                "In (a): `a` has type `array(10, int)` and `i` is `int`, so `a[i]` has type `int`. Adding `int + float` widens `int` to `float` $\\implies$ result type **`float`**.",
+                "In (b): `f` expects `float -> pointer(int)`. Argument `i` is `int`, which widens safely to `float`! So `f(i)` is valid and has type **`pointer(int)`** (`int *`).",
+                "In (c): `f(x)` has type `pointer(int)` and `a` decays to `pointer(int)`. Adding **two pointers** (`int * + int *`) is **illegal in C** (pointer arithmetic only allows `ptr ± int` or `ptr - ptr`) $\\implies$ **Type Error!**",
+                "In (d): `f(i)` is `pointer(int)`, dereferencing `*f(i)` yields `int`, and adding `float x` widens `int` to `float` $\\implies$ **`float`**!"
+              ],
+              "answer": "(a) `float`; (b) `pointer(int)`; (c) **Type Error** (cannot add two pointers); (d) `float`.",
+              "takeaway": "Type checking is literally an S-attributed bottom-up walk on the AST: compute child types, check the rule's premise, and widen along `int -> float` if legal!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compare `struct P { int x; int y; } p; struct Q { int x; int y; } q;` under (a) **name equivalence** and (b) **structural equivalence**. Also check: in `int A[10];`, why does `A[2.5]` fail semantic analysis even though it passes syntax analysis?",
+              "hint": "Compare type names (`P` vs `Q`) vs expanded field tuples (`record(x:int, y:int)`), and recall the array-indexing rule `E1[E2]`!",
+              "solution": "(a) Under **name equivalence**, `p` and `q` are **NOT** type-equivalent (`P` and `Q` are distinct type names — C rejects `p = q;`). (b) Under **structural equivalence**, both expand to `record(x: int, y: int)`, so they **ARE** equivalent. Finally, `A[2.5]` parses fine as `id [ num ]` (syntax OK!), then fails **type checking** because the rule for array indexing requires the index `E2` to have type `int` (not `float`!)."
+            }
+          ]
         },
         {
           "topic_id": "intermediate_code_tac_ast_dag_ssa_backpatching",
-          "number": "6",
+          "number": "16",
           "title": "Intermediate Code: Three-Address Code, AST vs DAG, SSA & Backpatching",
           "difficulty": "Core Exam",
           "est_minutes": 14,
@@ -1141,6 +2375,23 @@
               "body": "**Static Single Assignment (SSA)** enforces one golden rule: **every variable is assigned exactly once** in the entire program! Each new assignment simply gets a fresh subscript (`x1`, `x2`, `x3`). Whenever two different control-flow paths join back together (like after an `if-else` or at a loop header), SSA inserts a special **`φ`-function** (e.g., `x3 = φ(x1, x2)`) saying: *'pick `x1` if we arrived from the left branch, or `x2` if from the right branch.'* Compilers place `φ`-functions at the **iterated dominance frontier** of each assignment.\n\n**Backpatching** solves a classic one-pass headache: when generating code for `if (a < b || c < d) ...`, you need to emit `goto <target>` *before* you have generated the target line number! Instead of guessing or doing two passes, store the indices of all unfilled jumps inside three lists — **`truelist`**, **`falselist`**, and **`nextlist`** — using helper calls `makelist(i)`, `merge(p1, p2)`, and `backpatch(p, target)`. The moment the target line index becomes known, `backpatch` fills all waiting jumps in one sweep."
             },
             {
+              "type": "formula",
+              "title": "Short-Circuit Backpatching Laws (`||` vs `&&`)",
+              "latex": "$$B_1 \\mathbin{\\|} M B_2: \\text{backpatch}(B_1.\\text{false}, M.\\text{instr}), \\qquad B_1 \\mathbin{\\&\\&} M B_2: \\text{backpatch}(B_1.\\text{true}, M.\\text{instr})$$",
+              "meaning": "Single-pass boolean code gen leaves jump targets blank inside `truelist` and `falselist`. For OR (`||`), only a false `B1` jumps ahead to test `B2`; for AND (`&&`), only a true `B1` jumps ahead to test `B2`.",
+              "variables": [
+                {
+                  "symbol": "$M.\\text{instr}$",
+                  "meaning": "Index of the first TAC instruction generated for `B2`"
+                },
+                {
+                  "symbol": "$\\text{truelist}, \\text{falselist}$",
+                  "meaning": "Lists of pending jump line numbers patched once target labels are known"
+                }
+              ],
+              "tip": "The unpatched side merges upward: `||` merges `truelist`s (`B1.true ∪ B2.true`), while `&&` merges `falselist`s (`B1.false ∪ B2.false`)."
+            },
+            {
               "type": "code",
               "label": "Comparison — Regular TAC vs SSA Form",
               "code": "// Regular TAC (x is reassigned!)       // SSA Form (every var assigned ONCE!)\nif (flag)                              if (flag)\n    x = -1;                                x1 = -1;\nelse                                   else\n    x = 1;                                 x2 = 1;\ny = x * a;                             x3 = φ(x1, x2);   // merge point!\n                                       y1 = x3 * a;"
@@ -1170,11 +2421,249 @@
               "solution": "Create leaves `n0 = a0`, `n1 = b0`. Line 1 creates `n2 = (+, n0, n1)` labeled `x`. Line 2 sees the exact same `(+, n0, n1)` and simply adds label `y` to `n2`! Line 3 needs `(*, x, y)` = `(*, n2, n2)`, creating `n3 = (*, n2, n2)` labeled `z` (both inputs point to `n2`!). Total DAG nodes = **4** (`n0, n1, n2, n3`); internal operator nodes = **2** (`+` and `*`)."
             }
           ],
-          "how_gate_asks_it": "GATE tests IR in sharp, bite-sized NAT/MCQ problems: counting minimum reused temporaries in TAC, counting total or internal nodes in a DAG (often hiding a reassignment trap like `b = a - d` before `c = b + c`!), counting minimum `φ`-functions in an SSA snippet, or comparing Quadruples vs Triples vs Indirect Triples on reordering cost."
+          "how_gate_asks_it": "GATE tests IR in sharp, bite-sized NAT/MCQ problems: counting minimum reused temporaries in TAC, counting total or internal nodes in a DAG (often hiding a reassignment trap like `b = a - d` before `c = b + c`!), counting minimum `φ`-functions in an SSA snippet, or comparing Quadruples vs Triples vs Indirect Triples on reordering cost.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 6.1-6.2 (AST, DAG, TAC, Quads, Triples & SSA, pp. 358-370) & Ch. 6.7 (Backpatching, pp. 410-416)"
+        },
+        {
+          "topic_id": "quadruples_triples_indirect_array_addressing_tac",
+          "number": "17",
+          "title": "Quadruples vs Triples vs Indirect Triples & Array Addressing TAC",
+          "difficulty": "Core Exam",
+          "est_minutes": 14,
+          "pyq_focus": "Three Address Code, Quadruples, Triples, Indirect Triples, Array Addressing",
+          "big_idea": "Quadruples pay one extra field per row so optimizing compilers can reorder instructions safely — and every multidimensional array lookup boils down to one compile-time constant `c` plus one multiply-add stride!",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 6.2.1-6.2.3 (Quads, Triples & Indirect Triples, pp. 364-369) & Ch. 6.4.3-6.4.4 (Addressing Array Elements, pp. 381-384)",
+          "how_gate_asks_it": "Expect (1) comparing memory footprint vs relocation/reordering ease among Quads, Triples, and Indirect Triples, (2) translating an expression like `a = b * -c + b * -c` into exact rows, and (3) **NAT calculations** for 1D/2D/3D array addresses (watch **non-zero `low`**, **row-major vs column-major**, and element width $w$!).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Representing Three-Address Code — The Space vs Reorder Tradeoff",
+              "body": "Three-address instructions (`x = y op z`, unary `x = op y`, copy `x = y`, indexed `x = y[i]`) can be stored inside a compiler using three array layouts (Dragon Book Fig. 6.8–6.12).\n\n**Quadruples** have 4 columns `(op, arg1, arg2, result)`, storing explicit temp names (`t1`, `t2`). Moving a line during optimization never breaks anything else because references use names, not row indices! **Triples** drop the `result` column `(op, arg1, arg2)` and point to earlier results by row index like `(0)` — saving space, but moving row `0` breaks every reference pointing to `(0)`!\n\n**Indirect Triples** give you the best of both worlds: keep the triples table fixed in place, and store a separate list of **pointers** (`instruction[35] -> 0`, `36 -> 1`, ...). Reordering two instructions just swaps two pointers!"
+            },
+            {
+              "type": "formula",
+              "title": "1D & 2D Array Element Addressing Equations (Row-Major vs Column-Major)",
+              "latex": "$$\\text{1D: } \\operatorname{addr}(A[i]) = \\underbrace{(\\text{base} - \\text{low}\\cdot w)}_{c} + i\\cdot w, \\qquad \\text{2D RM: } \\operatorname{addr}(A[i_1][i_2]) = \\text{base} + \\big((i_1 - l_1) n_2 + (i_2 - l_2)\\big) w$$",
+              "meaning": "The constant part $c$ (involving only `base`, lower bounds, and element width $w$) is precomputed once at **compile time** and saved in the symbol table! At runtime, locating an element only multiplies the dynamic index by $w$ and adds $c$.",
+              "variables": [
+                {
+                  "symbol": "$\\text{base}$",
+                  "meaning": "Starting byte address of the first element `A[l1][l2]`"
+                },
+                {
+                  "symbol": "$n_1, n_2$",
+                  "meaning": "Number of rows $n_1 = h_1 - l_1 + 1$ and columns $n_2 = h_2 - l_2 + 1$ (inclusive bounds!)"
+                },
+                {
+                  "symbol": "$w$",
+                  "meaning": "Width in bytes of each array element (e.g., 4 for `int`, 8 for `double`)"
+                }
+              ],
+              "tip": "For **Column-Major (CM)** (Fortran/MATLAB), just swap the two dimensions: $\\text{base} + ((i_2 - l_2) n_1 + (i_1 - l_1)) w$! Notice **RM multiplies by column count $n_2$**, **CM multiplies by row count $n_1$**."
+            },
+            {
+              "type": "example",
+              "title": "Example 17.1 — Dragon Book `a = b * -c + b * -c` in All 3 Formats",
+              "problem": "Translate `a = b * -c + b * -c` into (a) Quadruples, (b) Triples, and (c) Indirect Triples (starting instruction list at address 35). Compare what happens if row 0 is moved.",
+              "walkthrough": [
+                "Write the 6 TAC steps first: `t1 = minus c`; `t2 = b * t1`; `t3 = minus c`; `t4 = b * t3`; `t5 = t2 + t4`; `a = t5` (note: without CSE yet!).",
+                "**Quadruples (rows 0..5)**: `0:(minus, c, _, t1)`, `1:(*, b, t1, t2)`, `2:(minus, c, _, t3)`, `3:(*, b, t3, t4)`, `4:(+, t2, t4, t5)`, `5:(=, t5, _, a)`.",
+                "**Triples (rows 0..5)**: `0:(minus, c, _)`, `1:(*, b, (0))`, `2:(minus, c, _)`, `3:(*, b, (2))`, `4:(+, (1), (3))`, `5:(=, a, (4))` — notice **zero temp names** needed!",
+                "**Indirect Triples**: keep the exact 6 triples at indices `0..5`, plus a pointer array `35 -> (0)`, `36 -> (1)`, `37 -> (2)`, `38 -> (3)`, `39 -> (4)`, `40 -> (5)`. Moving row `0` in Triples corrupts `(0)` inside row `1`, whereas Quads and Indirect Triples stay 100% intact!"
+              ],
+              "answer": "6 rows in all three formats (shown cleanly in the table below); only **Quads** and **Indirect Triples** tolerate reordering cleanly.",
+              "takeaway": "In Indirect Triples, you can even share the *exact same* triple `(minus, c, _)` from two pointer slots for instant code compaction!"
+            },
+            {
+              "type": "table",
+              "heading": "Side-by-Side Comparison for `a = b * -c + b * -c`",
+              "headers": [
+                "Idx",
+                "Quadruples `(op, a1, a2, res)`",
+                "Triples `(op, a1, a2)`",
+                "Indirect Ptr List"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "`(minus, c, _, t1)`",
+                  "`(minus, c, _)`",
+                  "`35 -> (0)`"
+                ],
+                [
+                  "1",
+                  "`(*, b, t1, t2)`",
+                  "`(*, b, (0))`",
+                  "`36 -> (1)`"
+                ],
+                [
+                  "2",
+                  "`(minus, c, _, t3)`",
+                  "`(minus, c, _)`",
+                  "`37 -> (2)`"
+                ],
+                [
+                  "3",
+                  "`(*, b, t3, t4)`",
+                  "`(*, b, (2))`",
+                  "`38 -> (3)`"
+                ],
+                [
+                  "4",
+                  "`(+, t2, t4, t5)`",
+                  "`(+, (1), (3))`",
+                  "`39 -> (4)`"
+                ],
+                [
+                  "5",
+                  "`(=, t5, _, a)`",
+                  "`(=, a, (4))`",
+                  "`40 -> (5)`"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Compile-Time Precomputation & Row-Major vs Column-Major Intuition",
+              "body": "Why does Dragon Book split `addr(A[i]) = base + (i - low) * w` into `c + i * w` where `c = base - low * w`? Because `base`, `low`, and `w` are **fixed at compile time**! Folding them into one single constant `c` inside the symbol table avoids subtracting `low` on **every single array access** inside a tight loop.\n\nFor 2D arrays, picture how RAM lays out rows sequentially: **row-major order** (used by C, C++, Java, Python NumPy) packs Row 0 completely, then Row 1, so stepping down one row jumps across **`n2` columns** (`(i1 - l1) * n2`). **Column-major order** (used by Fortran, R, MATLAB) packs Column 0 completely, then Column 1, so stepping across one column jumps down **`n1` rows** (`(i2 - l2) * n1`)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 17.2 — 2D (Non-Zero Bounds) & 3D Array Addressing TAC",
+              "problem": "(a) Array `A[1..10][2..6]` starts at `base = 1000` with element width `w = 4` bytes. Find the compile-time constant $c$, the exact address of `A[4][5]` in **row-major** and **column-major** order, and emit the row-major TAC for `x = A[i][j]`. (b) Find the row-major address of `B[2][3][1]` for 0-based `B[4][5][3]` with `base = 200`, `w = 8`.",
+              "walkthrough": [
+                "First count exact dimension sizes (inclusive!): $n_1 = 10 - 1 + 1 = 10$ rows, $n_2 = 6 - 2 + 1 = 5$ columns.",
+                "**Row-major** `A[4][5]`: `1000 + ((4 - 1)*5 + (5 - 2))*4 = 1000 + (15 + 3)*4 = 1000 + 72` = **`1072`**. Compile-time constant: $c_{\\text{RM}} = 1000 - (1\\cdot 5 + 2)\\cdot 4 = 1000 - 28 = \\mathbf{972}$. Check: `972 + (4*5 + 5)*4 = 972 + 100 = 1072`!",
+                "**Column-major** `A[4][5]`: `1000 + ((5 - 2)*10 + (4 - 1))*4 = 1000 + (30 + 3)*4 = 1000 + 132` = **`1132`** ($c_{\\text{CM}} = 1000 - (2\\cdot 10 + 1)\\cdot 4 = \\mathbf{916}$; check: `916 + (5*10 + 4)*4 = 916 + 216 = 1132`!).",
+                "Row-major TAC for `x = A[i][j]`: `t1 = i * 5; t2 = t1 + j; t3 = t2 * 4; t4 = 972[t3]; x = t4` (equivalently `t4 = *(972 + t3)` — only **1** add and **2** mults at runtime!).",
+                "For (b) 3D row-major `B[4][5][3]` (`base=200, w=8`): `B[2][3][1] = 200 + ((2*5 + 3)*3 + 1)*8 = 200 + (39 + 1)*8 = 200 + 320` = **`520`**!"
+              ],
+              "answer": "(a) RM = **`1072`** (`c = 972`), CM = **`1132`** (`c = 916`); (b) 3D RM = **`520`**.",
+              "takeaway": "Always double-check **inclusive** bound length ($h - l + 1$) and whether `base` is for `A[l1][l2]` — forgetting the `+1` shifts every row off by 4 bytes!"
+            },
+            {
+              "type": "callout",
+              "label": "Tip",
+              "body": "Memory check for Indirect Triples vs Quadruples: if you have $m$ instructions and a constant factor of duplicated subexpressions, Indirect Triples only store 3 fields per unique triple plus 1 tiny pointer per instruction — saving RAM *without* losing optimization freedom."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A 2D array `M[0..4][0..7]` has `base = 500` and element size `w = 2` bytes. Compute the exact byte address of `M[3][5]` in (a) **row-major** order and (b) **column-major** order.",
+              "hint": "Count rows $n_1 = 4 - 0 + 1 = 5$ and columns $n_2 = 7 - 0 + 1 = 8$ first! Multiply by $n_2$ for RM, by $n_1$ for CM.",
+              "solution": "(a) **Row-major**: `500 + (3 * 8 + 5) * 2 = 500 + 29 * 2` = **`558`**. (b) **Column-major**: `500 + (5 * 5 + 3) * 2 = 500 + 28 * 2` = **`556`**."
+            }
+          ]
+        },
+        {
+          "topic_id": "ssa_dominance_frontier_dag_opt_backpatching",
+          "number": "18",
+          "title": "SSA Dominance Frontiers, DAG Optimizations & Short-Circuit Backpatching",
+          "difficulty": "High-Scoring",
+          "est_minutes": 17,
+          "pyq_focus": "Static Single Assignment, Dominance Frontier, Directed Acyclic Graph, Backpatching",
+          "big_idea": "Dominance frontiers tell SSA the *exact* minimal blocks needing `φ`-functions, DAGs strip duplicate math inside a block (until an array store aliases!), and backpatching wires up `&&`, `||`, and `while` loops in one single pass.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 6.1.2 & 8.5 (DAGs, pp. 359-362, 533-539), Ch. 6.2.4 (SSA, pp. 369-370), Ch. 6.7 (Backpatching, pp. 410-416) & Ch. 9.6.1 (Dominators, pp. 656-660)",
+          "how_gate_asks_it": "GATE asks you to (1) find **dominators (`DOM`)**, **immediate dominators (`idom`)**, and **dominance frontiers (`DF`)** to count minimal SSA **`φ`-functions** (don't forget **iterated** DF inside loops!), (2) build DAGs with **variable reassignment** or **array-store kills**, and (3) fill exact jump targets for **`&&` / `||` / `while`** backpatching!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Dominators, Dominance Frontier & Minimal SSA `φ`-Placement",
+              "body": "Node `d` **dominates** node `n` (`d ∈ DOM(n)`) if **every path** from the entry block to `n` must pass through `d` (every block dominates itself). The **immediate dominator `idom(n)`** is the unique closest strict dominator of `n` — forming a clean **dominator tree**!\n\nWhy does SSA need the **Dominance Frontier `DF(X)`**? It is the set of all nodes `Y` where **`X` dominates a predecessor of `Y`, yet `X` does NOT strictly dominate `Y`!** Intuitively, `DF(X)` is the exact first merge point where a variable assignment made inside `X` meets a competing path that bypassed `X`.\n\nTo place minimal `φ`-functions for variable `v`: start with the set `Defs(v)` of all blocks assigning `v`, and take the **Iterated Dominance Frontier `IDF(Defs(v))`** — because inserting a `φ`-function at `Y` counts as a *new* assignment to `v` inside `Y`, which may trigger another `φ`-function at `DF(Y)`!"
+            },
+            {
+              "type": "formula",
+              "title": "Dominator Equation, Dominance Frontier & Backpatching Rules",
+              "latex": "$$\\operatorname{DOM}(n) = \\{n\\} \\cup \\bigcap_{p \\in \\operatorname{Pred}(n)} \\operatorname{DOM}(p); \\qquad B \\to B_1 \\mathbin{\\&\\&} M B_2 \\implies \\text{backpatch}(B_1.\\text{true}, M.\\text{instr})$$",
+              "meaning": "Dominators are a forward MUST problem (intersection over predecessors, entry initialized to `{entry}`). In short-circuit backpatching, `&&` patches `B1`'s true-exits straight into `B2`'s start instruction `M.instr` while merging both false-exits upward.",
+              "variables": [
+                {
+                  "symbol": "$\\operatorname{DF}(X)$",
+                  "meaning": "Nodes $Y$ such that $\\exists p \\in \\operatorname{Pred}(Y)$ with $X \\in \\operatorname{DOM}(p)$ and $X \\notin (\\operatorname{DOM}(Y) \\setminus \\{Y\\})$"
+                },
+                {
+                  "symbol": "$M.\\text{instr}$",
+                  "meaning": "Instruction index captured by marker `M -> ε` right before generating `B2`"
+                },
+                {
+                  "symbol": "$\\text{truelist}, \\text{falselist}, \\text{nextlist}$",
+                  "meaning": "Lists of unfilled jump instruction indices waiting for their target label"
+                }
+              ],
+              "tip": "Shortcut for finding `DF`: only **join nodes** (blocks with $\\ge 2$ predecessors!) can ever appear in ANY `DF` set. Walk `runner = p` upward via `idom` stopping right before `idom(Y)`, adding `Y` to `DF(runner)`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.1 — Computing `DOM`, `idom`, `DF` & Exact `φ`-Placements",
+              "problem": "For the 6-block diamond-inside-a-loop CFG: `B1 -> B2`, `B2 -> B3, B4`, `B3 -> B5`, `B4 -> B5`, `B5 -> B2, B6` (entry `B1`), compute `DOM`, `idom`, and `DF` for every block. Where do minimal `φ`-functions go if `x` is assigned in `{B1, B3}`?",
+              "walkthrough": [
+                "**`DOM`**: `B1={B1}`, `B2={B1,B2}`, `B3={B1,B2,B3}`, `B4={B1,B2,B4}`, `B5={B1,B2,B5}` (intersection of `B3, B4` drops both!), `B6={B1,B2,B5,B6}`.",
+                "**`idom`**: `idom(B2)=B1`, `idom(B3)=B2`, `idom(B4)=B2`, `idom(B5)=B2`, `idom(B6)=B5`.",
+                "**`DF`** (only check join nodes `B2` and `B5`, which have 2 predecessors!): At **`B5`** (`pred = B3, B4`, `idom(B5) = B2`): walk `B3` (stops before `B2`) $\\to$ add `B5` to **`DF(B3)`**; walk `B4` $\\to$ add `B5` to **`DF(B4)`**. At **`B2`** (`pred = B1, B5`, `idom(B2) = B1`): `B1 == idom(B2)` (stop!); walk `B5` $\\to$ add `B2` to **`DF(B5)`**, step up to `idom(B5)=B2` $\\to$ add `B2` to **`DF(B2)`**!",
+                "So `DF`: `B1={}`, `B2={B2}`, `B3={B5}`, `B4={B5}`, `B5={B2}`, `B6={}`. Now run **Iterated DF** for `x` assigned in `{B1, B3}`: `DF(B3)` adds **`B5`**, and because `B5` now gets a `φ` for `x`, `DF(B5)` adds **`B2`**! Final `φ`-nodes for `x`: **`{B2, B5}`**!"
+              ],
+              "answer": "`DF`: `B1={}`, `B2={B2}`, `B3={B5}`, `B4={B5}`, `B5={B2}`, `B6={}`; minimal `φ`-nodes for `x` at **`B2` and `B5`**.",
+              "takeaway": "Stopping at one round of `DF` would miss **`B2`**! Loop headers catch `φ`-functions during the *iterated* step of `IDF`."
+            },
+            {
+              "type": "explain",
+              "heading": "DAG Optimizations, Reassignment & the Array-Aliasing Hazard",
+              "body": "Inside a single basic block, a DAG combines **local CSE**, **constant folding** (`2 * 3.14` replaced by leaf `6.28`), **algebraic simplification** (`x * 1 = x`, `x + 0 = x`, `x - x = 0`), and **dead-code elimination** (drop any unmarked node whose output is never live leaving the block).\n\nWatch two classic DAG traps! First, **reassignment**: node matching compares *current value-number node IDs*, never raw variable text — overwriting `a` breaks `a + b` even though the letters still say `a + b`. Second, **array writes (`a[j] = y`)**: unless the compiler proves `j ≠ i`, writing `a[j]` **kills every previous `a[i]` load node**, preventing later `a[i]` reads from reusing the stale node!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.2 — DAG Value Numbering + Backpatching `while (a<b && c<d)`",
+              "problem": "(a) Build the DAG and count total + internal operator nodes for: `t1 = a+b; t2 = a+b; t3 = t1-c; a = t2*d; t4 = a+b`. (b) Backpatch starting at line 100: `while (a < b && c < d) x = x + 1;` (next stmt at 106).",
+              "walkthrough": [
+                "For (a): create leaves `n0=a0`, `n1=b0`. `t1=a+b` creates `n2=(+, n0, n1)` labeled `t1`. `t2=a+b` hits the **exact same** `(+, n0, n1)` $\\to$ attach label **`t2`** to `n2` (CSE!). Create leaf `n3=c0`, `n4=(-, n2, n3)` labeled `t3`. Create leaf `n5=d0`, `n6=(*, n2, n5)` and move **`a`**'s active mapping to `n6`.",
+                "Line 5 (`t4 = a + b`): active `a` is **`n6`**, NOT `n0`! So `(+, n6, n1)` misses `n2` and creates new node `n7=(+, n6, n1)` labeled `t4`. Count: 4 leaves (`a0, b0, c0, d0`) + 4 internal nodes (`n2, n4, n6, n7`) = **`8` total nodes, `4` internal op nodes**!",
+                "For (b), mark loop head `M1 = 100`. Emit `B1 (a<b)`: `100: if a < b goto ___`, `101: goto ___` (`true={100}`, `false={101}`). Mark `M2 = 102`. Emit `B2 (c<d)`: `102: if c < d goto ___`, `103: goto ___` (`true={102}`, `false={103}`).",
+                "Apply **`&&`**: `backpatch(B1.true, 102)` sets **100** to `goto 102`; `B.true = {102}`, `B.false = merge({101}, {103}) = {101, 103}`. Mark body `M3 = 104`: `104: x = x + 1`, `105: goto 100` (loop back to `M1`!). Patch `B.true` to `104` (**102** $\\to$ `goto 104`) and `B.false` to exit `106` (**101, 103** $\\to$ `goto 106`)!"
+              ],
+              "answer": "(a) **8 total DAG nodes (4 internal)**; (b) `100: goto 102`, `101: goto 106`, `102: goto 104`, `103: goto 106`, `104: x = x + 1`, `105: goto 100`.",
+              "takeaway": "For `&&`: patch `B1.true -> M2` and merge `false` lists. For `while`: **don't forget `105: goto M1`** jumping back to re-test the loop condition!"
+            },
+            {
+              "type": "table",
+              "heading": "Backpatching Semantic Actions Cheatsheet (Dragon Book Fig. 6.38 & 6.41)",
+              "headers": [
+                "Construct",
+                "What Gets Patched Immediately",
+                "Result List Passed Up"
+              ],
+              "rows": [
+                [
+                  "`B -> B1 && M B2`",
+                  "`backpatch(B1.true, M.instr)`",
+                  "`true = B2.true`, `false = merge(B1.false, B2.false)`"
+                ],
+                [
+                  "`B -> B1 || M B2`",
+                  "`backpatch(B1.false, M.instr)`",
+                  "`true = merge(B1.true, B2.true)`, `false = B2.false`"
+                ],
+                [
+                  "`B -> ! B1`",
+                  "None!",
+                  "Swap: `true = B1.false`, `false = B1.true` (0 extra jumps!)"
+                ],
+                [
+                  "`S -> while M1 (B) M2 S1`",
+                  "`backpatch(S1.next, M1)`; `backpatch(B.true, M2)`; emit `goto M1`",
+                  "`S.next = B.false`"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "Explain what happens when building a DAG for the 3-statement block `1: x = a[i]; 2: a[j] = y; 3: z = a[i];` — can node 3 share node 1's `=[]` operator node? What if line 2 wrote `b[j] = y;` (a different non-aliased array) instead?",
+              "hint": "Could `i` and `j` hold the exact same integer index at runtime?",
+              "solution": "With `2: a[j] = y;`, unless static analysis proves **`i != j`**, `a[j]` **might alias `a[i]`**! So line 2 **kills** the DAG node created by `a[i]`, forcing line 3 (`z = a[i]`) to create a **fresh `=[]` node** (cannot share line 1!). With non-aliased `b[j] = y;`, `a`'s elements are untouched, so line 3 *can* safely reuse line 1's node (attach label `z`!)."
+            }
+          ]
         },
         {
           "topic_id": "code_opt_basic_blocks_liveness_runtime",
-          "number": "7",
+          "number": "19",
           "title": "Code Optimization, Basic Blocks, Live Variables & Runtime Stack",
           "difficulty": "High-Scoring",
           "est_minutes": 18,
@@ -1255,6 +2744,27 @@
               "type": "explain",
               "heading": "Data-Flow Analysis & Live Variable Fixed-Point Equations",
               "body": "**Data-flow analysis** answers global questions across the whole CFG by passing facts from block to block until nothing changes (a fixed point). Four classic problems cover nearly all of GATE — remember two axes: direction (**Forward** vs **Backward**) and meet operator (**May / Union $\\cup$** vs **Must / Intersection $\\cap$**).\n\nA variable `x` is **live** at program point `p` if its current value might be read along *some* future path before being overwritten. Because that asks about the *future*, **Live Variable Analysis** flows **BACKWARD** using **union**:\n\n$$OUT[B] = \\bigcup_{S \\in \\operatorname{Succ}(B)} IN[S], \\qquad IN[B] = USE[B] \\cup (OUT[B] \\setminus DEF[B])$$\n\nFollowing the Dragon Book: **`USE[B]`** holds variables read in `B` *before* any definition in `B` (upward-exposed uses), and **`DEF[B]`** holds variables definitely assigned in `B` *prior to any use* in `B`. Start all `IN[B]` and `OUT[B]` at $\\emptyset$, and loop backward until a full pass makes zero changes! (Note: even if a textbook puts every defined variable in `DEF[B]`, `IN[B]` stays identical because `USE[B]` is unioned back in!)"
+            },
+            {
+              "type": "formula",
+              "title": "Backward Live-Variable Fixed-Point & Graph-Coloring Bound",
+              "latex": "$$OUT[B] = \\bigcup_{S \\in \\operatorname{Succ}(B)} IN[S], \\qquad IN[B] = USE[B] \\cup \\big(OUT[B]\\setminus DEF[B]\\big), \\qquad R_{\\min} = \\chi(G_{\\text{interf}})$$",
+              "meaning": "A variable is live entering block `B` if it is read before being overwritten inside `B` (`USE[B]`), OR live coming out of `B` without being overwritten first (`OUT[B] \\ DEF[B]`). The minimum registers needed with zero spills equals the chromatic number $\\chi$ of the interference graph.",
+              "variables": [
+                {
+                  "symbol": "$USE[B]$",
+                  "meaning": "Variables read in `B` before any definition in `B` (upward-exposed uses)"
+                },
+                {
+                  "symbol": "$DEF[B]$",
+                  "meaning": "Variables assigned in `B` prior to any read in `B`"
+                },
+                {
+                  "symbol": "$\\chi(G_{\\text{interf}})$",
+                  "meaning": "Chromatic number — minimum colors (registers) so no simultaneously live pair shares one"
+                }
+              ],
+              "tip": "On `x = x + 1` as the first line of `B`, scan RHS before LHS: `x` IS in `USE[B]` (live entering `B`!)."
             },
             {
               "type": "table",
@@ -1341,7 +2851,205 @@
               "solution": "(a) Leaders = **`{1, 2, 3, 6}`** (Rule 1: `1`; Rule 2 targets: `2, 6`; Rule 3 after jumps 2 and 5: `3, 6`). (b) Line 1 reads `x, y` before any def $\\to$ `USE = {x, y}`. Line 2 reads `x` (already handled) and defines `z` before any use of `z` $\\to$ `DEF = {z}`. Line 3 defines `y`, which was already read on line 1, so `y` stays out of `DEF` (Dragon Book `DEF = {z}`; note `IN[B]` is identical either way!). (c) Triangle `{a,b,c}` needs **3** colors (`R1, R2, R3`), and `d` only touches `c` so it reuses `a`'s register (`R1`). Minimum = **3 registers**."
             }
           ],
-          "how_gate_asks_it": "This final topic bundles several high-yield GATE favorites: counting basic-block leaders (watch Rule 3!), solving one or two backward iterations of Live Variable Analysis (watch `x = x + 1` and loop back-edges!), finding minimum registers via graph coloring or Sethi-Ullman numbers, and tracing tricky C-style snippets under Call-by-Reference vs Value-Result vs Call-by-Name and static vs dynamic scoping."
+          "how_gate_asks_it": "This final topic bundles several high-yield GATE favorites: counting basic-block leaders (watch Rule 3!), solving one or two backward iterations of Live Variable Analysis (watch `x = x + 1` and loop back-edges!), finding minimum registers via graph coloring or Sethi-Ullman numbers, and tracing tricky C-style snippets under Call-by-Reference vs Value-Result vs Call-by-Name and static vs dynamic scoping.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 7.2-7.3 (Runtime Stack, pp. 430-456), Ch. 8.4 & 8.10 (Basic Blocks & Ershov, pp. 525-532, 567-572) & Ch. 9.2.5 (Live Variables, pp. 608-610)"
+        },
+        {
+          "topic_id": "machine_independent_opts_licm_peephole_reaching_defs",
+          "number": "20",
+          "title": "Loop Optimizations, LICM, Peephole Windows & Reaching Definitions",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Code Optimization, Loop Invariant, Strength Reduction, Induction Variables, Peephole, Reaching Definitions",
+          "big_idea": "Speeding up inner loops — hoisting invariant math out, turning multiplies into adds, and killing dead induction vars — relies on **Reaching Definitions**, a forward MAY data-flow pass tracking which assignments survive to each point.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 8.7 (Peephole Optimization, pp. 549-553), Ch. 9.1 (Principal Sources of Optimization, pp. 584-596) & Ch. 9.2.4, 9.2.6 (Reaching Defs & Available Exprs, pp. 601-612)",
+          "how_gate_asks_it": "GATE tests (1) identifying safe vs unsafe **LICM** (watch exceptions and loops that may execute **0 times**!), (2) distinguishing **strength reduction**, **induction variable elimination**, and **peephole optimization**, and (3) solving **Reaching Definitions** (`IN`/`OUT` with `GEN`/`KILL`) and contrasting it with **Available Expressions** (`∩`, init $U$)!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Loop Optimizations: LICM, Strength Reduction & Induction Variables",
+              "body": "Programs spend most of their time inside inner loops, so compilers attack three huge targets there. **Loop-Invariant Code Motion (LICM)** moves an expression like `t = a * b` out into a **preheader** placed just before the loop — provided its operands never change inside the loop! (Watch safety: if the loop might run **0 times** and `a / b` could divide by zero, hoisting it blindly changes program behavior!)\n\nA basic **induction variable** `i` changes by a constant each trip (`i = i + 1`). A derived induction variable like `t = 4 * i` stays locked linearly to `i`. **Strength reduction** replaces that expensive multiply `t = 4 * i` with a cheap addition `t = t + 4` inside the loop — and once `i` is only used to compute `t`, **induction variable elimination** swaps the loop test `i < n` for `t < 4*n` and deletes `i` altogether!"
+            },
+            {
+              "type": "formula",
+              "title": "Reaching Definitions (Forward MAY) vs Available Expressions (Forward MUST)",
+              "latex": "$$IN[B] = \\bigcup_{P \\in \\operatorname{Pred}(B)} OUT[P], \\qquad OUT[B] = \\operatorname{GEN}[B] \\cup \\big(IN[B] \\setminus \\operatorname{KILL}[B]\\big)$$",
+              "meaning": "Reaching Definitions tracks which assignment IDs (`d1`, `d2`, ...) might arrive at block `B` along *at least one* path without being overwritten. Swap union $\\cup$ for intersection $\\cap$ (and initialize non-entry `OUT` to the full universe $U$) to turn this exact schema into **Available Expressions**!",
+              "variables": [
+                {
+                  "symbol": "$\\operatorname{GEN}[B]$",
+                  "meaning": "Definitions inside `B` that are **downwards-exposed** (only the LAST assignment to each variable inside `B`)"
+                },
+                {
+                  "symbol": "$\\operatorname{KILL}[B]$",
+                  "meaning": "All other definitions in the entire program targeting any variable reassigned in `B`"
+                },
+                {
+                  "symbol": "$IN[B], OUT[B]$",
+                  "meaning": "Sets of definition IDs reaching entry/exit of `B` (init all `OUT = ∅` for Reaching Defs)"
+                }
+              ],
+              "tip": "Dragon Book quirk: if a definition `d` in `B` gets killed by a later definition of the same variable in `B`, `d` is NOT in `GEN[B]` — only the *final* assignment to that variable inside `B` survives in `GEN[B]`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 20.1 — Strength Reduction, Induction Elimination & Peephole Cleanup",
+              "problem": "(a) Optimize `for (i = 0; i < 5; i++) addr = 100 + 4 * i;` using strength reduction + induction variable elimination, verifying generated values. (b) Show 3 classic peephole transformations on target assembly.",
+              "walkthrough": [
+                "Original loop computes `addr = [100, 104, 108, 112, 116]` using 5 multiplies (`4 * i`) and 5 adds (`100 + ...`), plus 5 increments of `i`.",
+                "**Strength reduction**: initialize `t = 100` before the loop, set `addr = t`, and replace `4 * i` with **`t = t + 4`** each iteration! Values produced: `[100, 104, 108, 112, 116]` — exact match, **0 multiplies**!",
+                "**Induction variable elimination**: since `i` is never read anywhere else, replace the test `i < 5` with **`t < 120`** (since `100 + 4*5 = 120`) and delete `i` entirely!",
+                "For (b), slide a 2-to-4-instruction **peephole window**: (1) **Redundant load/store**: `ST R0, a; LD a, R0` $\\to$ delete `LD a, R0`. (2) **Jump-over-jump / chain**: `goto L1` where `L1: goto L2` $\\to$ `goto L2`. (3) **Machine idiom / algebraic**: `MUL R1, 2` $\\to$ `SHL R1, 1`, and `ADD R1, 0` $\\to$ deleted!"
+              ],
+              "answer": "(a) `t = 100; while (t < 120) { addr = t; t = t + 4; }` (`[100, 104, 108, 112, 116]`); (b) Redundant LD/ST, jump chaining, shift/identity idioms.",
+              "takeaway": "Strength reduction kills the expensive op (`*`), induction elimination kills the redundant loop variable (`i`), and peephole polishes tiny adjacent assembly windows."
+            },
+            {
+              "type": "explain",
+              "heading": "When Hoisting Is Safe (LICM Rules) & How Peephole Windows Work",
+              "body": "Moving code out of a loop sounds easy, yet **unsafe LICM breaks real programs**! Three rules govern whether a loop-invariant statement `s: t = a op b` inside block `B` can safely move into the preheader: (1) `s` **dominates all loop exits** (otherwise if a branch skips `s` and `s` throws division-by-zero, hoisting crashes early!), (2) `t` is assigned **nowhere else** in the loop, and (3) `t` is not read anywhere inside the loop before `s` executes.\n\nAfter global IR optimizations and target code generation finish, a **peephole optimizer** makes fast local passes over a tiny sliding window of 2–5 assembly instructions — stripping redundant `LD`/`ST` pairs, collapsing jump chains (`goto L1 -> L2`), deleting unreachable code right after unconditional jumps, and swapping slow ops for hardware idioms (`INC`, `SHL`)."
+            },
+            {
+              "type": "example",
+              "title": "Example 20.2 — Reaching Definitions Multi-Pass Fixed Point",
+              "problem": "Solve Reaching Definitions (`IN`/`OUT`) to convergence on the 6-block CFG (`B1 -> B2`, `B2 -> B3, B4`, `B3 -> B5`, `B4 -> B5`, `B5 -> B2, B6`) with:\n`B1`: `d1: i=m-1; d2: j=n; d3: a=u1`\n`B2`: `d4: i=i+1`\n`B3`: `d5: j=j-1`\n`B4`: `d6: a=u2`\n`B5`: `d7: i=u3`\n`B6`: (empty exit)",
+              "walkthrough": [
+                "Compute `GEN` and `KILL`: `B1`: `GEN={d1,d2,d3}`, `KILL={d4,d5,d6,d7}`. `B2`: `GEN={d4}`, `KILL={d1,d7}` (variable `i`!). `B3`: `GEN={d5}`, `KILL={d2}` (`j`). `B4`: `GEN={d6}`, `KILL={d3}` (`a`). `B5`: `GEN={d7}`, `KILL={d1,d4}` (`i`). `B6`: `GEN={}, KILL={}`.",
+                "**Pass 1** (init all `OUT={}`): `B1`: `IN={}`, `OUT={d1,d2,d3}`. `B2`: `IN={d1,d2,d3}`, `OUT={d2,d3,d4}`. `B3`: `IN={d2,d3,d4}`, `OUT={d3,d4,d5}`. `B4`: `IN={d2,d3,d4}`, `OUT={d2,d4,d6}`. `B5`: `IN=OUT[B3]∪OUT[B4]={d2,d3,d4,d5,d6}`, `OUT={d2,d3,d5,d6,d7}`. `B6`: `IN=OUT={d2,d3,d5,d6,d7}`.",
+                "**Pass 2** (back-edge `B5 -> B2` hits!): `B2`: `IN=OUT[B1]∪OUT[B5]={d1,d2,d3,d5,d6,d7}`, `OUT={d4}∪(IN - {d1,d7})={d2,d3,d4,d5,d6}`! That updates `B3` to `IN={d2,d3,d4,d5,d6}`, `OUT={d3,d4,d5,d6}` and `B4` to `IN={d2,d3,d4,d5,d6}`, `OUT={d2,d4,d5,d6}`. `B5` and `B6` stay unchanged.",
+                "**Pass 3**: re-evaluate all 6 blocks — zero sets change! **Fixed point reached!** Notice `d4` dies inside `B5` (killed by `d7`) so `d4` NEVER reaches `B6` or loops back into `B2`'s `IN`!"
+              ],
+              "answer": "Converges in **Pass 2** (verified Pass 3): `B1: {}/{d1,d2,d3}`, `B2: {d1,d2,d3,d5,d6,d7}/{d2,d3,d4,d5,d6}`, `B3: {d2,d3,d4,d5,d6}/{d3,d4,d5,d6}`, `B4: {d2,d3,d4,d5,d6}/{d2,d4,d5,d6}`, `B5: {d2,d3,d4,d5,d6}/{d2,d3,d5,d6,d7}`, `B6: {d2,d3,d5,d6,d7}/{d2,d3,d5,d6,d7}`.",
+              "takeaway": "`d1` reaches `B2` from `B1` and gets killed by `d4`, so it never leaves `B2`. Meanwhile `d7` reaches `B2` via back-edge `B5 -> B2`, showing why `i` inside `B2` uses def-use chains from `{d1, d7}`!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Two-word contrast that wins GATE MCQs every year: **Constant Propagation** uses **Reaching Definitions** (Forward, **$\\cup$**, init $\\emptyset$) to check if *all* reaching defs of `x` assign the same constant; **Global CSE** uses **Available Expressions** (Forward, **$\\cap$**, init $U$) to guarantee `b + c` was computed on *every* incoming path!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compute **Available Expressions** (`IN`/`OUT`) for expression `b+c` on this 4-block diamond CFG: `B1` (`a=b+c`, succ `B2, B3`), `B2` (`d=b+c`, succ `B4`), `B3` (`b=1`, succ `B4`), `B4` (`e=b+c`). Is `b+c` available entering `B4`?",
+              "hint": "Available Expressions uses **intersection ($\\cap$)** across predecessors! Check whether `B3` kills `b+c` by modifying `b`.",
+              "solution": "`e_GEN`: `B1={b+c}`, `B2={b+c}`, `B3={}`, `B4={b+c}`. `e_KILL`: `B3={b+c}` (modifies `b`!), others `{}`. `OUT[B1]={b+c}`, `OUT[B2]={b+c}`, `OUT[B3]={}`! At `B4`: `IN[B4] = OUT[B2] ∩ OUT[B3] = {b+c} ∩ {}` = **`{}`**! So `b+c` is **NOT** available entering `B4` (it cannot be reused from `B1`/`B2` without recomputing on the `B3` path!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "liveness_graph_coloring_sethi_ullman_activation_records",
+          "number": "21",
+          "title": "Live Variables, Graph-Coloring RegAlloc, Sethi-Ullman & Activation Records",
+          "difficulty": "High-Scoring",
+          "est_minutes": 18,
+          "pyq_focus": "Live Variable Analysis, Register Allocation, Graph Coloring, Sethi-Ullman, Activation Records, Static/Dynamic Scope",
+          "big_idea": "Liveness builds the interference graph, Kempe's coloring packs variables into $K$ registers, Sethi-Ullman minimizes registers for single expressions, and activation records chain lexical vs dynamic scopes across every live call.",
+          "textbook_ref": "Aho, Lam, Sethi & Ullman (Dragon Book 2nd Ed), Ch. 7.2-7.3 (Activation Records & Access Links, pp. 430-456), Ch. 8.8.4 (Graph Coloring, p. 556), Ch. 8.10 (Ershov Numbers, pp. 567-572) & Ch. 9.2.5 (Live Variables, pp. 608-610)",
+          "how_gate_asks_it": "Every single year GATE picks 1–2 problems from this trio: (1) chromatic number / Kempe **simplify-select-spill** on a small interference graph built from live ranges, (2) **Ershov / Sethi-Ullman** register count & optimal child evaluation order, and (3) **access link (static)** vs **control link (dynamic)** tracing in nested procedures!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "From Liveness to Interference Graphs & Kempe's Coloring Algorithm",
+              "body": "Two variables `u` and `v` **interfere** if both must keep their values alive at the exact same program point — specifically, add undirected edge `(u, v)` whenever `v` is in `live_after[i]` at an instruction defining `u` (with `u ≠ v`). Because interfering variables cannot share the same CPU register, allocating **$K$ registers** is literally **$K$-coloring** the interference graph!\n\nFinding the exact chromatic number $\\chi(G)$ is NP-complete in general, so compilers use **Kempe's simplify-and-select heuristic**:\n\n(1) **Simplify**: repeatedly find a node `v` with **degree $< K$**, remove `v` and its edges, and push `v` onto a stack (because whenever its neighbors are colored with $K$ colors, at least 1 color stays free for `v`!). (2) **Spill** (if every remaining node has degree $\\ge K$): pick one node to push anyway (marked *potential spill*). (3) **Select**: pop nodes back off the stack, assigning each any color unused by its already-colored neighbors (if none fits, spill it to RAM!)."
+            },
+            {
+              "type": "formula",
+              "title": "Ershov / Sethi-Ullman Numbering & Optimal Evaluation Order",
+              "latex": "$$\\ell(n) = \\begin{cases} \\max(\\ell_L, \\ell_R) & \\ell_L \\ne \\ell_R \\\\ \\ell_L + 1 & \\ell_L = \\ell_R \\end{cases}, \\qquad \\text{Rule: evaluate child with larger } \\ell \\text{ FIRST}$$",
+              "meaning": "The Ershov (Sethi-Ullman) number gives the exact minimum registers needed to evaluate an expression tree without spilling to memory. Always evaluate the heavier child subtree first so its result only ties up **1** register while you compute the lighter child!",
+              "variables": [
+                {
+                  "symbol": "$\\ell_L, \\ell_R$",
+                  "meaning": "Register counts required by left and right child subtrees"
+                },
+                {
+                  "symbol": "Leaf rule (2nd Ed RISC)",
+                  "meaning": "ALL leaves labeled `1` (load both operands into registers)"
+                },
+                {
+                  "symbol": "Leaf rule (1st Ed `OP R,mem`)",
+                  "meaning": "Left leaf = `1`, right leaf = `0` (right operand can stay in memory!)"
+                }
+              ],
+              "tip": "If available registers $R < \\ell(\\text{root})$, **spill** the result of one heavy child to memory, free its registers, evaluate the other child, then reload — minimum spills come from evaluating the heavier subtree first!"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.1 — Liveness → Interference Graph → Coloring + Kempe Peel",
+              "problem": "(a) Build the interference graph and find $\\chi(G)$ for:\n`1: a = 1; 2: b = a + 2; 3: c = a + b; 4: d = b + c; 5: e = c + 1; 6: f = d + e; 7: return f`\n(b) Run Kempe's algorithm with $K = 3$ on the 5-node graph with edges `{ab, ac, ad, bc, bd, ce, de}`.",
+              "walkthrough": [
+                "In (a), walk **backward** for `live_after`: `L7: {}`, `L6: {f}`, `L5: {d,e}`, `L4: {c,d}`, `L3: {b,c}`, `L2: {a,b}`, `L1: {a}`.",
+                "Connect each defined var (`L1:a, L2:b, L3:c, L4:d, L5:e, L6:f`) to every other var in its `live_after`: edges are **`a-b`**, **`b-c`**, **`c-d`**, **`d-e`** (node `f` is isolated!). That is a simple path `a-b-c-d-e` + isolated `f`!",
+                "Chromatic number = **`2` registers**: `{a, c, e, f} -> R1`, `{b, d} -> R2`! (Check: `f` overwrites `R1` cleanly once `d, e` are read!)",
+                "In (b), degrees are: `a:3, b:3, c:3, d:3, e:2`. With $K = 3$, peel **`e`** first (deg $2 < 3$)! Now `c, d` drop to degree `2`. Peel **`c`**, then **`d`**, then **`a`** (deg 1), then **`b`** (deg 0). Pop & color in reverse: `b=R1`, `a=R2`, `d=R3`, `c=R3` (no edge between `c` and `d`!), `e=R1` — **3-colored with 0 spills!**"
+              ],
+              "answer": "(a) **`2` registers** (`a,c,e,f -> R1`, `b,d -> R2`); (b) Kempe peel order `[e, c, d, a, b]`, zero spills (`b,e -> R1`, `a -> R2`, `c,d -> R3`).",
+              "takeaway": "Dead code check bonus: in multi-block liveness, if `w` is defined in `B2` and **`w ∉ OUT[B2]`** (and never read later in `B2`), `w`'s assignment is **dead** and can be deleted!"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.2 — Ershov Numbers (Dragon Book Fig. 8.23) & Evaluation Order",
+              "problem": "Label every node and find the minimum registers + optimal evaluation order for:\n(a) `(a - b) + e * (c + d)` (Dragon Book Fig. 8.23)\n(b) `((a + b) * (c - d)) + ((e + f) / (g - h))`",
+              "walkthrough": [
+                "In (a) under **RISC (all leaves = 1)**: `a-b`: tied `(1, 1)` $\\to$ **`2`**. `c+d`: tied `(1, 1)` $\\to$ **`2`**. `e * (c+d)`: unequal `(1, 2)` $\\to$ `max(1, 2)` = **`2`**! Root `+`: tied `(2, 2)` $\\to$ **`3` registers**! (To compute `e * (c+d)` in only 2 regs, evaluate **`(c+d)` FIRST** — the heavier child — keeping its result in `R1`, then load `e` into `R2` and multiply!)",
+                "In (a) under **Dragon Book 1st Ed (`OP R,mem`: left=1, right=0)**: `a-b = max(1,0) = 1`; `c+d = 1`; `e * (c+d)` has left leaf `1` and right subtree `1` $\\to$ tied = `2`! Root `+` has `(1, 2)` $\\to$ `max(1, 2)` = **`2` registers**!",
+                "In (b) (full balanced tree of 8 leaves!) under **RISC (all leaves = 1)**: level 1 ops = `2`, level 2 ops = `3`, root `+` = **`4` registers** (under `OP R,mem`, level 1 = `1`, level 2 = `2`, root = **`3` registers**!)."
+              ],
+              "answer": "(a) RISC: **`3`** regs (`OP R,mem`: **`2`** regs), evaluate `c+d` before `e`; (b) RISC: **`4`** regs (`OP R,mem`: **`3`** regs).",
+              "takeaway": "A full balanced binary tree of $2^h$ leaves always needs **$h + 1$ registers** under RISC (all leaves=1) and **$h$ registers** under `OP R,mem` (right leaf=0)!"
+            },
+            {
+              "type": "explain",
+              "heading": "Activation Records, Access Links (Static) vs Control Links (Dynamic)",
+              "body": "When nested functions call each other recursively, every live invocation pushes its own **Activation Record** onto the runtime stack. Inside each frame sit two crucial pointers that students mix up constantly:\n\nThe **Control Link (Dynamic Link)** simply points to the **caller's** activation record — restoring the caller on return (and driving **dynamic scoping** lookup). The **Access Link (Static Link)** points to the most recent activation record of the **lexically enclosing** function in the source code (driving **static/lexical scoping** lookup!).\n\nHere is Dragon Book Ch. 7.3's exact formula for finding a nonlocal variable declared at **nesting depth $n_d$** from a function currently at **nesting depth $n_p$**: follow exactly **`n_p - n_d` access links** up the stack! (For a **direct child** calling its sibling at the same depth, `n_p - n_d = 1` hop up to the shared parent, then down.)"
+            },
+            {
+              "type": "table",
+              "heading": "Activation Record Fields & Scope Link Rules",
+              "headers": [
+                "Activation Record Field",
+                "Direction / Who Uses It",
+                "Exam Question Trigger"
+              ],
+              "rows": [
+                [
+                  "Actual parameters & Return value",
+                  "Shared between caller & callee",
+                  "CBV vs CBR vs CBVR vs Call-by-Name"
+                ],
+                [
+                  "Control Link (Dynamic)",
+                  "Points to **caller's** frame",
+                  "**Dynamic** scoping variable lookup & stack pop"
+                ],
+                [
+                  "Access Link (Static)",
+                  "Points to **lexical parent's** frame",
+                  "**Static** scoping: chase `n_p - n_d` hops"
+                ],
+                [
+                  "Return address & Saved regs",
+                  "CPU state restore on `ret`",
+                  "Caller-save vs callee-save"
+                ],
+                [
+                  "Local variables & Temporaries",
+                  "Private to this invocation",
+                  "Each recursive call gets fresh locals!"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Classic Call-by-Name trap (`swap(i, A[i])`): with `i = 1, A[1] = 2`, textual substitution `t = i; i = A[i]; A[i] = t;` sets `t = 1`, then **`i = 2`**, and then writes **`A[2] = 1`** (leaving `A[1]` untouched as `2`!) — Call-by-Name breaks naive `swap`!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) In a language with static scoping and nested functions: `main` (depth 1) defines `outer` (depth 2, local `x`), which defines `inner` (depth 3), which recursively calls `inner` twice. How many **access links** does the deepest `inner` follow to read `x`? (b) Find the minimum registers (RISC, all leaves = 1) for `(a + b) * (c + (d - e))` and state which subtree to evaluate first.",
+              "hint": "Use `n_p - n_d` for (a) (count nesting depth, NOT recursion depth!), and compute Ershov numbers bottom-up for (b).",
+              "solution": "(a) `inner` is at static nesting depth $n_p = 3$ and `x` is declared in `outer` at depth $n_d = 2$: follow $n_p - n_d = 3 - 2 =$ **`1` access link**! (Every recursive `inner` frame points its access link directly to `outer`, NOT to the previous `inner`!) (b) `d-e = 2`, `c + (d-e) = max(1, 2) = 2`, `a+b = 2`, root `* = 2 + 1` = **`3` registers**; inside `c + (d-e)`, evaluate **`d-e` FIRST** (heavier child!)."
+            }
+          ]
         }
       ]
     }

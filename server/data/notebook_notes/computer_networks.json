@@ -823,6 +823,27 @@
               "body": "Unit traps kill more CN marks than hard math! Always convert packet size from **Bytes to bits** ($\\times 8$) before dividing by bandwidth $B$. In networking, $1\\text{ Mbps} = 10^6\\text{ bps}$ and $1\\text{ Gbps} = 10^9\\text{ bps}$ (powers of 10, not $2^{20}$). Handy shortcut: in fiber/copper ($v = 2 \\times 10^8$ m/s), signals travel $200\\text{ m}$ every microsecond, which is exactly **$5\\ \\mu\\text{s}$ per km** (so $1000\\text{ km} = 5\\text{ ms}$!)."
             },
             {
+              "type": "formula",
+              "title": "Transmission Delay, Propagation Delay & BDP",
+              "latex": "$$T_t = \\frac{L}{B}, \\qquad T_p = \\frac{d}{v}, \\qquad \\text{BDP} = B \\cdot T_p, \\qquad a = \\frac{T_p}{T_t}$$",
+              "meaning": "$T_t$ is the time to push all $L$ bits of a packet onto the wire; $T_p$ is the time for one bit to cross distance $d$. Their product with $B$ (BDP) counts how many bits sit inside the pipe at once.",
+              "variables": [
+                {
+                  "symbol": "$L, B$",
+                  "meaning": "Packet length in **bits** ($\\times 8$ from Bytes!) and bandwidth in **bps** ($10^6$ for Mbps)"
+                },
+                {
+                  "symbol": "$d, v$",
+                  "meaning": "Wire length (m) and signal speed ($2 \\times 10^8$ m/s in fiber/copper, $3 \\times 10^8$ in air)"
+                },
+                {
+                  "symbol": "$a$",
+                  "meaning": "Dimensionless ratio $T_p / T_t$ (drives ARQ & CSMA/CD efficiency!)"
+                }
+              ],
+              "tip": "Fiber shortcut: $v = 2 \\times 10^8$ m/s equals exactly **$5\\,\\mu\\text{s}$ per km** ($1000\\text{ km} = 5\\text{ ms}$!)."
+            },
+            {
               "type": "example",
               "title": "Example 1.1 — Single-Hop Delay, BDP & What Changes When You Upgrade",
               "problem": "A 1500-byte packet is sent over a 1000 km fiber link ($v = 2 \\times 10^8$ m/s) at bandwidth 10 Mbps. Find $T_t$, $T_p$, total one-way delay (ignore queuing/processing), and BDP (in bits and bytes). How many such packets fit inside the wire? What happens to $T_t$ and $T_p$ if you double the bandwidth to 20 Mbps?",
@@ -847,6 +868,27 @@
               "type": "callout",
               "label": "Key Idea",
               "body": "Router queues stay calm only when average arrival rate is below link capacity. Define **traffic intensity** $I = \\frac{\\lambda L}{B}$, where $\\lambda$ is packets arriving per second. You must keep $I < 1$; as $I$ creeps close to $1$, waiting lines and queuing delay explode toward infinity!"
+            },
+            {
+              "type": "formula",
+              "title": "Pipelined Store-and-Forward Delay (Equal & Bottleneck Links)",
+              "latex": "$$T_{\\text{equal}} = (k + P - 1)T_t + kT_p + (k - 1)d_{\\text{proc}}, \\qquad T_{\\text{hetero}} = \\sum_{i=1}^{k} T_{t,i} + (P - 1)\\max_i(T_{t,i}) + \\sum_{i=1}^{k} T_{p,i}$$",
+              "meaning": "Packet 1 pays the transmission time of every link in the chain, while the remaining $(P - 1)$ packets flow right behind it paced strictly by the single slowest (bottleneck) link.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of links ($k = \\text{routers} + 1$)"
+                },
+                {
+                  "symbol": "$P$",
+                  "meaning": "Total packet count ($\\lceil M / (L_{\\text{pkt}} - h) \\rceil$)"
+                },
+                {
+                  "symbol": "$\\max_i(T_{t,i})$",
+                  "meaning": "Slowest hop's transmission time (sets inter-packet spacing!)"
+                }
+              ],
+              "tip": "Watch the trap: **$r$ routers** means **$k = r + 1$ links**, and $(k - 1) = r$ processing delays!"
             },
             {
               "type": "example",
@@ -886,7 +928,8 @@
               "solution": "1. $P = 8000 / 800 = 10$ packets; packet size $L = 840\\text{ B} = 6720\\text{ bits}$.\n2. Transmission delays: $T_{t,1} = T_{t,3} = T_{t,4} = 6720 / 10^7 = 0.672\\text{ ms}$; bottleneck $T_{t,2} = 6720 / (4 \\times 10^6) = 1.68\\text{ ms}$.\n3. Sum of all 4 hops $= 3(0.672) + 1.68 = 3.696\\text{ ms}$. Remaining 9 packets paced by bottleneck $= 9 \\times 1.68 = 15.12\\text{ ms}$. Total propagation $= 4 \\times 1 = 4\\text{ ms}$.\n4. Total delay $= 3.696 + 15.12 + 4 = \\mathbf{22.816\\text{ ms}}$.\n5. Bottleneck BDP $= (4 \\times 10^6) \\times 10^{-3} = 4000\\text{ bits} = \\mathbf{500\\text{ bytes}}$."
             }
           ],
-          "how_gate_asks_it": "GATE loves giving link rates in Mbps, packet sizes in Bytes, and distances in km just to catch a missing ×8 or 10^6 error. Watch for the word **'routers'** (if a question mentions $r$ routers, remember there are $k = r + 1$ links!) and check whether all links have the same speed — a single slower link in the middle immediately turns the question into a bottleneck pipeline problem."
+          "how_gate_asks_it": "GATE loves giving link rates in Mbps, packet sizes in Bytes, and distances in km just to catch a missing ×8 or 10^6 error. Watch for the word **'routers'** (if a question mentions $r$ routers, remember there are $k = r + 1$ links!) and check whether all links have the same speed — a single slower link in the middle immediately turns the question into a bottleneck pipeline problem.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 2.2-2.4 (pp. 29-45), Ch. 3.6 (pp. 89-93), Ch. 8.1-8.3 (pp. 214-226); CN1 Module 1"
         },
         {
           "topic_id": "cn_framing_error_control",
@@ -927,6 +970,23 @@
               "body": "A **Hamming Code** corrects any single-bit error (SEC, $d_{\\min} = 3$). For $m$ data bits, pick the smallest number of parity bits $r$ satisfying **$2^r \\ge m + r + 1$**. Why? Because there are $m + r$ possible single-bit error spots *plus* 1 'no error' state, and an $r$-bit binary syndrome can label $2^r$ states! Put parity bits at **powers of 2** (positions $1, 2, 4, 8, \\dots$); parity bit $p_k$ covers every position whose binary index has bit $k$ equal to `1`."
             },
             {
+              "type": "formula",
+              "title": "Hamming Distance & SEC Parity-Bit Bound",
+              "latex": "$$2^r \\ge m + r + 1 \\text{ (SEC)}, \\qquad d_{\\min} \\ge s + 1 \\text{ (detect)}, \\qquad d_{\\min} \\ge 2t + 1 \\text{ (correct)}$$",
+              "meaning": "To pinpoint any single-bit flip in an $(m + r)$-bit codeword (or report 'no error'), the $r$-bit binary syndrome must represent at least $m + r + 1$ distinct outcomes.",
+              "variables": [
+                {
+                  "symbol": "$m, r$",
+                  "meaning": "Data bits ($m$) and parity bits ($r$) placed at powers of 2 ($1, 2, 4, 8, \\dots$)"
+                },
+                {
+                  "symbol": "$d_{\\min}$",
+                  "meaning": "Minimum pairwise Hamming distance between valid codewords"
+                }
+              ],
+              "tip": "Simultaneously detecting $s$ errors AND correcting $t$ ($s > t$) requires $d_{\\min} \\ge s + t + 1$!"
+            },
+            {
               "type": "example",
               "title": "Example 2.2 — Encoding & Error-Correcting with a (7,4) Hamming Code",
               "problem": "Encode the 4-bit message `1011` using a (7,4) even-parity Hamming code (bit positions labeled `7 6 5 4 3 2 1` from left to right). Then suppose bit position 6 flips during transit — show how the receiver pinpoints and fixes it.",
@@ -947,6 +1007,23 @@
               "type": "explain",
               "heading": "CRC — modulo-2 polynomial division (no carries, no borrows!)",
               "body": "Hamming codes fix single flips, but real networks get **burst errors** (a blip of lightning flips several neighbor bits together). For super-strong error *detection* in hardware, Ethernet and Wi-Fi use **Cyclic Redundancy Check (CRC)**. CRC treats bitstreams as polynomials over GF(2), where **both addition and subtraction are just XOR** — no carries, no borrows, and `1 - 1 = 0`.\n\nSender and receiver agree on a **generator polynomial $G(x)$** of degree $r$ (written as $r + 1$ bits, starting and ending with `1`). The sender appends **$r$ zeros** to the data $D(x)$, divides by $G(x)$ using XOR, and replaces those $r$ trailing zeros with the **$r$-bit remainder $R(x)$**. The receiver divides the arriving frame by the same $G(x)$: remainder **`0`** means accept; anything nonzero means reject and ask for a resend!"
+            },
+            {
+              "type": "formula",
+              "title": "CRC Polynomial Encoding (GF(2) Modulo-2 Division)",
+              "latex": "$$T(x) = x^r D(x) \\oplus R(x), \\qquad R(x) = \\bigl(x^r D(x)\\bigr) \\bmod_2 G(x)$$",
+              "meaning": "Append $r$ zero bits to your data, divide by the $(r + 1)$-bit generator using carry-free XOR, and replace those $r$ zeros with the $r$-bit remainder so the transmitted frame divides evenly by $G(x)$.",
+              "variables": [
+                {
+                  "symbol": "$D(x), G(x)$",
+                  "meaning": "Data polynomial and generator polynomial of degree $r$"
+                },
+                {
+                  "symbol": "$R(x)$",
+                  "meaning": "$r$-bit CRC remainder (appended to $D$ to form transmitted frame $T$)"
+                }
+              ],
+              "tip": "Quick check: $G(x)$ catches 100% of odd-bit errors iff it has an **even number of `1`s** (meaning $(x + 1) \\mid G(x)$)!"
             },
             {
               "type": "example",
@@ -1014,7 +1091,8 @@
               "solution": "(a) For $m = 11$: $r = 3$ gives $2^3 = 8 < 15$ (too small). $r = 4$ gives $2^4 = 16 \\ge 11 + 4 + 1 = 16$ $\\implies$ **$r = 4$ parity bits** (the (15,11) Hamming code).\n(b) Dividend = `101101000`. XOR `1101` at index 0: `1011 ^ 1101 = 0110`, pull down `0` $\\to$ `1100`. Index 1: `1100 ^ 1101 = 0001`, pull down `100` $\\to$ `1100` (at index 4). Index 4: `1100 ^ 1101 = 0001`, pull down final `0` $\\to$ remainder **`010`**! Check: `101101010` divides cleanly by `1101` with remainder `000`. Since `1101` has 3 ones (odd), it does **NOT** guarantee catching all odd-number bit errors."
             }
           ],
-          "how_gate_asks_it": "GATE loves asking bit-stuffing output length on runs of 5, 6, or 10 ones, Hamming parity count $r$ (especially right on boundaries like $m=4$ or $m=11$), and CRC properties — like picking which generator polynomial detects all odd errors (look for an even number of terms!) or giving the burst-error undetected fraction $2^{-(r-1)}$ for length $r+1$."
+          "how_gate_asks_it": "GATE loves asking bit-stuffing output length on runs of 5, 6, or 10 ones, Hamming parity count $r$ (especially right on boundaries like $m=4$ or $m=11$), and CRC properties — like picking which generator polynomial detects all odd errors (look for an even number of terms!) or giving the burst-error undetected fraction $2^{-(r-1)}$ for length $r+1$.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 10.2-10.4 (pp. 271-297) & Ch. 11.1 (pp. 307-311)"
         },
         {
           "topic_id": "cn_flow_control_sliding_window",
@@ -1029,6 +1107,23 @@
               "type": "explain",
               "heading": "Stop-and-Wait — polite, simple, and terribly slow on long wires",
               "body": "Picture a waiter who takes *one* plate from the kitchen, walks 10 minutes to your table, waits for your thumbs-up, walks 10 minutes back, and only then picks up the next plate! That is **Stop-and-Wait**: sender window $W_S = 1$, receiver window $W_R = 1$. Since only 1 frame is in flight at a time, you only need 2 sequence numbers (`0` and `1` — a **1-bit** sequence field) to tell a fresh frame apart from a retransmitted copy.\n\nWhile the sender waits for the ACK, the link sits idle for one round-trip time ($2T_p$). So link utilization (efficiency) is the fraction of time the sender is actually busy pushing bits:\n\n$$\\eta_{\\text{SW}} = \\frac{T_t}{T_t + 2T_p + T_{\\text{ack}} + T_{\\text{proc}}} \\approx \\frac{1}{1 + 2a}, \\qquad a = \\frac{T_p}{T_t}$$\n\nEffective throughput is $S = \\eta \\cdot B$. When the question asks for **goodput** (actual *data* rate excluding headers), multiply by $\\frac{L_{\\text{payload}}}{L_{\\text{payload}} + L_{\\text{header}}}$. If the link loses frames with probability $p$, each frame takes $1/(1 - p)$ tries on average, dropping efficiency to $\\frac{1 - p}{1 + 2a}$ (when timeout $\\approx \\text{RTT}$)."
+            },
+            {
+              "type": "formula",
+              "title": "Stop-and-Wait Efficiency & Goodput",
+              "latex": "$$\\eta_{\\text{SW}} = \\frac{T_t}{T_t + 2T_p + T_{\\text{ack}} + T_{\\text{proc}}} \\approx \\frac{1}{1 + 2a}, \\qquad S_{\\text{goodput}} = \\eta \\cdot B \\cdot \\frac{L_{\\text{data}}}{L_{\\text{data}} + L_{\\text{hdr}}}$$",
+              "meaning": "Measures what fraction of link time actually sends fresh frame bits; goodput further removes frame headers to report usable application data rate.",
+              "variables": [
+                {
+                  "symbol": "$a$",
+                  "meaning": "Propagation-to-transmission ratio $T_p / T_t$"
+                },
+                {
+                  "symbol": "$T_{\\text{ack}}$",
+                  "meaning": "ACK transmit time ($T_t$ if piggybacked in a full-size reverse data frame)"
+                }
+              ],
+              "tip": "With random frame loss prob $p$ (timeout $\\approx$ RTT), multiply efficiency by $(1 - p)$: $\\eta = \\frac{1 - p}{1 + 2a}$!"
             },
             {
               "type": "example",
@@ -1099,6 +1194,23 @@
               ]
             },
             {
+              "type": "formula",
+              "title": "Sliding Window Efficiency & Sequence-Number Limits",
+              "latex": "$$\\eta = \\min\\!\\left(1,\\; \\frac{W_S}{1 + 2a}\\right), \\qquad W_S^{\\text{GBN}} = 2^k - 1 \\; (W_R = 1), \\qquad W_S^{\\text{SR}} = W_R^{\\text{SR}} = 2^{k-1}$$",
+              "meaning": "Efficiency grows linearly with sender window $W_S$ until the pipe fills up at $W_S = 1 + 2a$ (capped at 100%). Sequence width $k$ enforces $W_S + W_R \\le 2^k$ to block duplicate wraparound.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Sequence number field width in bits"
+                },
+                {
+                  "symbol": "$W_S, W_R$",
+                  "meaning": "Sender and receiver window sizes (frames)"
+                }
+              ],
+              "tip": "To reach 100% utilization: $W_S \\ge \\lceil 1 + 2a \\rceil$. Always test exact powers of 2 carefully — SR needs the **same or 1 more** bit than GBN!"
+            },
+            {
               "type": "example",
               "title": "Example 3.2 — Minimum Sequence Bits for 100% Utilization (Boundary Trap!)",
               "problem": "A 1 Mbps link has $T_p = 28\\text{ ms}$ and sends 1000-byte frames. Find the minimum sequence number bits $k$ needed for 100% link utilization in (a) Go-Back-N and (b) Selective Repeat. Compare with what happens if $1 + 2a$ were $7$ or $9$.",
@@ -1144,7 +1256,8 @@
               "solution": "1. $T_t = (1000 \\times 8) / 10^6 = 8\\text{ ms}$, so $a = 10 / 8 = 1.25$ and $1 + 2a = 3.5$.\n2. With $k = 2$ bits: **GBN** has $W_S = 2^2 - 1 = 3 \\implies \\eta_{\\text{GBN}} = 3 / 3.5 \\approx \\mathbf{85.71\\%}$.\n3. **Selective Repeat** has $W_S = 2^{2-1} = 2 \\implies \\eta_{\\text{SR}} = 2 / 3.5 \\approx \\mathbf{57.14\\%}$ (smaller window, though SR wins badly when packets start dropping!)."
             }
           ],
-          "how_gate_asks_it": "Sliding Window is one of GATE's top-3 favorite numerical topics! Expect three flavors: (1) min sequence bits $k$ for 100% utilization (especially right on a power-of-2 edge!), (2) raw link efficiency / goodput with $W_S$ given in bytes or frames, and (3) a deterministic GBN/SR drop trace asking 'total transmissions needed'."
+          "how_gate_asks_it": "Sliding Window is one of GATE's top-3 favorite numerical topics! Expect three flavors: (1) min sequence bits $k$ for 100% utilization (especially right on a power-of-2 edge!), (2) raw link efficiency / goodput with $W_S$ given in bytes or frames, and (3) a deterministic GBN/SR drop trace asking 'total transmissions needed'.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 11.2-11.6 (pp. 311-339)"
         },
         {
           "topic_id": "cn_mac_ethernet_switching",
@@ -1159,6 +1272,23 @@
               "type": "explain",
               "heading": "ALOHA — talking without listening first",
               "body": "Imagine a dark room where people shout out messages whenever they feel like it. If two voices overlap for even a millisecond, both turn into gibberish (a **collision**), wait a random delay, and try again.\n\nIn **Pure ALOHA**, a frame takes $T_t$ seconds to send, and *any* other station starting between $T_t$ seconds before you and $T_t$ seconds after you will collide with you — a **vulnerable time of $2T_t$**. With average offered load $G$ frames per $T_t$, throughput is $S = G e^{-2G}$, peaking at $G = 0.5$ with only **$1/(2e) \\approx 18.39\\%$**!\n\n**Slotted ALOHA** forces everyone to start talking only on fixed clock ticks of length $T_t$. That cuts the vulnerable window in half (just $T_t$), doubling max throughput to **$S = G e^{-G}$**, peaking at $G = 1$ with **$1/e \\approx 36.79\\%$**. For a **finite** number of $N$ stations each sending in a slot with probability $p$, a slot succeeds when *exactly one* station transmits and the other $N - 1$ stay quiet: $S(N, p) = N p (1 - p)^{N - 1}$, maximized at $p^* = 1/N$!"
+            },
+            {
+              "type": "formula",
+              "title": "Pure, Slotted & Finite-Station ALOHA Throughput",
+              "latex": "$$S_{\\text{Pure}} = G e^{-2G} \\;\\Bigl(\\max \\tfrac{1}{2e}\\Bigr), \\qquad S_{\\text{Slotted}} = G e^{-G} \\;\\Bigl(\\max \\tfrac{1}{e}\\Bigr), \\qquad S(N, p) = Np(1 - p)^{N - 1}$$",
+              "meaning": "Gives the fraction of frame-times yielding a clean collision-free transmission under infinite-population Poisson load ($G$) or $N$ finite stations flipping a coin with probability $p$.",
+              "variables": [
+                {
+                  "symbol": "$G$",
+                  "meaning": "Average offered attempts per frame-time $T_t$"
+                },
+                {
+                  "symbol": "$N, p$",
+                  "meaning": "Number of finite stations and per-slot send probability (optimal $p^* = 1/N$)"
+                }
+              ],
+              "tip": "Expected slots until one success in Slotted ALOHA is simply $1 / S$!"
             },
             {
               "type": "example",
@@ -1182,6 +1312,23 @@
               "type": "callout",
               "label": "Key Idea",
               "body": "Look at $L_{\\min} = 2 B d / v$: classic 10 Mbps Ethernet used a $51.2\\ \\mu\\text{s}$ slot time $\\implies L_{\\min} = 512\\text{ bits} = \\mathbf{64\\text{ bytes}}$. If you upgrade bandwidth $10\\times$ (10 Mbps $\\to$ 100 Mbps), you must **either** shrink maximum cable distance by $10\\times$ **or** make the minimum frame $10\\times$ bigger! (Modern switches solve this cleanly using full-duplex links with zero collisions.)"
+            },
+            {
+              "type": "formula",
+              "title": "CSMA/CD Minimum Frame Size & Efficiency",
+              "latex": "$$T_t \\ge 2T_p \\implies L_{\\min} = 2 B \\cdot T_p = 2 B \\cdot \\frac{d}{v}, \\qquad \\eta_{\\text{CSMA/CD}} \\approx \\frac{1}{1 + 6.44a}$$",
+              "meaning": "A sender must keep transmitting for at least one full round-trip time ($2T_p$, including any repeaters) so any far-end collision signal returns before the frame ends.",
+              "variables": [
+                {
+                  "symbol": "$B, d, v$",
+                  "meaning": "Link bandwidth (bps), cable length (m), and signal speed (m/s)"
+                },
+                {
+                  "symbol": "$2T_p$",
+                  "meaning": "One slot time (standard 10 Mbps Ethernet: $51.2\\,\\mu\\text{s} \\implies 64\\text{ B}$)"
+                }
+              ],
+              "tip": "Remember to **include repeater delays inside $T_p$** before multiplying by $2B$, and divide by 8 for Bytes (rounding **up** if fractional!)."
             },
             {
               "type": "example",
@@ -1256,7 +1403,8 @@
               "solution": "(a) $T_p = 1500 / (2 \\times 10^8) = 7.5\\ \\mu\\text{s}$, so $2T_p = 15\\ \\mu\\text{s}$. $L_{\\min} = 15 \\times 10^{-6} \\times 10^8 = 1500\\text{ bits} = 187.5\\text{ bytes} \\implies$ round up to **188 bytes**.\n(b) **Collision domains**: 4 (PC links on switch 1) + 4 (PC links on switch 2) + 1 (link between switches) = **9**. **Broadcast domains**: no router is present, so just **1**."
             }
           ],
-          "how_gate_asks_it": "Expect ALOHA questions phrased as probability puzzles ($N$ stations, coin flip $p$, expected slots to succeed), CSMA/CD questions tweaking distance/speed/repeaters to compute $L_{\\min}$ or max cable length, and clean topology diagrams asking you to count collision and broadcast domains (or spot why STP blocks a link)."
+          "how_gate_asks_it": "Expect ALOHA questions phrased as probability puzzles ($N$ stations, coin flip $p$, expected slots to succeed), CSMA/CD questions tweaking distance/speed/repeaters to compute $L_{\\min}$ or max cable length, and clean topology diagrams asking you to count collision and broadcast domains (or spot why STP blocks a link).",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 12.1 (pp. 364-377), Ch. 13.2 (pp. 397-402), Ch. 15.1 (pp. 445-455)"
         },
         {
           "topic_id": "cn_ipv4_subnetting_cidr",
@@ -1347,6 +1495,27 @@
               "body": "You rarely need to write out all 32 binary bits! For any mask in the active octet (say `/26`, where $26 \\bmod 8 = 2$), the **block size** is simply **$2^{8 - 2} = 64$**. Every `/26` subnet starts at a multiple of 64 (`0, 64, 128, 192`), and its broadcast address is just `next_start - 1`!\n\nWhen slicing one network into *unequal* departments (**VLSM — Variable Length Subnet Masking**), follow one rule: **always allocate the largest subnet first!** Just like packing a truck — put the sofa in first, then the chairs, then the small boxes. If you place a tiny `/27` at `.0` first, your big `/25` won't be aligned on a multiple of 128 anymore!"
             },
             {
+              "type": "formula",
+              "title": "CIDR Block Size, Usable Hosts & Active-Octet Step",
+              "latex": "$$h = 32 - n, \\qquad \\text{Total IPs} = 2^h, \\qquad \\text{Usable Hosts} = 2^h - 2, \\qquad \\text{Step} = 2^{8 - (n \\bmod 8)}$$",
+              "meaning": "Prefix length `/n` fixes the top $n$ network bits and leaves $h$ host bits. Subtract 2 for the Network ID (all-0 host) and Directed Broadcast (all-1 host) except on `/31` and `/32`.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "CIDR prefix length (`0..32`)"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Remaining host bits ($32 - n$)"
+                },
+                {
+                  "symbol": "$\\text{Step}$",
+                  "meaning": "Subnet alignment boundary inside the split octet (e.g., `/26` → `64`)"
+                }
+              ],
+              "tip": "For VLSM, always allocate the **largest subnet first**; for supernetting, verify contiguous + power-of-2 count + first IP divisible by total block size!"
+            },
+            {
               "type": "example",
               "title": "Example 5.1 — VLSM Subnetting for Three Unequal Departments",
               "problem": "You own `192.168.10.0/24` (256 IPs). Assign non-overlapping subnets for Dept A (100 hosts), Dept B (50 hosts), and Dept C (25 hosts). State each subnet's CIDR prefix, mask, usable host range, broadcast address, and the leftover free block.",
@@ -1392,7 +1561,8 @@
               "solution": "(a) Block size for `/26` is 64. `130` sits in `[128..191]`. So Network ID = **`172.16.45.128/26`**, Broadcast = **`172.16.45.191`**, Usable range = **`172.16.45.129` to `172.16.45.190`**, Usable hosts = $2^6 - 2 = \\mathbf{62}$.\n(b) Pair 1 collapses to `10.0.1.0/24`; Pair 2 collapses to `10.0.2.0/24`. They are **NOT** aligned for `/23` because octet `1` is odd (not divisible by 2)! So **NO** — they remain two separate `/24` routes."
             }
           ],
-          "how_gate_asks_it": "Subnetting is literally the **#1 most-tested topic** in GATE Computer Networks (21+ PYQs!). Expect finding which two IPs sit in the same subnet, counting subnets/usable hosts after borrowing bits, VLSM allocation, testing whether a supernet merges cleanly (alignment trap!), and 4-to-5-row LPM forwarding lookups."
+          "how_gate_asks_it": "Subnetting is literally the **#1 most-tested topic** in GATE Computer Networks (21+ PYQs!). Expect finding which two IPs sit in the same subnet, counting subnets/usable hosts after borrowing bits, VLSM allocation, testing whether a supernet merges cleanly (alignment trap!), and 4-to-5-row LPM forwarding lookups.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 19.1 (pp. 549-563) & Ch. 22.2 (pp. 650-657)"
         },
         {
           "topic_id": "cn_ipv4_header_frag_protocols",
@@ -1468,6 +1638,23 @@
               "body": "Different links have different **MTU (Maximum Transmission Unit)** limits — e.g., Ethernet allows 1500 bytes, while an older tunnel might allow only 600 bytes. If a big IPv4 packet hits a narrow link and `DF = 0`, the router slices *only the payload* into smaller pieces, attaches a fresh copy of the IP header $H$ to **every** piece, and tags them all with the same `Identification`.\n\nBecause Fragment Offset counts in **8-byte units**, every fragment *except the very last* **must** carry a payload that is a multiple of 8 bytes! So the maximum payload per non-last fragment is:\n\n$$P_{\\max} = \\left\\lfloor \\frac{\\text{MTU} - H}{8} \\right\\rfloor \\times 8, \\qquad \\text{Offset}_i = \\frac{\\text{bytes before fragment } i}{8}$$\n\nNotice: **subtract $H$ first!** And if `DF = 1` with `TotalLength > MTU`, the router drops the packet and sends back **ICMP Type 3 Code 4** (*Fragmentation Needed* — how Path MTU Discovery works). Reassembly happens **only at the final destination host**, never at intermediate routers!"
             },
             {
+              "type": "formula",
+              "title": "IPv4 Fragmentation Payload, Fragment Count & Offset",
+              "latex": "$$P_{\\max} = \\left\\lfloor \\frac{\\text{MTU} - H}{8} \\right\\rfloor \\times 8, \\qquad \\#\\text{frags} = \\left\\lceil \\frac{P}{P_{\\max}} \\right\\rceil, \\qquad \\text{Offset}_i = \\frac{\\text{prior payload bytes}}{8}$$",
+              "meaning": "Subtracted header $H$ leaves the room available for payload; flooring to a multiple of 8 ensures every non-last fragment has an exact integer 8-byte offset.",
+              "variables": [
+                {
+                  "symbol": "$\\text{MTU}, H$",
+                  "meaning": "Outgoing link max frame payload and IPv4 header length (`IHL * 4`, 20–60 B)"
+                },
+                {
+                  "symbol": "$P$",
+                  "meaning": "Original payload to slice (`TotalLength - H`, NOT `TotalLength`!)"
+                }
+              ],
+              "tip": "Double-check scaling: **IHL** counts in **4-byte** units, while **Fragment Offset** counts in **8-byte** units!"
+            },
+            {
               "type": "example",
               "title": "Example 6.1 — Fragmenting a 4000-Byte Packet (Default vs With Options!)",
               "problem": "A 4000-byte IPv4 datagram hits a link with MTU = 1500 bytes. Find the number of fragments, each fragment's payload, Total Length, Offset, MF bit, and total bytes sent on the wire when: (a) header $H = 20\\text{ B}$ (no options), and (b) header $H = 28\\text{ B}$ (8B options, copied to all fragments).",
@@ -1513,7 +1700,8 @@
               "solution": "(a) Payload = $3020 - 20 = 3000\\text{ B}$. Max fragment payload = $\\lfloor 1180/8 \\rfloor \\times 8 = 147 \\times 8 = \\mathbf{1176\\text{ B}}$.\n• Frag 1: `1176B` payload (`1196B` total), Offset = `0`, `MF = 1`.\n• Frag 2: `1176B` payload (`1196B` total), Offset = $1176/8 = \\mathbf{147}$, `MF = 1`.\n• Frag 3: $3000 - 2352 = \\mathbf{648B}$ payload (`668B` total), Offset = $2352/8 = \\mathbf{294}$, `MF = 0`.\nTotal wire bytes = $1196 + 1196 + 668 = \\mathbf{3060\\text{ B}}$ (3 fragments).\n(b) Destination IP = **`8.8.8.8`** (end-to-end); Destination MAC = **gateway router `10.0.0.1`'s MAC** (local next hop only!)."
             }
           ],
-          "how_gate_asks_it": "Expect fragmentation sums that plant two traps at once: forgetting to subtract $H$ before rounding down to a multiple of 8, and re-fragmenting a middle fragment (`MF = 1`!). Also watch for conceptual MCQs asking which header fields change across a router (TTL + checksum + L2 MACs, NOT IPs unless NAT is present) and ARP broadcast vs unicast."
+          "how_gate_asks_it": "Expect fragmentation sums that plant two traps at once: forgetting to subtract $H$ before rounding down to a multiple of 8, and re-fragmenting a middle fragment (`MF = 1`!). Also watch for conceptual MCQs asking which header fields change across a router (TTL + checksum + L2 MACs, NOT IPs unless NAT is present) and ARP broadcast vs unicast.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 20.2 (pp. 582-595), Ch. 21.1-21.2 (pp. 611-629), Ch. 19.1 (pp. 563-565)"
         },
         {
           "topic_id": "cn_routing_algorithms_protocols",
@@ -1528,6 +1716,23 @@
               "type": "explain",
               "heading": "Forwarding vs routing, and Distance Vector (Bellman-Ford)",
               "body": "**Forwarding** is the fast per-packet lookup inside a single router ('input port 1 $\\to$ output port 3'). **Routing** is the slower team conversation among routers that fills in those forwarding tables in the first place.\n\nIn **Distance Vector (DV)** routing, no router sees the full map! Every router only knows its direct link costs $c(x, v)$ to neighbors $v$, and neighbors periodically swap their distance tables. Router $x$ updates its best cost to destination $y$ using the **Bellman-Ford equation**:\n\n$$D_x(y) = \\min_{v \\in N(x)} \\bigl\\{ c(x, v) + D_v(y) \\bigr\\}$$\n\nThink of passing notes down a line of classrooms: when a new shortcut opens (**good news**), the better number sweeps across the network fast (in at most the graph's diameter rounds). When a link breaks (**bad news**), routers can accidentally bounce stale rumors back and forth, slowly incrementing costs forever — the infamous **Count-to-Infinity** problem!"
+            },
+            {
+              "type": "formula",
+              "title": "Bellman-Ford Distance Vector Equation",
+              "latex": "$$D_x(y) = \\min_{v \\in N(x)} \\bigl\\{ c(x, v) + D_v(y) \\bigr\\}$$",
+              "meaning": "Each router $x$ computes its best cost to destination $y$ by adding the direct link cost to each neighbor $v$ onto whatever distance $v$ advertises for $y$, and picking the minimum.",
+              "variables": [
+                {
+                  "symbol": "$c(x, v)$",
+                  "meaning": "Direct link cost from router $x$ to neighbor $v$"
+                },
+                {
+                  "symbol": "$D_v(y)$",
+                  "meaning": "Neighbor $v$'s advertised shortest distance estimate to $y$"
+                }
+              ],
+              "tip": "Good news spreads in at most the graph's diameter rounds; bad news can trigger **Count-to-Infinity** (up to 16 in RIP)!"
             },
             {
               "type": "example",
@@ -1628,7 +1833,8 @@
               "solution": "(a) To **`R`**: via `P` = $3+2=5$, via `Q` = $1+5=6$ $\\implies$ **cost 5 via `P`**. To **`S`**: via `P` = $3+4=7$, via `Q` = $1+7=8$ $\\implies$ **cost 7 via `P`**.\n(b) **False!** It prevents only **2-node** loops. Cycles of **3 or more** routers can still count to infinity."
             }
           ],
-          "how_gate_asks_it": "Expect Bellman-Ford table-update rounds (often asking how many rounds a graph takes to stabilize, or which route `X` picks next), count-to-infinity conceptual MCQs on Split Horizon / Poison Reverse, one quick Dijkstra step trace, and protocol-layer matching (RIP=UDP 520, OSPF=IP 89, BGP=TCP 179)."
+          "how_gate_asks_it": "Expect Bellman-Ford table-update rounds (often asking how many rounds a graph takes to stabilize, or which route `X` picks next), count-to-infinity conceptual MCQs on Split Horizon / Poison Reverse, one quick Dijkstra step trace, and protocol-layer matching (RIP=UDP 520, OSPF=IP 89, BGP=TCP 179).",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 22.1-22.3 (pp. 647-678)"
         },
         {
           "topic_id": "cn_transport_udp_tcp_handshake",
@@ -1717,6 +1923,23 @@
               "body": "Because TCP puts a **32-bit** sequence number in its header, there are $2^{32} \\approx 4.295 \\times 10^9$ unique byte numbers (`~4.29 GB`). On a slow dial-up line that lasts for days! On a modern Gigabit fiber link, TCP burns through all 4.29 billion numbers and **wraps back around to 0** in under a minute — smaller than `MSL = 120 s`!\n\nIf an old delayed packet shows up right after wrap-around, it could masquerade as a brand-new byte! To find the wrap-around time: $T_{\\text{wrap}} = \\frac{2^{32}\\text{ bytes}}{R_{\\text{Bps}}} = \\frac{2^{32} \\times 8\\text{ bits}}{R_{\\text{bps}}}$. Whenever $T_{\\text{wrap}} < \\text{MSL}$, TCP turns on the **Timestamps option (PAWS — Protect Against Wrapped Sequence numbers)**."
             },
             {
+              "type": "formula",
+              "title": "TCP 32-Bit Sequence Number Wrap-Around Time",
+              "latex": "$$T_{\\text{wrap}} = \\frac{2^{32}\\text{ bytes}}{R_{\\text{Bps}}} = \\frac{2^{32} \\times 8\\text{ bits}}{R_{\\text{bps}}}$$",
+              "meaning": "Because TCP numbers every **byte** with a 32-bit field (~4.29 GB), high-speed fiber links exhaust and reuse sequence numbers rapidly — requiring PAWS timestamps whenever $T_{\\text{wrap}} < \\text{MSL}$ (120 s).",
+              "variables": [
+                {
+                  "symbol": "$2^{32}$",
+                  "meaning": "Total distinct TCP byte sequence numbers (`4,294,967,296`)"
+                },
+                {
+                  "symbol": "$R_{\\text{bps}}$",
+                  "meaning": "TCP payload bit rate (multiply by $\\frac{\\text{MSS}}{\\text{MSS} + H}$ if link rate includes headers)"
+                }
+              ],
+              "tip": "Benchmark values to sanity-check fast: `100 Mbps → 343.6 s`, `1 Gbps → 34.36 s`, `10 Gbps → 3.44 s`!"
+            },
+            {
               "type": "example",
               "title": "Example 8.2 — Wrap-Around Time Across Link Speeds (+ Header Twist)",
               "problem": "Find the minimum TCP sequence number wrap-around time (in seconds) on links running at (a) 100 Mbps, (b) 1 Gbps, and (c) 10 Gbps (ignoring headers). (d) At 1 Gbps, recompute $T_{\\text{wrap}}$ if the link rate *includes* 40 bytes of TCP+IP header per 1460-byte MSS payload.",
@@ -1737,7 +1960,8 @@
               "solution": "(a) Handshake uses `seq=200` (SYN) $\\to$ first data byte is `201`; Server SYN uses `800` $\\to$ expects `801`. 1200B uses bytes `201..1400`, so Client's **`FIN`** has **`seq=1401, ack=801`**. Because `FIN` consumes 1 seq number, Server's **`ACK`** has **`seq=801, ack=1402`**.\n(b) $T_{\\text{wrap}} = 34{,}359{,}738{,}368 / (155 \\times 10^6) \\approx \\mathbf{221.68\\text{ s}}$ ($\\approx 3.69\\text{ minutes}$)."
             }
           ],
-          "how_gate_asks_it": "GATE tests TCP byte-stream numbering relentlessly: calculating the exact `seq`/`ack` after a handshake + a few segments + a lost packet + FIN, identifying which socket syscall returns a new file descriptor (`accept()`), explaining `TIME_WAIT` ($2\\times\\text{MSL}$), and computing 32-bit wrap-around time at high Mbps/Gbps speeds."
+          "how_gate_asks_it": "GATE tests TCP byte-stream numbering relentlessly: calculating the exact `seq`/`ack` after a handshake + a few segments + a lost packet + FIN, identifying which socket syscall returns a new file descriptor (`accept()`), explaining `TIME_WAIT` ($2\\times\\text{MSL}$), and computing 32-bit wrap-around time at high Mbps/Gbps speeds.",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 23.1-23.3 (pp. 703-735)"
         },
         {
           "topic_id": "cn_tcp_congestion_app_layer",
@@ -1764,6 +1988,23 @@
               "body": "Whenever packets drop, both Tahoe and Reno cut **`ssthresh = floor(cwnd / 2)`** (Multiplicative Decrease — the 'MD' in AIMD!). Where they differ is what happens to `cwnd` depending on *how* the loss was noticed:\n\n• **Timeout (severe jam!)**: total silence means the road is probably deadlocked. **Both Tahoe and Reno** slam `cwnd` all the way back to **`1 MSS`** and restart Slow Start.\n• **3 Duplicate ACKs (mild loss!)**: 3 dup ACKs prove later segments *are* still getting through! **TCP Tahoe** still drops to `1 MSS` (older, overly cautious). **TCP Reno** uses **Fast Retransmit & Fast Recovery**: it sets `cwnd = ssthresh` (some RFC 2581 descriptions temporarily inflate `cwnd` by `+3 MSS` during Fast Recovery, then return to `ssthresh` when the new ACK lands) and cruises forward in linear Congestion Avoidance!\n\nIn steady state with no timeouts, Reno draws a classic **sawtooth** oscillating between $W_{\\max}/2$ and $W_{\\max}$, giving average throughput **$T_{\\text{avg}} = \\frac{3}{4} \\cdot \\frac{W_{\\max} \\cdot \\text{MSS}}{\\text{RTT}}$** (and Mathis's loss formula $T_{\\max} \\le \\frac{1.22 \\cdot \\text{MSS}}{\\text{RTT}\\sqrt{p}}$)."
             },
             {
+              "type": "formula",
+              "title": "TCP Window Ceiling, AIMD Growth & Sawtooth Throughput",
+              "latex": "$$W_{\\text{eff}} = \\min(cwnd, rwnd), \\qquad T_{\\text{avg}} = \\frac{3}{4} \\cdot \\frac{W_{\\max} \\cdot \\text{MSS}}{\\text{RTT}}, \\qquad T_{\\max} \\le \\frac{1.22 \\cdot \\text{MSS}}{\\text{RTT}\\sqrt{p}}$$",
+              "meaning": "Sender rate never exceeds either network congestion limit ($cwnd$) or receiver free buffer ($rwnd$). Steady-state Reno oscillates between $W_{\\max}/2$ and $W_{\\max}$, averaging $0.75\\,W_{\\max}$ per RTT.",
+              "variables": [
+                {
+                  "symbol": "$cwnd, rwnd$",
+                  "meaning": "Congestion window (sender/network) and advertised window (receiver)"
+                },
+                {
+                  "symbol": "$W_{\\max}, p$",
+                  "meaning": "Peak window (segments) before drop, and packet loss rate $p$"
+                }
+              ],
+              "tip": "On 3 dup ACKs: **Tahoe** resets `cwnd = 1 MSS`, while **Reno** sets `cwnd = ssthresh = cwnd/2` (only **timeout** drops Reno to 1!)."
+            },
+            {
               "type": "example",
               "title": "Example 9.1 — RTT-by-RTT Trace: TCP Tahoe vs TCP Reno",
               "problem": "A TCP connection (`MSS = 1 KB`) starts with `cwnd = 1 KB`, `ssthresh = 12 KB`, and `rwnd = 24 KB`. After RTT 7 sends its window, **3 duplicate ACKs** arrive. Then RTTs 8, 9, and 10 succeed cleanly, followed by a **timeout** after RTT 10. Trace `cwnd` and `ssthresh` for both **Tahoe** and **Reno** through RTT 11.",
@@ -1781,6 +2022,23 @@
               "type": "explain",
               "heading": "Traffic shaping: Leaky Bucket vs Token Bucket",
               "body": "Networks smooth out jerky traffic using two bucket metaphors. A **Leaky Bucket** is a bucket with a tiny hole at the bottom: no matter how fast water pours in, it drips out at one **strictly constant rate $\\rho$** (and overflows drop!). It refuses to give an idle host any bonus credit.\n\nA **Token Bucket** fixes that! Tokens trickle into a jar of capacity $C$ at rate $\\rho$ (saving credit while the host sits idle!). To transmit 1 byte, a packet must spend 1 token. So a full bucket lets the host burst at its fast maximum line rate $M$ (provided $M > \\rho$) until the jar runs dry — for duration **$S_{\\text{burst}} = \\frac{C}{M - \\rho}$**, sending total burst data **$M \\cdot S_{\\text{burst}}$**! (Over any time interval $t$, total output never exceeds $C + \\rho t$.)"
+            },
+            {
+              "type": "formula",
+              "title": "Token Bucket Maximum Burst Duration & Volume",
+              "latex": "$$S_{\\text{burst}} = \\frac{C}{M - \\rho}, \\qquad \\text{Burst Data} = M \\cdot S_{\\text{burst}} = \\frac{C \\cdot M}{M - \\rho} \\quad (M > \\rho)$$",
+              "meaning": "While blasting data at peak rate $M$, fresh tokens still refill at rate $\\rho$, so the bucket drains at the net rate $M - \\rho$ until empty.",
+              "variables": [
+                {
+                  "symbol": "$C$",
+                  "meaning": "Token bucket capacity (saved burst credit)"
+                },
+                {
+                  "symbol": "$\\rho, M$",
+                  "meaning": "Long-term token refill rate and peak output line rate (match units!)"
+                }
+              ],
+              "tip": "If $M \\le \\rho$, the bucket never empties (burst lasts forever!); over any window $t$, total output $\\le C + \\rho t$."
             },
             {
               "type": "example",
@@ -1858,7 +2116,1479 @@
               "solution": "(a) At `cwnd = 20 KB`, 3 dup ACKs set `ssthresh = 10 KB` and `cwnd = 10 KB` (CA, ignoring transient `+3` FR inflation). After 3 clean RTTs: `11 → 12 → 13 KB`. Timeout at `13 KB` sets **`ssthresh = floor(13 / 2) = 6 KB`** and **`cwnd = 1 KB`** (restarts Slow Start!).\n(b) (i) Non-persistent $k = 4$: $2 + 2 \\lceil 8 / 4 \\rceil = 2 + 4 = \\mathbf{6\\text{ RTT}}$. (ii) Persistent pipelined: **3 RTT**."
             }
           ],
-          "how_gate_asks_it": "Expect a multi-round TCP congestion-window trace (checking Slow Start clamping, Tahoe vs Reno on 3 dup ACKs, and `min(cwnd, rwnd)`!), a quick Token Bucket burst duration sum, and an HTTP/DNS RTT calculation or protocol matching MCQ (SMTP push vs POP3/IMAP pull, DNS record types, FTP ports 20 vs 21)."
+          "how_gate_asks_it": "Expect a multi-round TCP congestion-window trace (checking Slow Start clamping, Tahoe vs Reno on 3 dup ACKs, and `min(cwnd, rwnd)`!), a quick Token Bucket burst duration sum, and an HTTP/DNS RTT calculation or protocol matching MCQ (SMTP push vs POP3/IMAP pull, DNS record types, FTP ports 20 vs 21).",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 24.4-24.6 (pp. 768-780), Ch. 25.5 (pp. 806-809), Ch. 26.2 (pp. 834-839), Ch. 27.3 (pp. 861-868)"
+        },
+        {
+          "topic_id": "cn_osi_encapsulation_nyquist_shannon",
+          "number": "10",
+          "title": "OSI vs TCP/IP Layer Duties, Encapsulation, PDUs & Nyquist/Shannon Limits",
+          "difficulty": "Foundational",
+          "est_minutes": 16,
+          "pyq_focus": "OSI 7 Layers, TCP/IP Model, Encapsulation Overhead, PDU Names, Nyquist Bit Rate, Shannon Capacity, SNR in dB",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 2.2-2.5 (pp. 29-50) & Ch. 3.5 (pp. 85-89); CN1 Module 1.11 (pp. 1-48 to 1-49)",
+          "big_idea": "Each network layer adds one specialized envelope around your data so apps never worry about wires, while Nyquist and Shannon set hard speed limits on how many bits per second any physical wire can ever carry.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Layer duties, peer-to-peer talks & encapsulation",
+              "body": "In Forouzan's OSI model, seven layers split neatly into three groups. Layers 1 to 3 (Physical, Data Link, Network) are the **network support layers** that handle voltages, hop-by-hop framing, and routing across intermediate switches and routers.\n\nLayers 5 to 7 (Session, Presentation, Application) are the **user support layers** that live in software and handle dialogs, formatting, encryption, and user services. Layer 4 (Transport) bridges the two halves so applications receive clean, ordered end-to-end data.\n\nWhen your message travels down from L7 to L1, each layer attaches its own header (and **only Layer 2** commonly adds a trailer for CRC error checks). Notice an important exam rule: intermediate routers and switches only unpack up to **L3 or L2**, never L4 through L7!"
+            },
+            {
+              "type": "table",
+              "heading": "OSI vs TCP/IP Layers, Addresses & PDUs",
+              "headers": [
+                "OSI Layer",
+                "TCP/IP Suite",
+                "PDU Name",
+                "Address Used",
+                "Core Responsibility"
+              ],
+              "rows": [
+                [
+                  "L7 Application",
+                  "Application",
+                  "Message / Data",
+                  "Specific (URL / email)",
+                  "User-facing protocols (HTTP, DNS, SMTP)"
+                ],
+                [
+                  "L6 Presentation",
+                  "Application",
+                  "Message / Data",
+                  "None",
+                  "Syntax, compression, encryption (TLS)"
+                ],
+                [
+                  "L5 Session",
+                  "Application",
+                  "Message / Data",
+                  "None",
+                  "Dialog control & checkpoint recovery"
+                ],
+                [
+                  "L4 Transport",
+                  "Transport",
+                  "Segment / Datagram",
+                  "16-bit Port",
+                  "Process-to-process delivery, flow & error"
+                ],
+                [
+                  "L3 Network",
+                  "Network (Internet)",
+                  "Packet",
+                  "32/128-bit IP",
+                  "Logical addressing & end-to-end routing"
+                ],
+                [
+                  "L2 Data Link",
+                  "Data Link",
+                  "Frame",
+                  "48-bit MAC",
+                  "Hop-to-hop framing, access & CRC trailer"
+                ],
+                [
+                  "L1 Physical",
+                  "Physical",
+                  "Bits",
+                  "None",
+                  "Bits to voltage/light, sync & bit rate"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "title": "Encapsulation Overhead & Payload Efficiency",
+              "latex": "$$\\text{Wire Size} = D + \\sum_{i} H_i + T_{\\text{L2}}, \\qquad \\text{Efficiency} = \\frac{D}{\\text{Wire Size}}, \\qquad \\text{Overhead} = 1 - \\text{Efficiency}$$",
+              "meaning": "Every layer wrapper adds bytes that consume link bandwidth without carrying user data. Efficiency is simply the fraction of transmitted bits that belong to your original application payload.",
+              "variables": [
+                {
+                  "symbol": "$D$",
+                  "meaning": "Application payload size (bytes)"
+                },
+                {
+                  "symbol": "$H_i$",
+                  "meaning": "Header added at layer $i$ (e.g., App, TCP 20 B, IP 20 B, Ethernet 14 B)"
+                },
+                {
+                  "symbol": "$T_{\\text{L2}}$",
+                  "meaning": "Data-link trailer (Ethernet 4 B CRC-32 FCS; note 8 B Preamble+SFD sit at L1)"
+                }
+              ],
+              "tip": "Check carefully whether a question counts the 7 B Preamble + 1 B SFD (L1 physical header) inside total frame bytes — standard L2 Ethernet size (64-1518 B) excludes them!"
+            },
+            {
+              "type": "example",
+              "title": "Example 10.1 — Full-Stack Encapsulation Efficiency",
+              "problem": "An application sends a 1200-byte message with a 20-byte application header over TCP (20 B), IPv4 (20 B), and IEEE 802.3 Ethernet (14 B header + 4 B FCS trailer). Find the overhead percentage and payload efficiency (a) at Layer 2 (excluding Preamble+SFD) and (b) on the physical wire (including 7 B Preamble + 1 B SFD).",
+              "walkthrough": [
+                "Add all Layer-2-and-above wrappers: $20\\text{ (App)} + 20\\text{ (TCP)} + 20\\text{ (IP)} + 14\\text{ (Eth hdr)} + 4\\text{ (FCS)} = 78\\text{ bytes}$.",
+                "(a) Layer 2 frame size $= 1200 + 78 = 1278\\text{ bytes}$. Overhead $= \\frac{78}{1278} \\approx 6.10\\%$; payload efficiency $= \\frac{1200}{1278} \\approx \\mathbf{93.90\\%}$.",
+                "(b) Include the 7 B Preamble + 1 B SFD (8 B) at Layer 1: wire size $= 1278 + 8 = 1286\\text{ bytes}$.",
+                "Wire overhead $= \\frac{86}{1286} \\approx 6.69\\%$; wire efficiency $= \\frac{1200}{1286} \\approx \\mathbf{93.31\\%}$."
+              ],
+              "answer": "(a) L2: **$6.10\\%$ overhead / $93.90\\%$ efficiency** ($1278\\text{ B}$); (b) L1 wire: **$6.69\\%$ overhead / $93.31\\%$ efficiency** ($1286\\text{ B}$).",
+              "takeaway": "Always confirm whether the problem defines efficiency for just the user data $D$ or treats the app header as data — and whether the 8 B Preamble+SFD are counted!"
+            },
+            {
+              "type": "explain",
+              "heading": "Why wires have a speed limit: Nyquist vs Shannon",
+              "body": "Even a perfect copper wire or fiber cable cannot push bits infinitely fast. Three physical factors cap data rate: the available **bandwidth $B$** (in Hertz, NOT bps!), the **number of signal levels $L$** packed per symbol, and the **noise** distorting the signal.\n\nIn an imaginary **noiseless** channel, the **Nyquist theorem** says you can transmit at most $2B$ symbols per second, and each symbol carries $\\log_2 L$ bits. Raising $L$ from 2 to 64 boosts speed, yet it forces the receiver to tell 64 tiny voltage steps apart — making errors much easier!\n\nReal wires always have thermal noise, measured by the **Signal-to-Noise Ratio (SNR)**. Claude Shannon proved that **no encoding trick or huge $L$** can ever beat the channel's noisy ceiling $C = B\\log_2(1 + \\text{SNR})$. In practice, compute **both** limits: Shannon tells you the max possible bit rate, and Nyquist tells you how many signal levels $L$ you actually need to reach it!"
+            },
+            {
+              "type": "formula",
+              "title": "Nyquist Bit Rate & Shannon Channel Capacity",
+              "latex": "$$C_{\\text{Nyquist}} = 2 B \\log_2 L, \\qquad C_{\\text{Shannon}} = B \\log_2(1 + \\text{SNR}), \\qquad \\text{SNR}_{\\text{dB}} = 10 \\log_{10}(\\text{SNR})$$",
+              "meaning": "Nyquist caps a noiseless channel based on how many discrete voltage levels $L$ you send; Shannon caps any noisy channel based on signal power divided by noise power.",
+              "variables": [
+                {
+                  "symbol": "$B$",
+                  "meaning": "Analog channel bandwidth in **Hz** (do not confuse with link rate in bps!)"
+                },
+                {
+                  "symbol": "$L$",
+                  "meaning": "Number of discrete signal levels per symbol (usually chosen as a power of 2)"
+                },
+                {
+                  "symbol": "$\\text{SNR}$",
+                  "meaning": "Linear power ratio $\\text{Signal Power} / \\text{Noise Power}$ (unitless, NOT dB!)"
+                }
+              ],
+              "tip": "High-SNR shortcut from Forouzan (p. 88): when $\\text{SNR}_{\\text{dB}}$ is large (say $\\ge 20\\text{ dB}$), $\\log_2(1 + 10^{\\text{dB}/10}) \\approx \\frac{\\text{SNR}_{\\text{dB}}}{3}$, giving $C \\approx B \\cdot \\frac{\\text{SNR}_{\\text{dB}}}{3}$!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Never plug $\\text{SNR}_{\\text{dB}}$ directly into $\\log_2(1 + \\text{SNR})$! Always convert decibels to a linear ratio first using $\\text{SNR} = 10^{\\text{SNR}_{\\text{dB}} / 10}$ (for example, $30\\text{ dB} \\to 10^3 = 1000$, and $20\\text{ dB} \\to 10^2 = 100$)."
+            },
+            {
+              "type": "example",
+              "title": "Example 10.2 — Combining Shannon & Nyquist Limits (dB Conversion)",
+              "problem": "A telephone-grade channel has analog bandwidth $B = 4\\text{ kHz}$ and $\\text{SNR}_{\\text{dB}} = 30\\text{ dB}$. (a) Find the exact Shannon capacity (and compare with the high-SNR shortcut). (b) What is the largest power-of-2 number of signal levels $L$ that stays within Shannon's limit, and what bit rate does it achieve?",
+              "walkthrough": [
+                "(a) Convert dB to linear SNR: $\\text{SNR} = 10^{30/10} = 10^3 = 1000$.",
+                "Plug into Shannon: $C = 4000 \\times \\log_2(1 + 1000) = 4000 \\times \\log_2(1001) \\approx 4000 \\times 9.9672 = \\mathbf{39{,}868.91\\text{ bps}}$ ($\\approx 39.87\\text{ kbps}$).",
+                "High-SNR shortcut check: $C \\approx 4\\text{ kHz} \\times \\frac{30}{3} = 40\\text{ kbps}$ — remarkably close!",
+                "(b) Set Nyquist $\\le$ Shannon: $2(4000)\\log_2 L \\le 39{,}868.91 \\implies \\log_2 L \\le 4.9836 \\implies L \\le 2^{4.9836} \\approx 31.64$.",
+                "The largest **power of 2** not exceeding $31.64$ is **$L = 16$** ($\\log_2 16 = 4$ bits/symbol), which delivers $2 \\times 4000 \\times 4 = \\mathbf{32\\text{ kbps}}$ (safe and reliable — $L = 32$ would give $40\\text{ kbps} > 39.87\\text{ kbps}$!)."
+              ],
+              "answer": "(a) **$39.87\\text{ kbps}$** (shortcut: $40\\text{ kbps}$); (b) **$L = 16$ levels**, achieving **$32\\text{ kbps}$**.",
+              "takeaway": "Shannon gives the hard upper ceiling; when picking a practical power-of-2 level $L$, round **down** if the exam asks for reliable transmission within capacity!"
+            },
+            {
+              "type": "example",
+              "title": "Example 10.3 — Choosing Signal Levels for a Target Bit Rate",
+              "problem": "A noiseless $20\\text{ kHz}$ channel must carry $265\\text{ kbps}$ (Forouzan Example 3.34 style). Find the exact theoretical minimum $L$, then compare the two nearest power-of-2 choices ($L = 64$ and $L = 128$).",
+              "walkthrough": [
+                "Plug into Nyquist: $265{,}000 = 2 \\times 20{,}000 \\times \\log_2 L = 40{,}000 \\log_2 L$.",
+                "Solve for $\\log_2 L$: $\\log_2 L = \\frac{265{,}000}{40{,}000} = 6.625$.",
+                "Raise 2 to that power: $L = 2^{6.625} \\approx \\mathbf{98.7}$ levels (not an integer power of 2!).",
+                "With $L = 64$ (6 bits/symbol): bit rate $= 40{,}000 \\times 6 = 240\\text{ kbps}$ (falls short of $265\\text{ kbps}$). With $L = 128$ (7 bits/symbol): bit rate $= 40{,}000 \\times 7 = \\mathbf{280\\text{ kbps}}$ (meets target!)."
+              ],
+              "answer": "Minimum $L = 98.7$; choose **$L = 128$ levels** ($280\\text{ kbps}$) to satisfy $265\\text{ kbps}$.",
+              "takeaway": "To guarantee *at least* a target bit rate, always round $\\log_2 L$ **up** to the next integer (so $L$ is the next power of 2)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "A $1\\text{ MHz}$ channel has $\\text{SNR}_{\\text{dB}} = 20\\text{ dB}$. Find (a) its exact Shannon capacity (in Mbps), and (b) the highest power-of-2 signal level $L$ that does not exceed that Shannon capacity, plus the resulting Nyquist bit rate.",
+              "hint": "Convert $20\\text{ dB}$ to linear SNR $= 10^2 = 100$. Then compute $\\log_2(101)$ and divide by 2.",
+              "solution": "(a) $\\text{SNR} = 10^{20/10} = 100$. $C = 10^6 \\log_2(101) \\approx \\mathbf{6.658\\text{ Mbps}}$.\n(b) $2(10^6)\\log_2 L \\le 6.658 \\times 10^6 \\implies \\log_2 L \\le 3.329 \\implies L \\le 10.05$. Largest power of 2 is **$L = 8$**, giving $2 \\times 10^6 \\times 3 = \\mathbf{6.0\\text{ Mbps}}$."
+            }
+          ],
+          "how_gate_asks_it": "GATE asks quick layer-matching MCQs (e.g., which layer handles encryption, dialog checkpoints, or hop-by-hop CRC; which layers run inside a router vs switch) and clean 1-mark numericals mixing Nyquist $2B\\log_2 L$ with Shannon $B\\log_2(1 + \\text{SNR})$ — almost always testing whether you remember to convert $\\text{SNR}_{\\text{dB}}$ out of decibels first!"
+        },
+        {
+          "topic_id": "cn_switching_queuing_optimal_packet",
+          "number": "11",
+          "title": "Circuit vs Packet Switching, Queuing Delay & Optimal Packet Size Proof",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Circuit Switching, Datagram Switching, Virtual Circuit Switching, Queuing Delay, Traffic Intensity, Optimal Packet Size",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 8.1-8.3 (pp. 214-227) & Ch. 3.6 (pp. 90-93)",
+          "big_idea": "Circuit switching reserves a private lane before you talk, packet switching shares the road on demand (with queues when busy!), and splitting a message into the right packet size balances header bloat against pipeline speed.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Three switching designs: dedicated pipe vs shared road",
+              "body": "In **circuit switching** (classic telephone networks), switches reserve a dedicated physical or FDM/TDM channel end-to-end across three phases: **connection setup**, **data transfer**, and **teardown**. Once the circuit is open, data flows continuously with zero per-packet queuing delay and tiny addressing overhead — yet idle silence wastes the reserved channel!\n\nIn **packet switching**, there is no dedicated reservation; bandwidth is allocated on demand (first-come, first-served), so packets can wait in switch buffers (**queuing delay**). It comes in two flavors: **datagram networks** (the Internet's IP), where every packet carries a full destination address and travels independently (may arrive out of order), and **virtual-circuit (VC) networks** (ATM, Frame Relay, MPLS), where a brief setup pins down a fixed path and each packet carries only a short hop-local **VCI label** that switches swap along the way."
+            },
+            {
+              "type": "table",
+              "heading": "Circuit vs Datagram vs Virtual-Circuit Switching",
+              "headers": [
+                "Property",
+                "Circuit Switching",
+                "Datagram Packet",
+                "Virtual-Circuit Packet"
+              ],
+              "rows": [
+                [
+                  "Setup / Teardown",
+                  "Yes (dedicated path)",
+                  "No (connectionless)",
+                  "Yes (creates VCI table entries)"
+                ],
+                [
+                  "Path Taken",
+                  "Same fixed circuit",
+                  "May differ per packet",
+                  "Same pinned path"
+                ],
+                [
+                  "Order Preservation",
+                  "Always in order",
+                  "May reorder",
+                  "Always in order"
+                ],
+                [
+                  "Header Overhead",
+                  "None during transfer",
+                  "Large (full dst address)",
+                  "Small (short local VCI label)"
+                ],
+                [
+                  "Queuing Delay",
+                  "Zero after setup",
+                  "Variable (per switch load)",
+                  "Variable (if buffers shared)"
+                ],
+                [
+                  "Switch Failure Impact",
+                  "Call drops immediately",
+                  "Reroutes around failure",
+                  "All VCs on dead switch drop"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "Traffic intensity & queuing delay (why 99% busy feels broken)",
+              "body": "When packets arrive randomly at average rate $\\lambda$ packets/sec (each $L$ bits long) onto a link of capacity $B$ bps, the service rate is $\\mu = B / L$ packets/sec. The dimensionless ratio **$I = \\lambda L / B = \\lambda / \\mu$** is the **traffic intensity** (also written $\\rho$).\n\nIf $I > 1$, packets arrive faster than the link can drain them — the queue grows without bound and drops packets! Even when $I < 1$, random bursts cause queues to build. In a classic single-server Poisson/exponential (M/M/1) queue, average waiting time in the queue is $W_q = \\frac{I}{\\mu - \\lambda}$: doubling $I$ from $0.45$ to $0.90$ doesn't double delay — it spikes delay by more than **$10\\times$**!"
+            },
+            {
+              "type": "formula",
+              "title": "Switching Total Delay & Traffic Intensity",
+              "latex": "$$T_{\\text{CS}} = T_{\\text{setup}} + \\frac{M}{B} + k T_p, \\qquad T_{\\text{PS}} = (k + P - 1)\\frac{x + h}{B} + k T_p, \\qquad I = \\frac{\\lambda L}{B} < 1$$",
+              "meaning": "Circuit switching pays an upfront setup round trip and then streams the whole message $M$ at once; packet switching skips setup (for datagrams) and pipelines $P$ packets of payload $x$ plus header $h$ across $k$ links.",
+              "variables": [
+                {
+                  "symbol": "$M, x, h$",
+                  "meaning": "Total message bits, packet payload bits, and per-packet header bits"
+                },
+                {
+                  "symbol": "$P$",
+                  "meaning": "Number of packets, $\\lceil M / x \\rceil$"
+                },
+                {
+                  "symbol": "$I = \\lambda L / B$",
+                  "meaning": "Traffic intensity (must stay strictly below 1 for a stable queue)"
+                }
+              ],
+              "tip": "Watch whether a circuit-switching problem asks for time until the **last bit arrives** ($T_{\\text{setup}} + M/B + kT_p$) or also counts teardown time ($+ T_{\\text{teardown}}$) — read the exact phrasing!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.1 — Circuit vs Datagram vs Virtual Circuit Delay Race",
+              "problem": "An 8000-byte message crosses 3 switches ($k = 4$ links), each with bandwidth $B = 1\\text{ Mbps}$ and $T_p = 5\\text{ ms}$ (ignore processing and queuing). Setup takes one round trip ($2kT_p = 40\\text{ ms}$). Compare total delivery time for: (a) Circuit switching (exclude teardown), (b) Datagram packet switching ($x = 1000\\text{ B}, h = 40\\text{ B}$), and (c) Virtual-circuit switching ($x = 1000\\text{ B}, h = 20\\text{ B}$).",
+              "walkthrough": [
+                "(a) **Circuit switching**: message bits $M = 8000 \\times 8 = 64{,}000\\text{ bits}$, so streaming takes $64{,}000 / 10^6 = 64\\text{ ms}$. Add setup ($40\\text{ ms}$) and one-way propagation ($4 \\times 5 = 20\\text{ ms}$): $T_{\\text{CS}} = 40 + 64 + 20 = \\mathbf{124.00\\text{ ms}}$.",
+                "(b) **Datagram PS** ($P = 8$ packets, $L = 1040\\text{ B} = 8320\\text{ bits}$): $T_t = 8.32\\text{ ms}$. Pipeline time $= (4 + 8 - 1)(8.32) + 20 = 11(8.32) + 20 = 91.52 + 20 = \\mathbf{111.52\\text{ ms}}$ — beats circuit switching because there is zero setup wait!",
+                "(c) **Virtual-circuit PS** ($P = 8$, $L = 1020\\text{ B} = 8160\\text{ bits}$): $T_t = 8.16\\text{ ms}$. Add the $40\\text{ ms}$ VC setup RTT: $T_{\\text{VC}} = 40 + 11(8.16) + 20 = 40 + 89.76 + 20 = \\mathbf{149.76\\text{ ms}}$."
+              ],
+              "answer": "(a) CS: **$124.00\\text{ ms}$**; (b) Datagram: **$111.52\\text{ ms}$** (fastest!); (c) VC: **$149.76\\text{ ms}$**.",
+              "takeaway": "For short messages, Datagram wins by skipping setup; for huge flows, Circuit Switching wins because zero per-packet header overhead beats pipelining savings!"
+            },
+            {
+              "type": "explain",
+              "heading": "Proof of the optimal packet payload size (balancing two opposing costs)",
+              "body": "Why don't we send 1-byte packets to maximize pipelining, or one giant 10 MB packet to save headers? Tiny packets repeat the header $h$ thousands of times, inflating total bits on the wire. Giant packets kill pipelining because every router must swallow the whole packet before forwarding a single bit!\n\nWrite total transmission time across $k$ identical links (assuming $P = M / x$ continuously): $T(x) = \\left(k - 1 + \\frac{M}{x}\\right)\\frac{x + h}{B}$. Expand the numerator: $(k - 1)x + (k - 1)h + M + \\frac{Mh}{x}$. Notice that $(k - 1)h + M$ is a constant independent of $x$!\n\nDifferentiate with respect to $x$ and set $T'(x) = 0$: $(k - 1) - \\frac{Mh}{x^2} = 0$. Since the second derivative $T''(x) = \\frac{2Mh}{x^3} > 0$, this stationary point is guaranteed to be a **global minimum**! And whenever $P^* = M / x_{\\text{opt}}$ is **not** an integer, check the integer packet counts $\\lfloor P^* \\rfloor$ and $\\lceil P^* \\rceil$ right beside it."
+            },
+            {
+              "type": "formula",
+              "title": "Optimal Packet Payload Size Theorem",
+              "latex": "$$x_{\\text{opt}} = \\sqrt{\\frac{M \\cdot h}{k - 1}}, \\qquad L_{\\text{opt}} = x_{\\text{opt}} + h, \\qquad P^* = \\frac{M}{x_{\\text{opt}}}$$",
+              "meaning": "Minimizes store-and-forward pipeline transmission time over $k$ identical hops by balancing header duplication cost ($Mh/x$) against first-packet pipeline fill cost ($(k - 1)x$).",
+              "variables": [
+                {
+                  "symbol": "$M$",
+                  "meaning": "Total message payload size (same units as $h$ — both bits or both bytes!)"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Fixed header added to every packet"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Number of links / hops ($k = \\text{routers} + 1$; requires $k \\ge 2$)"
+                }
+              ],
+              "tip": "Watch the phrasing: **payload size** is $x_{\\text{opt}}$, while **packet size** (including header!) is $x_{\\text{opt}} + h$! Also note $B$ cancels completely out of $x_{\\text{opt}}$."
+            },
+            {
+              "type": "example",
+              "title": "Example 11.2 — Exact Optimal Payload & Non-Integer Packet Check",
+              "problem": "(a) A 12,000-byte message crosses 3 routers ($k = 4$ links) at 2 Mbps with a 40-byte header per packet. Find optimal payload $x$, packet count $P$, and minimum transmission delay. (b) Repeat for $M = 10{,}000\\text{ B}$ where $M / x_{\\text{opt}}$ is not an integer — compare $P = 27$ vs $P = 28$ (allowing the final packet to carry the exact remainder).",
+              "walkthrough": [
+                "(a) Plug into $x_{\\text{opt}} = \\sqrt{\\frac{M \\cdot h}{k - 1}} = \\sqrt{\\frac{12{,}000 \\times 40}{4 - 1}} = \\sqrt{160{,}000} = \\mathbf{400\\text{ bytes}}$.",
+                "Packet count $P = 12{,}000 / 400 = \\mathbf{30}$ exact packets! Total packet size $L = 440\\text{ B} = 3520\\text{ bits}$, so $T_t = 3520 / (2 \\times 10^6) = 1.76\\text{ ms}$.",
+                "Minimum transmission delay $= (4 + 30 - 1) \\times 1.76 = 33 \\times 1.76 = \\mathbf{58.08\\text{ ms}}$.",
+                "(b) For $M = 10{,}000\\text{ B}$: $x_{\\text{opt}} = \\sqrt{\\frac{10{,}000 \\times 40}{3}} \\approx 365.15\\text{ B}$, giving $P^* \\approx 27.39$ packets. Check the two neighboring integer counts!",
+                "• $P = 27$: put $x = \\lceil 10000 / 27 \\rceil = 371\\text{ B}$ in the first 26 packets and $10000 - 26(371) = 354\\text{ B}$ in packet 27. Exact tx time $= \\frac{8}{2\\times 10^6}[(4 + 27 - 2)(371 + 40) + (354 + 40)] = 4 \\times 10^{-6}[29(411) + 394] = \\mathbf{49.252\\text{ ms}}$.",
+                "• $P = 28$: $x = 358\\text{ B}$ in 27 packets, remainder $334\\text{ B}$ in packet 28 $\\implies 4 \\times 10^{-6}[30(398) + 374] = \\mathbf{49.256\\text{ ms}}$. So **$P = 27$** wins!"
+              ],
+              "answer": "(a) **$x = 400\\text{ B}$**, $P = 30$, **$T = 58.08\\text{ ms}$**; (b) **$P = 27$** beats $P = 28$ (**$49.252\\text{ ms}$** vs $49.256\\text{ ms}$).",
+              "takeaway": "Also remember an M/M/1 quick check: if $B = 10\\text{ Mbps}$, $L = 1250\\text{ B}$ ($\\mu = 1000\\text{ pps}$), and $\\lambda = 800\\text{ pps}$, then $I = 0.8$ and mean queuing wait $W_q = I / (\\mu - \\lambda) = 0.8 / 200 = 4\\text{ ms}$!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A 12,500-byte message must cross 2 routers (identical 1 Mbps links), each packet carrying a 40-byte header (ignore $T_p$). Find (a) the optimal payload size $x_{\\text{opt}}$, (b) optimal **total packet size** $L_{\\text{opt}}$, and (c) the minimum end-to-end transmission delay.",
+              "hint": "Two routers means $k = 3$ links! Plug $M = 12{,}500$, $h = 40$, $k - 1 = 2$ into $\\sqrt{Mh/(k-1)}$.",
+              "solution": "(a) $x_{\\text{opt}} = \\sqrt{\\frac{12{,}500 \\times 40}{3 - 1}} = \\sqrt{250{,}000} = \\mathbf{500\\text{ bytes}}$ ($P = 25$ exact packets).\n(b) Total packet size $L_{\\text{opt}} = 500 + 40 = \\mathbf{540\\text{ bytes}} = 4320\\text{ bits}$.\n(c) $T_t = 4320 / 10^6 = 4.32\\text{ ms}$. Minimum delay $= (3 + 25 - 1) \\times 4.32 = 27 \\times 4.32 = \\mathbf{116.64\\text{ ms}}$."
+            }
+          ],
+          "how_gate_asks_it": "Expect conceptual MCQs contrasting Circuit vs Datagram vs VC switching (path stability, header size, failure recovery), traffic-intensity stability questions ($I = \\lambda L / B < 1$), and the classic calculus optimal-packet-size numerical (watch whether they ask for *payload* $x$ or *packet size* $x + h$!)."
+        },
+        {
+          "topic_id": "cn_framing_stuffing_internet_checksum",
+          "number": "12",
+          "title": "Character Counting, Byte/Bit Stuffing & Internet Checksum (1's Complement)",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Character Counting, Byte Stuffing, Bit Stuffing, HDLC Flag, Internet Checksum, 1's Complement Wraparound",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 10.5 (pp. 298-301) & Ch. 11.1 (pp. 307-311); CN1 Module 3.4 & 3.6 (pp. 3-20 to 3-21); character counting per standard Data Link framing notes",
+          "big_idea": "Framing tells the receiver where each message begins and ends even when payload bytes mimic the marker, and the Internet Checksum catches accidental flips cheaply in software by adding 16-bit words with end-around carry.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Three framing strategies (and why character counting is fragile)",
+              "body": "Fixed-size networks (like ATM's 53-byte cells) need zero delimiters because the receiver simply counts 53 bytes per frame. Variable-size networks need a reliable way to mark boundaries across three classic techniques:\n\n1. **Character (Byte) Counting:** puts the frame's byte count inside its header (e.g., `5 1 2 3 4` means 5 bytes total including the count). Sounds clever — until a **single-bit error** flips that `5` into a `7`! Then the receiver eats 2 bytes of the *next* frame and loses synchronization with every frame that follows (a fatal domino effect!).\n\n2. **Byte (Character) Stuffing:** wraps each frame with special `FLAG` bytes. If a real `FLAG` byte appears in the data, the sender inserts an `ESC` byte right before it — and if a real `ESC` appears, it inserts another `ESC` (`ESC ESC`) so the receiver never confuses payload with framing! Used in text-oriented links and PPP.\n\n3. **Bit Stuffing:** treats the frame as a raw bit stream wrapped by `01111110` (HDLC flag). Whenever the sender emits **five consecutive `1`s** in the payload, it stuffs a `0` right afterward and **resets the counter to 0** — guaranteeing six `1`s (`01111110`) can never appear inside real data!"
+            },
+            {
+              "type": "formula",
+              "title": "Worst-Case Stuffing Overhead & Receiver Bit-Unstuffing Rule",
+              "latex": "$$L_{\\text{bit-max}} = L + \\left\\lfloor \\frac{L}{5} \\right\\rfloor \\text{ bits (all 1s)}, \\qquad L_{\\text{byte-max}} = 2L + 2 \\text{ bytes (incl. 2 FLAGs)}$$",
+              "meaning": "Bit stuffing adds at most 20% overhead on an all-1s payload (1 zero after every five 1s), whereas byte stuffing can double the payload if every single byte equals `FLAG` or `ESC`.",
+              "variables": [
+                {
+                  "symbol": "$L$",
+                  "meaning": "Original unstuffed payload length (bits for bit stuffing, bytes for byte stuffing)"
+                },
+                {
+                  "symbol": "$\\lfloor L / 5 \\rfloor$",
+                  "meaning": "Extra stuffed `0` bits on a continuous run of `1`s (note: trailing 5 ones still get a `0`!)"
+                }
+              ],
+              "tip": "At the receiver in bit stuffing, after reading five consecutive `1`s: next `0` = stuffed bit (strip it); next `10` = real end flag `01111110`; next `11` = transmission error / abort sequence!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.1 — Byte Stuffing & Bit Stuffing Side by Side",
+              "problem": "(a) Using single-letter tokens where `F` = FLAG and `E` = ESC, byte-stuff the 8-byte payload `A F B E E F C A` and state the total framed length. (b) Bit-stuff the 23-bit HDLC payload `11111011111101111111111` (no outer flags) and count stuffed `0`s.",
+              "walkthrough": [
+                "(a) Scan `A F B E E F C A` and prepend `E` in front of every `F` or `E`: `A` $\\to$ `A`, `F` $\\to$ `EF`, `B` $\\to$ `B`, `E` $\\to$ `EE`, `E` $\\to$ `EE`, `F` $\\to$ `EF`, `C` $\\to$ `C`, `A` $\\to$ `A`.",
+                "Wrap with start and end `F` flags: **`F A EF B EE EE EF C A F`** — 12 stuffed payload bytes + 2 flags = **14 bytes total** (4 `E` bytes inserted!).",
+                "(b) Split the bitstream mentally whenever 5 ones occur (reset counter after inserting `0`!):",
+                "• `11111` (5 ones) $\\to$ stuff `0`, then original `0` $\\to$ `1111100`.",
+                "• `111111` (6 ones) $\\to$ stuff `0` after 5th one, then 6th `1` + `0` $\\to$ `11111010`.",
+                "• `1111111111` (10 ones) $\\to$ two groups of 5 ones $\\to$ `111110111110`.",
+                "Concatenate: **`111110011111010111110111110`** (27 bits total, **4** stuffed `0`s!)."
+              ],
+              "answer": "(a) **`F A EF B EE EE EF C A F`** (14 bytes); (b) **`111110011111010111110111110`** (27 bits, **4** stuffed zeros).",
+              "takeaway": "In byte stuffing, count *both* `FLAG` and `ESC` occurrences inside the payload; in bit stuffing, *even* five `1`s followed by a `0` still gets a stuffed `0` (`111110` $\\to$ `1111100`)!"
+            },
+            {
+              "type": "explain",
+              "heading": "Internet Checksum — 1's complement arithmetic with wraparound carry",
+              "body": "Hardware links (Ethernet, HDLC) use CRC, while IPv4, UDP, and TCP compute the **Internet Checksum** in software because it takes just a tiny loop of 16-bit integer additions! The sender splits the protected bytes into 16-bit words, initializes the checksum field to `0x0000`, adds every word using **1's-complement addition**, and flips every bit (`~sum`) to get the checksum.\n\nWhat makes 1's-complement addition special? Whenever the sum overflows past 16 bits (produces carry bits above bit 15), you **wrap those carry bits around and add them back into the bottom 16 bits**! Repeat if that addition triggers one more carry. The receiver adds all words **including** the transmitted checksum with wraparound and complements the result — getting **`0x0000`** (all 0s; meaning wrapped sum was `0xFFFF`) means no detected error!\n\nWhy isn't the checksum as strong as CRC? Two classic blind spots: (1) **reordering** 16-bit words leaves the sum unchanged (addition is commutative!), and (2) adding `+1` to one word and `-1` to another word **cancels out** completely, slipping past undetected!"
+            },
+            {
+              "type": "formula",
+              "title": "16-Bit Internet Checksum (End-Around Carry)",
+              "latex": "$$S_{\\text{wrap}} = (S \\bmod 2^{16}) + \\left\\lfloor \\frac{S}{2^{16}} \\right\\rfloor \\;\\text{(repeat until } S_{\\text{wrap}} < 2^{16}\\text{)}, \\qquad \\text{Checksum} = (2^{16} - 1) - S_{\\text{wrap}} = \\overline{S_{\\text{wrap}}}$$",
+              "meaning": "Adds 16-bit words, folds any carry bits back into the least-significant bits, and takes the bitwise 1's complement so sender's data plus checksum sum to all 1s (`0xFFFF`).",
+              "variables": [
+                {
+                  "symbol": "$S$",
+                  "meaning": "Ordinary unsigned integer sum of all 16-bit words"
+                },
+                {
+                  "symbol": "$S_{\\text{wrap}}$",
+                  "meaning": "16-bit folded sum after wrapping overflow carries"
+                },
+                {
+                  "symbol": "$\\overline{S_{\\text{wrap}}}$",
+                  "meaning": "Bitwise NOT (`~S_wrap & 0xFFFF`), equal to `0xFFFF - S_wrap`"
+                }
+              ],
+              "tip": "Fast check at receiver: wrapped sum of `(data words + checksum)` MUST equal `0xFFFF` (whose complement is `0x0000`)! Note: `0x0000` means all-zeros valid check *after* complementing."
+            },
+            {
+              "type": "example",
+              "title": "Example 12.2 — Forouzan 4-Bit Warm-Up & Real 16-Bit Hex Checksum",
+              "problem": "(a) Compute the 4-bit 1's-complement checksum for the five numbers `(7, 11, 12, 0, 6)` (Forouzan Ex 10.22) and verify at the receiver. (b) Compute the 16-bit Internet Checksum for the five hex words `0x4500, 0x003C, 0x1C46, 0x4000, 0x4006` and verify that adding the checksum gives `0x0000` after complementing.",
+              "walkthrough": [
+                "(a) Sum $= 7 + 11 + 12 + 0 + 6 = 36$. In binary, $36 = (100100)_2$ (6 bits). Wrap the upper 2 bits (`10` $= 2$) onto the lower 4 bits (`0100` $= 4$): $4 + 2 = 6 = (0110)_2$.",
+                "Complement `0110` $\\to$ **`1001` (9)**. Receiver adds `7 + 11 + 12 + 0 + 6 + 9 = 45 = (101101)_2`. Wrap `10` + `1101` = `1111` (15); complement = **`0000` (0)** — accepted!",
+                "(b) Add in hex carefully: `0x4500 + 0x003C = 0x453C`; `+ 0x1C46 = 0x6182`; `+ 0x4000 = 0xA182`; `+ 0x4006 = 0xE188` (fits in 16 bits, carry = 0).",
+                "Complement each hex digit (`0xF - digit`): `0xFFFF - 0xE188 =` **`0x1E77`**. Receiver check: `0xE188 + 0x1E77 = 0xFFFF`, complement = **`0x0000`**!"
+              ],
+              "answer": "(a) 4-bit checksum = **`9` (`1001`)**; (b) 16-bit checksum = **`0x1E77`** (verify complements to `0x0000`).",
+              "takeaway": "In hex, taking the 1's complement is instant: replace every digit `d` with `15 - d` (`0↔F, 1↔E, 2↔D, 3↔C, 4↔B, 5↔A, 6↔9, 7↔8`)!"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "UDP and TCP compute the checksum over a **12-byte pseudo-header** (`SrcIP, DstIP, 0, Proto, Length`) plus the segment — and IPv4 recomputes its own header-only checksum at every router because **TTL** decrements by 1 at every hop!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Compute the 16-bit Internet Checksum (with wraparound carry!) for the four 16-bit words `0x1234`, `0xAB12`, `0x00FF`, and `0xF001`. Show the wrapped sum, final checksum, and receiver verification.",
+              "hint": "Add the four numbers normally first; if the result has 5 hex digits (e.g., `0x1xxxx`), strip the leading `1` and add `0x0001` to the lower 4 hex digits!",
+              "solution": "1. Sum: `0x1234 + 0xAB12 = 0xBD46`; `+ 0x00FF = 0xBE45`; `+ 0xF001 = 0x1AE46`.\n2. Wrap carry `0x1`: `0xAE46 + 0x0001 = 0xAE47`.\n3. Complement (`0xFFFF - 0xAE47`): **`0x51B8`**.\n4. Verify: `0xAE47 + 0x51B8 = 0xFFFF` $\\implies$ complement is **`0x0000`** (valid!)."
+            }
+          ],
+          "how_gate_asks_it": "Watch for 1-mark conceptual questions on why character counting breaks synchronization, exact stuffed output lengths in HDLC bit stuffing (especially strings with 5, 6, or 10 ones), and 16-bit/8-bit 1's-complement checksum sums containing a carry wraparound (plus which errors checksums *miss*, like swapped words!)."
+        },
+        {
+          "topic_id": "cn_hamming_secded_crc_proofs",
+          "number": "13",
+          "title": "Hamming Distance (d_min), SEC/DED Parity Positioning & CRC Burst-Error Proofs",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Hamming Distance, Linear Block Code Weight, SEC-DED Extended Hamming, CRC Error Proofs, Burst Errors",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 10.2-10.4 (pp. 274-297)",
+          "big_idea": "Minimum Hamming distance measures how far apart valid codewords sit in bit-space, and polynomial algebra over GF(2) explains *exactly* which single, double, odd, and burst errors a CRC generator catches — and which tiny fraction slips through.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why d_min controls both detection and correction (and the linear-code shortcut)",
+              "body": "Think of every valid codeword as the center of a safety sphere of radius $t$ bit-flips. For **detection** of up to $s$ errors, flipping up to $s$ bits from any valid word must never land on another valid word — so valid words must sit at distance **$d_{\\min} \\ge s + 1$** apart.\n\nFor **correction** of up to $t$ errors, the safety spheres around any two valid codewords must never touch or overlap (otherwise a word halfway between could be closer to the wrong center!). So we need **$d_{\\min} \\ge 2t + 1$**. If we want to **simultaneously** correct up to $t$ errors and detect up to $s > t$ errors, the larger detection radius still must not enter another codeword's correction sphere: **$d_{\\min} \\ge s + t + 1$**.\n\nChecking all $\\binom{M}{2}$ pairs is slow, so **linear block codes** (where the XOR of any two valid codewords is also valid) give a huge shortcut proved in Forouzan (p. 278): **$d_{\\min}$ equals the minimum Hamming weight (number of `1`s) among all nonzero valid codewords!**"
+            },
+            {
+              "type": "formula",
+              "title": "Hamming Distance Bounds & SEC / SEC-DED Parity Requirement",
+              "latex": "$$d_{\\min} \\ge s + 1 \\text{ (detect)}, \\quad d_{\\min} \\ge 2t + 1 \\text{ (correct)}, \\quad d_{\\min} \\ge s + t + 1 \\text{ (both)}, \\quad 2^r \\ge m + r + 1 \\text{ (SEC)}$$",
+              "meaning": "Sets the exact minimum separation needed between codewords for guaranteed error detection/correction, and the smallest number of parity bits $r$ to label every single-bit error plus the 'no error' state.",
+              "variables": [
+                {
+                  "symbol": "$d_{\\min}$",
+                  "meaning": "Smallest pairwise bit difference (for linear codes: min weight of nonzero codeword)"
+                },
+                {
+                  "symbol": "$s, t$",
+                  "meaning": "Max guaranteed errors detected ($s$) and corrected ($t$)"
+                },
+                {
+                  "symbol": "$m, r$",
+                  "meaning": "Data bits ($m$) and parity bits ($r$); for SEC-DED add 1 overall parity bit ($r_{\\text{tot}} = r + 1$)"
+                }
+              ],
+              "tip": "Classic memory trap: to **simultaneously** correct 1-bit errors AND detect 2-bit errors (**SEC-DED**), $s=2, t=1 \\implies d_{\\min} = 2 + 1 + 1 = 4$ (NOT 3!)."
+            },
+            {
+              "type": "table",
+              "heading": "Extended Hamming SEC-DED (d_min = 4) Decoder Decision Table",
+              "headers": [
+                "Hamming Syndrome $(s_4 s_2 s_1)_2$",
+                "Overall Parity Check $p_{\\text{ov}}$",
+                "What Happened?",
+                "Decoder Action"
+              ],
+              "rows": [
+                [
+                  "$= 0$",
+                  "`0` (even, OK)",
+                  "No error detected",
+                  "Accept codeword as-is"
+                ],
+                [
+                  "$\\neq 0$",
+                  "`1` (odd, fail)",
+                  "Single-bit error inside Hamming bits",
+                  "Flip bit at index = syndrome (corrected!)"
+                ],
+                [
+                  "$= 0$",
+                  "`1` (odd, fail)",
+                  "Single-bit error in overall parity bit $p_0$",
+                  "Flip $p_0$ (data bits are intact!)"
+                ],
+                [
+                  "$\\neq 0$",
+                  "`0` (even, OK)",
+                  "Double-bit error (two flips cancel parity!)",
+                  "Unrecoverable — report error (do NOT flip!)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 13.1 — Linear Code Weight & Extended (8,4) SEC-DED Decoding",
+              "problem": "(a) Check the linear block code `{00000, 01011, 10101, 11110}` (Forouzan Table 10.2) for $d_{\\min}$, max guaranteed detection, and max guaranteed correction. (b) Extend the even-parity (7,4) Hamming codeword `1010101` (positions `7..1`) into an **(8,4) SEC-DED** codeword by appending overall parity bit $p_0$ at position 0. Trace the decoder for: (i) bit 5 flipped, (ii) bits 5 and 3 flipped, and (iii) $p_0$ flipped.",
+              "walkthrough": [
+                "(a) Because the code is linear (e.g., `01011 ^ 10101 = 11110`), just count `1`s in nonzero words: weights are `3, 3, 4`. Thus **$d_{\\min} = 3$** $\\implies$ guarantees detecting $s = d_{\\min} - 1 = \\mathbf{2}$ errors, OR correcting $t = \\lfloor(3 - 1)/2\\rfloor = \\mathbf{1}$ error.",
+                "(b) `1010101` has four `1`s (even), so overall even parity bit **$p_0 = 0$**. Transmitted (8,4) codeword (pos `7..1, 0`) = **`10101010`**.",
+                "Recall even parity checks: $s_1 = b_1 \\oplus b_3 \\oplus b_5 \\oplus b_7$, $s_2 = b_2 \\oplus b_3 \\oplus b_6 \\oplus b_7$, $s_4 = b_4 \\oplus b_5 \\oplus b_6 \\oplus b_7$, and $p_{\\text{ov}} = \\bigoplus_{i=0}^{7} b_i$.",
+                "(i) **Flip pos 5**: $(s_4 s_2 s_1)_2 = (101)_2 = \\mathbf{5}$ ($\\neq 0$) and $p_{\\text{ov}} = \\mathbf{1}$ $\\implies$ single error, **flip bit 5 to recover!**",
+                "(ii) **Flip pos 5 & 3**: $(s_4 s_2 s_1)_2 = 5 \\oplus 3 = (110)_2 = \\mathbf{6}$ ($\\neq 0$) and $p_{\\text{ov}} = \\mathbf{0}$ (two flips preserve even parity!) $\\implies$ **double error detected — do NOT flip bit 6!**",
+                "(iii) **Flip $p_0$**: syndrome $= \\mathbf{0}$ and $p_{\\text{ov}} = \\mathbf{1}$ $\\implies$ only $p_0$ flipped; data bits are clean!"
+              ],
+              "answer": "(a) $d_{\\min} = 3$ ($s=2$ OR $t=1$). (b) Codeword **`10101010`**; (i) syn=5, ov=1 (fix 5), (ii) syn=6, ov=0 (detect 2-bit!), (iii) syn=0, ov=1 (fix $p_0$).",
+              "takeaway": "Adding just **1** overall parity bit turns SEC into SEC-DED — the parity bit separates single errors (odd weight) from double errors (even weight)!"
+            },
+            {
+              "type": "explain",
+              "heading": "CRC error-detection proofs (using error polynomial E(x))",
+              "body": "Suppose the channel corrupts codeword $T(x)$ into $T(x) \\oplus E(x)$, where $E(x)$ has a `1` at every flipped bit position. Since $G(x)$ divides $T(x)$ evenly, the receiver's remainder is purely **$E(x) \\bmod_2 G(x)$**! So an error slips by undetected **if and only if $G(x)$ divides $E(x)$** in GF(2).\n\nFour classic Forouzan theorems (pp. 294-297) fall straight out of that one fact:\n\n1. **Single-bit error $E(x) = x^i$:** if $G(x)$ has at least two terms and its $x^0$ constant term is `1`, $x^i$ cannot be factored to contain $G(x)$ — **100% caught!**\n\n2. **Two isolated errors $E(x) = x^i + x^j = x^i(x^{j-i} + 1)$:** caught for all distances $t = j - i < n$ provided $G(x)$ does **not** divide $x^t + 1$ for any $1 \\le t \\le n - 1$!\n\n3. **Odd number of errors:** plug in $x = 1$ in GF(2). Any polynomial with an odd number of terms evaluates to `1` (so $(x + 1)$ does NOT divide it!). If $(x + 1)$ divides $G(x)$ — i.e. **$G(x)$ has an even number of `1`s** — then $G(x)$ can never divide $E(x)$, catching **100% of odd-bit errors!**\n\n4. **Burst error of length $b$:** write $E(x) = x^i B(x)$, where $B(x)$ has degree $b - 1$ and both end bits (`x^{b-1}` and `x^0`) equal `1`. If **$b \\le r$** (degree of $B$ < degree of $G$), $G$ can never divide $B$ (**0% undetected**!). If **$b = r + 1$**, $B(x)$ is divisible by $G(x)$ only when $B(x) = G(x)$ itself — out of $2^{r-1}$ choices for the $r - 1$ middle bits, just 1 matches, so **$P_{\\text{undet}} = 2^{-(r-1)}$**! If **$b > r + 1$**, $B(x)$ looks random mod $G(x)$, so **$P_{\\text{undet}} = 2^{-r}$**."
+            },
+            {
+              "type": "formula",
+              "title": "CRC Burst-Error Undetected Probability (Generator Degree r)",
+              "latex": "$$P(\\text{undetected burst of length } b) = \\begin{cases} 0 & b \\le r \\\\ 2^{-(r - 1)} & b = r + 1 \\\\ 2^{-r} & b > r + 1 \\end{cases}$$",
+              "meaning": "Assuming $G(x)$ starts and ends with `1`, CRC of degree $r$ guarantees catching every single burst error up to width $r$, and only a tiny power-of-2 fraction escapes at wider bursts.",
+              "variables": [
+                {
+                  "symbol": "$r$",
+                  "meaning": "Degree of generator polynomial $G(x)$ (= length of CRC remainder, so $G$ has $r + 1$ bits)"
+                },
+                {
+                  "symbol": "$b$",
+                  "meaning": "Burst error length (distance from first flipped bit to last flipped bit, inclusive)"
+                }
+              ],
+              "tip": "Notice the classic off-by-one trap: `G = 10011` has **5 bits**, which means degree **$r = 4$** (NOT 5!) — always count bits minus 1!"
+            },
+            {
+              "type": "example",
+              "title": "Example 13.2 — Testing Three Generators Against Double, Odd & Burst Errors",
+              "problem": "Compare $G_1(x) = x^4 + x + 1$ (`10011`), $G_2(x) = x^3 + 1$ (`1001`), and $G_3(x) = x^3 + x^2 + 1$ (`1101`) on: (a) all odd-number errors, (b) double-bit error separation $t = j - i$ up to 15 (which smallest $t$ escapes?), and (c) burst errors of length 4.",
+              "walkthrough": [
+                "(a) **Odd-bit errors** (count `1`s in $G(x)$ — even means $(x + 1) \\mid G$): $G_1$ has 3 ones (NO), $G_2$ has **2 ones (YES — catches 100% odd errors!)**, $G_3$ has 3 ones (NO).",
+                "(b) **Double-bit errors** (test $G(x) \\mid x^t + 1$ in GF(2)): $G_1(x)$ is primitive of degree 4, so the smallest $t$ where $G_1 \\mid (x^t + 1)$ is **$t = 2^4 - 1 = 15$** (catches all double errors within 15-bit codewords!).",
+                "For $G_2(x) = x^3 + 1$: it divides $x^3 + 1$ right away at **$t = 3$** (bad for double errors spaced 3 apart!). For $G_3(x) = x^3 + x^2 + 1$: primitive of degree 3, smallest $t$ is **$t = 2^3 - 1 = 7$**.",
+                "(c) **Burst length $b = 4$**: $G_1$ has degree $r = 4 \\ge 4 \\implies$ **100% caught** ($P_{\\text{undet}} = 0$). Both $G_2$ and $G_3$ have degree $r = 3$, so $b = 4 = r + 1 \\implies P_{\\text{undet}} = 2^{-(3-1)} = 1/4 = \\mathbf{25\\%}$ (75% caught)."
+              ],
+              "answer": "Odd errors: only **$G_2$** catches 100%. Smallest missed double-error gap: $G_1 \\to 15$, $G_2 \\to 3$, $G_3 \\to 7$. Burst $b=4$: $G_1$ catches **100%**, $G_2/G_3$ catch **75%**.",
+              "takeaway": "Standard CRCs like CRC-16 and CRC-32 multiply a primitive polynomial by $(x + 1)$ specifically to get **both** long double-error protection AND 100% odd-error detection!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) How many total parity bits does an **extended SEC-DED** Hamming code need for a $m = 20$-bit data word (and what is the total codeword length $n$)? (b) Compute the CRC remainder for data `110101` with generator `1011` ($x^3 + x + 1$) and give the transmitted codeword.",
+              "hint": "Solve $2^r \\ge 20 + r + 1$ for SEC first, then add 1 overall parity bit for SEC-DED!",
+              "solution": "(a) Try $r = 4$: $2^4 = 16 < 25$ (no). Try $r = 5$: $2^5 = 32 \\ge 20 + 5 + 1 = 26$ (yes, SEC needs 5 parity bits). Add 1 overall parity bit for SEC-DED $\\implies$ **$r_{\\text{total}} = 6$ parity bits**, total codeword **$n = 26$ bits**.\n(b) Dividend = `110101000` (append 3 zeros). Index 0: `1101 ^ 1011 = 0110`, pull `0` $\\to$ `1100`. Index 1: `1100 ^ 1011 = 0111`, pull `1` $\\to$ `1111`. Index 2: `1111 ^ 1011 = 0100`, pull `0` $\\to$ `1000`. Index 3: `1000 ^ 1011 = 0011`, pull `00` (at index 5) $\\to$ `1100`. Index 5: `1100 ^ 1011 = 0111` $\\implies$ remainder **`111`**. Transmitted frame = **`110101111`** (check: `110101111 mod_2 1011 = 000`)."
+            }
+          ],
+          "how_gate_asks_it": "GATE tests exact theoretical properties: linear-code $d_{\\min}$ = min nonzero weight, $d_{\\min} = 4$ for SEC-DED (plus how `syndrome != 0, overall_parity == 0` catches a 2-bit error), checking whether $(x+1)$ divides $G(x)$, and computing $2^{-(r-1)}$ vs $2^{-r}$ for burst errors of length $r+1$ vs $> r+1$."
+        },
+        {
+          "topic_id": "cn_stop_and_wait_arq_piggybacking",
+          "number": "14",
+          "title": "Stop-and-Wait ARQ, Piggybacking & Error-Rate Effective Throughput",
+          "difficulty": "High-Scoring",
+          "est_minutes": 14,
+          "pyq_focus": "Stop-and-Wait ARQ, 1-Bit Sequence Number, Piggybacking, Frame/ACK Loss, Explicit Timeout, Goodput",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 11.4-11.6 (pp. 315-324, 339-340)",
+          "big_idea": "Stop-and-Wait ARQ keeps at most one frame in flight using a 1-bit flip-flop sequence number (`0` and `1`), and every millisecond spent waiting for ACKs, piggybacked replies, or loss timeouts slashes your real data rate.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "How Stop-and-Wait ARQ recovers from lost frames and lost ACKs",
+              "body": "Noiseless Stop-and-Wait just alternates send-and-wait, but real wires drop or corrupt both data frames and ACKs. **Stop-and-Wait ARQ** adds three tiny tools: a **1-bit sequence number** (`0` or `1`), an **ACK number** naming the *next* expected frame (`ACK 1` confirms frame `0`), and a **retransmission timer** at the sender.\n\nWatch the two classic failure timelines: if **data frame `0` is lost**, the receiver sits silent, the sender's timer fires, and it resends frame `0`. If **data frame `0` arrived safely** (receiver now expects `1`) **but `ACK 1` got lost**, the sender times out and resends frame `0` — the receiver spots the duplicate `0` (not the `1` it expects!), **quietly discards the duplicate**, and resends `ACK 1` so both sides stay synced!\n\nNotice why the timeout **$T_{\\text{out}}$ must exceed $\\text{RTT} + T_{\\text{proc}} + T_{\\text{ack}}$**: if the timer fires too early while the real `ACK 1` is still on its way, the sender can send a fresh frame `0` whose delayed `ACK` gets mistaken for the *next* frame `0`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Piggybacking — hitching ACKs a ride on reverse traffic",
+              "body": "In real **full-duplex** links, both ends send data to each other. Instead of firing a tiny separate `ACK` packet (paying a full frame header and link turn-around each time!), **piggybacking** tucks the `ackNo` field right inside the header of an outgoing reverse data frame.\n\nThe trade-off is pure timing: if Station B has reverse data ready, great — you saved a separate ACK header! If B has nothing to send yet, B waits a short delay hoping data shows up (if it waits too long, A times out unnecessarily!), so real implementations send a standalone ACK if the delay timer expires. In GATE numericals, 'piggybacked ACK' almost always means **full-size reverse data frame**, so **$T_{\\text{ack}} = T_t$**!"
+            },
+            {
+              "type": "formula",
+              "title": "Stop-and-Wait ARQ Efficiency (With ACK Time, Loss & Explicit Timeout)",
+              "latex": "$$T_{\\text{cycle}} = T_t + 2T_p + T_{\\text{ack}} + T_{\\text{proc}}, \\qquad \\eta_{\\text{loss}} = \\frac{T_t}{T_{\\text{cycle}} + \\frac{p}{1 - p} T_{\\text{out}}} \\;\\xrightarrow{T_{\\text{out}} = T_{\\text{cycle}}}\\; \\frac{(1 - p)\\,T_t}{T_{\\text{cycle}}}$$",
+              "meaning": "Each failed attempt burns one timeout $T_{\\text{out}}$, and with combined failure probability $p = 1 - (1 - p_f)(1 - p_a)$, a frame suffers an average of $p / (1 - p)$ failed tries before succeeding on the final $T_{\\text{cycle}}$.",
+              "variables": [
+                {
+                  "symbol": "$p_f, p_a$",
+                  "meaning": "Independent frame loss prob and ACK loss prob ($p = p_f + p_a - p_f p_a$)"
+                },
+                {
+                  "symbol": "$T_{\\text{out}}$",
+                  "meaning": "Sender retransmission timeout duration (seconds)"
+                },
+                {
+                  "symbol": "$T_{\\text{ack}}$",
+                  "meaning": "ACK transmission time ($0$ if negligible, $L_{\\text{ack}}/B$ if small, $T_t$ if piggybacked full frame!)"
+                }
+              ],
+              "tip": "If a question says **'timeout is negligible / equal to RTT'** use $(1 - p)/(1 + 2a)$. If it explicitly hands you a number like **`timeout = 20 ms`**, ALWAYS use the exact denominator $T_{\\text{cycle}} + \\frac{p}{1 - p} T_{\\text{out}}$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 14.1 — Separate ACK vs Piggybacked ACK Goodput",
+              "problem": "A 2 Mbps full-duplex link stretches 1000 km ($v = 2 \\times 10^8\\text{ m/s}$). Stop-and-Wait data frames carry 1000 B payload + 50 B header. Ignore $T_{\\text{proc}}$. Find efficiency $\\eta$ and **payload goodput** for: (a) negligible ACK, (b) 50 B standalone ACK, and (c) full-size piggybacked ACK.",
+              "walkthrough": [
+                "First compute basic times: $T_p = 10^6 / (2 \\times 10^8) = 5.0\\text{ ms}$ ($2T_p = 10.0\\text{ ms}$). Data frame $L = 1050\\text{ B} = 8400\\text{ bits} \\implies T_t = 8400 / (2 \\times 10^6) = \\mathbf{4.20\\text{ ms}}$.",
+                "(a) **Negligible ACK**: $T_{\\text{cycle}} = 4.2 + 10 = 14.2\\text{ ms} \\implies \\eta = 4.2 / 14.2 \\approx \\mathbf{29.58\\%}$.",
+                "(b) **50 B standalone ACK**: $T_{\\text{ack}} = (50 \\times 8) / (2 \\times 10^6) = 0.20\\text{ ms}$. Now $T_{\\text{cycle}} = 4.2 + 10 + 0.2 = 14.4\\text{ ms} \\implies \\eta = 4.2 / 14.4 \\approx \\mathbf{29.17\\%}$. Payload goodput $= \\eta \\times 2000\\text{ kbps} \\times \\frac{1000}{1050} \\approx \\mathbf{555.56\\text{ kbps}}$.",
+                "(c) **Piggybacked full-size ACK** ($T_{\\text{ack}} = T_t = 4.20\\text{ ms}$): $T_{\\text{cycle}} = 4.2 + 10 + 4.2 = 18.4\\text{ ms} \\implies \\eta = 4.2 / 18.4 \\approx \\mathbf{22.83\\%}$. Payload goodput $= 0.22826 \\times 2000 \\times \\frac{1000}{1050} \\approx \\mathbf{434.78\\text{ kbps}}$."
+              ],
+              "answer": "(a) $29.58\\%$; (b) **$29.17\\%$** (**$555.56\\text{ kbps}$** goodput); (c) **$22.83\\%$** (**$434.78\\text{ kbps}$** goodput).",
+              "takeaway": "Notice the classic wording difference: 'raw link efficiency' divides by $T_{\\text{cycle}}$, while 'effective data rate / goodput' also strips out the header fraction $L_{\\text{payload}} / L_{\\text{frame}}$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 14.2 — Frame Loss, ACK Loss & Explicit Timeout Penalty",
+              "problem": "Keep the same link from Example 14.1 (negligible ACK size, $T_t = 4.2\\text{ ms}$, $2T_p = 10\\text{ ms}$, $1000\\text{ B}$ payload / $1050\\text{ B}$ frame). Find expected transmissions, $\\eta$, and payload goodput for: (a) frame loss $p_f = 0.20$ with $T_{\\text{out}} = T_{\\text{cycle}} = 14.2\\text{ ms}$; (b) $p_f = 0.10$ **AND** ACK loss $p_a = 0.10$ with an explicit timeout $T_{\\text{out}} = 20\\text{ ms}$.",
+              "walkthrough": [
+                "(a) Combined failure prob $p = 0.20$. Expected attempts $= \\frac{1}{1 - 0.20} = \\mathbf{1.25}$. Expected time per frame $= 1.25 \\times 14.2 = \\mathbf{17.75\\text{ ms}}$.",
+                "Efficiency $= 4.2 / 17.75 \\approx \\mathbf{23.66\\%}$. Goodput $= 0.23662 \\times 2000 \\times \\frac{1000}{1050} \\approx \\mathbf{450.70\\text{ kbps}}$.",
+                "(b) An attempt succeeds only if **both** frame AND ACK survive: $P(\\text{success}) = (1 - 0.10)(1 - 0.10) = 0.81$, so **$p = 1 - 0.81 = 0.19$** (NOT `0.20` — don't just add them!).",
+                "Expected attempts $= 1 / 0.81 \\approx \\mathbf{1.2346}$ (meaning $0.19 / 0.81 \\approx 0.2346$ wasted timeouts!).",
+                "Expected total time $= 14.2 + \\frac{0.19}{0.81} \\times 20 = 14.2 + 4.6914 = \\mathbf{18.8914\\text{ ms}}$.",
+                "Efficiency $= 4.2 / 18.8914 \\approx \\mathbf{22.23\\%}$. Goodput $= 0.22232 \\times 2000 \\times \\frac{1000}{1050} \\approx \\mathbf{423.47\\text{ kbps}}$."
+              ],
+              "answer": "(a) $E[\\text{tx}] = 1.25$, $\\eta = \\mathbf{23.66\\%}$ ($450.70\\text{ kbps}$); (b) $p = 0.19$, $E[\\text{tx}] = 1.2346$, $\\eta = \\mathbf{22.23\\%}$ ($423.47\\text{ kbps}$).",
+              "takeaway": "Independent loss probabilities combine as $1 - (1 - p_f)(1 - p_a)$, never $p_f + p_a$ — double-counting the event where *both* drop costs easy marks!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Always read carefully whether the question defines 'lost frame' as happening **with probability $p$** (use geometric series $1/(1-p)$) vs **'a frame is sent successfully only after $k$ tries'**, and double-check that **even 1-bit Stop-and-Wait** needs 2 distinct sequence numbers (`0, 1`) — NOT 1 sequence number!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A 1 Mbps Stop-and-Wait link has $T_p = 10\\text{ ms}$, frame size 1000 B (ignore headers and $T_{\\text{ack}}$), and frame loss probability $p = 0.25$. Compute link efficiency and throughput (in kbps) under: (a) standard formula $(1 - p)/(1 + 2a)$, and (b) an explicit timeout $T_{\\text{out}} = 40\\text{ ms}$.",
+              "hint": "Find $T_t = 8\\text{ ms}$ and $T_{\\text{cycle}} = 28\\text{ ms}$ first; in (b), add $(p/(1-p)) \\times 40\\text{ ms}$ to $28\\text{ ms}$.",
+              "solution": "$T_t = 8000 / 10^6 = 8\\text{ ms}$, $a = 10 / 8 = 1.25$, $1 + 2a = 3.5$, $T_{\\text{cycle}} = 28\\text{ ms}$.\n(a) Standard: $\\eta = \\frac{1 - 0.25}{3.5} = \\frac{0.75}{3.5} \\approx \\mathbf{21.43\\%}$ ($\\approx 214.29\\text{ kbps}$).\n(b) Explicit timeout: $E[\\text{time}] = 28 + \\frac{0.25}{0.75}(40) = 28 + 13.333 = 41.333\\text{ ms} \\implies \\eta = 8 / 41.333 \\approx \\mathbf{19.35\\%}$ ($\\approx \\mathbf{193.55\\text{ kbps}}$)."
+            }
+          ],
+          "how_gate_asks_it": "Stop-and-Wait ARQ shows up both as crisp 1-mark theory (why 1-bit seq prevents duplicates, what happens on lost ACK) and as 2-mark numericals layering **piggybacking**, **header goodput**, or **explicit timeout + loss probability $p$** on top of $1/(1 + 2a)$!"
+        },
+        {
+          "topic_id": "cn_gbn_sr_windows_loss_traces",
+          "number": "15",
+          "title": "Go-Back-N vs Selective Repeat Window Sizes, Buffering & Periodic Frame-Loss Traces",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Go-Back-N, Selective Repeat, Window Size Proof, Out-of-Order Buffering, Periodic Frame Loss, Random Loss Efficiency",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 11.5 (pp. 324-339)",
+          "big_idea": "Both sliding-window ARQs obey the exact same duplicate-free invariant $W_S + W_R \\le 2^k$: Go-Back-N keeps the receiver tiny at the cost of replaying whole windows after one drop, while Selective Repeat spends receiver buffer memory and per-frame timers to retransmit only the single lost frame.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Proof of the golden window invariant: W_S + W_R <= 2^k",
+              "body": "Suppose sequence numbers wrap modulo $2^k$ (for $k = 2$, they cycle `0, 1, 2, 3, 0, 1, ...`). Test what breaks if **Go-Back-N** uses $W_S = 4, W_R = 1$: the sender shoots `0, 1, 2, 3`, all 4 arrive safely (receiver advances and now expects **`0`**, the *new* one!), and all 4 ACKs vanish. The sender times out and resends old `0` — and the receiver happily accepts **stale `0` as brand-new `0`**! Shrinking to **$W_S = 2^k - 1 = 3$** stops this because after `0, 1, 2` arrive, the receiver expects `3`, so a resent `0` is instantly rejected as a duplicate!\n\nNow test **Selective Repeat** with $k = 2$ and $W_S = W_R = 3$: the sender transmits `0, 1, 2`, all 3 arrive, so the receiver slides its buffer forward to expect **`{3, 0, 1}`**! If all 3 ACKs vanish, the sender resends old `0` — which sits smack inside `{3, 0, 1}` and gets corrupted into the new message! Cutting both windows in half to **$W_S = W_R = 2^{k-1} = 2$** leaves the receiver expecting `{2, 3}`, completely disjoint from old `{0, 1}`!\n\nHardware cost matches that split: **GBN** needs **0 out-of-order buffer slots** and just **1 timer** (for the oldest un-ACKed frame $S_f$), whereas **SR** needs **$W_R$ receiver buffer slots** and **$W_S$ independent timers** (plus a `NAK` or per-frame timeout)."
+            },
+            {
+              "type": "formula",
+              "title": "Universal ARQ Window Invariant & Random-Loss Efficiency",
+              "latex": "$$W_S + W_R \\le 2^k \\implies W_S^{\\text{GBN}} \\le 2^k - 1, \\quad W_S^{\\text{SR}} = W_R^{\\text{SR}} \\le 2^{k-1} \\qquad \\eta_{\\text{GBN}} = \\frac{1 - p}{1 + 2ap}, \\quad \\eta_{\\text{SR}} = 1 - p$$",
+              "meaning": "The left invariant guarantees old retransmitted frames never overlap the receiver's current window; the right equations show why full-window SR demolishes GBN whenever frame loss $p > 0$ on long links.",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Sequence number width in bits ($2^k$ distinct labels)"
+                },
+                {
+                  "symbol": "$W_S, W_R$",
+                  "meaning": "Sender and receiver window sizes (frames)"
+                },
+                {
+                  "symbol": "$a, p$",
+                  "meaning": "$a = T_p / T_t$, and $p$ = independent frame loss probability (assuming pipe stays full)"
+                }
+              ],
+              "tip": "Cumulative ACKs in GBN are self-healing! If `ACK 1` is lost but `ACK 2` arrives before `F0`'s timer expires, `ACK 2` confirms **both** `F0` and `F1` — no retransmission needed at all!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.1 — Random Loss Efficiency Showdown (GBN vs SR) & Seq-Bit Boundary",
+              "problem": "(a) A full-window sliding-window link has $a = 4$ and independent frame loss probability $p = 0.10$. Compare steady-state link efficiency of Go-Back-N and Selective Repeat. (b) On a noiseless link where $1 + 2a = 16$, find the minimum sequence number bits $k$ needed for 100% utilization in GBN and SR.",
+              "walkthrough": [
+                "(a) For **GBN**: every lost frame throws away roughly $2a$ frames following it, so $\\eta_{\\text{GBN}} = \\frac{1 - p}{1 + 2ap} = \\frac{1 - 0.10}{1 + 2(4)(0.10)} = \\frac{0.90}{1.80} = \\mathbf{50.00\\%}$!",
+                "For **SR**: only the damaged frame is resent, so $\\eta_{\\text{SR}} = 1 - p = 1 - 0.10 = \\mathbf{90.00\\%}$ — **$1.80\\times$ faster** than GBN on the exact same wire!",
+                "(b) For 100% utilization we need $W_S \\ge 16$. In **GBN**: $2^k - 1 \\ge 16 \\implies 2^k \\ge 17 \\implies k = \\mathbf{5}$ bits (gives max window 31).",
+                "In **SR**: $2^{k-1} \\ge 16 \\implies k - 1 \\ge 4 \\implies k = \\mathbf{5}$ bits (gives max window 16 — exact tie on power-of-2 boundaries!)."
+              ],
+              "answer": "(a) GBN: **$50.00\\%$**, SR: **$90.00\\%$** ($1.80\\times$ advantage); (b) **$k = 5$ bits** for both GBN and SR.",
+              "takeaway": "On long, noisy pipes (high $a$, nonzero $p$), GBN collapses fast while SR stays near $1 - p$ — that is why modern TCP uses SACK (Selective Acknowledgments)!"
+            },
+            {
+              "type": "explain",
+              "heading": "Periodic deterministic frame loss — always trace, never guess!",
+              "body": "GATE's most famous ARQ trick question says: *'Send $N$ frames with window $W_S$; every $m$-th frame **transmitted** is lost — how many total transmissions occur?'* Never apply $N / (1 - 1/m)$! Because retransmissions themselves count toward the $m$-th slot, the loss pattern shifts dynamically across windows.\n\nNotice the stark contrast in our traces below: when **GBN** loses a frame, it burns all remaining $W_S - 1$ frames in the window *and then* re-sends them all from the lost frame onward. When **SR** loses a frame, it buffers the later frames safely and only re-queues **that single failed frame** — cutting retransmissions dramatically!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.2 — Side-by-Side Periodic Drop Trace (N = 10, W_S = 4, Every 6th Tx Lost)",
+              "problem": "Send 10 frames (`F1..F10`) using window size $W_S = 4$. Every **6th frame transmitted** is lost (ACKs are never lost; unlost frames before a drop slide the window open before the lost frame's timeout fires). Compare total transmissions for (a) Go-Back-N and (b) Selective Repeat.",
+              "walkthrough": [
+                "**(a) Go-Back-N trace** (`*` marks lost multiples of 6):",
+                "• `1:F1, 2:F2, 3:F3, 4:F4, 5:F5` all succeed and slide the window open; then `6:F6*` drops, sender still sends `7:F7, 8:F8, 9:F9` before timing out and rewinding to `F6`.",
+                "• Rewind to `F6`: `10:F6` (OK, slides window to include `F10`), `11:F7` (OK), `12:F8*` drops! Sender sends `13:F9, 14:F10` (no `F11` exists!), then rewinds to `F8`.",
+                "• Rewind to `F8`: `15:F8, 16:F9, 17:F10` all succeed! Total GBN transmissions = **17**.",
+                "**(b) Selective Repeat trace** (sender only re-sends the single lost frame when its timer fires after $W_S - 1 = 3$ frames):",
+                "• `1:F1..5:F5` succeed; `6:F6*` drops; receiver buffers `7:F7, 8:F8, 9:F9` out of order; timeout resends `10:F6` (OK — delivers `F6..F9` together!); finally send `11:F10` (OK). Total SR transmissions = **11** (just 1 resend!)."
+              ],
+              "answer": "GBN: **17 transmissions**; SR: **11 transmissions** (saves **6** wasted transmissions!).",
+              "takeaway": "Keep track of `tx#` explicitly on rough paper, and note whether the drop rule says every $m$-th **transmitted** frame vs every $m$-th frame **number**!"
+            },
+            {
+              "type": "table",
+              "heading": "GBN vs SR Implementation Trade-offs",
+              "headers": [
+                "Property",
+                "Go-Back-N",
+                "Selective Repeat"
+              ],
+              "rows": [
+                [
+                  "Max $W_S, W_R$",
+                  "$2^k - 1, \\; 1$",
+                  "$2^{k-1}, \\; 2^{k-1}$"
+                ],
+                [
+                  "Receiver Out-of-Order Buffer",
+                  "None (discards OOO)",
+                  "$W_R$ slots (delivers in contiguous batches)"
+                ],
+                [
+                  "Sender Timers",
+                  "1 timer (for $S_f$)",
+                  "$W_S$ timers (one per in-flight frame)"
+                ],
+                [
+                  "ACK Type",
+                  "Cumulative",
+                  "Individual (+ optional NAK)"
+                ],
+                [
+                  "Extra Bandwidth Wasted on 1 Drop",
+                  "Up to $W_S$ frames",
+                  "Exactly $1$ frame"
+                ]
+              ]
+            },
+            {
+              "type": "try_it",
+              "prompt": "Send **8 frames** (`F1..F8`) with window size $W_S = 3$ where **every 4th frame transmitted** is lost (same sliding assumption as Example 15.2). Find total transmissions required for (a) Go-Back-N and (b) Selective Repeat.",
+              "hint": "Number each transmission `1, 2, 3, ...` and mark multiples of `4` (`4, 8, 12, 16`) as `*` lost!",
+              "solution": "(a) **GBN**: `1:F1, 2:F2, 3:F3, 4:F4*, 5:F5, 6:F6` (rewind `F4`) `7:F4, 8:F5*, 9:F6, 10:F7` (rewind `F5`) `11:F5, 12:F6*, 13:F7, 14:F8` (rewind `F6`) `15:F6, 16:F7*, 17:F8` (rewind `F7`) `18:F7, 19:F8` $\\implies$ **19 transmissions**.\n(b) **SR**: `1:F1, 2:F2, 3:F3, 4:F4*, 5:F5, 6:F6, 7:F4, 8:F7*, 9:F8, 10:F7` $\\implies$ **10 transmissions** (only `F4` and `F7` resent!)."
+            }
+          ],
+          "how_gate_asks_it": "This is a guaranteed high-yield GATE CN topic! Expect either: (1) picking the valid asymmetric `(W_S, W_R)` pair obeying $W_S + W_R \\le 2^k$, (2) comparing GBN vs SR efficiency under random loss $p$, or (3) a clean periodic-drop trace counting total transmissions."
+        },
+        {
+          "topic_id": "cn_aloha_csma_backoff_derivation",
+          "number": "16",
+          "title": "Pure/Slotted ALOHA Derivation, CSMA Persistence & Binary Exponential Backoff",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "ALOHA Derivation, Poisson Load, Finite Station Slotted ALOHA, CSMA Persistence, CSMA/CD 6.44a, Binary Exponential Backoff, CSMA/CA",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 12.1 (pp. 364-378); CN1 Module 4.2 (pp. 4-2 to 4-15)",
+          "big_idea": "ALOHA turns collision-free probability into a one-line Poisson formula, CSMA shrinks the crash zone from $2T_t$ down to one propagation time $T_p$, and Binary Exponential Backoff spreads colliding stations apart exponentially before retrying.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Deriving Pure & Slotted ALOHA throughput (Poisson calculus in 3 lines)",
+              "body": "Suppose all stations together attempt an average of $G$ frames per frame-time $T_t$ following a Poisson process: the chance that $k$ frames start during a window of length $t$ is $P(k) = \\frac{(Gt/T_t)^k e^{-Gt/T_t}}{k!}$. A frame survives **only if zero other frames** start inside its vulnerable window ($k = 0$!).\n\nIn **Pure ALOHA**, starting anytime in $[t_0 - T_t, t_0 + T_t]$ overlaps your frame — vulnerable window **$2T_t$**! So $P(\\text{success}) = e^{-2G}$, giving throughput **$S = G \\cdot e^{-2G}$**. Set $\\frac{dS}{dG} = e^{-2G}(1 - 2G) = 0 \\implies G^* = \\mathbf{0.5}$, yielding **$S_{\\max} = \\frac{1}{2e} \\approx 18.39\\%$**!\n\nIn **Slotted ALOHA**, synchronized clock ticks shrink the vulnerable window to just **$T_t$**, so $S = G \\cdot e^{-G}$. Set $\\frac{dS}{dG} = e^{-G}(1 - G) = 0 \\implies G^* = \\mathbf{1.0}$, doubling peak throughput to **$S_{\\max} = \\frac{1}{e} \\approx 36.79\\%$**! (With a finite $N$ stations each sending with probability $p$, use the exact binomial form $S = Np(1 - p)^{N - 1}$ instead of $e^{-G}$!)"
+            },
+            {
+              "type": "formula",
+              "title": "ALOHA Throughput & Optimal Load / Probability",
+              "latex": "$$S_{\\text{Pure}} = G e^{-2G} \\;\\Bigl(G^* = \\tfrac{1}{2},\\; S_{\\max} = \\tfrac{1}{2e}\\Bigr), \\qquad S_{\\text{Slotted}} = G e^{-G} \\;\\Bigl(G^* = 1,\\; S_{\\max} = \\tfrac{1}{e}\\Bigr), \\qquad S(N,p) = Np(1-p)^{N-1}$$",
+              "meaning": "Throughput equals offered load times the probability zero rivals transmit during the vulnerable window. Beyond the peak load $G^*$, extra traffic actually *collapses* throughput toward zero.",
+              "variables": [
+                {
+                  "symbol": "$G$",
+                  "meaning": "Total offered load (new + retransmitted attempts per frame-time $T_t$)"
+                },
+                {
+                  "symbol": "$N, p$",
+                  "meaning": "Finite station count and each station's per-slot send probability (optimal $p^* = 1/N$)"
+                }
+              ],
+              "tip": "Notice the cool limit: as $N \\to \\infty$ with $p = 1/N$, $(1 - 1/N)^{N - 1} \\to 1/e \\approx 36.79\\%$ — and for small $N$ (like $N = 2, 3, 5$), **actual throughput beats $36.8\\%$**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 16.1 — Comparing Offered Load & Finite-Station Slotted ALOHA",
+              "problem": "(a) Evaluate both Pure and Slotted ALOHA throughput at $G = 0.5$, $G = 1.0$, and $G = 2.0$. (b) Five stations share a Slotted ALOHA link. Find the throughput and expected slots until one success when each station transmits with $p = 0.2$ (optimal) versus $p = 0.4$ (too greedy).",
+              "walkthrough": [
+                "(a) At $G = 0.5$: Pure $= 0.5 e^{-1} = \\mathbf{18.39\\%}$ (its peak!); Slotted $= 0.5 e^{-0.5} = \\mathbf{30.33\\%}$.",
+                "At $G = 1.0$: Pure $= 1.0 e^{-2} = \\mathbf{13.53\\%}$ (already falling!); Slotted $= 1.0 e^{-1} = \\mathbf{36.79\\%}$ (its peak!).",
+                "At $G = 2.0$ (heavy overload): Pure $= 2 e^{-4} = \\mathbf{3.66\\%}$; Slotted $= 2 e^{-2} = \\mathbf{27.07\\%}$.",
+                "(b) Finite $N = 5, p = 0.2 (= 1/5)$: $S = 5(0.2)(0.8)^4 = 0.4096 = \\mathbf{40.96\\%}$. Expected slots $= 1 / 0.4096 \\approx \\mathbf{2.44}$ slots.",
+                "Greedy $p = 0.4$: $S = 5(0.4)(0.6)^4 = 2 \\times 0.1296 = \\mathbf{25.92\\%}$. Expected slots $= 1 / 0.2592 \\approx \\mathbf{3.86}$ slots!"
+              ],
+              "answer": "(a) Pure: $18.39\\%, 13.53\\%, 3.66\\%$; Slotted: $30.33\\%, 36.79\\%, 27.07\\%$. (b) $p=0.2 \\to \\mathbf{40.96\\%}$ ($2.44$ slots); $p=0.4 \\to \\mathbf{25.92\\%}$ ($3.86$ slots).",
+              "takeaway": "If a finite-station question says 'every station wants to send', remember each trial is Bernoulli with $P(\\text{exactly 1}) = Np(1 - p)^{N - 1}$ — expected slots until success is just $1/S$!"
+            },
+            {
+              "type": "explain",
+              "heading": "CSMA persistence modes, vulnerable time = T_p & why 6.44a appears!",
+              "body": "Even when a station senses the wire idle first (**CSMA**), a distant station may have *just* started sending — its first bit takes **$T_p$** seconds to reach you. So CSMA's **vulnerable time is $T_p$** (usually far smaller than $T_t$!). When the wire is *busy*, three **persistence** strategies decide what to do next:\n\n• **1-persistent** (used in wired Ethernet): keep listening continuously and transmit **immediately (prob 1)** when idle — low idle gap, high collision chance if 2+ stations were waiting! **Non-persistent:** wait a random time before sensing again — fewer collisions, slightly more wasted idle time. **$p$-persistent** (slotted channels): when idle, transmit with probability $p$ and defer 1 slot with prob $1 - p$.\n\nIn **CSMA/CD**, once $n$ stations contend optimally ($p = 1/n$), the chance one captures the wire in a contention slot of length $2T_p$ is $A = (1 - 1/n)^{n-1} \\to 1/e$, so the average wait is **$1/A = e$ contention slots**! Total average time per successful frame $= T_t + T_p + e(2T_p) = T_t(1 + (2e + 1)a) \\approx \\mathbf{T_t(1 + 6.44a)}$, giving $\\eta \\approx \\frac{1}{1 + 6.44a}$!"
+            },
+            {
+              "type": "formula",
+              "title": "Binary Exponential Backoff (IEEE 802.3) & CSMA/CD Efficiency",
+              "latex": "$$r \\sim \\text{Uniform}\\{0, 1, \\dots, 2^{\\min(k, 10)} - 1\\}, \\quad T_{\\text{wait}} = r \\cdot (2T_p), \\quad \\eta_{\\text{CSMA/CD}} = \\frac{1}{1 + (2e + 1)a} \\approx \\frac{1}{1 + 6.44a}$$",
+              "meaning": "After each collision $k$, IEEE 802.3 doubles the random backoff window (capping the exponent at $10$, max $1023$ slots, and aborting the frame at $k = 16$).",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Consecutive collision count for this frame ($1 \\le k \\le 16$)"
+                },
+                {
+                  "symbol": "$2T_p$",
+                  "meaning": "One slot time ($51.2\\,\\mu\\text{s}$ in classic 10 Mbps Ethernet)"
+                },
+                {
+                  "symbol": "$a$",
+                  "meaning": "$T_p / T_t$ (smaller $a$ = longer frame relative to wire = much higher efficiency!)"
+                }
+              ],
+              "tip": "Wireless **CSMA/CA** (802.11 Wi-Fi) skips collision detection because the radio blinds itself while transmitting; it uses **IFS** waits, **ACKs**, and optional **RTS/CTS + NAV** to combat the **hidden-station problem** (where A and C both hear B, not each other!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 16.2 — BEB Clash Probability, Cap at k = 10 & Frame-Size Impact",
+              "problem": "(a) Two stations collide repeatedly on 10 Mbps Ethernet (slot time $51.2\\,\\mu\\text{s}$). Compute the backoff range, expected wait (slots), and probability they collide *again* after $k = 1, 3, 10,$ and $12$ collisions. (b) On a 10 Mbps, 2 km wire ($v = 2 \\times 10^8\\text{ m/s}$), compare CSMA/CD efficiency for 64 B vs 1518 B frames.",
+              "walkthrough": [
+                "(a) For $2$ stations picking uniformly from $M = 2^{\\min(k, 10)}$ values, exact clash probability is $M / M^2 = 1 / M$, and expected slot draw is $(M - 1) / 2$:",
+                "• $k = 1$: range `{0, 1}` ($M = 2$), $E[r] = 0.5$ slots, clash prob $= \\mathbf{1/2 = 50\\%}$.",
+                "• $k = 3$: range `{0..7}` ($M = 8$), $E[r] = 3.5$ slots, clash prob $= \\mathbf{1/8 = 12.5\\%}$.",
+                "• $k = 10$: range `{0..1023}` ($M = 1024$), $E[r] = 511.5$ slots, clash prob $= \\mathbf{1/1024 \\approx 0.10\\%}$.",
+                "• $k = 12$: **exponent caps at 10!** Range stays `{0..1023}`, $E[r] = 511.5$ slots, clash prob stays **$1/1024$** (aborts at $k = 16$!).",
+                "(b) $T_p = 2000 / (2 \\times 10^8) = 10\\,\\mu\\text{s}$. For **64 B**: $T_t = 512 / 10^7 = 51.2\\,\\mu\\text{s}$, $a = 0.1953 \\implies \\eta = 1 / (1 + 6.4366 \\times 0.1953) \\approx \\mathbf{44.30\\%}$.",
+                "For **1518 B**: $T_t = 1214.4\\,\\mu\\text{s}$, $a = 0.00823 \\implies \\eta = 1 / (1 + 6.4366 \\times 0.00823) \\approx \\mathbf{94.97\\%}$!"
+              ],
+              "answer": "(a) Clash probs: `1/2`, `1/8`, `1/1024`, `1/1024` (capped at $k=10$). (b) 64 B: **$44.30\\%$**; 1518 B: **$94.97\\%$**.",
+              "takeaway": "Larger frames crush overhead in CSMA/CD because $a = T_p / T_t$ shrinks — and watch the **capture effect**: a station winning early resets $k = 0$ while the loser backs off harder!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) Three stations share a Slotted ALOHA channel, each transmitting independently with optimal probability $p = 1/3$. Find throughput $S$ and average slots per success. (b) In 10 Mbps Ethernet (slot $= 51.2\\,\\mu\\text{s}$), after **$k = 4$** consecutive collisions between two stations, find the max backoff wait (in $\\mu\\text{s}$), expected wait (slots), and probability of a 5th clash.",
+              "hint": "Use $Np(1 - p)^{N - 1}$ for (a) and $2^4 = 16$ choices `{0..15}` for (b).",
+              "solution": "(a) $S = 3(1/3)(2/3)^2 = 4/9 \\approx \\mathbf{44.44\\%}$. Expected slots $= 9/4 = \\mathbf{2.25}$ slots.\n(b) Choices: `{0..15}` ($16$ values). Max wait $= 15 \\times 51.2 = \\mathbf{768.0\\,\\mu\\text{s}}$. Expected draw $= 15 / 2 = \\mathbf{7.5}$ slots. Probability both draw the same slot (5th clash) $= \\mathbf{1/16 = 6.25\\%}$."
+            }
+          ],
+          "how_gate_asks_it": "Watch for three GATE classics: deriving or evaluating $S = Ge^{-2G}$ vs $Ge^{-G}$ (and $Np(1-p)^{N-1}$ for small $N$), distinguishing CSMA vulnerable time ($T_p$) from Pure ALOHA ($2T_t$) and Slotted ALOHA ($T_t$), and Binary Exponential Backoff probability/wait math (including the cap at $k = 10$ and abort at $k = 16$!)."
+        },
+        {
+          "topic_id": "cn_ethernet_switches_stp_vlans",
+          "number": "17",
+          "title": "IEEE 802.3 Ethernet, Switch Learning Tables, STP & 802.1Q VLANs",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "IEEE 802.3 Frame, MAC Unicast/Multicast, Gigabit Carrier Extension, Learning Bridge/Switch, Spanning Tree Protocol, VLAN 802.1Q",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 13.2-13.5 (pp. 397-416) & Ch. 15.1-15.3 (pp. 445-463)",
+          "big_idea": "Ethernet grew from 10 Mbps shared coax to 10 Gbps full-duplex fabrics by swapping dumb hubs for self-learning Layer-2 switches, using STP to break physical loops and 802.1Q VLAN tags to carve one switch into separate virtual broadcast domains.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Anatomy of IEEE 802.3 & Ethernet's speed evolution",
+              "body": "Every Standard Ethernet frame carries `Preamble(7B) + SFD(1B) | DstMAC(6B) + SrcMAC(6B) + Type/Len(2B) + Payload(46..1500B) + CRC-32(4B)`. Notice the 7 B Preamble (`10101010...`) + 1 B SFD (`10101011`) belong to the **Physical layer** for clock sync, so the official L2 frame size is **64 to 1518 bytes**. Payloads under 46 B are zero-padded to preserve the 64-byte CSMA/CD minimum!\n\nLook at the **first byte** of a 48-bit MAC address (second hex digit from the left!) to classify it (Forouzan Example 13.1): because Ethernet ships each byte **LSB-first**, an **even** second hex digit (`LSB = 0`) means **Unicast**, an **odd** digit (`LSB = 1`) means **Multicast**, and `FF:FF:FF:FF:FF:FF` means **Broadcast**!\n\nWhen speed jumped $100\\times$ from 10 Mbps to **1 Gbps (Gigabit Ethernet)**, keeping the old 64 B minimum would have shrunk maximum cable length to just ~5 meters! Half-duplex Gigabit Ethernet solved that with **Carrier Extension** (padding frames up to a **512-byte** slot time, $4.096\\,\\mu\\text{s} \\implies 409.6\\text{ m}$ theoretical max!). Today's **10 Gbps** and switched LANs run strictly **full-duplex**, eliminating CSMA/CD collisions altogether."
+            },
+            {
+              "type": "table",
+              "heading": "Ethernet Evolution & Connecting Devices Summary",
+              "headers": [
+                "Generation / Device",
+                "Key Detail / OSI Layer",
+                "Min / Max Frame or Slot",
+                "Collision / Broadcast Scope"
+              ],
+              "rows": [
+                [
+                  "Standard Ethernet (10 Mbps)",
+                  "CSMA/CD, Manchester encoding",
+                  "64 B min ($51.2\\,\\mu\\text{s}$) / 1518 B max",
+                  "1 CD if hubbed"
+                ],
+                [
+                  "Fast Ethernet (100 Mbps)",
+                  "10x shorter slot ($5.12\\,\\mu\\text{s}$), shorter cable",
+                  "64 B min / 1518 B max",
+                  "Switched = collision-free"
+                ],
+                [
+                  "Gigabit Ethernet (1 Gbps)",
+                  "Half-duplex uses Carrier Ext. (512 B)",
+                  "512 B slot ($4.096\\,\\mu\\text{s}$)",
+                  "Full-duplex = no CSMA/CD"
+                ],
+                [
+                  "Passive/Active Hub, Repeater",
+                  "L1 (repeats bits blindly; active amplifies)",
+                  "No frame buffer or MAC table",
+                  "1 CD total, 1 BD total"
+                ],
+                [
+                  "Bridge / L2 Switch",
+                  "L2 (learns Src MAC, filters/forwards Dst)",
+                  "Cut-through or store-and-forward",
+                  "1 CD/port, 1 BD total"
+                ],
+                [
+                  "VLAN-Aware Switch (802.1Q)",
+                  "L2 (+4 B VLAN tag on trunk links)",
+                  "Max **1522 B** tagged frame",
+                  "1 CD/port, **1 BD per VLAN!**"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "title": "Self-Learning Switch Forwarding Rule & Ethernet Efficiency",
+              "latex": "$$\\text{Learn: } T[\\text{SrcMAC}] \\leftarrow \\text{in\\_port}, \\qquad \\text{Dst decision} = \\begin{cases} \\text{drop (filter)} & T[\\text{Dst}] = \\text{in\\_port} \\\\ \\text{unicast } T[\\text{Dst}] & T[\\text{Dst}] \\neq \\text{in\\_port} \\\\ \\text{flood all } \\neq \\text{in\\_port} & \\text{unknown or broadcast} \\end{cases}$$",
+              "meaning": "Every incoming frame teaches the switch where its **sender** lives; forwarding depends purely on whether the **destination** MAC is already cached, on the same port, or unknown.",
+              "variables": [
+                {
+                  "symbol": "$T[\\text{MAC}]$",
+                  "meaning": "MAC-to-port forwarding table (entries expire after an aging timer, e.g., 300 s)"
+                },
+                {
+                  "symbol": "$\\text{in\\_port}$",
+                  "meaning": "Switch port where the current frame just arrived"
+                }
+              ],
+              "tip": "Never learn the **destination** MAC — only the **source** MAC! And a switch **never** forwards a frame back out the exact same port it arrived on (even when flooding!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 17.1 — MAC Classification & Tracing a Switch Learning Table",
+              "problem": "(a) Classify these Ethernet destination MACs as Unicast, Multicast, or Broadcast: `4A:30:10:21:10:1A`, `47:20:1B:2E:08:EE`, `FF:FF:FF:FF:FF:FF`. (b) A 4-port learning switch starts with an **empty** table. Hosts sit on ports: `A`→P1, `B`→P2, `C`→P3, `D`→P4. Trace the switch action and table state after: (1) `A -> B`, (2) `B -> A`, (3) `C -> A`, (4) `A -> C`.",
+              "walkthrough": [
+                "(a) Look at the 2nd hex digit from the left: `4A` (`A = 10` even $\\to$ **Unicast**); `47` (`7` odd $\\to$ **Multicast**); `FF:FF:FF:FF:FF:FF` (all Fs $\\to$ **Broadcast**).",
+                "(b) Start: Table `= {}`.",
+                "1. **`A -> B` on P1**: learn `A:P1`. `B` unknown $\\implies$ **flood** out `{P2, P3, P4}`. Table: `{A:P1}`.",
+                "2. **`B -> A` on P2**: learn `B:P2`. `A` is known at P1 ($\\neq$ P2) $\\implies$ **forward** to **`P1` only**. Table: `{A:P1, B:P2}`.",
+                "3. **`C -> A` on P3**: learn `C:P3`. `A` is known at P1 $\\implies$ **forward** to **`P1` only**. Table: `{A:P1, B:P2, C:P3}`.",
+                "4. **`A -> C` on P1**: `A:P1` already known (refreshes age timer). `C` known at P3 $\\implies$ **forward** to **`P3` only**. (`D` has not spoken yet, so `D` is still absent from the table!)"
+              ],
+              "answer": "(a) Unicast, Multicast, Broadcast. (b) Final table: `{A:P1, B:P2, C:P3}` (`D` unknown); frame 1 floods `{P2,P3,P4}`, frames 2-4 unicast to `P1, P1, P3`.",
+              "takeaway": "If a host (`D`) stays completely silent, the switch never learns its port — so frames addressed to `D` keep getting flooded until `D` sends a frame!"
+            },
+            {
+              "type": "explain",
+              "heading": "Spanning Tree Protocol (STP) & IEEE 802.1Q VLANs",
+              "body": "Redundant links between switches protect against snapped cables, **but** they create Layer-2 loops! Because Ethernet has **no TTL field**, one broadcast packet circulates forever, multiplying into a catastrophic **broadcast storm** while corrupting MAC tables.\n\n**Spanning Tree Protocol (STP, IEEE 802.1D)** builds a loop-free logical tree automatically in three steps: (1) all switches elect one **Root Bridge** (lowest Bridge ID = Priority + MAC); (2) every non-root switch picks **one Root Port** (lowest path cost to Root; tie-break by lowest neighbor Bridge ID, then port ID); (3) on every LAN segment, one switch becomes the **Designated Port** (lowest cost to Root). Any leftover port is put in **Blocking state** — physical cable stays plugged in as a backup, zero loops!\n\nFinally, **VLANs (IEEE 802.1Q)** group switch ports logically by department (e.g., Sales vs Labs) even across multiple switches! Trunk links between switches insert a **4-byte 802.1Q tag** (bumping max Ethernet frame size to **1522 bytes**). Crucial fact: **each VLAN is its own separate broadcast domain**, so talking between VLAN 10 and VLAN 20 requires a Layer-3 **router**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 17.2 — STP Root Election & Blocked-Link Calculation",
+              "problem": "Three switches are wired in a triangle with equal link costs (cost = `4` per 1 Gbps link): Switch `S1` (ID `100`), Switch `S2` (ID `200`), and Switch `S3` (ID `300`). Find (a) the Root Bridge, (b) each non-root switch's Root Port, (c) which link gets blocked by STP, and (d) how many bytes a standard 1500 B IPv4 packet takes inside an **802.1Q tagged** Ethernet frame.",
+              "walkthrough": [
+                "(a) Lowest Bridge ID wins: `S1` (`100 < 200 < 300`) is elected **Root Bridge** — both of `S1`'s ports become **Designated Ports (DP)**.",
+                "(b) Each non-root switch picks its lowest-cost path to `S1`: `S2` uses its direct link **`S2—S1`** (cost 4 < 8 via `S3`); `S3` uses its direct link **`S3—S1`** (cost 4 < 8 via `S2`). Both are **Root Ports (RP)**.",
+                "(c) Only link **`S2—S3`** remains undecided! Compare cost to Root from `S2` (`4`) vs `S3` (`4`) — tied! Tie-break by **lowest Bridge ID**: `S2` (`200 < 300`) wins, so `S2`'s port on `S2—S3` becomes **DP**, and **`S3`'s port on `S2—S3` is BLOCKED**! (Tree keeps 2 active links: `S1—S2` and `S1—S3`, loop eliminated!)",
+                "(d) Untapped max 802.3 frame $= 14 + 1500 + 4 = 1518\\text{ B}$. Adding the **4-byte 802.1Q VLAN tag** gives $1518 + 4 = \\mathbf{1522\\text{ bytes}}$ (excluding 8 B Preamble+SFD)."
+              ],
+              "answer": "(a) Root = **`S1`**; (b) RPs = `S2—S1` and `S3—S1`; (c) Blocked = **`S3`'s port on `S2—S3`**; (d) **`1522 bytes`**.",
+              "takeaway": "A loop-free spanning tree over $V$ switches keeps exactly **$V - 1$** active inter-switch links — remember **lowest Bridge ID** wins both Root election AND DP tie-breaks!"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "Cut-through switches beat store-and-forward switches on latency because they start forwarding right after reading the 6-byte Destination MAC (skipping the full frame wait) — the tradeoff is they can occasionally forward a corrupted runt/CRC-bad frame!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) A 4-port learning switch starts empty (`X`→P1, `Y`→P2, `Z`→P3). After frames `X -> Y`, `Y -> Z`, and `Z -> X`, which ports receive each frame, and what is the MAC table? (b) A single 24-port switch is configured with **3 separate VLANs** (8 ports each). How many collision domains and how many broadcast domains exist?",
+              "hint": "Learn only `SrcMAC` on arrival; remember each VLAN breaks the broadcast domain!",
+              "solution": "(a) 1. `X -> Y` (P1): learn `X:P1`; `Y` unknown $\\implies$ **flood P2, P3, P4**. 2. `Y -> Z` (P2): learn `Y:P2`; `Z` unknown $\\implies$ **flood P1, P3, P4**. 3. `Z -> X` (P3): learn `Z:P3`; `X` known at P1 $\\implies$ **unicast P1 only**. Final table: **`{X:P1, Y:P2, Z:P3}`**.\n(b) Collision domains = **24** (one per switch port). Broadcast domains = **3** (one per VLAN!)."
+            }
+          ],
+          "how_gate_asks_it": "Expect a MAC address unicast/multicast check (even vs odd 2nd hex digit!), a 3-to-4-frame bridge/switch learning trace asking which ports flood vs filter, an STP triangle picking the blocked port via cost + Bridge ID tie-break, and the VLAN broadcast-domain twist on a single switch."
+        },
+        {
+          "topic_id": "cn_nat_dhcp_arp_icmp_refrag",
+          "number": "18",
+          "title": "NAT, Private RFC 1918 Ranges, DHCP DORA, ARP, ICMP Errors & Re-Fragmentation Traps",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "NAT, NAPT/PAT, Private IP Ranges, DHCP DORA, ARP, Proxy ARP, ICMP Error Rules, Re-Fragmentation",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 19.1 (pp. 563-566), Ch. 20.2 (pp. 589-595), Ch. 21.1-21.2 (pp. 611-629)",
+          "big_idea": "Real IPv4 networks survive address exhaustion by hiding private home subnets behind NAT, bootstrap fresh hosts via DHCP and ARP, diagnose breaks with strict ICMP rules, and demand absolute precision whenever an already-fragmented packet gets sliced a second time.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Private IP ranges & how NAT / NAPT (PAT) shares one public IP",
+              "body": "Because 32-bit IPv4 only gives ~4.3 billion addresses, IANA reserved three **private address blocks** (RFC 1918) that anyone may reuse internally but **public Internet routers must never forward**: `10.0.0.0/8` (16.77M IPs), `172.16.0.0/12` (`172.16.0.0`–`172.31.255.255`, 1.05M IPs), and `192.168.0.0/16` (65,536 IPs).\n\nA **NAT router** (Forouzan pp. 563–565) translates internal private headers into its single global public IP on the way out — and reverses the rewrite on replies! Plain NAT maps 1-to-1 IP addresses, while home/office **NAPT (PAT)** maps **thousands** of internal `(private IP, private port)` pairs to one public IP using distinct external ephemeral ports (up to ~65K concurrent connections per protocol!).\n\nNotice two side effects examiners love: (1) communication **must be initiated from inside** the private network (otherwise the translation table has no matching entry for inbound traffic!); (2) because NAT alters the IP address and TCP/UDP port, it **must recompute BOTH the IPv4 header checksum AND the TCP/UDP checksum** (since TCP/UDP checksums include the IP pseudo-header!)."
+            },
+            {
+              "type": "table",
+              "heading": "ARP, DHCP DORA & ICMP Key Facts at a Glance",
+              "headers": [
+                "Protocol",
+                "Encapsulation / Ports",
+                "Broadcast vs Unicast",
+                "Subtle Exam Detail"
+              ],
+              "rows": [
+                [
+                  "**ARP**",
+                  "Direct over L2 (`0x0806`)",
+                  "Req = L2 Broadcast; Reply = Unicast",
+                  "Local subnet only; remote IP resolves **gateway MAC**"
+                ],
+                [
+                  "**Proxy ARP**",
+                  "Router answers ARP for remote host",
+                  "Reply uses **router's** own MAC",
+                  "Hides subnet splits without changing host masks"
+                ],
+                [
+                  "**DHCP**",
+                  "UDP **67** (srv) / **68** (cli)",
+                  "D & R typically broadcast; O & A uni/bcast",
+                  "DORA: Discover, Offer, Request, Ack; Relay handles remote subnets"
+                ],
+                [
+                  "**ICMP**",
+                  "Over IPv4 (proto **1**)",
+                  "Error msg sent back to **source IP**",
+                  "Echo 8/0 (`ping`), Dest Unreach 3, Time Exceeded 11, Redirect 5"
+                ]
+              ]
+            },
+            {
+              "type": "explain",
+              "heading": "DHCP DORA, ARP across routers & the 5 ICMP 'never send' rules",
+              "body": "A brand-new laptop knows its 48-bit MAC, not its IP. So **DHCP** runs the 4-step **DORA** handshake: (1) **Discover** (`src = 0.0.0.0`, `dst = 255.255.255.255`), (2) **Offer** (server suggests an IP + lease time), (3) **Request** (client broadcasts acceptance so *other* DHCP servers retract their offers!), and (4) **Ack** (locks lease, gateway, mask, and DNS). At **50% of lease time ($T_1$)** the client renews directly via unicast; at **87.5% ($T_2$)** it broadcasts a rebind!\n\n**ICMP** reports errors like *Destination Unreachable* (Type 3; Code 4 = Fragmentation Needed when `DF = 1`) and *Time Exceeded* (Type 11: Code 0 when TTL hits 0 — the secret behind `traceroute`! — and Code 1 when reassembly timer expires). To prevent endless **error storms**, ICMP strictly obeys 5 silence rules (Forouzan p. 622): **NEVER** send an ICMP error message in response to:\n\n1. Another **ICMP error** message (no errors about errors!). 2. Any **fragment other than the first** (offset $> 0$). 3. A **multicast** datagram. 4. A **broadcast** datagram (`255.255.255.255` or directed). 5. A packet with an invalid/special source IP (like `0.0.0.0` or loopback `127.x.x.x`)."
+            },
+            {
+              "type": "formula",
+              "title": "Re-Fragmentation Offset & Inherited MF Flag Law",
+              "latex": "$$P_{\\max} = \\left\\lfloor \\frac{\\text{MTU} - H}{8} \\right\\rfloor \\times 8, \\qquad \\text{Offset}_{\\text{child}} = \\text{Offset}_{\\text{parent}} + \\frac{\\text{local prior payload bytes}}{8}$$",
+              "meaning": "Fragment Offsets are **always relative to the original unfragmented payload** (never reset to 0!), and the parent's `MF` bit propagates down to the **last** child fragment.",
+              "variables": [
+                {
+                  "symbol": "$\\text{Offset}_{\\text{parent}}$",
+                  "meaning": "Starting 8-byte offset of the incoming fragment being split again"
+                },
+                {
+                  "symbol": "$\\text{MF}_{\\text{last child}}$",
+                  "meaning": "Equals **parent's `MF`** (1 if parent was middle, 0 only if parent was the very last!)"
+                },
+                {
+                  "symbol": "$H$",
+                  "meaning": "Outgoing header bytes (base 20 B + any IP options whose **Copied flag = 1**!)"
+                }
+              ],
+              "tip": "Trap alert: if a 20-byte IP option has its **Copied flag = 0**, it stays **only in the first fragment** ($H = 40$ for Frag 1, $H = 20$ for Frags 2, 3, ...). If **Copied flag = 1**, every fragment pays $H = 40$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.1 — Double Fragmentation Across MTU 1500 → MTU 576",
+              "problem": "A 4000-byte IPv4 datagram ($H = 20\\text{ B}$, no options, `DF = 0`) crosses Link 1 (`MTU = 1500 B`), and then all resulting fragments cross Link 2 (`MTU = 576 B`, IPv4's minimum reassembly MTU). Trace every fragment leaving Link 2 (`payload, total length, offset, MF`) and total bytes sent on Link 2.",
+              "walkthrough": [
+                "**Link 1 (`MTU = 1500`)**: payload $= 4000 - 20 = 3980\\text{ B}$. $P_{\\max} = \\lfloor 1480/8 \\rfloor \\times 8 = 1480\\text{ B}$.",
+                "Produces 3 fragments: `F1` (`1480B`, off `0`, `MF=1`), `F2` (`1480B`, off `185`, `MF=1`), `F3` (`1020B`, off `370`, `MF=0`).",
+                "**Link 2 (`MTU = 576`)**: $P_{\\max} = \\lfloor (576 - 20)/8 \\rfloor \\times 8 = \\lfloor 556/8 \\rfloor \\times 8 = 69 \\times 8 = \\mathbf{552\\text{ B}}$! (Careful: `556` rounds down to `552`, leaving 4 unused bytes below MTU!)",
+                "• `F1` (`1480B`, off `0`, `MF=1`) $\\to$ `F1a`: `552B` (total `572`, off `0`, `MF=1`); `F1b`: `552B` (total `572`, off `69`, `MF=1`); `F1c`: `376B` (total `396`, off `138`, **`MF=1`**).",
+                "• `F2` (`1480B`, off `185`, `MF=1`) $\\to$ `F2a`: `552B` (total `572`, off `185`, `MF=1`); `F2b`: `552B` (total `572`, off `254`, `MF=1`); `F2c`: `376B` (total `396`, off `323`, **`MF=1`**).",
+                "• `F3` (`1020B`, off `370`, `MF=0`) $\\to$ `F3a`: `552B` (total `572`, off `370`, `MF=1`); `F3b`: `468B` (total `488`, off `439`, **`MF=0`**!).",
+                "Verify: 8 fragments total, payload sum $= 1480 + 1480 + 1020 = 3980\\text{ B}$! Total wire bytes $= 3980 + 8(20) = \\mathbf{4140\\text{ B}}$."
+              ],
+              "answer": "**8 fragments** total (`F1c` off `138, MF=1`; `F2c` off `323, MF=1`; `F3b` off `439, MF=0`); total wire bytes = **`4140 B`**.",
+              "takeaway": "Only the **very last fragment (`F3b`)** has `MF = 0` — and notice `552 + 20 = 572`, leaving 4 bytes unused per max fragment because `556` isn't divisible by 8!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.2 — NAPT Rewrite & Header Checksum / ICMP Diagnostics",
+              "problem": "Internal host `192.168.1.10:51234` sends an HTTP GET to `93.184.216.34:80` through NAT router `203.0.113.5` (which allocates external port `40001`). (a) List every field changed by the NAT router and which checksums must be recomputed. (b) On the return path, suppose `F2` (offset `185`) hits a congested router and expires or fails — does the router send an ICMP error? What if TTL hits 0 on `F1` (offset `0`)?",
+              "walkthrough": [
+                "(a) Outbound rewrite at NAT router: `SrcIP` changes from `192.168.1.10` $\\to$ **`203.0.113.5`**; `SrcPort` changes from `51234` $\\to$ **`40001`**; `TTL` drops by 1; L2 `SrcMAC`/`DstMAC` change to the router's WAN interface and ISP next-hop MAC. (`DstIP = 93.184.216.34` and `DstPort = 80` stay untouched!)",
+                "Checksums recomputed: **IPv4 header checksum** (TTL + SrcIP changed) **AND TCP checksum** (pseudo-header SrcIP + TCP SrcPort changed) — plus L2 Ethernet FCS!",
+                "(b) Dropping **`F2` (offset `185 > 0`)**: **NO ICMP error** is sent (ICMP only reports errors for **fragment 0**!). Dropping **`F1` (offset `0`)** when TTL hits 0: **YES**, router sends **ICMP Type 11, Code 0** (*Time Exceeded*) back to `SrcIP`."
+              ],
+              "answer": "(a) Rewrites `SrcIP/SrcPort/TTL/MACs` and recomputes **IP + TCP checksums** (+ L2 FCS). (b) `F2` drop: **NO ICMP**; `F1` TTL=0: **ICMP Type 11, Code 0**.",
+              "takeaway": "Remember `F1` (offset 0) carries the original transport ports (`SrcPort, DstPort`) so the host can match the ICMP error to a socket — later fragments don't, which is why ICMP stays silent for offset $> 0$!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Two classic DHCP/ARP traps: (1) Why is **DHCP Request** still broadcast even after the server sent an Offer? Because multiple DHCP servers may have replied — broadcasting announces *which* server won so the others free their offered IPs! (2) **ARP does NOT cross routers** — if destination IP is in a different subnet, your PC ARPs for its **default gateway**, never the remote host!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Fragment `F2` (payload `1480 B`, incoming `Offset = 185`, incoming `MF = 1`) carries a **40-byte IPv4 header** (20 B base + 20 B options with **Copied flag = 1**) and enters a link with `MTU = 620 B`. Find the payload size, Total Length, Offset, and `MF` bit of every resulting child fragment.",
+              "hint": "Subtract the full **40-byte** header from `620` first (`580`), round down to a multiple of 8 (`576`), add local bytes/8 to `185`, and inherit `MF = 1`!",
+              "solution": "1. $P_{\\max} = \\lfloor (620 - 40)/8 \\rfloor \\times 8 = \\lfloor 580/8 \\rfloor \\times 8 = 72 \\times 8 = \\mathbf{576\\text{ B}}$.\n2. **`F2a`**: payload `576 B`, Total `616 B`, Offset `185`, **`MF = 1`**.\n3. **`F2b`**: payload `576 B`, Total `616 B`, Offset $185 + 576/8 = \\mathbf{257}$, **`MF = 1`**.\n4. **`F2c`**: remaining $1480 - 1152 = \\mathbf{328\\text{ B}}$, Total `368 B`, Offset $185 + 1152/8 = \\mathbf{329}$, **`MF = 1`** (inherits parent `MF = 1`!). Sum check: `576 + 576 + 328 = 1480 B`."
+            }
+          ],
+          "how_gate_asks_it": "Watch for subtle multi-concept MCQs/MSQs: which RFC 1918 IP is private (`172.32.0.1` is **public** — trap!), which checksums NAT recomputes (both IP and TCP/UDP!), ICMP's 'offset 0 only' silence rule, DHCP DORA broadcast addresses, and re-fragmentation where both a **40 B copied header** and **`old MF = 1`** appear together!"
+        },
+        {
+          "topic_id": "cn_dv_rip_poison_reverse_cti",
+          "number": "19",
+          "title": "Distance Vector Routing (RIP), Poison Reverse, Triggered Updates & Count-to-Infinity",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Distance Vector Routing, RIP Timers, Split Horizon, Poison Reverse, Triggered Updates, Count-to-Infinity 3-Node Trace",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 22.3 (pp. 660-666)",
+          "big_idea": "Distance Vector routers only hear neighbor rumors, so good news travels fast across the graph's diameter while bad news bounces slowly up to RIP's ceiling of 16 — and Poison Reverse silences 2-node echoes yet stays blind to 3-node cycles.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "How RIP turns Bellman-Ford into a real protocol (and its 3 timers)",
+              "body": "**RIP (Routing Information Protocol)** runs Bellman-Ford over **UDP port 520** using **hop count** as its metric, where every link costs 1 and **16 means infinity (unreachable)**! That caps RIP domains at a maximum diameter of **15 hops** — keeping Count-to-Infinity short, though tiny for huge enterprise WANs.\n\nRIP relies on three timers (Forouzan / RFC 2453): the **Periodic timer** (25–35 s, avg **30 s**) broadcasts the routing table to neighbors; the **Expiration (Invalid) timer** (**180 s**, i.e., 6 missed updates) marks a silent route's cost as `16`; and the **Garbage-Collection (Flush) timer** (**120 s**) keeps advertising that dead route as `16` so neighbors hear before finally deleting it from memory.\n\nTo react faster than waiting 30 s, **triggered updates** immediately broadcast whenever a router's metric changes — and **hold-down timers** briefly ignore slightly worse replacement rumors so a dying path has time to flush out cleanly."
+            },
+            {
+              "type": "table",
+              "heading": "Anti-Loop Defenses in Distance Vector Routing",
+              "headers": [
+                "Defense",
+                "Exact Mechanism",
+                "Stops 2-Node Loops?",
+                "Stops 3+ Node Cycles?"
+              ],
+              "rows": [
+                [
+                  "**Define Infinity = 16**",
+                  "Treats cost $\\ge 16$ as unreachable",
+                  "Bounds it (stops at 16)",
+                  "Bounds it (stops at 16)"
+                ],
+                [
+                  "**Split Horizon**",
+                  "Do NOT advertise route to its own next hop",
+                  "**Yes**",
+                  "**No**"
+                ],
+                [
+                  "**Poison Reverse**",
+                  "Advertise route as **$\\infty$ (16)** to its own next hop",
+                  "**Yes** (faster flush)",
+                  "**No**"
+                ],
+                [
+                  "**Triggered Updates**",
+                  "Send update immediately on topology change",
+                  "Speeds convergence",
+                  "Can still race with periodic msgs"
+                ],
+                [
+                  "**Hold-Down Timer**",
+                  "Freeze route briefly after cost jumps to $\\infty$",
+                  "Helps suppress flap",
+                  "Reduces risk, adds failover lag"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "title": "Synchronous Poison-Reverse Distance Vector Update Rule",
+              "latex": "$$m_{u \\to v}^{(t)}(d) = \\begin{cases} \\infty & \\text{if } \\text{nextHop}_u^{(t)}(d) = v \\\\ D_u^{(t)}(d) & \\text{otherwise} \\end{cases}, \\qquad D_x^{(t+1)}(d) = \\min_{v \\in N(x)} \\bigl\\{ c(x, v) + m_{v \\to x}^{(t)}(d) \\bigr\\}$$",
+              "meaning": "In each synchronous round, router $u$ lies to its own next hop $v$ by claiming infinite cost to destination $d$ — preventing $v$ from routing back through $u$, while still telling *other* neighbors its real distance.",
+              "variables": [
+                {
+                  "symbol": "$m_{u \\to v}^{(t)}(d)$",
+                  "meaning": "Cost to $d$ advertised by $u$ to neighbor $v$ in round $t$"
+                },
+                {
+                  "symbol": "$c(x, v)$",
+                  "meaning": "Direct link cost between $x$ and neighbor $v$"
+                },
+                {
+                  "symbol": "$\\infty$",
+                  "meaning": "Unreachable cap (`16` in RIP); clamp `min(16, cand)` in every step"
+                }
+              ],
+              "tip": "**Good news vs bad news**: a new link or cost *decrease* converges in at most **$d$ rounds** (where $d$ is the shortest-path hop diameter). A link failure or cost *increase* can bounce up to `16` (or $\\infty$)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 19.1 — Multi-Round Trace: Poison Reverse Defeated by a 3-Node Cycle!",
+              "problem": "Routers `A`, `B`, `C` form a triangle with link costs `A—B = 1`, `B—C = 1`, and `A—C = 4`. Only `A` connects to destination `D` (`A—D = 1`). Initially: `A: 1 (via D)`, `B: 2 (via A)`, `C: 3 (via B)`. With **synchronous Poison Reverse** and RIP $\\infty = 16$, link `A—D` suddenly breaks (`A` sets `D = 16, nh = None`). Trace every round until all three routers hit `16`!",
+              "walkthrough": [
+                "**Start (right after break)**: `D = {A:16(None), B:2(A), C:3(B)}`. Notice `B` poisons `A` (since `nh[B]=A`), **but `C` advertises `3` to `A`** (since `nh[C]=B`, NOT `A`!)!",
+                "**Round 1**: `A` receives `∞` from `B` and `3` from `C` $\\implies$ `A` sets **`D=7 (via C)`** (`4 + 3`)! `B` receives `16` from `A` and `16` from `C` (since `C` poisons `B`!) $\\implies$ `B = 16 (None)`. `C` receives `2` from `B` $\\implies$ `C = 3 (B)`. State: **`{A:7(C), B:16(None), C:3(B)}`**.",
+                "**Round 2**: `A` tells `B` cost `7` (poisons `C`!) $\\implies$ `B = 1 + 7 = 8 (A)`. `B` poisoned/dead $\\implies$ `C = 16 (None)`. `A` still hears `3` from `C` $\\implies$ `A = 7 (C)`. State: **`{A:7(C), B:8(A), C:16(None)}`**.",
+                "**Round 3**: `B` tells `C` cost `8` (poisons `A`!) $\\implies$ `C = 1 + 8 = 9 (B)`. `C` is `16` $\\implies$ `A = 16 (None)`. `B` hears `7` from `A` $\\implies$ `B = 8 (A)`. State: **`{A:16(None), B:8(A), C:9(B)}`**.",
+                "Spot the repeating **+6 cycle** (triangle perimeter `1 + 1 + 4 = 6`!): **R4:** `{A:13(C), B:16, C:9(B)}`; **R5:** `{A:13(C), B:14(A), C:16}`; **R6:** `{A:16, B:14(A), C:15(B)}`; **R7:** `{A:16, B:16, C:15(B)}`; **R8:** **`{A:16, B:16, C:16}`**!"
+              ],
+              "answer": "Reaches `∞ = 16` at **Round 8** — every 3 rounds adds `1 + 1 + 4 = +6` around the `A → C → B → A` loop even WITH Poison Reverse!",
+              "takeaway": "Poison Reverse checks only the **immediate next hop** — the moment a stale route leaks around a 3-node triangle (`C → A → B → C`), costs march upward by the triangle's perimeter until hitting `16`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Why cost increases trigger mini count-to-infinity (not just broken links!)",
+              "body": "Students often think Count-to-Infinity happens *only* when a link snaps completely. Actually, **any big cost increase** triggers the exact same climb! Suppose `A—D` jumps from cost `1` to cost **`50`**, while `B` still has stale `D = 2 (via A)` across `A—B = 1`.\n\nWithout Poison Reverse, `A` thinks: 'Hmm, `50` directly or `1 + 2 = 3` via `B` — I'll pick `3`!' Then `A` and `B` ping-pong `3, 4, 5, 6, ...` all the way up to `50` (stopping once the fake loop beats the real cost `50`!). Even *with* Poison Reverse, a 3-node loop climbs until it crosses the new link cost — which is why real large networks replaced RIP with **OSPF**!"
+            },
+            {
+              "type": "example",
+              "title": "Example 19.2 — Convergence Rounds: Good News vs Bad News (No Poison Reverse)",
+              "problem": "Three routers are in a line `D —(1)— A —(1)— B`. Link `A—D` breaks (`A` initially had `D = 1`, `B` had `D = 2`). Without Split Horizon / Poison Reverse, trace synchronous rounds 1 through 5 (with RIP $\\infty = 16$). How many total rounds pass until **both** `A` and `B` reach `16`?",
+              "walkthrough": [
+                "In every round, `A` sets $D_A = \\min(16, 1 + D_B^{\\text{prev}})$ and `B` sets $D_B = \\min(16, 1 + D_A^{\\text{prev}})$ (starting from `A=1, B=2`, except `A` lost its direct link to `D`).",
+                "**R1**: `A` hears `B=2` $\\to$ `A=3`; `B` hears old `A=1` $\\to$ `B=2`. **R2**: `A=3, B=4`. **R3**: `A=5, B=4`. **R4**: `A=5, B=6`. **R5**: `A=7, B=6`.",
+                "Keep stepping until both reach `16`: `R13: (15, 14)`, **`R14: (15, 16)`**, **`R15: (16, 16)`**! (Even if `A` starts R0 already set to `16` — producing `(3, 16)` in R1 and `(16, 4)` in R2 — the stale cost still bounces upward by `+2` every 2 rounds until saturating at `16`!)"
+              ],
+              "answer": "Rounds 1–5: `(3,2), (3,4), (5,4), (5,6), (7,6)` — climbs steadily by `+1` per round until both saturate at **`16`** (**Round 15**).",
+              "takeaway": "Good news on a chain of $n$ routers propagates at 1 hop/round (finishes fast); bad news climbs by `+1` per round all the way to $\\infty$ — pure agony if $\\infty$ were large!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "In the **same triangle** as Example 19.1 (`A—B = 1`, `B—C = 1`, `A—C = 4`, `D` attached to `A` with cost `1`), suppose initially `A` has `D=1`, `B` has `D=2(A)`, `C` has `D=3(B)`. Using **plain Split Horizon** (omit route instead of sending `16`), **Round 1** occurs immediately after `A—D` breaks: what exact messages does `C` send to `A` and `B`, and what new cost does `A` compute for `D`?",
+              "hint": "Remember `C`'s current next hop to `D` is `B` — NOT `A`! So Split Horizon omits `D` when talking to `B`, and *still* advertises `3` to `A`!",
+              "solution": "1. `C` omits destination `D` when updating **`B`** (since `nh[C] = B`), **but still sends `D = 3` to `A`**!\n2. `B` omits `D` when updating `A` (since `nh[B] = A`).\n3. `A` hears only `C`'s `3` and computes `cost(A, C) + 3 = 4 + 3 =` **`7` (via `C`)** — exact same 3-node loop as Poison Reverse!"
+            }
+          ],
+          "how_gate_asks_it": "GATE LOVES synchronous Distance Vector update rounds and trick True/False questions about Split Horizon vs Poison Reverse (testing whether you know 3-node loops still count to infinity!) plus RIP's exact UDP port (`520`), max hop count (`15`, infinity = `16`), and basic 30s/180s/120s timer trivia."
+        },
+        {
+          "topic_id": "cn_ospf_dijkstra_bgp_path_vector",
+          "number": "20",
+          "title": "Link-State Routing (OSPF Areas/LSA Flooding), Dijkstra SPF & Path-Vector BGP",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Link State Routing, OSPF, Areas, ABR/ASBR, DR/BDR, LSA Flooding, Dijkstra SPF, BGP Path Vector, eBGP vs iBGP",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 22.3 (pp. 666-678)",
+          "big_idea": "Link-State routers share a complete, sequence-numbered map so every router runs Dijkstra locally with zero count-to-infinity, OSPF divides huge networks into Areas linked to Area 0, and BGP connects independent organizations using loop-free `AS_PATH` lists and business policy.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The 5 steps of Link-State routing & reliable LSA flooding",
+              "body": "Unlike Distance Vector's neighbor rumors, every **Link-State (OSPF)** router builds a **complete topology map** in five clean steps: (1) discover direct neighbors (`Hello` packets), (2) measure direct link cost (`10^8 / bandwidth` default in OSPF!), (3) pack neighbor costs into a **Link-State Packet / Advertisement (LSP/LSA)** containing four key fields (Forouzan p. 668): **Node ID, link list, sequence number, and age**, (4) **reliably flood** that LSA to every router in the area (sequence numbers discard old duplicates; `age` expires stale records), and (5) run **Dijkstra's Shortest-Path First (SPF)** algorithm locally!\n\nBecause everyone runs Dijkstra on the **exact same synchronized link-state database (LSDB)**, OSPF converges fast with **no count-to-infinity**. To keep flooding overhead tiny on large corporate networks, OSPF splits an Autonomous System into **Areas** all plugged into backbone **Area 0**: **ABRs (Area Border Routers)** summarize routes between areas, **ASBRs** connect to external domains, and on shared Ethernet LANs routers elect a **DR (Designated Router)** and **BDR** (Forouzan p. 673) so $n$ routers form only $O(n)$ adjacencies instead of $n(n - 1)/2$!"
+            },
+            {
+              "type": "formula",
+              "title": "Dijkstra Relaxation, OSPF Cost & Flooding Complexity",
+              "latex": "$$d[v] \\leftarrow \\min\\!\\bigl(d[v],\\; d[u] + w(u, v)\\bigr), \\qquad \\text{OSPF Cost} = \\max\\!\\left(1,\\; \\left\\lfloor \\frac{\\text{RefBW}}{\\text{LinkBW}} \\right\\rfloor\\right)$$",
+              "meaning": "Dijkstra permanently locks the closest unvisited node $u$ and relaxes its outgoing edges ($w \\ge 0$), while OSPF assigns lower costs to faster links using a reference bandwidth (default 100 Mbps).",
+              "variables": [
+                {
+                  "symbol": "$d[u], w(u,v)$",
+                  "meaning": "Shortest known distance to settled node $u$, and non-negative link cost $(u, v)$"
+                },
+                {
+                  "symbol": "$\\text{RefBW}$",
+                  "meaning": "OSPF reference bandwidth (default $10^8\\text{ bps} = 100\\text{ Mbps}$; raised for 1G/10G networks)"
+                },
+                {
+                  "symbol": "$\\text{Complexity}$",
+                  "meaning": "$O(V^2)$ with array; $O((V + E)\\log V)$ with a binary min-heap"
+                }
+              ],
+              "tip": "OSPF runs **directly over IP (protocol 89)** — NOT TCP and NOT UDP! It handles reliability itself using explicit LSAs, ACKs, and periodic refreshes (~30 min)."
+            },
+            {
+              "type": "example",
+              "title": "Example 20.1 — Full 6-Node Dijkstra SPF Trace & OSPF Cost Trap",
+              "problem": "(a) Run Dijkstra's algorithm from source `A` on the undirected graph: `A-B:4, A-C:2, B-C:1, B-D:5, C-D:8, C-E:10, D-E:2, D-F:6, E-F:3`. Give the exact settle order, shortest distances, and shortest path `A → F`. (b) With default OSPF `RefBW = 100 Mbps`, compute costs for 10 Mbps Ethernet, T1 (1.544 Mbps), 100 Mbps Fast Ethernet, and 1 Gbps Gigabit Ethernet.",
+              "walkthrough": [
+                "(a) Init: `dist = {A:0, B:∞, C:∞, D:∞, E:∞, F:∞}`.",
+                "1. Settle **`A(0)`**: relax `B → 4`, `C → 2`.",
+                "2. Settle **`C(2)`**: relax `B → min(4, 2+1) =` **`3`** (via `C`), `D → 10` (via `C`), `E → 12` (via `C`).",
+                "3. Settle **`B(3)`**: relax `D → min(10, 3+5) =` **`8`** (via `B`); `C` already settled.",
+                "4. Settle **`D(8)`**: relax `E → min(12, 8+2) =` **`10`** (via `D`), `F → 14` (via `D`).",
+                "5. Settle **`E(10)`**: relax `F → min(14, 10+3) =` **`13`** (via `E`).",
+                "6. Settle **`F(13)`**: done! Trace parent pointers back from `F`: **`A → C → B → D → E → F`** (total $2+1+5+2+3 = \\mathbf{13}$!).",
+                "(b) Costs ($\\max(1, \\lfloor 10^8/\\text{BW} \\rfloor)$): 10 Mbps $\\to$ **`10`**; T1 (1.544 Mbps) $\\to$ **`64`**; 100 Mbps $\\to$ **`1`**; 1 Gbps $\\to$ $\\lfloor 0.1 \\rfloor$ clamped to **`1`**! (Classic OSPF trap: unless admins raise `RefBW`, 100 Mbps and 1 Gbps tie at cost 1!)"
+              ],
+              "answer": "(a) Order: **`A(0), C(2), B(3), D(8), E(10), F(13)`**; path `A→C→B→D→E→F`. (b) Costs: **10, 64, 1, 1**.",
+              "takeaway": "Notice the sneaky shortest path `A→C→B→D→E→F` uses **5 hops** to beat the direct 3-hop `A→C→D→F` (`16`) — shortest-cost beats fewest-hops every time!"
+            },
+            {
+              "type": "explain",
+              "heading": "Inter-domain routing: BGP Path Vector (why AS_PATH beats hop count)",
+              "body": "Inside one company (Intra-AS), RIP and OSPF minimize delay or hops. Between **different ISPs and organizations (Autonomous Systems, AS)**, no single metric makes sense — one ISP uses hop count, another uses bandwidth, and rival companies refuse to carry each other's transit traffic for free! **BGP (Border Gateway Protocol)** solves this over **TCP port 179** (reliable long-lived peering sessions!).\n\nBGP uses **Path Vector** routing (Forouzan pp. 674–677): every route advertisement lists the complete **`AS_PATH`** (e.g., `AS4 → AS2 → AS1`). When a router receives an update, it checks one instant rule: *'Is my own AS number already inside `AS_PATH`?'* If yes, **drop it immediately** — instant loop prevention even across 100,000+ networks!\n\nTwo peering flavors matter: **eBGP** swaps reachability between *different* ASes, while **iBGP** distributes those external routes internally across routers inside the *same* AS. Remember BGP's practical decision priority: **Local Preference** (business policy!) beats **shortest `AS_PATH`**, which beats **closest egress router (hot-potato routing)**!"
+            },
+            {
+              "type": "table",
+              "heading": "RIP vs OSPF vs BGP — Architecture & Scaling Matrix",
+              "headers": [
+                "Feature",
+                "RIP (DV)",
+                "OSPF (LS)",
+                "BGP (Path Vector)"
+              ],
+              "rows": [
+                [
+                  "Scope",
+                  "Intra-AS (small)",
+                  "Intra-AS (large, multi-area)",
+                  "Inter-AS (global Internet)"
+                ],
+                [
+                  "Transport",
+                  "UDP port **520**",
+                  "Raw IP proto **89**",
+                  "TCP port **179**"
+                ],
+                [
+                  "Loop Prevention",
+                  "Max 15 + Split Horizon (2-node only)",
+                  "Global LSDB + Dijkstra SPF",
+                  "**`AS_PATH`** contains-self check"
+                ],
+                [
+                  "What Gets Sent?",
+                  "Full distance table to neighbors",
+                  "Small LSA updates flooded to area",
+                  "Incremental route + `AS_PATH` attributes"
+                ],
+                [
+                  "Primary Metric",
+                  "Hop count ($\\infty = 16$)",
+                  "Bandwidth cost ($\\text{RefBW}/\\text{BW}$)",
+                  "Policy (`LocalPref`) then `AS_PATH` len"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 20.2 — BGP AS_PATH Loop Rejection & Policy Tie-Break",
+              "problem": "AS `100` receives three BGP advertisements for prefix `203.0.113.0/24`: (i) `AS_PATH = [200, 100, 400]` (LocalPref 150), (ii) `AS_PATH = [300, 500, 400]` (LocalPref 100), and (iii) `AS_PATH = [600, 400]` (LocalPref 80, paid transit link). Which route does AS `100` reject, and which route does it install — and why?",
+              "walkthrough": [
+                "Step 1 — **Loop check FIRST**: route (i) contains AS `100` inside `[200, 100, 400]`! Regardless of its high `LocalPref = 150`, AS `100` **immediately discards route (i)** to prevent an inter-AS routing loop.",
+                "Step 2 — **Policy beats path length**: between valid routes (ii) (`LocalPref 100`, 3 AS hops) and (iii) (`LocalPref 80`, 2 AS hops), BGP picks **highest `LocalPref`** first!",
+                "So AS `100` installs **route (ii)** (`[300, 500, 400]`) — willingly taking an extra AS hop to respect business policy (e.g., free peering instead of paid transit!)."
+              ],
+              "answer": "Rejects **(i)** (loop: contains `100`); installs **(ii)** (`LocalPref 100` beats shorter `AS_PATH` with `LocalPref 80`).",
+              "takeaway": "In BGP, **loop prevention** rejects self-containing paths first, and **economic policy (`LocalPref`)** always outranks shortest `AS_PATH`!"
+            },
+            {
+              "type": "callout",
+              "label": "Key Idea",
+              "body": "OSPF **Area 0** is mandatory in multi-area designs: every non-backbone area must connect to Area 0 (physically or via a **virtual link**), so inter-area traffic never bounces between two non-zero areas directly — avoiding inter-area routing loops!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(a) In an undirected graph `S-A:2, S-B:6, A-B:1, A-C:4, B-C:2`, run Dijkstra from `S` and give the exact settle order and shortest distance to `C`. (b) Which protocol (RIP, OSPF, or BGP) runs over raw IP protocol 89, which uses TCP 179, and which uses a **Designated Router (DR)** on broadcast LANs?",
+              "hint": "Relax `B` via `A` (`2+1=3 < 6`) before settling `B`!",
+              "solution": "(a) Settle **`S(0)`** (`A=2, B=6`). Settle **`A(2)`** (`B=min(6, 2+1)=3, C=6`). Settle **`B(3)`** (`C=min(6, 3+2)=5`). Settle **`C(5)`**. Order: **`S(0), A(2), B(3), C(5)`**; distance to `C` = **`5`** (via `S→A→B→C`).\n(b) IP proto 89 = **OSPF**; TCP 179 = **BGP**; Designated Router (DR) = **OSPF**."
+            }
+          ],
+          "how_gate_asks_it": "Expect one clean Dijkstra settle-order trace (checking whether you relax shorter indirect paths properly), OSPF vs RIP vs BGP transport/metric matching (`IP 89 / UDP 520 / TCP 179`), OSPF Area 0 / DR trivia, and BGP `AS_PATH` loop-detection or hot-potato routing MCQs."
+        },
+        {
+          "topic_id": "cn_app_layer_http_dns_mail_sockets",
+          "number": "21",
+          "title": "Application Layer Deep Dive: HTTP RTTs, DNS, SMTP/POP3/IMAP & Socket APIs",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "HTTP/1.0 vs 1.1 Persistent/Pipelined RTTs + T_t, Proxy Caching, DNS Iterative vs Recursive, SMTP/MIME/POP3/IMAP, FTP, POSIX Sockets",
+          "textbook_ref": "Forouzan 4th Ed, Ch. 25.5-25.7 (pp. 806-811), Ch. 26.2-26.3 (pp. 824-844), Ch. 27.3 (pp. 861-868)",
+          "big_idea": "Application protocols sit directly on TCP or UDP sockets: HTTP slashes web latency by reusing one TCP connection across objects, DNS splits name lookups across a cached hierarchy, email pairs push (`SMTP`) with pull (`POP3/IMAP`), and POSIX sockets wire your program to the OS transport stack.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "HTTP/1.0 vs HTTP/1.1 — exact RTT + transmission time math!",
+              "body": "Web pages contain 1 small **base HTML** file referencing $N$ embedded images/scripts. In **non-persistent HTTP/1.0**, every single object needs a brand-new TCP connection (`1 RTT` handshake + `1 RTT` request/response + $T_t$ to stream the file!). Opening $k$ parallel connections fetches images in $\\lceil N / k \\rceil$ batches (after fetching HTML first, since the browser doesn't know image URLs until HTML arrives!).\n\n**Persistent HTTP/1.1** keeps **one** TCP pipe open: after the base HTML (`2 RTT + T_t,html`), **non-pipelined** mode sends one image GET, waits `1 RTT + T_t,img`, then sends the next. **Pipelined** mode fires all $N$ image GETs back-to-back without waiting — paying only **`1 RTT`** for all $N$ requests plus their summed transmission times!\n\nAlso remember **HTTP proxy caching** (reduces Internet load; average delay $= h \\cdot T_{\\text{LAN}} + (1 - h)(T_{\\text{LAN}} + T_{\\text{Internet}})$), **conditional GET** (`If-Modified-Since` $\\to$ `304 Not Modified` saves re-sending unchanged files!), and **cookies** (add state on top of stateless HTTP!)."
+            },
+            {
+              "type": "formula",
+              "title": "HTTP Total Page-Load Time (Including File Transmission Time!)",
+              "latex": "$$\\begin{aligned} T_{\\text{NP, serial}} &= (2\\text{RTT} + T_{t,h}) + N(2\\text{RTT} + T_{t,i}) & T_{\\text{P, non-pipe}} &= (2\\text{RTT} + T_{t,h}) + N(\\text{RTT} + T_{t,i}) \\\\ T_{\\text{NP, }k\\text{ par}} &= (2\\text{RTT} + T_{t,h}) + \\left\\lceil\\tfrac{N}{k}\\right\\rceil(2\\text{RTT} + T_{t,i}) & T_{\\text{P, pipe}} &= (2\\text{RTT} + T_{t,h}) + (\\text{RTT} + N T_{t,i}) \\end{aligned}$$",
+              "meaning": "Reusing a persistent TCP connection saves `1 RTT` handshake per object; pipelining collapses all $N$ sequential image round trips into a single shared RTT (leaving only the raw streaming times $N T_{t,i}$).",
+              "variables": [
+                {
+                  "symbol": "$N, k$",
+                  "meaning": "Number of embedded objects and parallel TCP connections ($k \\ge 1$)"
+                },
+                {
+                  "symbol": "$T_{t,h}, T_{t,i}$",
+                  "meaning": "Transmission time $L / B$ of the base HTML and each object (set to 0 if question ignores file sizes)"
+                }
+              ],
+              "tip": "Check two phrasing subtleties: (1) if the TCP connection is **already open**, subtract 1 RTT from base HTML; (2) for `NP, k parallel`, if a question allows **no** extra sharing of bandwidth, divide $B$ by $k$ (making each batch's $T_t$ take $k\\times$ longer, unless ignored!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 21.1 — HTTP Page Load WITH File Sizes + Proxy Cache Hit Rate",
+              "problem": "(a) A browser loads a `10 KB` HTML file plus **8 images** of `25 KB` each (use `1 KB = 1000 B`) over a `10 Mbps` link with `RTT = 50 ms` (ignore DNS and parallel bandwidth splitting). Compare total time for all 4 HTTP variants. (b) An office proxy server caches pages with hit rate $h = 0.4$; LAN delay $= 2\\text{ ms}$, Internet RTT delay $= 80\\text{ ms}$. Find average delay per request.",
+              "walkthrough": [
+                "(a) Compute transmission times: $T_{t,h} = (10{,}000 \\times 8) / 10^7 = \\mathbf{8\\text{ ms}}$; $T_{t,i} = (25{,}000 \\times 8) / 10^7 = \\mathbf{20\\text{ ms}}$. Base HTML takes $2(50) + 8 = \\mathbf{108\\text{ ms}}$.",
+                "• **Non-persistent serial**: $108 + 8 \\times (100 + 20) = 108 + 960 = \\mathbf{1068\\text{ ms}}$.",
+                "• **Non-persistent, $k = 4$ parallel**: $\\lceil 8/4 \\rceil = 2$ batches $\\implies 108 + 2 \\times 120 = \\mathbf{348\\text{ ms}}$.",
+                "• **Persistent, non-pipelined**: $108 + 8 \\times (50 + 20) = 108 + 560 = \\mathbf{668\\text{ ms}}$.",
+                "• **Persistent, pipelined**: $108 + (50 + 8 \\times 20) = 108 + 210 = \\mathbf{318\\text{ ms}}$!",
+                "(b) Proxy average delay $= 0.4(2) + 0.6(2 + 80) = 0.8 + 49.2 = \\mathbf{50.0\\text{ ms}}$ (cuts average latency from 82 ms down to 50 ms!)."
+              ],
+              "answer": "(a) NP serial **`1068 ms`**, NP $k=4$ **`348 ms`**, P non-pipe **`668 ms`**, P pipe **`318 ms`**. (b) Proxy avg = **`50.0 ms`**.",
+              "takeaway": "Notice how **pipelining saves RTTs, NOT transmission times** — you still have to stream all $8 \\times 20 = 160\\text{ ms}$ of image bytes across the wire!"
+            },
+            {
+              "type": "explain",
+              "heading": "DNS iterative vs recursive, Resource Records & Mail / FTP / MIME",
+              "body": "**DNS** (UDP 53; TCP 53 for zone transfers or replies $> 512\\text{ B}$) translates domain names through a tree: **Local resolver → Root → TLD (`.com`, `.in`) → Authoritative server** (Forouzan pp. 806–811). In **recursive** resolution, each server asks the next server on your behalf and returns the final answer (heavy load on Root!). In **iterative** resolution, each server hands back a *referral* ('try asking this TLD IP next'), so the local DNS does the hopping! Cached records carry a **TTL** so stale IP mappings expire cleanly.\n\nMemorize the 6 classic DNS record types: **`A`** (name → IPv4), **`AAAA`** (IPv6), **`CNAME`** (alias → canonical name), **`NS`** (authoritative name server), **`MX`** (mail server + priority), and **`PTR`** (reverse IP → name using `in-addr.arpa`).\n\nFor **Email**: **SMTP (TCP 25)** is strictly a **push** protocol carrying **7-bit ASCII**; attachments (images/PDFs) are encoded by **MIME Base64** (turns every 3 binary bytes = 24 bits into 4 printable ASCII bytes — a **$+33.33\\%$ size expansion**, $\\times 4/3$!). Receivers **pull** mail with **POP3 (TCP 110)** (simple download-and-delete, no server folders) or **IMAP (TCP 143)** (partial download, search, and synced server folders). **FTP** keeps **control on TCP 21** (persistent) and opens a **separate data connection on TCP 20** (active mode, non-persistent) for each file!"
+            },
+            {
+              "type": "table",
+              "heading": "Core Application Layer Protocols & Socket API Comparison",
+              "headers": [
+                "Protocol / Layer",
+                "Transport & Port",
+                "Style / Direction",
+                "Signature GATE Detail"
+              ],
+              "rows": [
+                [
+                  "**HTTP / HTTPS**",
+                  "TCP **80** / **443**",
+                  "Stateless pull (req/resp)",
+                  "`304` conditional GET, cookies, persistent 1.1"
+                ],
+                [
+                  "**DNS**",
+                  "UDP **53** (TCP 53 zone)",
+                  "Iterative / Recursive",
+                  "TTL caching; `A, AAAA, CNAME, NS, MX, PTR`"
+                ],
+                [
+                  "**SMTP**",
+                  "TCP **25**",
+                  "**Push** (client → srv)",
+                  "7-bit ASCII; replies `220/250/354`; **MIME Base64 (+33%)**"
+                ],
+                [
+                  "**POP3 / IMAP**",
+                  "TCP **110** / **143**",
+                  "**Pull** (srv → client)",
+                  "POP3 stateless download; IMAP keeps server folders"
+                ],
+                [
+                  "**FTP**",
+                  "TCP **21** ctrl, **20** data",
+                  "Out-of-band control",
+                  "Control stays open; new TCP 20 per file transfer"
+                ],
+                [
+                  "**TELNET / SSH**",
+                  "TCP **23** / **22**",
+                  "Remote login",
+                  "TELNET plaintext; SSH encrypted"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "label": "POSIX Socket Calls — Exact Server/Client Order & fd Semantics",
+              "code": "/* TCP Server: */\nint lfd = socket(AF_INET, SOCK_STREAM, 0);     /* create listening socket */\nbind(lfd, &addr, sizeof(addr));                /* attach (IP, port) */\nlisten(lfd, backlog);                          /* mark passive; queue pending SYNs */\nint cfd = accept(lfd, &cli, &len);             /* BLOCKS; returns BRAND-NEW fd! */\nread(cfd, buf, n); write(cfd, resp, m);        /* exchange byte stream on cfd */\nclose(cfd);                                    /* close client; lfd keeps accepting! */\n\n/* UDP Server: socket() -> bind() -> recvfrom() / sendto() -> close() */\n/* (No listen(), no accept(), no connect() needed for connectionless UDP!) */"
+            },
+            {
+              "type": "example",
+              "title": "Example 21.2 — DNS Message Count, MIME Expansion & Server Sockets",
+              "problem": "(a) A user sends a **3 MB** binary PDF email attachment using SMTP with MIME Base64 encoding — how large is the encoded attachment? (b) A host queries an uncached name going `Host → Local DNS → Root → TLD → Auth`. Compare message counts (queries + replies) for iterative (between Local and servers) vs fully recursive resolution. (c) A web server accepts **50 simultaneous TCP clients** on port 80: how many sockets exist on the server, and do all 50 share server port 80?",
+              "walkthrough": [
+                "(a) Base64 encodes 3 raw bytes (24 bits) as 4 ASCII characters (32 bits) — expanding size by $4/3$: $3\\text{ MB} \\times \\frac{4}{3} = \\mathbf{4.0\\text{ MB}}$ (**$+33.33\\%$** overhead, ignoring line-break CRLFs!).",
+                "(b) Both styles pass **4 query-reply pairs = 8 total DNS messages** (`H↔L`, `L↔Root`, `L↔TLD`, `L↔Auth` in iterative; `H↔L`, `L↔Root`, `Root↔TLD`, `TLD↔Auth` in recursive). Difference is **who bears the work**: recursive shifts referral tracking up to Root/TLD (which real Root servers refuse!).",
+                "(c) Server holds **1 listening socket + 50 connected sockets = 51 sockets**! All 50 connected sockets share server port `80` — TCP demultiplexes them cleanly via the full **4-tuple `(ClientIP, ClientPort, ServerIP, 80)`**."
+              ],
+              "answer": "(a) **`4.0 MB`** (`+33.33%`); (b) **8 messages** in both (4 hops × 2); (c) **51 sockets**, all using server port **`80`**.",
+              "takeaway": "`accept()` never replaces the listening socket — it clones a fresh connected fd per client so port `80` can juggle thousands of users concurrently!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "A page consists of a `5 KB` HTML file and **6 objects** of `10 KB` each (`1 KB = 1000 B`) over a `2 Mbps` link with `RTT = 60 ms` (ignore DNS and parallel connections). Compute total page-load time for: (a) non-persistent serial HTTP/1.0, (b) persistent non-pipelined HTTP/1.1, and (c) persistent pipelined HTTP/1.1.",
+              "hint": "Compute $T_{t,h} = (5000 \\times 8)/(2 \\times 10^6) = 20\\text{ ms}$ and $T_{t,o} = 40\\text{ ms}$ first, then plug into the 3 formulas!",
+              "solution": "Base HTML: $2(60) + 20 = 140\\text{ ms}$. Each object: $T_{t,o} = 40\\text{ ms}$.\n(a) **Non-persistent serial**: $140 + 6(120 + 40) = 140 + 960 = \\mathbf{1100\\text{ ms}}$.\n(b) **Persistent non-pipelined**: $140 + 6(60 + 40) = 140 + 600 = \\mathbf{740\\text{ ms}}$.\n(c) **Persistent pipelined**: $140 + (60 + 6 \\times 40) = 140 + 300 = \\mathbf{440\\text{ ms}}$."
+            }
+          ],
+          "how_gate_asks_it": "Expect an HTTP RTT calculation (watch for *with* vs *without* transmission times $T_t$ and parallel connections $k$!), a DNS record/caching MCQ (iterative vs recursive, TTL), SMTP push vs POP3/IMAP pull + MIME Base64 `+33%`, and a TCP socket question asking which syscall returns a new fd (`accept()`) or how 1 listening port serves many clients via 4-tuples!"
         }
       ]
     }

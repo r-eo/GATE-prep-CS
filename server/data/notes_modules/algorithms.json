@@ -18,6 +18,14 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "asymptotic_notation_and_growth_rates"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "formal_asymptotic_proofs_and_loop_sums"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "comparing_tricky_growth_functions_stirling"
         }
       ],
       "formulas": [],
@@ -60,6 +68,14 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "recurrence_relations_master_akra_bazzi"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "substitution_proofs_and_subtract_and_conquer"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "recursion_trees_change_of_var_master_gaps_akra_bazzi"
         }
       ],
       "formulas": [
@@ -121,6 +137,10 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "divide_and_conquer_sorts_and_order_stats"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "linear_time_sorts_external_merge_lower_bound"
         }
       ],
       "formulas": [
@@ -194,6 +214,14 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "binary_heaps_and_heap_sort"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "heap_operations_delete_and_counting_heaps"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "d_ary_heaps_kth_bounds_merge_k_heapsort"
         }
       ],
       "formulas": [
@@ -231,6 +259,14 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "hashing_and_collision_resolution"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "hash_functions_universal_hashing_and_chaining"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "open_addressing_probing_theorems_tombstones"
         }
       ],
       "formulas": [],
@@ -272,6 +308,10 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "dynamic_programming"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "classic_dp_patterns_and_max_flow_min_cut"
         }
       ],
       "formulas": [
@@ -362,6 +402,14 @@
         {
           "chapter_id": "algorithms_ch01_algorithms",
           "topic_id": "graph_algorithms_traversal_mst_shortest_paths"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "dfs_timestamps_parenthesis_topo_kosaraju_scc"
+        },
+        {
+          "chapter_id": "algorithms_ch01_algorithms",
+          "topic_id": "mst_proofs_floyd_warshall_and_johnson"
         }
       ],
       "formulas": [

@@ -5979,3 +5979,289 @@ summary:focus-visible {
     max-width: none;
   }
 }
+
+
+/* ==========================================================================
+   Airy Textbook Spacing & Inline Highlighted Formula Boxes (v6.7)
+   ========================================================================== */
+.main-content {
+  padding-bottom: 5.75rem;
+}
+
+.vc-modules-grid {
+  gap: 1.45rem;
+}
+
+.vc-module-card {
+  padding: 1.6rem 1.75rem 1.65rem;
+  gap: 1.05rem;
+}
+
+.vc-reader-sheet {
+  padding: 2.55rem 2.95rem 2.85rem 3.1rem;
+  gap: 2.85rem;
+}
+
+.vc-reader-sheet .nb-section {
+  gap: 1.25rem;
+}
+
+.tb-toc {
+  padding: 1rem 1.2rem;
+  gap: 0.6rem;
+  margin-bottom: 1.55rem;
+}
+
+.tb-topics-stack {
+  gap: 2.25rem;
+}
+
+.tb-topic-summary {
+  padding: 1.35rem 1.85rem;
+}
+
+.tb-topic-body {
+  padding: 1.9rem 2.2rem 2.2rem;
+  gap: 1.65rem;
+}
+
+.tb-big-idea {
+  padding: 1.1rem 1.4rem;
+  font-size: 1.01rem;
+  line-height: 1.7;
+}
+
+.tb-topic-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.tb-textbook-ref {
+  color: #1e3a8a;
+}
+
+.tb-textbook-ref strong,
+.tb-pyq-focus strong {
+  color: var(--ink);
+}
+
+.tb-blocks {
+  gap: 1.85rem;
+}
+
+.tb-explain {
+  gap: 0.65rem;
+}
+
+.tb-block-heading {
+  font-size: 1.09rem;
+  margin-top: 0.25rem;
+}
+
+.tb-prose {
+  font-size: 0.99rem;
+  line-height: 1.86;
+  max-width: 82ch;
+}
+
+.tb-prose .md-p + .md-p {
+  margin-top: 1.05rem;
+}
+
+.tb-prose .md-ul,
+.tb-prose .md-ol {
+  margin: 0.8rem 0 0.8rem 1.5rem;
+  gap: 0.55rem;
+}
+
+.tb-callout {
+  padding: 1.2rem 1.5rem;
+}
+
+.tb-callout-body {
+  font-size: 0.96rem;
+  line-height: 1.76;
+}
+
+/* Highlighted Inline Formula Box */
+.tb-formula-box {
+  padding: 1.4rem 1.65rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fffef7 0%, #f8faff 100%);
+  border: 1.5px solid #93c5fd;
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 6px 18px -10px rgba(37, 99, 235, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.tb-formula-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.tb-formula-badge {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+}
+
+.tb-formula-title {
+  font-size: 1.02rem;
+  font-weight: 750;
+  color: var(--ink);
+}
+
+.tb-formula-math {
+  padding: 1.15rem 1.35rem;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  font-size: 1.08rem;
+  text-align: center;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tb-formula-meaning {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--paper-ink-soft);
+  max-width: 80ch;
+}
+
+.tb-formula-vars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.6rem;
+}
+
+.tb-formula-var {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  background: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.tb-var-sym {
+  font-weight: 700;
+  color: #1e40af;
+  flex-shrink: 0;
+}
+
+.tb-var-desc {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+}
+
+.tb-formula-tip {
+  padding: 0.7rem 0.95rem;
+  background: #eff6ff;
+  border-radius: var(--radius-sm);
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: #1e3a8a;
+}
+
+.tb-example {
+  padding: 1.45rem 1.7rem;
+  gap: 1.05rem;
+}
+
+.tb-example-problem {
+  padding: 1rem 1.25rem;
+  line-height: 1.72;
+}
+
+.tb-example-steps {
+  gap: 0.75rem;
+}
+
+.tb-example-step {
+  padding: 0.78rem 1rem;
+  gap: 0.8rem;
+}
+
+.tb-step-text {
+  line-height: 1.7;
+}
+
+.tb-example-answer {
+  padding: 0.85rem 1.15rem;
+}
+
+.tb-tryit {
+  padding: 1.3rem 1.55rem;
+  gap: 0.85rem;
+}
+
+.tb-gate-bridge {
+  padding: 1.15rem 1.4rem;
+  margin-top: 0.45rem;
+}
+
+.formula-stack {
+  gap: 2.05rem;
+}
+
+.formula-card {
+  padding: 1.85rem 2.1rem;
+  gap: 1.45rem;
+}
+
+.order-checklist {
+  gap: 0.85rem 1.1rem;
+}
+
+.niche-grid,
+.handwritten-grid,
+.examples-grid {
+  gap: 1.35rem;
+}
+
+.traps-stack {
+  gap: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .vc-reader-sheet {
+    padding: 1.35rem 1.15rem 1.75rem;
+    gap: 2rem;
+  }
+
+  .tb-topic-body {
+    padding: 1.25rem 1.05rem 1.4rem;
+    gap: 1.25rem;
+  }
+
+  .tb-formula-box,
+  .tb-example,
+  .tb-tryit {
+    padding: 1.05rem 1rem;
+  }
+}

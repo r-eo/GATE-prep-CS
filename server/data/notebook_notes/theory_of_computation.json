@@ -437,6 +437,27 @@
               "body": "Before touching any machine, lock down three simple words. An **alphabet** $\\Sigma$ is a finite, non-empty set of characters, like $\\{0, 1\\}$ or $\\{a, b\\}$. A **string** $w$ is a finite chain of characters from $\\Sigma$, and its length $|w|$ counts how many characters it holds. The **empty string** $\\epsilon$ has length $0$ (note: Peter Linz's textbook writes $\\lambda$ for the exact same empty string).\n\nPutting a star on $\\Sigma$ gives $\\Sigma^*$, the infinite set of **all** finite strings including $\\epsilon$. Putting a plus gives $\\Sigma^+ = \\Sigma^* \\setminus \\{\\epsilon\\}$, all non-empty strings. A **language** $L$ is simply any subset of $\\Sigma^*$ — think of a language as a 'YES/NO rule' over strings, like 'all binary strings that represent multiples of 3'."
             },
             {
+              "type": "formula",
+              "title": "String Counts & Language Cardinalities",
+              "latex": "$$|\\Sigma^k| = |\\Sigma|^k, \\qquad |\\Sigma^{\\le k}| = \\sum_{i=0}^{k} |\\Sigma|^i = \\frac{|\\Sigma|^{k+1} - 1}{|\\Sigma| - 1} \\quad (|\\Sigma| > 1)$$",
+              "meaning": "Counts exact-length strings and cumulative strings up to length $k$ over a finite alphabet $\\Sigma$, including the empty string $\\epsilon$ (length $0$).",
+              "variables": [
+                {
+                  "symbol": "$|\\Sigma|$",
+                  "meaning": "Number of symbols in the alphabet $\\Sigma$"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Target or maximum string length ($k \\ge 0$)"
+                },
+                {
+                  "symbol": "$\\Sigma^{\\le k}$",
+                  "meaning": "Set of all strings of length $0, 1, \\dots, k$"
+                }
+              ],
+              "tip": "For unary $|\\Sigma| = 1$, the fraction denominator would be $0$ — just use $|\\Sigma^{\\le k}| = k + 1$!"
+            },
+            {
               "type": "callout",
               "label": "Watch Out",
               "body": "Do not confuse $\\emptyset$ (the **empty language**, which contains $0$ strings) with $\\{\\epsilon\\}$ (a language containing **$1$ string**, the empty string). Notice that $\\emptyset^* = \\{\\epsilon\\}$ and $|\\{\\epsilon\\}| = 1$, whereas $|\\emptyset| = 0$."
@@ -524,6 +545,27 @@
               "body": "In timed exams, you can often count minimal DFA states for pattern languages of length $L$ without drawing a single circle. Think about how a mismatch hurts you: if a string must **end in** `101` or **contain** `101`, a wrong bit does not kill you forever — you just slide back to the longest matching prefix of `101`, so you only need states for $0, 1, 2, \\dots, L$ characters matched (**$L + 1$ states**).\n\nBy contrast, if a string must **start with** `101` (or have exact length $|w| = L$, or length $|w| \\le L$), one mistake ruins the string forever. You cannot recover, so you need one extra **dead state** to catch every ruined string (**$L + 2$ states**). Notice why $|w| \\ge L$ needs only $L + 1$ states: once you pass length $L$, you stay accepting forever with no dead state!"
             },
             {
+              "type": "formula",
+              "title": "Pattern DFA Minimal State-Count Rules (Pattern Length L)",
+              "latex": "$$\\text{contains / ends in } p:\\; L + 1, \\qquad \\text{starts with } p \\text{ or } |w| = L \\text{ or } |w| \\le L:\\; L + 2$$",
+              "meaning": "Quickly counts states in a complete minimal DFA for a fixed pattern $p$ of length $L$: recoverable mismatches avoid a dead state, whereas unrecoverable early mismatches add $+1$ dead state.",
+              "variables": [
+                {
+                  "symbol": "$L$",
+                  "meaning": "Length of the fixed pattern $p$ or length threshold ($L \\ge 1$)"
+                },
+                {
+                  "symbol": "$L + 1$",
+                  "meaning": "States for matched prefix lengths $0, 1, \\dots, L$"
+                },
+                {
+                  "symbol": "$+1$ dead state",
+                  "meaning": "Trap state entered once an early mismatch ruins acceptance forever"
+                }
+              ],
+              "tip": "For length $|w| \\ge L$, there is no dead state — so it takes only $L + 1$ states!"
+            },
+            {
               "type": "callout",
               "label": "Analogy",
               "body": "Why does swapping final and non-final states FAIL on an NFA? Imagine an NFA for $w \\in \\{0,1\\}^*$ that accepts `1` via one path and rejects `1` via a second path. It accepts `1` (one good path exists). If you flip $F$, the old rejecting path now becomes accepting — so the flipped machine STILL accepts `1`! Always convert to a **complete DFA** before flipping $F$."
@@ -548,11 +590,316 @@
               "solution": "**4 states.**\n1. $q_0$ (start, non-accept): nothing read yet. On `a` go to $q_a$; on `b` go to $q_{\\text{dead}}$.\n2. $q_{\\text{dead}}$ (non-accept): started with `b`, loops on `a, b` forever.\n3. $q_a$ (non-accept): started with `a`, last symbol was `a`. On `a` stay in $q_a$; on `b` go to $q_b$.\n4. $q_b$ (accept): started with `a`, last symbol was `b`. On `a` go to $q_a$; on `b` stay in $q_b$.\nAll 4 states are reachable and pairwise distinguishable, so 4 is strictly minimum."
             }
           ],
-          "how_gate_asks_it": "GATE frequently hands you a word description like 'binary strings divisible by $k$ and ending in $1$' or asks for the exact minimum DFA state count (often as an NAT question where off-by-one kills your mark!). Always check three details: Is $\\epsilon$ included or excluded? Do you need a dead state? And if you build a product DFA of size $m \\times n$, do any two states actually merge?"
+          "how_gate_asks_it": "GATE frequently hands you a word description like 'binary strings divisible by $k$ and ending in $1$' or asks for the exact minimum DFA state count (often as an NAT question where off-by-one kills your mark!). Always check three details: Is $\\epsilon$ included or excluded? Do you need a dead state? And if you build a product DFA of size $m \\times n$, do any two states actually merge?",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.1 (Deterministic Finite Accepters), pp. 36-46; Ch. 2.2 (Nondeterministic Finite Accepters), pp. 47-54 (standard Ch. 1.2 string notation)"
+        },
+        {
+          "topic_id": "language_operations_mealy_moore",
+          "number": "2",
+          "title": "Language Operations (Star, Reversal, Quotient) & Mealy/Moore Machines",
+          "difficulty": "Foundational",
+          "est_minutes": 15,
+          "pyq_focus": "Language Operations, Quotient, Reversal, Mealy Machine, Moore Machine, Finite State Machines",
+          "textbook_ref": "Linz 3rd Ed, Ch. 4.1 (Closure under Other Operations: Reversal & Right Quotient), pp. 103-110; Mealy/Moore FSMs (standard GATE supplement)",
+          "big_idea": "Languages combine like algebraic sets — concatenating, reversing, starring, and dividing them with quotients — while Mealy and Moore machines extend finite automata from silent YES/NO voters into real-time transducers that print an output symbol at every step.",
+          "how_gate_asks_it": "Expect two clean scoring styles: (1) tricky edge cases in set operations like $\\emptyset^* = \\{\\epsilon\\}$, $L^+ = L^* \\iff \\epsilon \\in L$, or right quotient $L_1 / L_2$ (including DFA state relabeling!), and (2) Mealy-vs-Moore output length ($n$ vs $n+1$) or exact state count after converting a Mealy machine into an equivalent Moore machine.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Combining languages: concatenation, star, plus, reversal & quotient",
+              "body": "Treating languages as sets of strings lets us build complex patterns out of tiny pieces. **Concatenation** $L_1 L_2 = \\{xy : x \\in L_1, y \\in L_2\\}$ glues every string of $L_1$ in front of every string of $L_2$ — so $|L_1 L_2| \\le |L_1| \\cdot |L_2|$ (strictly less whenever two different splits spell the same string!). Notice also that $L \\emptyset = \\emptyset L = \\emptyset$, while $L \\{\\epsilon\\} = \\{\\epsilon\\} L = L$.\n\n**Kleene star** $L^* = \\bigcup_{i=0}^{\\infty} L^i$ allows zero or more copies (always includes $\\epsilon$), whereas **positive closure** $L^+ = \\bigcup_{i=1}^{\\infty} L^i$ allows one or more copies. Watch the classic edge case: $L^+ = L^*$ holds **if and only if $\\epsilon \\in L$**! Also, **reversal** $L^R = \\{w^R : w \\in L\\}$ flips every string backwards and swaps concatenation order: $(L_1 L_2)^R = L_2^R L_1^R$.\n\nThe **right quotient** $L_1 / L_2$ strips off a matching suffix belonging to $L_2$ and keeps whatever prefix remains. As Linz proves (Ch. 4.1, pp. 105-107), to build a DFA for $L_1 / L_2$ from a DFA $M_1$ for $L_1$, keep all transitions unchanged and simply mark state $q$ as **accepting** if *some* string $y \\in L_2$ walks from $q$ into $F_1$!"
+            },
+            {
+              "type": "formula",
+              "title": "Core Language Operations (Concatenation, Closure, Reversal & Quotient)",
+              "latex": "$$L_1 / L_2 = \\{x \\in \\Sigma^* : \\exists y \\in L_2,\\; xy \\in L_1\\}, \\qquad L_2 \\backslash L_1 = \\{y \\in \\Sigma^* : \\exists x \\in L_2,\\; xy \\in L_1\\}, \\qquad (L_1 L_2)^R = L_2^R L_1^R$$",
+              "meaning": "Right quotient trims valid suffixes in $L_2$ from the right end of strings in $L_1$; left quotient trims valid prefixes from the left end; reversal flips both characters and factor order.",
+              "variables": [
+                {
+                  "symbol": "$L_1, L_2$",
+                  "meaning": "Input languages over alphabet $\\Sigma$"
+                },
+                {
+                  "symbol": "$x, y$",
+                  "meaning": "Prefix and suffix strings with $xy \\in L_1$"
+                },
+                {
+                  "symbol": "$L^+, L^*$",
+                  "meaning": "Positive closure ($i \\ge 1$) and Kleene closure ($i \\ge 0$, where $L^0 = \\{\\epsilon\\}$)"
+                }
+              ],
+              "tip": "If $L_1$ is regular, $L_1 / A$ is STILL regular for ANY language $A$ — even a non-RE one!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.1 — Evaluating Concatenation, Reversal & Quotients",
+              "problem": "Let $L_1 = \\{a, ab\\}$ and $L_2 = \\{b, ba\\}$. Compute: (a) $L_1 L_2$, (b) $(L_1 L_2)^R$ and confirm $L_2^R L_1^R$, (c) right quotient $L_1 L_2 / \\{ba\\}$, and (d) left quotient $\\{a\\} \\backslash L_1$.",
+              "walkthrough": [
+                "For (a), pair every string in $L_1$ with every string in $L_2$: $a \\cdot b = ab$, $a \\cdot ba = aba$, $ab \\cdot b = abb$, $ab \\cdot ba = abba$. All 4 are distinct, so $L_1 L_2 = \\{ab, aba, abb, abba\\}$.",
+                "For (b), reverse each string in $L_1 L_2$: $\\{ba, aba, bba, abba\\}$. Check $L_2^R L_1^R = \\{b, ab\\}\\{a, ba\\} = \\{ba, bba, aba, abba\\}$ — identical!",
+                "For (c), pick strings in $L_1 L_2$ that **end in `ba`** and chop off `ba`: `aba` gives `a`, and `abba` gives `ab` (`ab` and `abb` do not end in `ba`). Result: $\\{a, ab\\}$.",
+                "For (d), pick strings in $L_1 = \\{a, ab\\}$ that **start with `a`** and chop off `a`: `a` leaves $\\epsilon$, and `ab` leaves `b`, so $\\{a\\} \\backslash L_1 = \\{\\epsilon, b\\}$! (Notice $\\{a\\} \\backslash \\{a\\} = \\{\\epsilon\\}$, never $\\emptyset$!)"
+              ],
+              "answer": "(a) $\\{ab, aba, abb, abba\\}$; (b) $\\{aba, abba, ba, bba\\}$; (c) $\\{a, ab\\}$; (d) $\\{\\epsilon, b\\}$.",
+              "takeaway": "Watch the $\\epsilon$ edge case in quotient: when $x$ itself is in $L_2$ and $x \\in L_1$, chopping $x$ off leaves $\\epsilon$ (so $\\epsilon \\in L_1 / L_2$)! Similarly, $L_1 / \\emptyset = \\emptyset$ because no $y \\in \\emptyset$ exists."
+            },
+            {
+              "type": "explain",
+              "heading": "Mealy vs Moore machines: finite-state transducers",
+              "body": "DFAs only say YES or NO at the very end of a string. **Finite State Machines with output (transducers)** print an output symbol from an output alphabet $\\Delta$ as they scan input symbols — making them ideal for hardware sequence detectors, binary adders, and parity generators.\n\nIn a **Moore machine**, the output depends **only on the current state**: $\\lambda: Q \\to \\Delta$. Because the machine prints the start state's output *before* reading the first input symbol, an input string of length $n$ always produces an output string of length **$n + 1$**! In a **Mealy machine**, the output depends on **both the current state and the input symbol**: $\\lambda: Q \\times \\Sigma \\to \\Delta$, so it prints one symbol per transition and produces output length **$n$**."
+            },
+            {
+              "type": "table",
+              "heading": "Mealy vs Moore Machines — Head-to-Head",
+              "headers": [
+                "Property",
+                "Moore Machine",
+                "Mealy Machine"
+              ],
+              "rows": [
+                [
+                  "Output function $\\lambda$",
+                  "$\\lambda: Q \\to \\Delta$ (on state)",
+                  "$\\lambda: Q \\times \\Sigma \\to \\Delta$ (on transition)"
+                ],
+                [
+                  "Output length for $|w| = n$",
+                  "$n + 1$ (includes initial output)",
+                  "$n$ (one per input symbol)"
+                ],
+                [
+                  "Delay / reaction timing",
+                  "Synchronous (1 clock step later)",
+                  "Immediate (reacts on the input edge)"
+                ],
+                [
+                  "State count (typically)",
+                  "Equal or MORE states",
+                  "Equal or FEWER states (more compact)"
+                ],
+                [
+                  "Equivalence (ignoring init char)",
+                  "Same power as Mealy!",
+                  "Same power as Moore!"
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "title": "Mealy ↔ Moore Conversion State Bounds",
+              "latex": "$$|Q_{\\text{Mealy}}| = |Q_{\\text{Moore}}| \\quad (\\text{Moore} \\to \\text{Mealy}), \\qquad |Q_{\\text{Moore}}| \\le |Q_{\\text{Mealy}}| \\cdot |\\Delta| \\quad (\\text{Mealy} \\to \\text{Moore})$$",
+              "meaning": "Converting Moore to Mealy simply pushes each state's output label onto its incoming edges (same state count). Converting Mealy to Moore splits any state reached with different outputs into separate `(state, output)` pairs.",
+              "variables": [
+                {
+                  "symbol": "$|Q_{\\text{Mealy}}|$",
+                  "meaning": "Number of states in the Mealy machine"
+                },
+                {
+                  "symbol": "$|Q_{\\text{Moore}}|$",
+                  "meaning": "Number of states in the equivalent Moore machine"
+                },
+                {
+                  "symbol": "$|\\Delta|$",
+                  "meaning": "Size of the output alphabet (e.g., $2$ for binary output $\\{0, 1\\}$)"
+                }
+              ],
+              "tip": "Only keep **reachable** `(state, output)` pairs — if a state always receives the same output on all incoming arrows, it does NOT split!"
+            },
+            {
+              "type": "example",
+              "title": "Example 2.2 — Overlapping '101' Mealy Detector → Equivalent Moore Machine",
+              "problem": "A 3-state **Mealy** machine outputs `1` whenever the input ends in `101` (overlapping allowed) and `0` otherwise: $q_0 \\xrightarrow{0/0} q_0,\\; q_0 \\xrightarrow{1/0} q_1$; $q_1 \\xrightarrow{0/0} q_2,\\; q_1 \\xrightarrow{1/0} q_1$; $q_2 \\xrightarrow{0/0} q_0,\\; q_2 \\xrightarrow{1/1} q_1$. (a) Trace input `110101`. (b) Convert it to an equivalent **Moore** machine and give its state count and output on `110101`.",
+              "walkthrough": [
+                "For (a), trace `(state) --input/output--> (next)` on `110101`: $q_0 \\xrightarrow{1/0} q_1 \\xrightarrow{1/0} q_1 \\xrightarrow{0/0} q_2 \\xrightarrow{1/1} q_1 \\xrightarrow{0/0} q_2 \\xrightarrow{1/1} q_1$. Collecting edge outputs gives **`000101`** (length $6 = |w|$). Notice both occurrences of `101` (ending at positions 4 and 6) fire!",
+                "For (b), inspect the incoming outputs of each state in the Mealy machine: $q_0$ only ever receives output `0` $\\to$ 1 Moore state $(q_0, 0)$. State $q_2$ only ever receives output `0` $\\to$ 1 Moore state $(q_2, 0)$.",
+                "State $q_1$ receives output `0` (from $q_0$ on `1` and $q_1$ on `1`) **AND** output `1` (from $q_2$ on `1`)! So $q_1$ **splits** into two Moore states: $(q_1, 0)$ and $(q_1, 1)$ — both share the exact same outgoing transitions (`0` $\\to (q_2, 0)$, `1` $\\to (q_1, 0)$)!",
+                "Total reachable Moore states = **$4$** (strictly under the worst-case bound $3 \\times 2 = 6$). Starting at $(q_0, 0)$ (prints initial `0`), trace `110101`: $(q_0,0) \\xrightarrow{1} (q_1,0) \\xrightarrow{1} (q_1,0) \\xrightarrow{0} (q_2,0) \\xrightarrow{1} (q_1,1) \\xrightarrow{0} (q_2,0) \\xrightarrow{1} (q_1,1)$. Output = **`0000101`** (length $7 = |w| + 1$, matching the Mealy output after the leading `0`!)."
+              ],
+              "answer": "(a) Mealy output: **`000101`**; (b) **`4` Moore states**, Moore output: **`0000101`**.",
+              "takeaway": "To convert Mealy $\\to$ Moore cleanly without drawing useless copies, only split the states that actually have **two or more distinct outputs** on their incoming arrows!"
+            },
+            {
+              "type": "callout",
+              "label": "Watch Out",
+              "body": "Don't forget the **initial state output** trap when converting Mealy $\\to$ Moore! If $q_0$ happens to receive output `1` on some incoming arrow AND you want initial output `0` (or vice versa), make sure the start state matches your convention — and remember Mealy and Moore are equivalent *up to that single leading output symbol*."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Consider a 2-state Mealy machine over $\\Sigma = \\{0, 1\\}$, $\\Delta = \\{a, b\\}$ with start $q_0$: $q_0 \\xrightarrow{0/a} q_0,\\; q_0 \\xrightarrow{1/b} q_1$; $q_1 \\xrightarrow{0/b} q_0,\\; q_1 \\xrightarrow{1/a} q_1$. How many reachable states does its equivalent Moore machine have (with start state $(q_0, a)$), and what is the Mealy output on `1011`?",
+              "hint": "Check which outputs land on $q_0$ and which outputs land on $q_1$! Does either state receive both `a` and `b`?",
+              "solution": "**4 Moore states.** State $q_0$ receives output `a` (from $q_0$ on `0`) AND output `b` (from $q_1$ on `0`), so it splits into $(q_0, a)$ and $(q_0, b)$. State $q_1$ receives output `b` (from $q_0$ on `1`) AND output `a` (from $q_1$ on `1`), so it splits into $(q_1, a)$ and $(q_1, b)$. All 4 states are reachable (hits the upper bound $2 \\times 2 = 4$!). Mealy trace on `1011`: $q_0 \\xrightarrow{1/b} q_1 \\xrightarrow{0/b} q_0 \\xrightarrow{1/b} q_1 \\xrightarrow{1/a} q_1 \\implies$ output **`bbba`**."
+            }
+          ]
+        },
+        {
+          "topic_id": "product_automata_divisibility_counting",
+          "number": "3",
+          "title": "Product Automata, Divisibility DFAs & Counting Minimal States",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Product Automaton, Minimal State Automata, Divisibility DFA, Number of States, Finite Automata",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.1 (Languages and DFAs), pp. 38-46; Ch. 4.1 (Closure under Union, Intersection & Difference), pp. 100-103",
+          "big_idea": "To check two independent properties at the same time — like 'even number of 0s' AND '1s divisible by 3' — run both DFAs side-by-side inside a single product machine of paired states, then prune unreachable pairs and watch out for even divisors in binary where states secretly collapse!",
+          "how_gate_asks_it": "GATE LOVES asking for the exact minimum DFA state count for combined conditions ('divisible by $k$ and $m$', 'divisible by $12$', 'LSB-first mod $3$', or '$k$-th symbol from start vs end'). Most marks are lost on two traps: assuming binary mod-$k$ always needs $k$ states (FALSE for even $k$!) and forgetting to merge indistinguishable product pairs.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Product automaton construction (running two DFAs in parallel)",
+              "body": "Suppose $M_1 = (Q_1, \\Sigma, \\delta_1, q_{01}, F_1)$ recognizes $L_1$ and $M_2 = (Q_2, \\Sigma, \\delta_2, q_{02}, F_2)$ recognizes $L_2$. To recognize $L_1 \\cap L_2$, $L_1 \\cup L_2$, or $L_1 \\setminus L_2$ without losing track of either condition, build the **product automaton** $M = (Q_1 \\times Q_2, \\Sigma, \\delta, (q_{01}, q_{02}), F)$ where every state is an ordered pair $(p, q)$ tracking where *both* machines sit right now.\n\nOn each input symbol $a \\in \\Sigma$, both coordinates step forward together: $\\delta((p, q), a) = (\\delta_1(p, a), \\delta_2(q, a))$. By simply swapping which pairs belong to $F$, the **exact same** transition graph computes intersection, union, difference, AND symmetric difference! Remember: both input DFAs MUST be **complete** (including any dead state) before pairing."
+            },
+            {
+              "type": "formula",
+              "title": "Product Automaton Transition & Boolean Accept Sets",
+              "latex": "$$\\delta((p, q), a) = \\big(\\delta_1(p, a),\\; \\delta_2(q, a)\\big), \\qquad F_{\\cap} = F_1 \\times F_2, \\qquad F_{\\cup} = (F_1 \\times Q_2) \\cup (Q_1 \\times F_2), \\qquad F_{\\setminus} = F_1 \\times (Q_2 \\setminus F_2)$$",
+              "meaning": "Moves two complete DFAs in lockstep over ordered state pairs $(p, q)$; changing only the accepting set $F$ switches between intersection, union, set difference, and symmetric difference ($F_{\\oplus} = (F_1 \\times \\overline{F_2}) \\cup (\\overline{F_1} \\times F_2)$).",
+              "variables": [
+                {
+                  "symbol": "$Q_1 \\times Q_2$",
+                  "meaning": "Cartesian product of states (upper bound $|Q_1| \\cdot |Q_2|$)"
+                },
+                {
+                  "symbol": "$\\delta_1, \\delta_2$",
+                  "meaning": "Complete transition functions of $M_1$ and $M_2$"
+                },
+                {
+                  "symbol": "$F_1, F_2$",
+                  "meaning": "Accepting state sets of $M_1$ and $M_2$"
+                }
+              ],
+              "tip": "After building reachable pairs via BFS, still check for minimization — product size $|Q_1|\\cdot|Q_2|$ is only an upper bound!"
+            },
+            {
+              "type": "example",
+              "title": "Example 3.1 — Product DFA: Even '0's Combined with '1's ≡ 0 (mod 3)",
+              "problem": "Let $M_1$ accept binary strings with an **even number of `0`s** (states $\\{E, O\\}$, start/accept $E$) and $M_2$ accept binary strings with **number of `1`s divisible by 3** (states $\\{0, 1, 2\\}$, start/accept $0$). Build the product automaton $M_1 \\times M_2$, find the exact accepting set sizes for $\\cap, \\cup, \\setminus, \\oplus$, and confirm whether all 6 states stay minimal.",
+              "walkthrough": [
+                "Every pair $(p, q) \\in \\{E, O\\} \\times \\{0, 1, 2\\}$ is reachable from start $(E, 0)$ (e.g. `1` reaches $(E,1)$, `11` reaches $(E,2)$, `0` reaches $(O,0)$, `01` reaches $(O,1)$, `011` reaches $(O,2)$). So reachable count $= 2 \\times 3 = 6$!",
+                "Transitions: reading `0` flips $E \\leftrightarrow O$ and leaves $q$ unchanged; reading `1` leaves $p$ unchanged and advances $q \\to (q + 1) \\bmod 3$.",
+                "Count accepting states for each Boolean op: $F_{\\cap} = \\{(E, 0)\\}$ (**1** state); $F_{\\cup} = \\{(E,0), (E,1), (E,2), (O,0)\\}$ (**4** states); $F_{\\setminus} = \\{(E,1), (E,2)\\}$ (**2** states); $F_{\\oplus} = \\{(E,1), (E,2), (O,0)\\}$ (**3** states).",
+                "Check minimality: because `0` and `1` act **independently** on the two coordinates, every pair $(p, q)$ is distinguishable from any other pair $(p', q')$ — differing in $p$ is caught by appending `0`s until accepted, differing in $q$ is caught by appending `1`s. So **all 4 Boolean combinations have exact minimal size $6$**!"
+              ],
+              "answer": "6 reachable & minimal states for all 4 ops; accepting counts: $|F_{\\cap}|=1$, $|F_{\\cup}|=4$, $|F_{\\setminus}|=2$, $|F_{\\oplus}|=3$.",
+              "takeaway": "Whenever two languages depend on **independent** features (like counts of `0`s vs counts of `1`s), the product bound $m \\times n$ is strictly **tight**!"
+            },
+            {
+              "type": "explain",
+              "heading": "Binary divisibility DFAs — and the huge even-divisor trap!",
+              "body": "Everyone memorizes 'binary divisibility by $k$ takes $k$ states'. **Stop right there — that shortcut is only true when $k$ is odd!** Factor out powers of $2$ so that $k = 2^a \\cdot m$ with $m$ odd and $a \\ge 0$. For example, $4 = 2^2 \\cdot 1$, $6 = 2^1 \\cdot 3$, and $12 = 2^2 \\cdot 3$.\n\nWhy do states merge when $a > 0$? Because reading a future suffix $z$ of length $t$ turns value $r$ into $r \\cdot 2^t + \\text{val}(z)$. If $t < a$ and $\\text{val}(z) < 2^t$, divisibility by $2^a$ forces $z$ to be all zeros ($0^t$), and if $r \\not\\equiv 0 \\pmod m$, no short suffix can save it anyway! Only the $m - 1$ nonzero classes mod $m$, plus $a + 1$ states tracking trailing zeros when $r \\equiv 0 \\pmod m$, stay distinct — giving exactly **$m + a$ minimal states**!\n\nWhat about reading binary **LSB-first** (right-to-left) for divisibility by odd $k$ (say $k = 3$)? At step $t$, the new bit adds $b \\cdot 2^t \\bmod k$, so the product construction pairs remainder $r$ with next weight $w = 2^t \\bmod k$ ($6$ states for $k = 3$). Because $\\gcd(2, k) = 1$, $w$ is invertible mod $k$, so states $(r, w)$ sharing the same normalized value $r \\cdot w^{-1} \\bmod k$ merge — collapsing right back to **$k$ minimal states** ($3$ for mod $3$, $5$ for mod $5$)!"
+            },
+            {
+              "type": "formula",
+              "title": "Binary MSB-First Divisibility Minimal State Count (Including ε)",
+              "latex": "$$k = 2^a \\cdot m \\;\\; (m \\text{ odd},\\; a \\ge 0) \\implies |Q_{\\min\\text{DFA}}| = m + a \\quad (\\text{if } \\epsilon \\text{ excluded and } a = 0:\\; m + 1)$$",
+              "meaning": "Gives the exact minimal complete DFA state count for MSB-first binary strings divisible by $k$ — dramatically smaller than $k$ whenever $k$ contains powers of $2$!",
+              "variables": [
+                {
+                  "symbol": "$k$",
+                  "meaning": "Divisor modulus ($k \\ge 1$)"
+                },
+                {
+                  "symbol": "$a$",
+                  "meaning": "Exponent of $2$ in the prime factorization of $k$"
+                },
+                {
+                  "symbol": "$m$",
+                  "meaning": "Odd part of $k$ ($k / 2^a$)"
+                }
+              ],
+              "tip": "Check the $\\epsilon$ exclusion trap: when $k$ is **odd** ($a=0$), excluding $\\epsilon$ splits start state $\\epsilon$ off from $r=0$ giving $k+1$ states; when $k$ is **even** ($a \\ge 1$), $\\epsilon$ merges with an existing non-accepting class so the count stays $m + a$!"
+            },
+            {
+              "type": "table",
+              "heading": "Verified Minimal DFA States — Binary Divisibility mod k (MSB-first)",
+              "headers": [
+                "Divisor $k$",
+                "Factor $2^a \\cdot m$",
+                "Incl. $\\epsilon$ ($m+a$)",
+                "Excl. $\\epsilon$",
+                "Trap Alert"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "$2^1 \\cdot 1$",
+                  "2",
+                  "2",
+                  "$\\epsilon$ merges with odd!"
+                ],
+                [
+                  "3",
+                  "$2^0 \\cdot 3$",
+                  "3",
+                  "4",
+                  "$+1$ if non-empty only"
+                ],
+                [
+                  "4",
+                  "$2^2 \\cdot 1$",
+                  "**3**",
+                  "3",
+                  "Classes: $\\{0\\}, \\{2\\}, \\{1,3\\}$ (NOT 4!)"
+                ],
+                [
+                  "5",
+                  "$2^0 \\cdot 5$",
+                  "5",
+                  "6",
+                  "$+1$ if non-empty only"
+                ],
+                [
+                  "6",
+                  "$2^1 \\cdot 3$",
+                  "**4**",
+                  "4",
+                  "Classes: $\\{0\\}, \\{3\\}, \\{1,4\\}, \\{2,5\\}$"
+                ],
+                [
+                  "8",
+                  "$2^3 \\cdot 1$",
+                  "**4**",
+                  "4",
+                  "Needs only last 3 bits"
+                ],
+                [
+                  "10",
+                  "$2^1 \\cdot 5$",
+                  "**6**",
+                  "6",
+                  "NOT 10 states!"
+                ],
+                [
+                  "12",
+                  "$2^2 \\cdot 3$",
+                  "**5**",
+                  "5",
+                  "div 4 AND div 6 $\\implies$ 5, NOT 12!"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 3.2 — Divisible by 4 AND 6, plus Binary Mod-5 Trace",
+              "problem": "(a) Find the exact minimal DFA state count for MSB-first binary strings divisible by **both $4$ and $6$** (with $\\epsilon$ treated as $0$). (b) Trace `10110` and `1111` on the MSB-first mod-5 DFA using $\\delta(r, d) = (2r + d) \\bmod 5$.",
+              "walkthrough": [
+                "For (a), divisible by both $4$ and $6$ means divisible by $\\operatorname{lcm}(4, 6) = 12$! Do NOT stop at $12$ — factor $12 = 2^2 \\cdot 3$, so $a = 2, m = 3$.",
+                "Apply $m + a = 3 + 2 = 5$! Explicitly check the 5 merged remainder classes: $C_0 = \\{0\\}$ (accept), $C_1 = \\{6\\}$ (div by $3$, needs one `0`), $C_2 = \\{3, 9\\}$ (div by $3$, needs `00`), $C_3 = \\{1, 4, 7, 10\\}$ ($\\equiv 1 \\bmod 3$), and $C_4 = \\{2, 5, 8, 11\\}$ ($\\equiv 2 \\bmod 3$). Every transition stays consistent across the entire class (e.g., from $3$ or $9$, `0` gives $6$ and `1` gives $7$ or $19 \\equiv 7 \\pmod{12}$ $\\in C_3$!).",
+                "For (b), trace `10110` (decimal $22$): $0 \\xrightarrow{1} 1 \\xrightarrow{0} 2 \\xrightarrow{1} 0 \\xrightarrow{1} 1 \\xrightarrow{0} 2$ (reject, since $22 \\bmod 5 = 2$).",
+                "Trace `1111` (decimal $15$): $0 \\xrightarrow{1} 1 \\xrightarrow{1} 3 \\xrightarrow{1} 2 \\xrightarrow{1} 0$ (**accept**, since $15 \\bmod 5 = 0$!)."
+              ],
+              "answer": "(a) **`5` minimal states** (NOT $12$!); (b) `10110` ends in $r_2$ (reject), `1111` ends in $r_0$ (accept).",
+              "takeaway": "Always factor out $2^a$ from binary divisors! In base $b$, note that the same collapse happens whenever $\\gcd(b, k) > 1$ (e.g., in decimal, mod $20 = 2^2 \\cdot 5$ or mod $10 = 2 \\cdot 5$ collapses too!)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Find the **exact minimum number of states** in a complete DFA over $\\Sigma = \\{0, 1\\}$ for each language:\n1. Binary strings divisible by $4$ AND ending in `0` (MSB-first, $\\epsilon$ excluded).\n2. Binary strings whose **3rd symbol from the start** is `1` (e.g. `001`, `1110`, NOT `01` or `100`).\n3. Binary strings divisible by $3$ read **LSB-first**.",
+              "hint": "For (1), remember every non-empty multiple of $4$ already ends in `00` (so ending in `0` is automatic once non-empty!). For (2), you need a dead state if position 3 is `0`. For (3), remember $\\gcd(2, 3) = 1$!",
+              "solution": "1. **3 states**: start state $(0, \\text{no-0})$ ($\\epsilon$, non-accepting) sends `0` to $(0, 0)$ (accepting) and `1` to $(1, \\text{no-0})$ (non-accepting) — identical transitions to remainder $r = 2$ (e.g., `10`), so $\\epsilon$ merges right into the $r = 2$ class! Final 3 states: $\\{0\\text{ (ends in 0, acc)}\\}$, $\\{2, \\epsilon\\}$, and $\\{1, 3\\}$.\n2. **5 states**: $q_0$ (len 0) $\\to q_1$ (len 1) $\\to q_2$ (len 2) $\\to q_{\\text{acc}}$ (on `1`, loops on `0,1`) or $q_{\\text{dead}}$ (on `0`, loops on `0,1`).\n3. **3 states**: because $\\gcd(2, 3) = 1$, the 6 `(rem, weight)` product pairs merge into 3 exact classes: $\\{(0,1),(0,2)\\}$, $\\{(1,1),(2,2)\\}$, and $\\{(1,2),(2,1)\\}$."
+            }
+          ]
         },
         {
           "topic_id": "regex_arden_subset_construction",
-          "number": "2",
+          "number": "4",
           "title": "Regular Expressions, Arden's Theorem & Subset Construction",
           "difficulty": "Core Exam",
           "est_minutes": 15,
@@ -629,6 +976,27 @@
               "body": "Suppose each state $R$ represents the set of strings that take you **from the start state TO state $R$**. Write an equation for every state by looking at its **incoming arrows** (add $\\epsilon$ to the start state because zero steps stay at start!). Then apply **Arden's Theorem** to solve self-loops:\n\nIf $R = Q + RP$, then $R = QP^*$ — and this solution is **unique if and only if $\\epsilon \\notin P$**. Think of it like 'enter via $Q$, then spin around the loop $P$ zero or more times'. If the loop $P$ sits on the **left** ($R = Q + PR$), the solution flips to $R = P^*Q$ — never mix left and right because concatenation is not commutative!"
             },
             {
+              "type": "formula",
+              "title": "Arden's Lemma (Right & Left Self-Loop Equations)",
+              "latex": "$$R = Q + RP \\implies R = QP^*, \\qquad R = Q + PR \\implies R = P^*Q \\qquad (\\text{unique iff } \\epsilon \\notin P)$$",
+              "meaning": "Solves a linear regular-expression equation by pulling the self-loop language $P$ into a Kleene star — entering via $Q$ first on right recursion, or looping via $P$ first on left recursion.",
+              "variables": [
+                {
+                  "symbol": "$R$",
+                  "meaning": "Unknown language (set of strings reaching a state)"
+                },
+                {
+                  "symbol": "$Q$",
+                  "meaning": "Base entry expression independent of $R$"
+                },
+                {
+                  "symbol": "$P$",
+                  "meaning": "Self-loop expression multiplying $R$ (must exclude $\\epsilon$ for uniqueness)"
+                }
+              ],
+              "tip": "Never swap $QP^*$ and $P^*Q$ — language concatenation is not commutative!"
+            },
+            {
               "type": "callout",
               "label": "Watch Out",
               "body": "Why must $\\epsilon \\notin P$ for uniqueness? Suppose $P = \\epsilon + a$. Then for ANY language $S$ you invent, $R = (Q + S)P^*$ still satisfies $R = Q + RP$ because $R\\epsilon = R$ swallows $S$! So Arden's solution gives the **smallest** solution, not the only one, whenever the loop allows a free $\\epsilon$-jump."
@@ -653,6 +1021,27 @@
               "body": "How do you simulate an NFA that can be in several states at once? Turn **each subset of NFA states** into a single DFA state! If the NFA has $n$ states, there are at most $2^n$ subsets, so $|Q_{\\text{DFA}}| \\le 2^n$ — and this worst case is **tight**! Classic proof: the language $L_n = \\Sigma^* 1 \\Sigma^{n-1}$ ('the $n$-th symbol from the end is `1`') needs only an $(n+1)$-state NFA, yet its minimal DFA must remember the last $n$ bits, forcing exactly $2^n$ states.\n\nIn practice, start with `start = eps_closure({q0})`, and only build subsets you actually **reach** via BFS/queue so you don't waste time listing dead subsets. On symbol $a$ from subset $S$, collect every state reachable from any $q \\in S$ on $a$ (then take $\\epsilon$-closure again if it's an $\\epsilon$-NFA). Any subset containing at least one original accept state becomes an accepting DFA state!"
             },
             {
+              "type": "formula",
+              "title": "Subset Construction Upper Bound & Tight Witness",
+              "latex": "$$|Q_{\\text{DFA}}| \\le 2^{|Q_{\\text{NFA}}|}, \\qquad L_n = \\Sigma^* 1 \\Sigma^{n-1}:\\; |Q_{\\text{NFA}}| = n + 1 \\;\\longrightarrow\\; |Q_{\\min\\text{DFA}}| = 2^n$$",
+              "meaning": "Every DFA state corresponds to a subset of NFA states, capping the DFA at $2^{|Q_{\\text{NFA}}|}$ states — and checking the $n$-th symbol from the end proves exponential blow-up genuinely happens.",
+              "variables": [
+                {
+                  "symbol": "$|Q_{\\text{NFA}}|$",
+                  "meaning": "Number of states in the input NFA (or $\\epsilon$-NFA)"
+                },
+                {
+                  "symbol": "$|Q_{\\text{DFA}}|$",
+                  "meaning": "Number of reachable subset states in the equivalent DFA"
+                },
+                {
+                  "symbol": "$L_n$",
+                  "meaning": "Strings over $\\Sigma = \\{0,1\\}$ whose $n$-th symbol from the right is $1$"
+                }
+              ],
+              "tip": "Most practical NFAs reach far fewer than $2^n$ subsets — always expand strictly by BFS from $\\epsilon\\text{-closure}(q_0)$."
+            },
+            {
               "type": "example",
               "title": "Example 2.3 — Subset Construction Step-by-Step (2nd-Last Symbol Is '1')",
               "problem": "Convert this 3-state NFA for binary strings whose **second-last symbol is `1`** into a DFA: $q_0 \\xrightarrow{0,1} q_0$, $q_0 \\xrightarrow{1} q_1$, $q_1 \\xrightarrow{0,1} q_2$ (accept state $q_2$, start state $q_0$).",
@@ -673,11 +1062,196 @@
               "solution": "**3 reachable DFA states:** $\\{q_0\\} \\xrightarrow{0} \\{q_0, q_1\\}$, $\\{q_0\\} \\xrightarrow{1} \\{q_0\\}$; $\\{q_0, q_1\\} \\xrightarrow{0} \\{q_0, q_1\\}$, $\\{q_0, q_1\\} \\xrightarrow{1} \\{q_0, q_2\\}^*$; $\\{q_0, q_2\\}^* \\xrightarrow{0} \\{q_0, q_1\\}$, $\\{q_0, q_2\\}^* \\xrightarrow{1} \\{q_0\\}$. That is $3$ states (NOT $2^3 = 8$!).\n\nFor **no consecutive `1`s**: $(0 + 10)^*(\\epsilon + 1)$ (equivalently $(\\epsilon + 1)(00^*1)^*0^*$; lengths $0, 1, 2, 3, 4$ have $1, 2, 3, 5, 8$ valid strings, matching Fibonacci!)."
             }
           ],
-          "how_gate_asks_it": "GATE loves pairing a 3-to-4-state FA diagram with 4 complicated RegEx options (never waste time deriving from scratch if testing 2 short strings kills 3 options in 10 seconds!). For NFA-to-DFA state count questions, remember $2^n$ is the **worst-case** bound (achieved by $\\Sigma^* 1 \\Sigma^{n-1}$ with $n+1$ states giving $2^n$ DFA states), while typical NFAs reach far fewer subsets."
+          "how_gate_asks_it": "GATE loves pairing a 3-to-4-state FA diagram with 4 complicated RegEx options (never waste time deriving from scratch if testing 2 short strings kills 3 options in 10 seconds!). For NFA-to-DFA state count questions, remember $2^n$ is the **worst-case** bound (achieved by $\\Sigma^* 1 \\Sigma^{n-1}$ with $n+1$ states giving $2^n$ DFA states), while typical NFAs reach far fewer subsets.",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.3 (Equivalence of DFA and NFA), pp. 55-61; Ch. 3.1-3.2 (Regular Expressions & FA Connection), pp. 71-88; Arden's Lemma (standard GATE supplement)"
+        },
+        {
+          "topic_id": "epsilon_nfa_subset_reachability",
+          "number": "5",
+          "title": "ε-NFA to NFA (ε-Closure), Subset Construction & Pruning",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "Epsilon NFA, Epsilon Closure, Subset Construction, NFA to DFA, Reachable States",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.2-2.3 (Nondeterministic Finite Accepters & Equivalence via λ-Transitions), pp. 47-61",
+          "big_idea": "An $\\epsilon$-NFA lets a machine teleport across zero-cost arrows before and after reading every character; computing $\\epsilon$-closure bundles all free jumps together so you can strip $\\epsilon$ away completely — or leap straight to a complete DFA via BFS subset construction.",
+          "how_gate_asks_it": "GATE gives a small 3-to-5-state $\\epsilon$-NFA and asks for (1) $\\epsilon$-closure of a state (forgetting to include the state itself loses the mark!), (2) the accepting states of the equivalent $\\epsilon$-free NFA, or (3) the exact number of reachable states (watching whether the empty trap subset $\\emptyset$ is reachable!).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "What ε-closure actually computes (always includes the state itself!)",
+              "body": "An **$\\epsilon$-NFA** (written **$\\lambda$-NFA** in Linz!) allows free transitions labeled $\\epsilon$ that consume **zero** input characters. The **$\\epsilon$-closure** of a state $q$, denoted $\\operatorname{ECLOSE}(q)$, is the set of all states reachable from $q$ by following **zero or more** $\\epsilon$-arrows.\n\nBecause **zero** arrows always keeps you where you started, **$q \\in \\operatorname{ECLOSE}(q)$ is ALWAYS true** — even if $q$ has zero outgoing $\\epsilon$-edges! To compute closure for a set $S$, just take the union: $\\operatorname{ECLOSE}(S) = \\bigcup_{q \\in S} \\operatorname{ECLOSE}(q)$ (run a tiny DFS/BFS following only $\\epsilon$-edges, avoiding cycles)."
+            },
+            {
+              "type": "formula",
+              "title": "ε-NFA → ε-Free NFA Transition & Accepting Rules",
+              "latex": "$$\\delta'(q, a) = \\operatorname{ECLOSE}\\!\\Big(\\delta\\big(\\operatorname{ECLOSE}(q),\\; a\\big)\\Big), \\qquad F' = \\big\\{q \\in Q : \\operatorname{ECLOSE}(q) \\cap F \\neq \\emptyset\\big\\}$$",
+              "meaning": "Simulates one real symbol $a$ sandwiched between free $\\epsilon$-jumps before and after; any state that can reach an old accepting state purely via $\\epsilon$-arrows becomes accepting in the $\\epsilon$-free NFA.",
+              "variables": [
+                {
+                  "symbol": "$\\operatorname{ECLOSE}(q)$",
+                  "meaning": "Set of all states reachable from $q$ using $0$ or more $\\epsilon$-moves"
+                },
+                {
+                  "symbol": "$\\delta(S, a)$",
+                  "meaning": "Union of $\\delta(p, a)$ over every state $p \\in S$"
+                },
+                {
+                  "symbol": "$F, F'$",
+                  "meaning": "Old accepting states and new accepting states of the $\\epsilon$-free NFA"
+                }
+              ],
+              "tip": "Shortcut for $F'$: if $q_0$ can reach a final state using only $\\epsilon$-moves, then $\\epsilon \\in L$ — so $q_0$ itself joins $F'$!"
+            },
+            {
+              "type": "explain",
+              "heading": "Going straight from ε-NFA to complete DFA (BFS + empty set Ø)",
+              "body": "You do not even have to build the intermediate $\\epsilon$-free NFA! To convert an $\\epsilon$-NFA directly into a DFA, start your BFS queue at $S_0 = \\operatorname{ECLOSE}(\\{q_0\\})$. From any subset $S$ and symbol $a \\in \\Sigma$, compute $S_{\\text{next}} = \\operatorname{ECLOSE}\\\\!(\\bigcup_{q \\in S} \\delta(q, a))$ and enqueue it if it has not been seen yet.\n\nWhat if **no** state in $S$ has an outgoing arrow on $a$? Then $S_{\\text{next}} = \\emptyset$ (the empty set)! That empty subset becomes the **dead / trap state** of your complete DFA, looping to $\\emptyset$ on every symbol in $\\Sigma$. Only count subsets actually reached from $S_0$ — **prune all unreachable subsets** (never report $2^n$ unless every single subset is reachable!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 5.1 — Full ε-NFA → NFA → Complete DFA (0*10*)",
+              "problem": "Convert this 4-state $\\epsilon$-NFA over $\\Sigma = \\{0, 1\\}$ (start $q_0$, accept $F = \\{q_3\\}$) into (a) an $\\epsilon$-free NFA, and (b) a complete DFA via BFS subset construction:\n$q_0 \\xrightarrow{0} q_0,\\; q_0 \\xrightarrow{\\epsilon} q_1,\\; q_1 \\xrightarrow{1} q_2,\\; q_2 \\xrightarrow{\\epsilon} q_3,\\; q_3 \\xrightarrow{0} q_3$.",
+              "walkthrough": [
+                "**Step 1 ($\\epsilon$-closures):** Follow $\\epsilon$-arrows from each state (always include itself!): $\\operatorname{ECLOSE}(q_0) = \\{q_0, q_1\\}$, $\\operatorname{ECLOSE}(q_1) = \\{q_1\\}$, $\\operatorname{ECLOSE}(q_2) = \\{q_2, q_3\\}$, $\\operatorname{ECLOSE}(q_3) = \\{q_3\\}$.",
+                "**Step 2 (New accept set $F'$):** Check which closures intersect $\\{q_3\\}$: both $q_2$ and $q_3$! So $F' = \\{q_2, q_3\\}$ (notice $q_2$ became accepting even though it wasn't originally!).",
+                "**Step 3 ($\\epsilon$-free NFA transitions $\\delta'$):** From $q_0$ (closure $\\{q_0, q_1\\}$): on `0` move to $\\{q_0\\} \\xrightarrow{\\text{ECLOSE}} \\{q_0, q_1\\}$; on `1` move to $\\{q_2\\} \\xrightarrow{\\text{ECLOSE}} \\{q_2, q_3\\}$. From $q_1$: on `0` $\\to \\emptyset$; on `1` $\\to \\{q_2, q_3\\}$. From $q_2$ (closure $\\{q_2, q_3\\}$): on `0` move to $\\{q_3\\} \\to \\{q_3\\}$; on `1` $\\to \\emptyset$. From $q_3$: on `0` $\\to \\{q_3\\}$; on `1` $\\to \\emptyset$.",
+                "**Step 4 (Direct BFS subset DFA):** Start at $S_0 = \\operatorname{ECLOSE}(q_0) = \\{q_0, q_1\\}$. On `0` $\\to \\{q_0, q_1\\}$; on `1` $\\to \\{q_2, q_3\\}$ (accept!, call it $S_1$). From $S_1$: on `0` $\\to \\{q_3\\}$ (accept!, call it $S_2$); on `1` $\\to \\emptyset$ (trap!, call it $S_3$). From $S_2$: on `0` $\\to \\{q_3\\}$; on `1` $\\to \\emptyset$. From $\\emptyset$: both `0` and `1` loop to $\\emptyset$!"
+              ],
+              "answer": "(a) $\\epsilon$-free NFA with $F' = \\{q_2, q_3\\}$; (b) **4 reachable complete DFA states**: $\\{q_0, q_1\\}$, $\\{q_2, q_3\\}^*$, $\\{q_3\\}^*$, and $\\emptyset$ (notice $\\{q_2, q_3\\}$ and $\\{q_3\\}$ even minimize down to **3 states** for $0^*10^*$!).",
+              "takeaway": "Only **4 out of $2^4 = 16$** subsets were reachable — and remember: subset construction produces a valid DFA, **not necessarily a minimal DFA** (here $S_1$ and $S_2$ merge afterwards!)."
+            },
+            {
+              "type": "table",
+              "heading": "State Count Traps When Eliminating ε and Determinizing",
+              "headers": [
+                "Transformation",
+                "State Count Change",
+                "Can it get smaller?"
+              ],
+              "rows": [
+                [
+                  "$\\epsilon$-NFA $\\to$ $\\epsilon$-free NFA",
+                  "Stays **identical** ($|Q|$ unchanged)",
+                  "Only if unreachable states are pruned"
+                ],
+                [
+                  "NFA $\\to$ complete DFA",
+                  "At most **$2^{|Q|}$** (includes $\\emptyset$ if needed)",
+                  "Usually much smaller than $2^{|Q|}$"
+                ],
+                [
+                  "DFA $\\to$ minimal DFA",
+                  "Unique minimum $\\operatorname{index}(\\equiv_L)$",
+                  "Yes! Subset DFAs often have equivalent subsets"
+                ],
+                [
+                  "Incomplete $\\to$ Complete DFA",
+                  "$+1$ trap state (only if missing arrow)",
+                  "No, needed before complementation"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 5.2 — Catching Chained ε-Jumps & Dead-Subset Reachability",
+              "problem": "Suppose a 3-state $\\epsilon$-NFA has transitions $q_0 \\xrightarrow{\\epsilon} q_1 \\xrightarrow{\\epsilon} q_2$ and $q_1 \\xrightarrow{a} q_1$ over $\\Sigma = \\{a, b\\}$, with start $q_0$ and final $F = \\{q_2\\}$. (a) What language does it accept? (b) Does $\\epsilon$-closure catch $\\epsilon \\in L$? (c) How many reachable subsets appear in the complete subset DFA (including $\\emptyset$)?",
+              "walkthrough": [
+                "Compute closures: $\\operatorname{ECLOSE}(q_0) = \\{q_0, q_1, q_2\\}$ (follows **two** chained $\\epsilon$-edges!), $\\operatorname{ECLOSE}(q_1) = \\{q_1, q_2\\}$, and $\\operatorname{ECLOSE}(q_2) = \\{q_2\\}$.",
+                "Because $q_2 \\in \\operatorname{ECLOSE}(q_0)$, the start subset $\\{q_0, q_1, q_2\\}$ is **accepting**, so $\\epsilon$ IS accepted! Reading any number of `a`s keeps cycling through $q_1 \\xrightarrow{a} q_1 \\xrightarrow{\\epsilon} q_2$, so $L = a^*$!",
+                "Trace BFS subsets over $\\Sigma = \\{a, b\\}$: from $S_0 = \\{q_0, q_1, q_2\\}^*$: on `a` $\\to \\operatorname{ECLOSE}(\\{q_1\\}) = \\{q_1, q_2\\}^*$ (new accept state $S_1$!); on `b` $\\to \\emptyset$ (trap state $S_2$!).",
+                "From $S_1 = \\{q_1, q_2\\}^*$: on `a` $\\to \\{q_1, q_2\\}^*$; on `b` $\\to \\emptyset$. From $\\emptyset$: loops on `a, b`. Total = **3 reachable subsets** (and notice $S_0, S_1$ merge into 1 state afterwards, giving the classic **2-state** minimal DFA for $a^*$!)."
+              ],
+              "answer": "(a) $L = a^*$; (b) YES ($\\operatorname{ECLOSE}(q_0)$ contains $q_2$); (c) **3 reachable subsets** (minimizes to **2 states**).",
+              "takeaway": "Always check **multi-hop** $\\epsilon$-chains (length 2, 3, ...) AND watch for $\\epsilon$-cycles — a plain visited set in DFS stops infinite loops cleanly!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Given the 4-state $\\epsilon$-NFA over $\\Sigma = \\{a, b\\}$ (start $q_0$, accept $F = \\{q_3\\}$): $q_0 \\xrightarrow{\\epsilon} q_1$, $q_0 \\xrightarrow{b} q_3$, $q_1 \\xrightarrow{a} q_1$, $q_1 \\xrightarrow{\\epsilon} q_2$, $q_2 \\xrightarrow{b} q_3$. Find: (1) $\\operatorname{ECLOSE}(q_0)$ and $\\operatorname{ECLOSE}(q_1)$, (2) the accept set $F'$ of the equivalent $\\epsilon$-free NFA, and (3) the exact number of **reachable** subsets in the complete subset DFA (including $\\emptyset$).",
+              "hint": "Careful: trace ALL $\\epsilon$-hops out of $q_0$! Does $q_0$ reach $q_3$ by $\\epsilon$ alone?",
+              "solution": "1. $\\operatorname{ECLOSE}(q_0) = \\{q_0, q_1, q_2\\}$; $\\operatorname{ECLOSE}(q_1) = \\{q_1, q_2\\}$.\n2. $F' = \\{q_3\\}$ only (none of $q_0, q_1, q_2$ can reach $q_3$ on $\\epsilon$ alone — needs a `b`!).\n3. **4 reachable subsets**: $\\{q_0, q_1, q_2\\}$ (start: on `a` $\\to \\{q_1, q_2\\}$, on `b` $\\to \\{q_3\\}$), $\\{q_1, q_2\\}$ (on `a` $\\to \\{q_1, q_2\\}$, on `b` $\\to \\{q_3\\}$), $\\{q_3\\}^*$ (on `a, b` $\\to \\emptyset$), and $\\emptyset$ (loops on `a, b`). (Language is $a^*b$!)"
+            }
+          ]
+        },
+        {
+          "topic_id": "state_elimination_arden_regex_equiv",
+          "number": "6",
+          "title": "State Elimination vs Arden's Lemma & Testing RegEx Equivalence",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "State Elimination, Arden's Theorem, Regular Expression, Regular Grammar, RegEx Equivalence",
+          "textbook_ref": "Linz 3rd Ed, Ch. 3.2 (Regular Expressions via Generalized Transition Graphs), pp. 81-88; Ch. 3.3 (Regular Grammars), pp. 89-97; Arden's Lemma (standard GATE supplement)",
+          "big_idea": "Both state elimination (rip out one vertex at a time) and Arden's Lemma (solve simultaneous equations) turn any finite automaton into a Regular Expression — and once you have two RegExs, short-string counterexamples and denesting identities decide equivalence fast without getting fooled by algebra.",
+          "how_gate_asks_it": "GATE frequently hands you a 3-state diagram or right-linear grammar and asks which RegEx matches it, OR asks 'Which of the following pairs are equivalent?'. Remember: to **disprove** equivalence, one short witness string beats 3 pages of algebra; to **prove** equivalence, use denesting identities or minimal-DFA isomorphism!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Generalized Transition Graphs (State Elimination Method)",
+              "body": "Linz Ch. 3.2 (pp. 81-85) converts an FA directly into a RegEx using **state elimination** on a **Generalized Transition Graph (GTG)** — a diagram whose edges are allowed to hold full Regular Expressions instead of single letters. First prepare the diagram cleanly: add a **brand-new start state** $q_s$ with an $\\epsilon$-arrow to the old start state (so nothing loops *back* into start!), and add a **brand-new single accepting state** $q_f$ with $\\epsilon$-arrows from every old accepting state (so nothing leaves $q_f$!).\n\nNow pick any old state $q_k$ and **rip it out**. Every pair of remaining states $(q_i, q_j)$ that could travel through $q_k$ gets its direct edge updated by bypassing $q_k$: keep the old direct edge $R_{ij}$, and union it with going $i \\to k$, spinning around $k$'s self-loop $R_{kk}^*$ zero or more times, and jumping $k \\to j$. Repeat until only $q_s \\xrightarrow{R} q_f$ remains — that label $R$ is your exact Regular Expression!"
+            },
+            {
+              "type": "formula",
+              "title": "State Elimination Bypass Formula (Rip Out State qk)",
+              "latex": "$$R_{ij}^{\\text{new}} = R_{ij} + R_{ik} \\, R_{kk}^* \\, R_{kj} \\qquad (\\text{if no } k\\text{-loop: } R_{kk} = \\emptyset \\implies R_{kk}^* = \\epsilon)$$",
+              "meaning": "Replaces every two-step detour $q_i \\to q_k \\to q_j$ (plus any self-loops on $q_k$) with a single direct Regular Expression edge from $q_i$ to $q_j$, preserving the exact accepted language.",
+              "variables": [
+                {
+                  "symbol": "$R_{ij}$",
+                  "meaning": "Existing direct edge label from $q_i$ to $q_j$ ($\\emptyset$ if no edge exists)"
+                },
+                {
+                  "symbol": "$R_{ik}, R_{kj}$",
+                  "meaning": "Edge labels entering $q_k$ from $q_i$ and leaving $q_k$ to $q_j$"
+                },
+                {
+                  "symbol": "$R_{kk}$",
+                  "meaning": "Self-loop label on eliminated state $q_k$"
+                }
+              ],
+              "tip": "Combine parallel edges $q_i \\xrightarrow{a} q_j$ and $q_i \\xrightarrow{b} q_j$ into $q_i \\xrightarrow{a+b} q_j$ BEFORE eliminating $q_k$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 6.1 — State Elimination on a 3-State DFA (Even '0's AND Ends in '1')",
+              "problem": "Convert the 3-state DFA for binary strings with **even `0`s AND ending in `1`** into a RegEx via state elimination: $q_0$ (start): `0` $\\to q_2$, `1` $\\to q_1$; $q_1$ (accept): `0` $\\to q_2$, `1` $\\to q_1$; $q_2$: `0` $\\to q_0$, `1` $\\to q_2$.",
+              "walkthrough": [
+                "**Prepare GTG:** Add fresh $q_s \\xrightarrow{\\epsilon} q_0$ and $q_1 \\xrightarrow{\\epsilon} q_f$. (Now no arrows enter $q_s$ or leave $q_f$!)",
+                "**Eliminate $q_2$ first** (self-loop $R_{22} = 1$, incoming from $q_0, q_1$ via `0`, outgoing to $q_0$ via `0`): $R_{00}^{\\text{new}} = \\emptyset + 0(1^*)0 = 01^*0$, and $R_{10}^{\\text{new}} = \\emptyset + 0(1^*)0 = 01^*0$. All other edges stay unchanged ($q_0 \\xrightarrow{1} q_1$, $q_1 \\xrightarrow{1} q_1$).",
+                "**Eliminate $q_0$ next** (self-loop $R_{00} = 01^*0$, incoming from $q_s$ via $\\epsilon$ and $q_1$ via $01^*0$, outgoing to $q_1$ via `1`): $R_{s1}^{\\text{new}} = \\epsilon(01^*0)^*1 = (01^*0)^*1$, and $R_{11}^{\\text{new}} = 1 + (01^*0)(01^*0)^*1 = (01^*0)^*1$!",
+                "**Eliminate $q_1$ last** (incoming from $q_s$ via $(01^*0)^*1$, self-loop $(01^*0)^*1$, outgoing to $q_f$ via $\\epsilon$): $R_{sf} = (01^*0)^*1 \\big((01^*0)^*1\\big)^* \\epsilon = \\big((01^*0)^*1\\big)^+$!"
+              ],
+              "answer": "$\\big((01^*0)^*1\\big)^+$ (verified identical to the DFA on all 2,047 binary strings of length $\\le 10$!).",
+              "takeaway": "Notice how $1 + X X^* 1 = (\\epsilon + X X^*)1 = X^* 1$ collapsed $R_{11}$ cleanly! Spot that identity ($R + R^+ = R^+$ and $\\epsilon + RR^* = R^*$) while eliminating states to avoid monster expressions."
+            },
+            {
+              "type": "explain",
+              "heading": "Arden's Lemma vs State Elimination, Right-Linear Grammars & RegEx Equivalence",
+              "body": "Compare the two methods: **State Elimination** always works directly on any FA (even with $\\epsilon$-loops!), whereas **Arden's Lemma** writes incoming-arrow equations $R_i = (\\epsilon\\text{ if } i = \\text{start}) + \\sum R_j a$ and solves self-loops algebraically — faster by hand for 2–3 states, as long as you remember the uniqueness trap ($R = a + R(\\epsilon + b)$ has infinitely many solutions like $(a + S)b^*$, NOT just $ab^*$!). Note also that **different elimination orders** produce different-looking but 100% equivalent RegExs.\n\nConverting a **right-linear regular grammar** (rules $A \\to aB \\mid a \\mid \\epsilon$, Linz Ch. 3.3, pp. 89-95) into an FA is instant: make each variable a state, add a final state $q_f$ for rules $A \\to a$, and rewrite $A \\to aB$ as arrow $A \\xrightarrow{a} B$. Be cautious of **mixed grammars** (mixing $A \\to aB$ and $A \\to Ba$ in the same grammar can generate non-regular $\\{a^n b^n\\}$!).\n\nFinally, how do you test if two RegExs $R_1$ and $R_2$ are **equivalent**? For **disproving**, test short strings in order ($\\epsilon, a, b, aa, ab, ba, bb, \\dots$). For **proving**, use the **denesting identities** $(A + B)^* = (A^* B^*)^* = A^*(BA^*)^* = (A^* + B)^*$ — or if unsure in a hard exam problem, convert both to minimal DFAs and check if they are isomorphic (the **only** 100% guaranteed decision procedure!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 6.2 — Testing 5 Tricky RegEx Equivalence Pairs",
+              "problem": "Determine whether each pair of RegExs over $\\Sigma = \\{a, b\\}$ is **equivalent**, giving either the identity rule or the **shortest counterexample string**:\n(a) $(a+b)^*$ vs $(b^*a)^*b^*$,\n(b) $a(ba)^*$ vs $(ab)^*a$,\n(c) $(a+b)^*abb$ vs $b^*(ab^*)^*abb$,\n(d) $(ab+a)^*$ vs $a(a+b)^*$,\n(e) $(a^*+b)^*$ vs $(a+b)^*$.",
+              "walkthrough": [
+                "(a) **TRUE:** Apply the denesting rule $(X + Y)^* = (X^* Y)^* X^*$ with $X = b, Y = a$ to get $(b^*a)^* b^* = (a + b)^*$.",
+                "(b) **TRUE:** Slide-factor identity! Both generate alternating strings starting and ending in `a`: $a, aba, ababa, \\dots$ ($a(ba)^n = (ab)^n a$ for all $n \\ge 0$).",
+                "(c) **TRUE:** Notice $b^*(ab^*)^* = (a + b)^*$ (split any string at its `a`s — gaps are `b*`), so appending `abb` gives identical languages!",
+                "(d) **FALSE:** Test the very shortest string $\\epsilon$! $(ab + a)^*$ accepts $\\epsilon$ (0 repetitions), while $a(a + b)^*$ forces every string to start with `a` ($\\epsilon \\notin a(a+b)^*$)! Shortest diff = **$\\epsilon$**.",
+                "(e) **TRUE:** Since $a \\in a^*$ and $a^* \\subseteq (a+b)^*$, starring $(a^* + b)$ still generates every combination of `a`s and `b`s, matching $(a + b)^*$."
+              ],
+              "answer": "(a), (b), (c), (e) are **EQUIVALENT**; (d) is **NOT equivalent** (witness: $\\epsilon$).",
+              "takeaway": "Always test **$\\epsilon$ first**! Half of GATE's fake equivalence options die on $\\epsilon$, a single letter (`a`/`b`), or a 2-letter string (`ba`/`ab`)."
+            },
+            {
+              "type": "try_it",
+              "prompt": "Which **one** of these 4 expressions is equivalent to $R = (0 + 10)^* 1$? For each wrong option, give the **shortest** distinguishing string!\n(A) $(0^* 10)^* 1$ \\quad (B) $0^*(100^*)^* 1$ \\quad (C) $(0 + 10)^+ 1$ \\quad (D) $0^* 1(0 + 10)^*$",
+              "hint": "Test `1`, `01`, and `10` first! And rewrite $(0 + 10)^*$ using the denesting rule $(A + B)^* = A^*(BA^*)^*$ with $A = 0, B = 10$.",
+              "solution": "**(B) $0^*(100^*)^* 1$** is equivalent (direct application of $(A + B)^* = A^*(BA^*)^*$ with $A = 0, B = 10$!).\n- (A) fails on **`01`**: $(0^*10)^*1$ forces `0` to be followed by `10`, so `01` is rejected while $R$ accepts it.\n- (C) fails on **`1`**: `+` requires at least one copy of $(0+10)$, so length-1 string `1` is rejected.\n- (D) fails on **`10`**: $0^*1(0+10)^*$ accepts `10` (ends in `0`!), whereas every string in $R$ ends in `1`!"
+            }
+          ]
         },
         {
           "topic_id": "dfa_minimization_myhill_nerode",
-          "number": "3",
+          "number": "7",
           "title": "DFA Minimization & Myhill-Nerode Intuition",
           "difficulty": "High-Scoring",
           "est_minutes": 14,
@@ -735,6 +1309,27 @@
               "body": "Define two prefix strings $x$ and $y$ to be **equivalent** ($x \\equiv_L y$) if, for every possible suffix $z \\in \\Sigma^*$, $xz \\in L \\iff yz \\in L$. To prove $x$ and $y$ belong to **different** classes, you only need to find **one** witness suffix $z$ that lands one in $L$ and the other outside $L$!\n\nThe **Myhill-Nerode Theorem** makes two bold guarantees: (1) $L$ is regular **if and only if** the number of equivalence classes (the **index** of $\\equiv_L$) is finite, and (2) that exact number of classes equals the **exact number of states in the unique minimal complete DFA** for $L$ (including any dead state!)."
             },
             {
+              "type": "formula",
+              "title": "Myhill-Nerode Indistinguishability & Minimal State Count",
+              "latex": "$$x \\equiv_L y \\iff \\forall z \\in \\Sigma^*\\,(xz \\in L \\iff yz \\in L), \\qquad |Q_{\\min\\text{DFA}}| = \\operatorname{index}(\\equiv_L)$$",
+              "meaning": "Groups all input prefixes into equivalence classes that react identically to every possible future suffix $z$; the exact number of classes equals the unique minimum complete DFA size (or $\\infty$ if $L$ is not regular).",
+              "variables": [
+                {
+                  "symbol": "$x, y$",
+                  "meaning": "Candidate prefix strings in $\\Sigma^*$"
+                },
+                {
+                  "symbol": "$z$",
+                  "meaning": "Distinguishing suffix witness tested after both $x$ and $y$"
+                },
+                {
+                  "symbol": "$\\operatorname{index}(\\equiv_L)$",
+                  "meaning": "Total number of equivalence classes (finite iff $L \\in \\text{REG}$)"
+                }
+              ],
+              "tip": "Delete unreachable states before table-filling or partitioning, and remember the $\\epsilon$ vs $0$ split when $\\epsilon$ is excluded!"
+            },
+            {
               "type": "callout",
               "label": "Shortcut",
               "body": "Watch out for the **$\\epsilon$ trap** on divisibility problems! If a question says 'non-empty binary strings divisible by 5', $\\epsilon$ is NOT accepted, yet `0` IS accepted and both behave identically on every non-empty suffix. Wait — because $\\epsilon$ is rejected and `0` is accepted, witness $z = \\epsilon$ **separates $\\epsilon$ from `0`**! So you need a separate non-accepting start state `S` — **6 states instead of 5**!"
@@ -763,11 +1358,12 @@
               "solution": "**3 states.** Track $d = (n_a - n_b) \\bmod 3 \\in \\{0, 1, 2\\}$ with start & accept state $d = 0$.\n- Reading `a` moves $d \\to (d + 1) \\bmod 3$.\n- Reading `b` moves $d \\to (d - 1) \\bmod 3$ (so $0 \\xrightarrow{b} 2$, $1 \\xrightarrow{b} 0$, $2 \\xrightarrow{b} 1$).\nAre all 3 Myhill-Nerode classes distinct? Yes! Pick $x_0 = \\epsilon, x_1 = a, x_2 = aa$: $z = \\epsilon$ accepts only $x_0$, $z = b$ accepts only $x_1$ (since $ab$ has diff $0$). So index $= 3$."
             }
           ],
-          "how_gate_asks_it": "Look out for two favorite GATE traps: (1) an unreachable accepting state sitting off to the side (always check reachability first!), and (2) subtle wording like 'non-empty strings' or '$\\text{val}(w) \\bmod k = 0$' that splits $\\epsilon$ out of remainder class $0$ for an extra state. Also remember: the minimal DFA count includes the **dead state** if the problem asks for a complete DFA."
+          "how_gate_asks_it": "Look out for two favorite GATE traps: (1) an unreachable accepting state sitting off to the side (always check reachability first!), and (2) subtle wording like 'non-empty strings' or '$\\text{val}(w) \\bmod k = 0$' that splits $\\epsilon$ out of remainder class $0$ for an extra state. Also remember: the minimal DFA count includes the **dead state** if the problem asks for a complete DFA.",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.4 (Reduction of the Number of States in Finite Automata), pp. 62-68; Myhill-Nerode Theorem (standard GATE supplement)"
         },
         {
           "topic_id": "regular_pumping_lemma_closure",
-          "number": "4",
+          "number": "8",
           "title": "Pumping Lemma for Regular Languages & Regular Closure Properties",
           "difficulty": "High-Scoring",
           "est_minutes": 14,
@@ -778,6 +1374,27 @@
               "type": "explain",
               "heading": "Why the Pumping Lemma works (Pigeonhole Principle)",
               "body": "Suppose $L$ is regular, so some DFA with $p$ states accepts it. Feed the DFA a string $s \\in L$ of length $|s| \\ge p$. As it reads the first $p$ characters, it visits $p + 1$ states (including the start state). By the **Pigeonhole Principle** (putting $p + 1$ pigeons into $p$ boxes), it **must** visit some state twice!\n\nThat repeated state creates a **loop** $y$ tucked inside the first $p$ characters. Formally, **every** $s \\in L$ with $|s| \\ge p$ splits into $s = xyz$ satisfying three rules: (1) $|xy| \\le p$, (2) $|y| \\ge 1$ (non-empty loop), and (3) $xy^iz \\in L$ for **every** $i \\ge 0$ (skip the loop when $i = 0$, or spin it $2, 3, \\dots$ times!)."
+            },
+            {
+              "type": "formula",
+              "title": "Pumping Lemma for Regular Languages",
+              "latex": "$$\\forall s \\in L,\\; |s| \\ge p \\implies \\exists xyz = s:\\; |xy| \\le p,\\; |y| \\ge 1,\\; \\forall i \\ge 0\\; xy^iz \\in L$$",
+              "meaning": "Any long enough string in a regular language must repeat a DFA state within its first $p$ characters, creating a loop $y$ that can be deleted ($i=0$) or repeated ($i \\ge 2$) while staying inside $L$.",
+              "variables": [
+                {
+                  "symbol": "$p$",
+                  "meaning": "Pumping length guaranteed to exist (at most $|Q_{\\text{DFA}}|$)"
+                },
+                {
+                  "symbol": "$x, y, z$",
+                  "meaning": "Split of $s$ where $y$ is the non-empty loop inside the first $p$ symbols"
+                },
+                {
+                  "symbol": "$i$",
+                  "meaning": "Repetition count chosen by you ($i = 0$ pumps down and breaks equality fast)"
+                }
+              ],
+              "tip": "Strictly one-way: can ONLY prove $L$ is NOT regular, never that $L$ IS regular!"
             },
             {
               "type": "callout",
@@ -878,11 +1495,89 @@
               "solution": "1. **FALSE** — every single string $\\{a^n b^n\\}$ is finite (hence regular), yet their infinite union is $\\{a^n b^n : n \\ge 0\\}$, which is NOT regular.\n2. **TRUE** — right quotient of a regular language by **any** language $A$ (regular or not) is always regular.\n3. **FALSE** — adding or removing a **finite** set of strings NEVER changes regularity (if $L \\cup F$ were regular, then $(L \\cup F) \\setminus F$ plus the finite set $L \\cap F$ would force $L$ to be regular!).\n4. **TRUE** — contrapositive of closure under intersection: if both were regular, their intersection would be regular."
             }
           ],
-          "how_gate_asks_it": "In GATE MSQs, examiners love disguising non-regularity inside a set-builder rule like $n_a(w) = n_b(w)$ or $|w| = k^2$, OR tempting you with reversed closure claims ('$L^*$ is non-regular', '$\\text{REG} / \\text{CFL}$ is non-regular', 'infinite union of regular sets is regular'). Always check the unary gap rule, try intersecting with $a^*b^*$, and remember finite tweaks never flip a language's class!"
+          "how_gate_asks_it": "In GATE MSQs, examiners love disguising non-regularity inside a set-builder rule like $n_a(w) = n_b(w)$ or $|w| = k^2$, OR tempting you with reversed closure claims ('$L^*$ is non-regular', '$\\text{REG} / \\text{CFL}$ is non-regular', 'infinite union of regular sets is regular'). Always check the unary gap rule, try intersecting with $a^*b^*$, and remember finite tweaks never flip a language's class!",
+          "textbook_ref": "Linz 3rd Ed, Ch. 4.1 (Closure Properties of Regular Languages), pp. 100-110; Ch. 4.3 (Identifying Nonregular Languages, Pumping Lemma), pp. 114-122"
+        },
+        {
+          "topic_id": "myhill_nerode_proofs_unary_periodicity",
+          "number": "9",
+          "title": "Myhill-Nerode Proof Techniques & Unary Regular Languages (Frobenius Bounds)",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 16,
+          "pyq_focus": "Myhill Nerode, Minimal State Automata, Table Filling, Unary Regular Language, Ultimate Periodicity, Frobenius",
+          "textbook_ref": "Linz 3rd Ed, Ch. 2.4 (Distinguishability Algorithm), pp. 62-68; Ch. 4.3 (Nonregular Unary Languages), pp. 114-122; Myhill-Nerode & Frobenius bounds (standard GATE supplement)",
+          "big_idea": "Table-filling systematically merges any DFA down to its unique Myhill-Nerode minimum, while unary regular languages ($\\Sigma = \\{a\\}$) have such a rigid 'frying-pan' shape that ultimate periodicity and the Frobenius Coin formula solve their state counts in seconds!",
+          "how_gate_asks_it": "Watch for three classic high-value questions: (1) executing the distinguishability table-filling rounds on a 5-state DFA, (2) exact minimal DFA states for a bounded non-regular language like $\\{a^n b^n : 0 \\le n \\le k\\}$, and (3) minimal DFA states for unary coin-change stars like $(a^3 + a^5)^*$ — solved instantaneously with Frobenius $g(m, n) = mn - m - n$!",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The table-filling distinguishability algorithm (zero guesswork)",
+              "body": "Linz Ch. 2.4 (pp. 63-67) gives a mechanical algorithm that never misses a hidden split. List all $\\binom{n}{2}$ unordered pairs of **reachable** states $\\{p, q\\}$ (always prune unreachable states first!).\n\n**Round 0 (base case):** Mark every pair where one state is accepting and the other is NOT — the empty suffix $z = \\epsilon$ already tells them apart! **Round $r \\ge 1$ (propagation):** For every still-unmarked pair $\\{p, q\\}$, check each symbol $a \\in \\Sigma$. If $\\{\\delta(p, a), \\delta(q, a)\\}$ is **already marked**, then mark $\\{p, q\\}$ too (because $a$ followed by their witness separates $p$ and $q$!). Stop when a full round marks zero new pairs — every remaining **unmarked** pair is equivalent and merges into a single minimal state!"
+            },
+            {
+              "type": "example",
+              "title": "Example 9.1 — Complete Table-Filling Trace on a 5-State DFA",
+              "problem": "Minimize this 5-state complete DFA over $\\Sigma = \\{a, b\\}$ (start $A$, accept $F = \\{E\\}$) using table-filling rounds:\n$A:(a\\to B, b\\to C)$, $B:(a\\to D, b\\to E)$, $C:(a\\to D, b\\to A)$, $D:(a\\to B, b\\to E)$, $E:(a\\to B, b\\to C)$.",
+              "walkthrough": [
+                "**Reachability:** From $A$, reach $B, C$ (step 1), then $D, E$ (step 2) — all 5 states are reachable. List all $\\binom{5}{2} = 10$ pairs.",
+                "**Round 0** (accept vs non-accept): mark every pair containing $E$: **`(A,E), (B,E), (C,E), (D,E)`** ($4$ pairs marked; $6$ remain: `(A,B), (A,C), (A,D), (B,C), (B,D), (C,D)`).",
+                "**Round 1** (check symbol `b` and `a` on remaining 6 pairs): `(A,B)` on `b` $\\to$ `(C,E)` (marked! MARK `(A,B)`); `(A,D)` on `b` $\\to$ `(C,E)` (MARK `(A,D)`); `(B,C)` on `b` $\\to$ `(A,E)` (MARK `(B,C)`); `(C,D)` on `b` $\\to$ `(A,E)` (MARK `(C,D)`).",
+                "Check the last 2 unmarked pairs `(A,C)` and `(B,D)`: `(A,C)` goes on `a` $\\to$ `(B,D)` (unmarked) and on `b` $\\to$ `(C,A)` (same pair!). `(B,D)` goes on `a` $\\to$ `(D,B)` (same pair!) and on `b` $\\to$ `(E,E)` (identical state!). **Round 2 marks nothing — DONE!**",
+                "Merge unmarked pairs: **`[A, C]`** (start), **`[B, D]`**, and **`[E]`** (accept) — the unique **3-state** minimal DFA for strings ending in `ab`!"
+              ],
+              "answer": "Equivalent pairs: $(A, C)$ and $(B, D)$ $\\implies$ **3 minimal states**: $[A,C],\\; [B,D],\\; [E]$.",
+              "takeaway": "In timed exams, checking **accepting targets first** in Round 1 eliminates most pairs instantly; also note equivalence is transitive, so if `(A,B)` and `(B,C)` are unmarked, merge all three into `[A,B,C]`!"
+            },
+            {
+              "type": "explain",
+              "heading": "Unary regular languages, lasso DFAs & the Frobenius Coin Theorem",
+              "body": "A **unary language** uses a single-letter alphabet $\\Sigma = \\{a\\}$. What can a DFA over a 1-letter alphabet possibly look like? Because every state has **only one outgoing arrow** (`a`), starting at $q_0$ you walk down a straight **tail (stem)** of $\\mu$ edges before bumping into a previous state and looping forever around a **cycle** of length $\\lambda$ — a **frying-pan (lasso) automaton** with $\\mu + \\lambda$ states!\n\nThat proves the **Ultimate Periodicity Theorem**: $L \\subseteq a^*$ is regular **if and only if** its set of lengths eventually repeats with some fixed period $\\lambda \\ge 1$ starting at some threshold $\\mu \\ge 0$. Now apply this to coin-change languages like $L = (a^m + a^n)^* = \\{a^{xm + yn} : x, y \\ge 0\\}$ with $\\gcd(m, n) = 1$! By the **Frobenius Coin (Chicken McNugget) Theorem**, every length strictly larger than $mn - m - n$ IS representable — so the language becomes accept-forever (`λ = 1`) right at stem length $\\mu = (m - 1)(n - 1)$!"
+            },
+            {
+              "type": "formula",
+              "title": "Unary Periodicity & Frobenius Coin Theorem (gcd(m, n) = 1)",
+              "latex": "$$g(m, n) = mn - m - n, \\qquad \\#\\text{missing} = \\frac{(m - 1)(n - 1)}{2}, \\qquad |Q_{\\min\\text{DFA}}(a^m + a^n)^*| = (m - 1)(n - 1) + 1$$",
+              "meaning": "For coprime positive coin sizes $m$ and $n$, $g(m, n)$ is the largest length impossible to build, exactly $(m-1)(n-1)/2$ lengths are missing, and the minimal lasso DFA enters a 1-state accepting self-loop at state $\\mu = g(m,n) + 1 = (m-1)(n-1)$!",
+              "variables": [
+                {
+                  "symbol": "$m, n$",
+                  "meaning": "Two coprime positive integers ($\\gcd(m, n) = 1$, both $\\ge 2$)"
+                },
+                {
+                  "symbol": "$g(m, n)$",
+                  "meaning": "Frobenius number: largest non-representable length $mn - m - n$"
+                },
+                {
+                  "symbol": "$|Q_{\\min\\text{DFA}}|$",
+                  "meaning": "Stem states $0 \\dots \\mu - 1$ plus 1 accepting loop state $\\mu$, giving $\\mu + 1 = (m-1)(n-1) + 1$"
+                }
+              ],
+              "tip": "If $\\gcd(m, n) = d > 1$, divide out $d$ first! Then $(a^m + a^n)^*$ is NOT co-finite — it has period $\\lambda = d$ (only multiples of $d$ past $d \\cdot g(m/d, n/d)$ accept)!"
+            },
+            {
+              "type": "example",
+              "title": "Example 9.2 — Exact Myhill-Nerode Count for Bounded {a^n b^n} & Unary Stars",
+              "problem": "(a) Find the exact Myhill-Nerode index (minimal complete DFA states) for $L_1 = \\{a^n b^n : 0 \\le n \\le 3\\}$. (b) Find the Frobenius number, missing lengths, and exact minimal DFA state count for $L_2 = (a^2 + a^5)^*$ and $L_3 = (a^4 + a^6)^*$.",
+              "walkthrough": [
+                "For (a), prove exact count by listing pairwise-distinguishable prefix classes (each separated by a witness $z$): $\\epsilon$ (`z = ε` accepts only $\\epsilon, a^k b^k$), $a^1$ (`z = b`), $a^2$ (`z = bb`), $a^3$ (`z = bbb`), $a^3 b$ (`z = bb`), $a^3 b^2$ (`z = b`), $a^3 b^3$ (accepting, yet `z = a` or `b` rejects — **different** from $\\epsilon$ because $\\epsilon \\cdot a = a$ still leads to `ab`, while $a^3 b^3 \\cdot a \\to$ dead!), and the **dead state** (e.g. `b` or `aaaa`, accepts for NO suffix $z$!).",
+                "Notice which `b`-phase prefixes merge! Both $a^2 b$ and $a^3 b^2$ need **exactly 1 more `b`** (`z = b` accepts, any `a` or extra `b` rejects!), so $a^2 b \\equiv a^3 b^2$, and likewise $ab \\equiv a^2 b^2 \\equiv a^3 b^3$. That leaves exactly **8 pairwise-distinguishable classes**: 4 `a`-phase classes ($\\epsilon, a, aa, aaa$), 3 `b`-phase classes (need `0`, `1`, or `2` more `b`s), plus `dead`!",
+                "For (b) $L_2 = (a^2 + a^5)^*$: $\\gcd(2, 5) = 1$, so Frobenius number $g(2, 5) = 2(5) - 2 - 5 = 3$. Missing count $= (1)(4)/2 = 2$ (lengths $\\{1, 3\\}$). Stem $\\mu = 3 + 1 = 4$, cycle $\\lambda = 1$ (accept loop at state $4$). Total = **$4 + 1 = 5$ minimal states**!",
+                "For $L_3 = (a^4 + a^6)^*$: $\\gcd(4, 6) = 2$! Scale down by $2$: $(2, 3)$ has $g(2, 3) = 1$ (only `1` missing, so only length **`2`** is missing among even numbers!). Starting at length $3$ (`F`), $4$ (`T`), $5$ (`F`), $6$ (`T`), ... it alternates with period $\\lambda = 2$! States: $0(T) \\to 1(F) \\to 2(F) \\to 3(F) \\leftrightarrow 4(T)$ = **$5$ minimal states** (stem $\\mu = 3$, cycle $\\lambda = 2$!)."
+              ],
+              "answer": "(a) **`8` minimal states**; (b) $L_2$: $g=3$, missing $\\{1,3\\}$, **`5` states**; $L_3$: $\\mu=3, \\lambda=2$, **`5` states**.",
+              "takeaway": "Notice how $L_3$ keeps state $0(T)$ separate from $4(T)$: from $0$, reading $a^2$ gives $2$ (**reject**!), whereas from $4$, reading $a^2$ gives $6$ (**accept**!) — witness $z = aa$ separates them cleanly!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Find the Frobenius number, exact list of missing lengths, and exact minimum DFA state count for $L = (a^3 + a^5)^*$ over $\\Sigma = \\{a\\}$. (Bonus: why is $L = \\{a^{n^2} : n \\ge 0\\}$ NOT regular under Ultimate Periodicity?)",
+              "hint": "Check $\\gcd(3, 5) = 1$, plug into $g(3,5) = 3\\cdot 5 - 3 - 5$, and verify the exact count $(3-1)(5-1)/2$.",
+              "solution": "1. $g(3, 5) = 15 - 3 - 5 =$ **$7$**.\n2. Missing count $= (3-1)(5-1)/2 = 4$; missing lengths $= $ **$\\{1, 2, 4, 7\\}$** (check: $3, 5, 6=3+3, 8=3+5, 9=3+3+3, 10=5+5, \\dots$ all work!).\n3. Stem $\\mu = 7 + 1 = 8$ (states $0..7$), cycle $\\lambda = 1$ (accepting self-loop at state $8$) $\\implies$ **$9$ minimal states**!\n4. Bonus: squares have consecutive gaps $1, 3, 5, 7, \\dots$ growing without bound, so they can never lock into any fixed period $\\lambda$ (not ultimately periodic $\\implies$ not regular!)."
+            }
+          ]
         },
         {
           "topic_id": "cfg_derivations_ambiguity_normal_forms",
-          "number": "5",
+          "number": "10",
           "title": "Context-Free Grammars, Ambiguity & Normal Forms (CNF/GNF)",
           "difficulty": "Core Exam",
           "est_minutes": 15,
@@ -916,6 +1611,27 @@
               "type": "explain",
               "heading": "Simplifying CFGs & Eliminating Left Recursion",
               "body": "Before converting a CFG to a normal form, clean up clutter in this **exact order**: (1) remove **$\\epsilon$-productions** ($A \\to \\epsilon$): find every *nullable* variable (one that can vanish to $\\epsilon$) and add versions of rules with nullable variables dropped (only keep $S \\to \\epsilon$ if $\\epsilon \\in L$); (2) remove **unit productions** ($A \\to B$): follow chains of single-variable rewrites and copy non-unit bodies directly; (3) remove **useless symbols** — drop **non-generating** variables FIRST (ones that can never produce all terminals), and THEN drop **unreachable** variables from $S$! Reversing step 3 can leave dead junk behind!\n\nTo remove immediate **left recursion** ($A \\to A\\alpha \\mid \\beta$, used in top-down parsers so they don't loop forever), rewrite it as right recursion: $A \\to \\beta A'$ and $A' \\to \\alpha A' \\mid \\epsilon$."
+            },
+            {
+              "type": "formula",
+              "title": "CNF & GNF Derivation Steps, Node Count & Tree Height",
+              "latex": "$$\\text{CNF}: 2n - 1 \\text{ steps},\\; 3n - 1 \\text{ nodes},\\; |w| \\le 2^{h - 1}; \\qquad \\text{GNF}: n \\text{ steps}$$",
+              "meaning": "Standardizes parse geometry for any non-empty terminal string of length $n$: CNF splits binary ($n-1$ steps) then emits leaves ($n$ steps), while GNF emits exactly one terminal per derivation step.",
+              "variables": [
+                {
+                  "symbol": "$n$",
+                  "meaning": "Length of the derived terminal string $w$ ($n \\ge 1$)"
+                },
+                {
+                  "symbol": "$h$",
+                  "meaning": "Height of the CNF parse tree (edges from root to deepest leaf)"
+                },
+                {
+                  "symbol": "$2n - 1$",
+                  "meaning": "Exact number of derivation steps and internal non-terminal nodes in CNF"
+                }
+              ],
+              "tip": "If a CNF derivation takes $k$ steps (always odd), the string length is immediately $n = (k + 1) / 2$."
             },
             {
               "type": "table",
@@ -973,11 +1689,186 @@
               "solution": "1. Length $n = 10$: derivation steps $= 2(10) - 1 =$ **$19$**, non-terminal (internal) nodes $= 2(10) - 1 =$ **$19$**, total nodes (including $10$ terminal leaves) $= 3(10) - 1 =$ **$29$**.\n2. $2n - 1 = 9 \\implies 2n = 10 \\implies$ **$n = 5$** exactly.\n3. Height $h = 4$ edges means up to $h - 1 = 3$ levels of binary branching before the final single-terminal edges, giving max length $2^{4 - 1} = 2^3 =$ **$8$**."
             }
           ],
-          "how_gate_asks_it": "GATE loves asking what language a short CFG generates (test small strings of length 0–4 and count `a`s vs `b`s!), spotting ambiguity (watch for `S -> SS` or mixed `+`/`*` rules!), checking CNF step counts ($2n - 1$!) vs GNF step counts ($n$!), and mixing right-linear and left-linear rules to trick you into calling a non-regular grammar 'regular'."
+          "how_gate_asks_it": "GATE loves asking what language a short CFG generates (test small strings of length 0–4 and count `a`s vs `b`s!), spotting ambiguity (watch for `S -> SS` or mixed `+`/`*` rules!), checking CNF step counts ($2n - 1$!) vs GNF step counts ($n$!), and mixing right-linear and left-linear rules to trick you into calling a non-regular grammar 'regular'.",
+          "textbook_ref": "Linz 3rd Ed, Ch. 5.1-5.2 (CFGs, Derivations & Ambiguity), pp. 126-145; Ch. 6.1-6.2 (Simplification, CNF & GNF), pp. 150-171"
+        },
+        {
+          "topic_id": "cfg_simplification_left_recursion",
+          "number": "11",
+          "title": "Simplifying CFGs (ε, Unit, Useless — Order Matters!) & Left Recursion",
+          "difficulty": "Core Exam",
+          "est_minutes": 15,
+          "pyq_focus": "CFG Simplification, Useless Productions, Unit Productions, Epsilon Productions, Left Recursion",
+          "textbook_ref": "Linz 3rd Ed, Ch. 6.1 (Transforming Grammars: Useless, λ-, and Unit-Productions), pp. 150-164; indirect left recursion (standard GATE/Aho-Lam-Sethi-Ullman supplement)",
+          "big_idea": "Cleaning a CFG works like a strict kitchen recipe: removing epsilon-rules first can create new unit-rules, removing unit-rules can create new unreachable symbols, and dropping unreachable symbols before non-generating ones leaves dead junk behind — so follow the exact 4-step order every time!",
+          "how_gate_asks_it": "GATE tests two favorites: (1) spotting which step breaks if you swap the simplification order (especially non-generating vs unreachable!), and (2) eliminating **immediate or indirect left recursion** (a shared favorite between TOC and Compiler Design LL(1) parsers!).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Why the 4-stage CFG simplification order is non-negotiable",
+              "body": "In Linz Ch. 6.1 (pp. 150-164), every cleanup stage can accidentally **create** mess for a later stage, so the safe universal pipeline is strictly: **(1) Remove $\\epsilon$-productions $\\to$ (2) Remove unit productions $\\to$ (3) Remove non-generating symbols $\\to$ (4) Remove unreachable symbols.** (Keep $S \\to \\epsilon$ at the very end only if $\\epsilon \\in L(G)$ — and ensure $S$ never appears on the RHS if converting to CNF!)\n\nLook at what breaks if you swap steps! Removing $A \\to \\epsilon$ from $S \\to AB$ creates a brand-new **unit rule** $S \\to B$ — so unit removal MUST come *after* $\\epsilon$-removal. Removing unit rules like $S \\to C$ (where $C \\to b$ is copied into $S \\to b$) can leave $C$ **unreachable** — so unreachable removal comes *after* unit removal. And in useless-symbol removal, watch the famous trap: **non-generating BEFORE unreachable**! In $S \\to AB \\mid a,\\; A \\to b,\\; B \\to cB$, both $A$ and $B$ look reachable from $S$ — only after deleting non-generating $B$ (and rule $S \\to AB$) does $A$ turn unreachable and get deleted cleanly!"
+            },
+            {
+              "type": "formula",
+              "title": "Fixed-Point Rules for Nullable, Unit-Closure & Generating Sets",
+              "latex": "$$\\text{Null}: A \\to \\alpha \\in \\text{Null}^*,\\qquad \\text{Unit}: A \\Rightarrow^* B,\\qquad \\text{Gen}: A \\to \\alpha \\in (T \\cup \\text{Gen})^*,\\qquad \\text{Reach}: S \\Rightarrow^* \\beta A \\gamma$$",
+              "meaning": "Compute each property iteratively until no new variable is added: nullable variables can vanish to $\\epsilon$, unit closures handle cycles like $A \\to B \\to A$, generating variables derive at least one terminal string, and reachable variables appear in some derivation from $S$.",
+              "variables": [
+                {
+                  "symbol": "$\\text{Null}$",
+                  "meaning": "Variables $A$ with $A \\Rightarrow^* \\epsilon$ (start with direct $A \\to \\epsilon$)"
+                },
+                {
+                  "symbol": "$\\text{Unit}(A)$",
+                  "meaning": "All variables $B$ reachable from $A$ via unit edges $X \\to Y$ (use DFS/graph to survive cycles!)"
+                },
+                {
+                  "symbol": "$\\text{Gen}, \\text{Reach}$",
+                  "meaning": "Generating variables (bottom-up from terminals) and reachable variables (top-down from $S$)"
+                }
+              ],
+              "tip": "Always delete **non-generating symbols FIRST** (plus every rule mentioning them), THEN run reachability from $S$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.1 — Full 4-Stage Simplification (with Nullable Chain & Unit Cycle)",
+              "problem": "Simplify the CFG $S \\to AB \\mid D \\mid a$, $A \\to a \\mid B$, $B \\to C \\mid \\epsilon$, $C \\to b \\mid B$, $D \\to E$, $E \\to aE$, $F \\to ab$.",
+              "walkthrough": [
+                "**Stage 1 ($\\epsilon$-removal):** Find nullable set iteratively: $B$ (direct) $\\to$ $C$ (since $C \\to B$) $\\to$ $A$ (since $A \\to B$) $\\to$ $S$ (since $S \\to AB$). So $\\text{Null} = \\{B, C, A, S\\}$. Drop $B \\to \\epsilon$ and add optional-dropped RHS versions: $S \\to AB \\mid A \\mid B \\mid D \\mid a \\mid \\epsilon$ (keep $S \\to \\epsilon$ since $S \\in \\text{Null}$!), $A \\to a \\mid B$, $B \\to C$, $C \\to b \\mid B$, $D \\to E$, $E \\to aE$, $F \\to ab$.",
+                "**Stage 2 (Unit-removal with cycle $B \\leftrightarrow C$!):** Compute unit-closures: $S \\to \\{S, A, B, C, D\\}$, $A \\to \\{A, B, C\\}$, $B \\to \\{B, C\\}$, $C \\to \\{C, B\\}$, $D \\to \\{D\\}$. Collect original non-unit bodies: $S:\\{AB, a, \\epsilon\\}$, $A:\\{a\\}$, $B:\\emptyset$, $C:\\{b\\}$, $D:\\{E\\}$, $E:\\{aE\\}$, $F:\\{ab\\}$. Copy them across each closure: $S \\to AB \\mid a \\mid b \\mid E \\mid \\epsilon$, $A \\to a \\mid b$, $B \\to b$, $C \\to b$, $D \\to E$, $E \\to aE$, $F \\to ab$.",
+                "**Stage 3 (Non-generating symbols):** Terminals directly generate in $S, A, B, C, F$. Can $D$ or $E$ ever produce a string of pure terminals? NO ($E \\to aE$ loops forever, $D \\to E$ inherits it)! Delete $D, E$ and delete rule $S \\to E$!",
+                "**Stage 4 (Unreachable symbols):** Start at $\\{S\\}$: $S \\to AB$ adds $A$ and $B$. Nothing reaches $C$ or $F$ anymore! Delete $C$ and $F$. Clean grammar: **$S \\to AB \\mid a \\mid b \\mid \\epsilon,\\; A \\to a \\mid b,\\; B \\to b$**!"
+              ],
+              "answer": "$S \\to AB \\mid a \\mid b \\mid \\epsilon,\\; A \\to a \\mid b,\\; B \\to b$ (generates exact finite set $\\{\\epsilon, a, ab, b, bb\\}$ — verified identical to the original!).",
+              "takeaway": "If you ever hit a unit cycle ($B \\to C$ and $C \\to B$), never substitute rules one-by-one forever — build the tiny **unit dependency graph** (Linz Fig. 6.3, p. 160) and copy only **non-unit** bodies along reachability paths!"
+            },
+            {
+              "type": "explain",
+              "heading": "Eliminating immediate AND indirect left recursion",
+              "body": "Top-down parsers (like LL(1)) choke into infinite loops whenever a grammar has **left recursion** ($A \\Rightarrow^+ A\\alpha$). For **immediate** left recursion ($A \\to A\\alpha_1 \\mid \\dots \\mid A\\alpha_m \\mid \\beta_1 \\mid \\dots \\mid \\beta_k$ where no $\\beta_j$ starts with $A$), rewrite it to right recursion: start with one of the base $\\beta_j$ escapes, then spin through $\\alpha_i$ zero or more times using a helper variable $A'$!\n\nWhat about **indirect (mutual) left recursion**, like $S \\to Aa \\mid b$ and $A \\to Sd \\mid e$? Neither rule looks left-recursive alone, yet $S \\Rightarrow Aa \\Rightarrow Sda$ loops! Fix it with the textbook variable-ordering algorithm: number variables $A_1, A_2, \\dots, A_n$. For $i = 1 \\dots n$, for each $j < i$, replace every rule $A_i \\to A_j \\gamma$ by substituting all current bodies of $A_j$ — then eliminate any newly exposed **immediate** left recursion on $A_i$!"
+            },
+            {
+              "type": "formula",
+              "title": "Immediate Left Recursion Elimination Template",
+              "latex": "$$A \\to A\\alpha \\mid \\beta \\quad \\Longleftrightarrow \\quad A \\to \\beta A', \\qquad A' \\to \\alpha A' \\mid \\epsilon$$",
+              "meaning": "Turns infinite left-side expansion into safe right-side iteration without changing the generated language ($\\beta \\alpha^*$).",
+              "variables": [
+                {
+                  "symbol": "$\\alpha$",
+                  "meaning": "Suffix after the leading $A$ (must be non-empty; multiple $\\alpha_i$ all become $\\alpha_i A'$)"
+                },
+                {
+                  "symbol": "$\\beta$",
+                  "meaning": "Non-left-recursive base rule (does not begin with $A$)"
+                },
+                {
+                  "symbol": "$A'$",
+                  "meaning": "Fresh helper variable generating $\\alpha^*$"
+                }
+              ],
+              "tip": "Note: for **indirect** left recursion, **ordering matters** — always substitute $A_j$ into $A_i$ for $j < i$ after removing $\\epsilon$-rules and unit cycles!"
+            },
+            {
+              "type": "example",
+              "title": "Example 11.2 — Eliminating Indirect Left Recursion Step-by-Step",
+              "problem": "Eliminate ALL left recursion (both immediate and indirect) from $S \\to Aa \\mid b$ and $A \\to Ac \\mid Sd \\mid e$.",
+              "walkthrough": [
+                "Fix variable order: $A_1 = S$, $A_2 = A$.",
+                "**$i = 1$ ($S$):** No $j < 1$, and $S \\to Aa \\mid b$ has no immediate left recursion. Leave $S$ untouched.",
+                "**$i = 2$ ($A$):** For $j = 1$ ($S$), substitute $S \\to Aa \\mid b$ into the rule $A \\to Sd$: $A \\to Ac \\mid Aad \\mid bd \\mid e$! Now the hidden indirect cycle $A \\Rightarrow Sd \\Rightarrow Aad$ is **fully exposed** as immediate left recursion!",
+                "**Remove immediate LR on $A$:** Identify $\\alpha_1 = c$, $\\alpha_2 = ad$ and base rules $\\beta_1 = bd$, $\\beta_2 = e$. Rewrite: **$A \\to bdA' \\mid eA'$** and **$A' \\to cA' \\mid adA' \\mid \\epsilon$** (keeping $S \\to Aa \\mid b$!)."
+              ],
+              "answer": "$S \\to Aa \\mid b,\\; A \\to bdA' \\mid eA',\\; A' \\to cA' \\mid adA' \\mid \\epsilon$ (verified exact language match on all strings of length $\\le 8$!).",
+              "takeaway": "Notice the generated strings (like `bda`, `bdca`, `bdada`, `bdadcca`) stay 100% identical — only the derivation leans right instead of looping left!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Simplify the CFG $S \\to AB \\mid C$, $A \\to aA \\mid \\epsilon$, $B \\to b$, $C \\to D$, $D \\to C$. Find (1) the nullable set, (2) which symbols are non-generating, and (3) the final clean CFG.",
+              "hint": "Notice $C \\leftrightarrow D$ is a unit cycle with NO terminal escapes at all!",
+              "solution": "1. **Nullable:** $\\{A\\}$ only ($S \\to AB$ stays non-nullable because $B \\to b$ is not nullable).\n2. After $\\epsilon$-removal: $S \\to AB \\mid B \\mid C$, $A \\to aA \\mid a$, $B \\to b$, $C \\to D$, $D \\to C$. After unit-removal: $S \\to AB \\mid b$, $A \\to aA \\mid a$, $B \\to b$ (plus $C, D$ have no non-unit productions!). **Non-generating:** $\\{C, D\\}$ (trapped in a pure variable cycle forever!).\n3. **Final clean CFG:** $S \\to AB \\mid b,\\; A \\to aA \\mid a,\\; B \\to b$ (language = $a^*b$, verified!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "cnf_gnf_cyk_inherent_ambiguity",
+          "number": "12",
+          "title": "CNF, GNF, CYK O(n³) Membership Table & Inherently Ambiguous CFLs",
+          "difficulty": "High-Scoring",
+          "est_minutes": 16,
+          "pyq_focus": "Chomsky Normal Form, Greibach Normal Form, CYK Algorithm, Inherently Ambiguous, Parsing",
+          "textbook_ref": "Linz 3rd Ed, Ch. 5.2 (Inherent Ambiguity, Example 5.13), pp. 141-145; Ch. 6.2-6.3 (CNF, GNF & CYK Algorithm), pp. 165-174",
+          "big_idea": "CNF locks every rule into strict binary splits so the CYK dynamic-programming triangle can test membership of any string in $O(n^3)$ time; GNF forces every step to emit one terminal so a PDA can consume input immediately; and inherent ambiguity marks the rare CFLs where NO grammar on Earth can ever be unambiguous.",
+          "how_gate_asks_it": "Watch for (1) exact rule counts when binarizing a long RHS of length $k$ into CNF ($k - 1$ binary rules!), (2) filling a specific top cell $V_{1,n}$ of a **CYK** table for a 4- or 5-character string (remember indices $V_{i,j}$ represent substring $w_i \\dots w_j$!), and (3) distinguishing fixable ambiguity (like expression grammars) from **inherent ambiguity** ($\\{a^i b^j c^k : i=j \\lor j=k\\}$).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Converting cleanly into CNF and GNF",
+              "body": "Start from a **clean CFG** (no $\\epsilon$, unit, or useless rules, excluding optional $S \\to \\epsilon$). To reach **Chomsky Normal Form (CNF)**, fix just two rule shapes: (1) whenever a terminal $a$ sits next to other symbols (like $S \\to aSb$), introduce a helper $T_a \\to a$ and swap $a$ for $T_a$; (2) whenever a RHS has **$k \\ge 3$ variables** ($A \\to B_1 B_2 \\dots B_k$), chain it rightwards using $k - 2$ fresh variables into **$k - 1$ binary rules** ($A \\to B_1 C_1,\\; C_1 \\to B_2 C_2, \\dots,\\; C_{k-2} \\to B_{k-1} B_k$).\n\n**Greibach Normal Form (GNF)** requires every rule to start with **exactly one terminal** followed by zero or more variables: $A \\to a\\alpha$ ($\\alpha \\in V^*$). To convert a clean CFG to GNF (Linz Ch. 6.2, pp. 168-171), order variables $A_1 \\dots A_n$, eliminate left recursion so every $A_i$ starts with either a terminal or $A_j$ ($j > i$), then back-substitute from $A_n$ down to $A_1$ — and finally convert any terminals inside $\\alpha$ into helper variables!"
+            },
+            {
+              "type": "formula",
+              "title": "CYK Dynamic Programming Recurrence (Linz Eq. 6.8)",
+              "latex": "$$V_{i,i} = \\{A \\in V : A \\to a_i\\}, \\qquad V_{i,j} = \\bigcup_{k=i}^{j-1} \\{A \\in V : A \\to BC,\\; B \\in V_{i,k},\\; C \\in V_{k+1,j}\\}, \\qquad w \\in L(G) \\iff S \\in V_{1,n}$$",
+              "meaning": "Fills a triangular table of $n(n+1)/2$ substring sets bottom-up by increasing substring length $\\ell = 1, 2, \\dots, n$; string $w$ belongs to $L(G)$ iff start symbol $S$ lands in the top cell $V_{1,n}$.",
+              "variables": [
+                {
+                  "symbol": "$V_{i,j}$",
+                  "meaning": "Set of all variables that derive substring $w_{i,j} = a_i a_{i+1} \\dots a_j$"
+                },
+                {
+                  "symbol": "$k$",
+                  "meaning": "Split point between left piece $w_{i,k}$ and right piece $w_{k+1,j}$ ($i \\le k < j$)"
+                },
+                {
+                  "symbol": "Complexity",
+                  "meaning": "Time $O(n^3 |G|)$ and space $O(n^2 |V|)$ — works ONLY on CNF grammars!"
+                }
+              ],
+              "tip": "Check split order carefully: for length 3 cell $V_{1,3}$, check $(V_{1,1}, V_{2,3})$ AND $(V_{1,2}, V_{3,3})$ — never skip a split!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.1 — Converting {a^n b^n : n ≥ 1} to Both CNF & GNF",
+              "problem": "Convert $S \\to aSb \\mid ab$ into (a) **CNF** and (b) **GNF**, then derive `aabb` ($n = 4$) in both to verify exact step counts ($2n - 1$ vs $n$).",
+              "walkthrough": [
+                "**(a) CNF:** Add terminal helpers $A \\to a$ and $B \\to b$. Replace terminals in mixed/long rules: $S \\to ASB \\mid AB$. Only $S \\to ASB$ has length $k = 3$: introduce $T \\to SB$ to binarize into $S \\to AT$. Final CNF: **$S \\to AT \\mid AB,\\; T \\to SB,\\; A \\to a,\\; B \\to b$**.",
+                "Trace `aabb` in CNF: $S \\Rightarrow AT \\Rightarrow aT \\Rightarrow aSB \\Rightarrow aABB \\Rightarrow aaBB \\Rightarrow aabB \\Rightarrow aabb$ — exactly **$7$ steps** $= 2(4) - 1$!",
+                "**(b) GNF:** Every RHS already starts with terminal `a`! We only need to replace the trailing terminal `b` with variable $B$ ($B \\to b$). Final GNF: **$S \\to aSB \\mid aB,\\; B \\to b$**.",
+                "Trace `aabb` in GNF: $S \\Rightarrow aSB \\Rightarrow aaBB \\Rightarrow aabB \\Rightarrow aabb$ — exactly **$4$ steps** $= n$!"
+              ],
+              "answer": "CNF: $S \\to AT \\mid AB,\\; T \\to SB,\\; A \\to a,\\; B \\to b$ ($7$ steps); GNF: $S \\to aSB \\mid aB,\\; B \\to b$ ($4$ steps).",
+              "takeaway": "Notice how clean GNF is when converting to a 1-symbol-per-read PDA: each rule $S \\to aSB$ reads `a`, pops `S`, and pushes `SB`!"
+            },
+            {
+              "type": "example",
+              "title": "Example 12.2 — Full CYK Table Trace (Linz Example 6.10, n = 5)",
+              "problem": "Using the CNF grammar $S \\to AB$, $A \\to BB \\mid a$, $B \\to AB \\mid b$, run **CYK** to decide whether (a) $w_1 = \\text{aabbb}$ and (b) $w_2 = \\text{baaba}$ belong to $L(G)$.",
+              "walkthrough": [
+                "**Row $\\ell = 1$ for `aabbb` ($a_1=a, a_2=a, a_3=b, a_4=b, a_5=b$):** $V_{1,1}=\\{A\\}$, $V_{2,2}=\\{A\\}$, $V_{3,3}=\\{B\\}$, $V_{4,4}=\\{B\\}$, $V_{5,5}=\\{B\\}$.",
+                "**Row $\\ell = 2$:** $V_{1,2}$: $(A,A) \\to \\emptyset$; $V_{2,3}$: $(A,B) \\to \\{B, S\\}$; $V_{3,4}$: $(B,B) \\to \\{A\\}$; $V_{4,5}$: $(B,B) \\to \\{A\\}$.",
+                "**Row $\\ell = 3$:** $V_{1,3} = (V_{1,1},V_{2,3}) \\cup (V_{1,2},V_{3,3}) = (A, \\{B,S\\}) \\cup \\emptyset \\to \\{B, S\\}$; $V_{2,4} = (A, A) \\cup (\\{B,S\\}, B) = (B,B) \\to \\{A\\}$; $V_{3,5} = (B, A) \\cup (A, B) \\to \\{B, S\\}$.",
+                "**Row $\\ell = 4$:** $V_{1,4}$: splits $(1,1)(2,4)=(A,A)=\\emptyset$, $(1,2)(3,4)=\\emptyset$, $(1,3)(4,4)=(\\{B,S\\},B)=(B,B)\\to\\{A\\}$; $V_{2,5}$: $(2,2)(3,5)=(A,\\{B,S\\})\\to\\{B,S\\}$, $(2,3)(4,5)=(\\{B,S\\},A)=\\emptyset$, $(2,4)(5,5)=(A,B)\\to\\{B,S\\}$. So $V_{2,5} = \\{B, S\\}$.",
+                "**Top cell $\\ell = 5$ ($V_{1,5}$):** Check $k=1$: $(V_{1,1}, V_{2,5}) = (A, \\{B,S\\}) \\to \\{B, S\\}$! (And $k=3$: $(V_{1,3}, V_{4,5}) = (\\{B,S\\}, A) = \\emptyset$; $k=4$: $(A, B) \\to \\{B, S\\}$.) Since **$S \\in V_{1,5}$**, `aabbb` is **ACCEPTED**! (Repeat on `baaba`: $V_{1,1}=\\{B\\}, V_{2,2}=\\{A\\}, V_{3,3}=\\{A\\}, V_{4,4}=\\{B\\}, V_{5,5}=\\{A\\}$; $V_{3,4}=\\{B,S\\}$; $V_{2,4}=\\{B,S\\}$; $V_{1,4}=\\{A\\}$; every split of $V_{1,5}$ gives $\\emptyset \\implies$ **REJECTED**!)"
+              ],
+              "answer": "(a) `aabbb`: **`V[1,5] = {B, S}` $\\implies$ ACCEPTED**; (b) `baaba`: **`V[1,5] = ∅` $\\implies$ REJECTED**.",
+              "takeaway": "There are $n(n+1)/2 = 15$ cells for $n = 5$; writing the table row-by-row by substring length $\\ell$ lets you check every split pair by moving **right down** the diagonal!"
+            },
+            {
+              "type": "explain",
+              "heading": "Ambiguous grammars vs inherently ambiguous CFLs",
+              "body": "Never confuse a **sloppy grammar** with an **inherently ambiguous language**! For example, $S \\to aSbS \\mid bSaS \\mid \\epsilon$ is ambiguous for balanced `a`s and `b`s, yet an *unambiguous* CFG exists for that same language. By contrast, a CFL is **inherently ambiguous** if **every single CFG** that generates it is ambiguous — no clever rewrite can ever save it!\n\nLinz's classic showcase (Example 5.13, p. 144) is $L = \\{a^n b^n c^m : n, m \\ge 0\\} \\cup \\{a^m b^n c^n : m, n \\ge 0\\}$ (equivalently $\\{a^i b^j c^k : i = j \\lor j = k\\}$). Any CFG must generate the first half by pairing `a` with `b` and the second half by pairing `b` with `c` — so strings in the **overlap** $\\{a^n b^n c^n\\}$ are forced (via Ogden's Lemma) to receive **at least two** distinct parse trees in *every* CFG for $L$!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Consider the CNF grammar $S \\to AB \\mid BC$, $A \\to BA \\mid a$, $B \\to CC \\mid b$, $C \\to AB \\mid a$. Run CYK on $w = \\text{baab}$ ($n = 4$) and determine $V_{1,2}$, $V_{3,4}$, $V_{2,4}$, and $V_{1,4}$ — is `baab` in $L(G)$? (Also check the 1-letter tweak `baaba`!)",
+              "hint": "Start with row 1: `b` gives `{B}` and `a` gives `{A, C}`. Watch carefully: $A \\to BA$, $C \\to AB$, $S \\to AB \\mid BC$!",
+              "solution": "**Row 1:** $V_{1,1}=\\{B\\},\\; V_{2,2}=\\{A,C\\},\\; V_{3,3}=\\{A,C\\},\\; V_{4,4}=\\{B\\}$.\n**Row 2:** $V_{1,2}$ from $(B,\\{A,C\\}) = \\{A,S\\}$; $V_{2,3}$ from $(\\{A,C\\},\\{A,C\\}) = \\{B\\}$ (via $CC$); $V_{3,4}$ from $(\\{A,C\\},B) = \\{C,S\\}$.\n**Row 3:** $V_{1,3} = (B,B) \\cup (\\{A,S\\},\\{A,C\\}) = \\emptyset$; $V_{2,4} = (\\{A,C\\},\\{C,S\\}) \\cup (B,B) = \\{B\\}$ (via $CC$).\n**Top cell:** $V_{1,4} = (B,B) \\cup (\\{A,S\\},\\{C,S\\}) \\cup (\\emptyset, B) =$ **$\\emptyset$** $\\implies$ `baab` is **NOT in $L(G)$**! (Bonus: appending `a` to form `baaba` turns $V_{2,5} = \\{A,C,S\\}$ and $V_{1,5} = \\{A,C,S\\} \\implies$ **ACCEPTED**!)"
+            }
+          ]
         },
         {
           "topic_id": "pda_npda_dpda_cfl_properties",
-          "number": "6",
+          "number": "13",
           "title": "Pushdown Automata (NPDA vs DPDA), CFL Pumping Lemma & Closure",
           "difficulty": "High-Scoring",
           "est_minutes": 15,
@@ -1060,6 +1951,27 @@
               "body": "The **Pumping Lemma for CFLs** lets a tall parse tree repeat a variable twice, producing **two** synchronized loops $v$ and $x$ around a middle $w$: for every $s \\in L$ with $|s| \\ge p$, there is a split $s = uvwxy$ with (1) $|vwx| \\le p$ (the whole window spans at most $p$ characters!), (2) $|vx| \\ge 1$ (at least one of $v, x$ is non-empty), and (3) $uv^i w x^i y \\in L$ for all $i \\ge 0$.\n\nJust like regular languages, this lemma is **one-way** (only disproves CFL). Also memorize the magical **Parikh's Theorem** shortcut: over a **1-letter alphabet** $\\Sigma = \\{a\\}$, every CFL is automatically Regular! So unary languages like $\\{a^{n^2}\\}$ and $\\{a^q : q \\text{ prime}\\}$ aren't even CFLs — zero pumping needed!"
             },
             {
+              "type": "formula",
+              "title": "Pumping Lemma for CFLs & Parikh's Unary Collapse",
+              "latex": "$$\\forall s \\in L,\\; |s| \\ge p \\implies \\exists uvwxy = s:\\; |vwx| \\le p,\\; |vx| \\ge 1,\\; \\forall i \\ge 0\\; uv^i w x^i y \\in L$$",
+              "meaning": "A sufficiently long string in a CFL repeats a variable on a root-to-leaf path, producing two linked substrings $v$ and $x$ within a window of width $p$ that pump in lockstep forever.",
+              "variables": [
+                {
+                  "symbol": "$p$",
+                  "meaning": "CFL pumping length guaranteed by the CFG"
+                },
+                {
+                  "symbol": "$v, x$",
+                  "meaning": "Twin pumped substrings (together non-empty; one may be $\\epsilon$)"
+                },
+                {
+                  "symbol": "$vwx$",
+                  "meaning": "Contiguous window of width at most $p$ (so it touches at most 2 blocks in $a^p b^p c^p$)"
+                }
+              ],
+              "tip": "Over a unary alphabet $\\Sigma = \\{a\\}$, every CFL collapses to Regular (Parikh's Theorem) — killing $\\{a^{n^2}\\}$ and $\\{a^{\\text{prime}}\\}$ instantly!"
+            },
+            {
               "type": "example",
               "title": "Example 6.2 — Proving `a^n b^n c^n` Is Not CFL (and Breaking CFL Closure)",
               "problem": "(a) Use the CFL Pumping Lemma to show $L = \\{a^n b^n c^n : n \\ge 0\\}$ is NOT context-free. (b) Use that result to prove CFL is closed under **neither intersection nor complement**.",
@@ -1080,11 +1992,198 @@
               "solution": "1. **DCFL** — push `a`s, pop on `b`s, verify stack hits bottom, then loop on `c`s deterministically.\n2. **CFL (not DCFL)** — unmarked palindrome has no center marker, so an NPDA must guess where the first half ends.\n3. **DCFL** — $\\{a^n b^n\\}$ is a DCFL, and DCFL **is** closed under complement!\n4. **Not CFL** (it is CSL / Type 1) — requires matching three lengths simultaneously, beyond one stack."
             }
           ],
-          "how_gate_asks_it": "Expect three classic styles: (1) tracing a given PDA transition diagram to identify its language (watch the exact push order and whether `Z0` is popped at the end!), (2) testing $\\text{CFL} \\cap \\text{REG} = \\text{CFL}$ vs $\\text{CFL} \\cap \\text{CFL}$ traps, and (3) asking about DCFL vs NPDA closure (remember: DCFL is closed under **complement** and **NOT** under union, intersection, or reversal — the exact mirror image of CFL!)."
+          "how_gate_asks_it": "Expect three classic styles: (1) tracing a given PDA transition diagram to identify its language (watch the exact push order and whether `Z0` is popped at the end!), (2) testing $\\text{CFL} \\cap \\text{REG} = \\text{CFL}$ vs $\\text{CFL} \\cap \\text{CFL}$ traps, and (3) asking about DCFL vs NPDA closure (remember: DCFL is closed under **complement** and **NOT** under union, intersection, or reversal — the exact mirror image of CFL!).",
+          "textbook_ref": "Linz 3rd Ed, Ch. 7.1 & 7.3 (NPDA & DPDA), pp. 176-183, 195-199; Ch. 8.1-8.2 (CFL Pumping Lemma & Closure), pp. 206-220"
+        },
+        {
+          "topic_id": "pda_equivalence_dpda_design",
+          "number": "14",
+          "title": "Empty-Stack vs Final-State PDA Conversion & Designing DPDAs",
+          "difficulty": "High-Scoring",
+          "est_minutes": 15,
+          "pyq_focus": "Pushdown Automata, Empty Stack, Final State, DPDA, Prefix Free, Palindromes",
+          "textbook_ref": "Linz 3rd Ed, Ch. 7.1-7.3 (NPDA Final State vs Empty Stack, PDA-CFG Equivalence & DPDA), pp. 176-199",
+          "big_idea": "For nondeterministic PDAs, accepting by final state and accepting by empty stack are 100% interchangeable (just wrap the stack with a fresh bottom guard $X_0$!) — yet for **deterministic** PDAs, empty-stack acceptance is strictly weaker because it can only accept prefix-free languages!",
+          "how_gate_asks_it": "GATE loves testing (1) whether a given PDA accepts via final state vs empty stack (watch that extra bottom symbol $X_0$!), (2) whether a specific DPDA transition table is genuinely deterministic (remember **no clash** between $\\delta(q, a, X)$ and $\\delta(q, \\epsilon, X)$!), and (3) why $\\{a^n : n \\ge 0\\}$ and $\\{ww^R\\}$ fail specific DPDA models.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Converting NPDA: Final State L(M) ↔ Empty Stack N(M)",
+              "body": "A PDA is formally a 7-tuple $M = (Q, \\Sigma, \\Gamma, \\delta, q_0, Z_0, F)$ using instantaneous descriptions $(q, w, \\gamma) \\vdash (p, w', \\gamma')$ to trace state, remaining input, and stack (leftmost = top). To convert an **empty-stack NPDA to a final-state NPDA** ($N(M) \\to L(M')$), push a **brand-new bottom marker $X_0$** below $Z_0$ in a fresh start state $q_s$, simulate $M$, and add $\\delta(q, \\epsilon, X_0) = (q_f, X_0)$ for every state $q$ into a fresh accepting state $q_f$.\n\nGoing the reverse way (**final-state to empty-stack**, $L(M) \\to N(M')$) also **MUST** start by pushing a fresh guard symbol $X_0$ below $Z_0$! Why? Because the original machine might accidentally empty $Z_0$ inside a *non-final* state — without $X_0$, that string would falsely be accepted! Then add a fresh drain state $q_e$: from any $q \\in F$ on ANY stack symbol $Y$, allow an $\\epsilon$-jump to $q_e$, where $\\delta(q_e, \\epsilon, Y) = (q_e, \\epsilon)$ pops everything cleanly to empty stack!"
+            },
+            {
+              "type": "formula",
+              "title": "DPDA Determinism & Prefix-Free Empty-Stack Criterion",
+              "latex": "$$|\\delta(q, a, X)| + |\\delta(q, \\epsilon, X)| \\le 1 \\quad \\forall q \\in Q,\\; a \\in \\Sigma,\\; X \\in \\Gamma; \\qquad L = N(\\text{DPDA}) \\iff L \\text{ is prefix-free DCFL}$$",
+              "meaning": "A DPDA can have at most one possible move for any `(state, top-of-stack)` — never offering both an input move and an $\\epsilon$-move simultaneously — and empty-stack acceptance restricts DPDAs exclusively to prefix-free languages.",
+              "variables": [
+                {
+                  "symbol": "$\\delta(q, a, X)$",
+                  "meaning": "Set of transitions reading terminal $a$ when top of stack is $X$"
+                },
+                {
+                  "symbol": "$\\delta(q, \\epsilon, X)$",
+                  "meaning": "Set of free $\\epsilon$-transitions when top of stack is $X$"
+                },
+                {
+                  "symbol": "Prefix-free",
+                  "meaning": "No string $x \\in L$ is a proper prefix of another string $xy \\in L$ (e.g., appending an end-marker `#` makes $L\\#$ prefix-free!)"
+                }
+              ],
+              "tip": "Hierarchy check: $\\text{REG} \\subsetneq \\text{DCFL} = L(\\text{DPDA}) \\subsetneq \\text{CFL} = L(\\text{NPDA}) = N(\\text{NPDA})$, while $N(\\text{DPDA}) \\subsetneq L(\\text{DPDA})$ (not even all regular languages like $a^*$ are in $N(\\text{DPDA})$!)."
+            },
+            {
+              "type": "example",
+              "title": "Example 14.1 — Why a Fresh Bottom Marker X0 Prevents False Accepts",
+              "problem": "Suppose a final-state NPDA $M$ recognizes $L = \\{a^n b^n : n \\ge 1\\}$ with $q_0 \\xrightarrow{a, Z/AZ} q_0$, $q_0 \\xrightarrow{a, A/AA} q_0$, $q_0 \\xrightarrow{b, A/\\epsilon} q_1$, $q_1 \\xrightarrow{b, A/\\epsilon} q_1$, and $q_1 \\xrightarrow{\\epsilon, Z/Z} q_2$ ($F = \\{q_2\\}$). Show the exact conversion to an empty-stack NPDA $M'$, and prove why omitting $X_0$ breaks `ab` if $M$ popped $Z$ in a non-final state.",
+              "walkthrough": [
+                "**Add fresh start $q_s$, bottom guard $X_0$, and drain state $q_e$:** Set start stack symbol to $X_0$, with $\\delta'(q_s, \\epsilon, X_0) = \\{(q_0, Z X_0)\\}$ (so $X_0$ sits quietly underneath $M$'s entire computation!).",
+                "**Connect final state to drain state:** For every stack symbol $Y \\in \\{A, Z, X_0\\}$, add $\\delta'(q_2, \\epsilon, Y) = \\{(q_e, \\epsilon)\\}$ and $\\delta'(q_e, \\epsilon, Y) = \\{(q_e, \\epsilon)\\}$ (note: $q_e$ accepts once the stack is completely empty!).",
+                "**Trace `aabb`:** $(q_s, aabb, X_0) \\vdash (q_0, aabb, ZX_0) \\vdash (q_0, abb, AZX_0) \\vdash (q_0, bb, AAZX_0) \\vdash (q_1, b, AZX_0) \\vdash (q_1, \\epsilon, ZX_0) \\vdash (q_2, \\epsilon, ZX_0) \\vdash (q_e, \\epsilon, X_0) \\vdash (q_e, \\epsilon, \\epsilon)$ — **ACCEPT!**",
+                "**Why $X_0$ matters:** Imagine a modified $M$ that accidentally had $q_0 \\xrightarrow{a, Z/\\epsilon} q_{\\text{bad}}$ (non-final!) and emptied $Z$. Without $X_0$, an empty-stack converter would **falsely accept `a`**! With $X_0$ underneath, the stack still holds $X_0$ (not empty!) and $q_{\\text{bad}}$ has no arrow to $q_e$, so `a` is properly **REJECTED**!"
+              ],
+              "answer": "Always wrap the old stack above a fresh $X_0$ and drain via $q_e$ from $F$ — `aabb` accepts cleanly and false empty-stack accidents cannot happen.",
+              "takeaway": "Notice `M'` above is **nondeterministic** if $q_2$ also had input arrows — converting $L(\\text{DPDA}) \\to N(\\text{DPDA})$ generally **fails** unless $L$ is prefix-free (e.g., append a fresh end-marker `#` not in $\\Sigma$!)."
+            },
+            {
+              "type": "explain",
+              "heading": "Designing DPDAs — and why unmarked ww^R needs non-determinism",
+              "body": "Designing a DPDA boils down to one golden question: **'Can I always tell, looking only at the next input symbol and top of stack, whether to keep pushing or start popping?'** For marked palindromes $\\{wcw^R\\}$, the center marker `c` rings a bell: 'stop pushing, switch to popping!' For $\\{a^n b^{2n}\\}$, the first `b` switches you cleanly (just push **two** `A`s per `a` and pop **one** `A` per `b`!).\n\nWhy can NO DPDA accept unmarked palindromes $L = \\{ww^R : w \\in \\{a, b\\}^*\\}$? Because while reading a prefix like `aaaa...`, the machine has **no way to know** whether it is still in the first half $w$ or has already crossed into the reversed second half $w^R$! (Formally, Linz Ch. 7.3 cites the proof via DPDA closure: guessing the midpoint requires non-determinism!)"
+            },
+            {
+              "type": "example",
+              "title": "Example 14.2 — Two Classic DPDAs: wcw^R and a^n b^{2n} (n ≥ 1)",
+              "problem": "(a) Trace the DPDA for $L_1 = \\{wcw^R : w \\in \\{a, b\\}^*\\}$ on `abcba` and `abca` (transitions: push `A`/`B` in $q_0$; on `c` keep top and jump to $q_1$; in $q_1$ match `a`/`A` and `b`/`B` popping; on $(\\epsilon, Z)$ jump to final $q_2$). (b) Design and trace a DPDA for $L_2 = \\{a^n b^{2n} : n \\ge 1\\}$ on `aabbbb`.",
+              "walkthrough": [
+                "**(a) Trace `abcba`:** $(q_0, abcba, Z) \\vdash (q_0, bcba, AZ) \\vdash (q_0, cba, BAZ) \\vdash (q_1, ba, BAZ) \\vdash (q_1, a, AZ) \\vdash (q_1, \\epsilon, Z) \\vdash (q_2, \\epsilon, Z)$ ($q_2 \\in F$ $\\implies$ **ACCEPT**!).",
+                "**Trace `abca`:** $(q_0, abca, Z) \\vdash (q_0, bca, AZ) \\vdash (q_0, ca, BAZ) \\vdash (q_1, a, BAZ)$ — no transition for $(q_1, a, B)$ (stack expects `b`, input gives `a`!) $\\implies$ stuck, **REJECT**!",
+                "**(b) DPDA for $a^n b^{2n}$ ($n \\ge 1$):** $\\delta(q_0, a, Z) = (q_0, AAZ)$, $\\delta(q_0, a, A) = (q_0, AAA)$ (pushes net **+2 `A`s** per `a`!), $\\delta(q_0, b, A) = (q_1, \\epsilon)$, $\\delta(q_1, b, A) = (q_1, \\epsilon)$, $\\delta(q_1, \\epsilon, Z) = (q_2, Z)$ ($F = \\{q_2\\}$). Check determinism: at $(q_1, Z)$ there is ONLY the $\\epsilon$-move (no input move!).",
+                "**Trace `aabbbb`:** $(q_0, aabbbb, Z) \\vdash (q_0, abbbb, AAZ) \\vdash (q_0, bbbb, AAAAZ) \\vdash (q_1, bbb, AAAZ) \\vdash (q_1, bb, AAZ) \\vdash (q_1, b, AZ) \\vdash (q_1, \\epsilon, Z) \\vdash (q_2, \\epsilon, Z)$ — **ACCEPT**!"
+              ],
+              "answer": "`abcba` **accepts**, `abca` **rejects**; `aabbbb` **accepts** on the 3-state DPDA for $a^n b^{2n}$.",
+              "takeaway": "Watch the stack push rule carefully: to add **2** `A`s when top is already `A`, you must push **`AAA`** (the old popped `A` plus two new ones!) — writing `AA` only adds 1!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Check the DPDA for $L = \\{w \\in \\{a, b\\}^* : n_a(w) = n_b(w)\\}$ (start & accept $q_0$): $q_0 \\xrightarrow{a, Z/AZ} q_1$, $q_0 \\xrightarrow{b, Z/BZ} q_1$; $q_1 \\xrightarrow{a, A/AA} q_1$, $q_1 \\xrightarrow{b, B/BB} q_1$, $q_1 \\xrightarrow{a, B/\\epsilon} q_1$, $q_1 \\xrightarrow{b, A/\\epsilon} q_1$, $q_1 \\xrightarrow{\\epsilon, Z/Z} q_0$. (1) Why does it avoid a determinism clash on $(q_1, Z)$? (2) Trace `abba` and `aab`.",
+              "hint": "Look at whether $q_1$ has ANY input transition defined on stack top `Z`!",
+              "solution": "1. **No clash** because in $q_1$, top-of-stack `Z` has **zero** input transitions — only the single $\\epsilon$-move back to $q_0$! (Putting the accepting self-loop directly on $q_0$ with `Z` and stepping to $q_1$ keeps both `a, Z` and `b, Z` deterministic!)\n2. **`abba`:** $(q_0, abba, Z) \\vdash (q_1, bba, AZ) \\vdash (q_1, ba, Z) \\vdash (q_0, ba, Z) \\vdash (q_1, a, BZ) \\vdash (q_1, \\epsilon, Z) \\vdash (q_0, \\epsilon, Z)$ (**ACCEPT**!).\n   **`aab`:** $(q_0, aab, Z) \\vdash (q_1, ab, AZ) \\vdash (q_1, b, AAZ) \\vdash (q_1, \\epsilon, AZ)$ — stuck in non-accepting $q_1$ (**REJECT**!)."
+            }
+          ]
+        },
+        {
+          "topic_id": "cfl_pumping_adversary_closure_proofs",
+          "number": "15",
+          "title": "CFL Pumping Lemma Adversary Proofs & Full Closure Counterexamples",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 16,
+          "pyq_focus": "CFL Pumping Lemma, Closure Property, DCFL Closure, Intersection, Complement, Quotient",
+          "textbook_ref": "Linz 3rd Ed, Ch. 8.1-8.2 (CFL Pumping Lemma & Closure Properties), pp. 206-220; DCFL closure counterexamples (standard GATE supplement)",
+          "big_idea": "Think of the CFL Pumping Lemma as an adversarial game where you must defeat EVERY possible placement of the sliding window $vwx$ of width $p$ — and memorize the sharp mirror-image closure split between CFLs (closed under union/reversal, NOT $\\cap$/complement) and DCFLs (closed under complement, NOT union/reversal!).",
+          "how_gate_asks_it": "GATE LOVES asking (1) which choice of witness string $s$ breaks a tricky non-CFL like $ww$ (picking $a^p b a^p b$ fails, while $a^p b^p a^p b^p$ wins!), and (2) sneaky closure MSQs combining two classes — like `DCFL ∪ REG` (**DCFL!**), `CFL \\ REG` (**CFL!**), `DCFL^R` (**NOT DCFL!**), or `CFL / REG` (**CFL!**).",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "Playing the CFL Pumping Lemma adversary game properly",
+              "body": "Unlike the Regular Pumping Lemma (where $y$ is forced into the *first* $p$ symbols), the CFL window **$vwx$ can slide ANYWHERE inside $s$**! So your proof only wins if **every single valid split** of your chosen string $s$ breaks under some pump count $i \\in \\{0, 2, 3, \\dots\\}$. Always state the 4 moves in order: (1) adversary picks $p \\ge 1$; (2) **you** pick $s \\in L$ with $|s| \\ge p$; (3) adversary picks ANY split $uvwxy = s$ with $|vwx| \\le p$ and $|vx| \\ge 1$; (4) **you** pick $i$ (possibly depending on the split!) so $uv^iwx^iy \\notin L$.\n\nThe secret to picking a winning $s$ is **buffer blocks of length $p$**! Because $|vwx| \\le p$, a window can NEVER jump completely across a solid block of length $p$ to touch both sides. That is why $s = a^p b a^p b$ fails for $\\{ww\\}$ (the adversary could put $v = a$ before `b` and $x = a$ after `b`, keeping $ww$ valid!), whereas $s = a^p b^p a^p b^p$ crushes EVERY single window position!"
+            },
+            {
+              "type": "formula",
+              "title": "Adversary Strategy: Case-Split Every Window of Width |vwx| ≤ p",
+              "latex": "$$s = a^p b^p a^p b^p \\;\\; (\\text{for } ww), \\qquad s = a^p b^{p+1} c^{p+2} \\;\\; (\\text{for } a^i b^j c^k,\\; i < j < k), \\qquad L \\subseteq a^* \\implies (L \\in \\text{CFL} \\iff L \\in \\text{REG})$$",
+              "meaning": "Putting solid buffers of length $\\ge p$ forces $vwx$ to touch at most two adjacent blocks, so pumping up ($i=2$) or down ($i=0$) breaks symmetry regardless of where the adversary hides $vwx$.",
+              "variables": [
+                {
+                  "symbol": "$|vwx| \\le p$",
+                  "meaning": "Prevents $vwx$ from straddling across an entire block of length $p$"
+                },
+                {
+                  "symbol": "$|vx| \\ge 1$",
+                  "meaning": "At least one symbol is actually added ($i=2$) or deleted ($i=0$)"
+                },
+                {
+                  "symbol": "$i = 0$ vs $i = 2$",
+                  "meaning": "Pick $i = 0$ to shrink a larger block (or $i = 2$ to swell a smaller block past its neighbor!)"
+                }
+              ],
+              "tip": "A few non-CFLs like $\\{a^i b^j c^k : i \\neq j \\neq k\\}$ resist plain PL — they require Ogden's Lemma or closure tricks!"
+            },
+            {
+              "type": "example",
+              "title": "Example 15.1 — Exhaustive Adversary Proofs for {ww} and {a^i b^j c^k : i < j < k}",
+              "problem": "Use the CFL Pumping Lemma to prove neither (a) $L_1 = \\{ww : w \\in \\{a, b\\}^*\\}$ nor (b) $L_2 = \\{a^i b^j c^k : 0 \\le i < j < k\\}$ is context-free.",
+              "walkthrough": [
+                "**(a) $L_1 = \\{ww\\}$:** Pick $s = a^p b^p a^p b^p \\in L_1$ (length $4p$). Because $|vwx| \\le p$, check ALL possible positions of $vwx$: (i) **entirely in first half** $a^p b^p$: pumping $i = 2$ grows the first half while the second half stays $a^p b^p$, breaking equality (or shifting the midpoint into `b`s!). (ii) **entirely in second half**: symmetric contradiction! (iii) **straddling the center** (end of first $b^p$ + start of second $a^p$): pump **down** with $i = 0$! Removing characters from the center $b^p$ and/or $a^p$ leaves strictly fewer `b`s in half 1 (or fewer `a`s in half 2) than the untouched outer copies, destroying $ww$! Verified exhaustively in Python across ALL splits for $p=4$: **zero survive**!",
+                "**(b) $L_2 = \\{a^i b^j c^k : i < j < k\\}$:** Pick $s = a^p b^{p+1} c^{p+2} \\in L_2$. Because $|vwx| \\le p$, $vwx$ cannot touch both `a`s and `c`s!",
+                "If $vx$ contains **no `c`**, pump **up** ($i = 2$): either `#a` increases (if `#a` becomes $\\ge p+1 = \\#b$, $i < j$ breaks!) or `#b` increases (if `#b` becomes $\\ge p+2 = \\#c$, $j < k$ breaks!). Even if $vx$ contains *both* `a` and `b`, pumping $i = 2$ raises `#b` by at least $1$, pushing `#b` to $\\ge p + 2 = \\#c$ and breaking $j < k$!",
+                "If $vx$ contains **`c` (so zero `a`s!)**, pump **down** ($i = 0$): `#c` shrinks to $\\le p+1$ (or if `b` also shrinks, `#b` hits $\\le p = \\#a$!). Either `#b < #c` or `#a < #b` fails! **Verified exhaustively across ALL splits for $p=4$: zero survive!**"
+              ],
+              "answer": "Both $\\{ww\\}$ and $\\{a^i b^j c^k : i < j < k\\}$ are **NOT context-free**.",
+              "takeaway": "Notice the $i = 2$ / $i = 0$ combo on $a^p b^{p+1} c^{p+2}$: **pump UP whenever `c` is untouched; pump DOWN whenever `a` is untouched!** (Even if a split contains `b` and `c`, pumping down shrinks `c` below `b` or `b` down to `a`!)"
+            },
+            {
+              "type": "explain",
+              "heading": "Why CFL & DCFL closures are mirror images — with exact counterexamples",
+              "body": "Memorizing a closure table blindly fails under exam stress unless you own one killer counterexample for every `NO`. **CFLs** are closed under union ($S \\to S_1 \\mid S_2$), concat ($S \\to S_1 S_2$), star ($S \\to S_1 S \\mid \\epsilon$), reversal (reverse every RHS!), homomorphism, inverse homomorphism, **intersection with REG** (product of NPDA and DFA!), and **quotient with REG** ($L / R$ stays CFL!). Yet CFLs **fail** intersection (`{a^n b^n c^m} ∩ {a^m b^n c^n} = {a^n b^n c^n}`), complement/set difference (via De Morgan with union!), and **quotient with another CFL**!\n\n**DCFLs** flip the script: they **ARE** closed under **complement** (careful subtle construction: handle infinite $\\epsilon$-loops first so the DPDA always reads the entire input before flipping accept/reject!), $\\cap \\text{REG}$, **inverse homomorphism**, **prefix**, and **right quotient by REG** — yet they **FAIL** union, intersection, concat, star, homomorphism, AND **reversal**!"
+            },
+            {
+              "type": "table",
+              "heading": "Exact Counterexamples You Should Know Cold (CFL vs DCFL)",
+              "headers": [
+                "Failed Claim",
+                "Exact Counterexample / Proof"
+              ],
+              "rows": [
+                [
+                  "$\\text{CFL} \\cap \\text{CFL} \\subseteq \\text{CFL}$",
+                  "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\} \\notin \\text{CFL}$"
+                ],
+                [
+                  "$\\overline{\\text{CFL}} \\subseteq \\text{CFL}$",
+                  "De Morgan: $L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$ + closure under $\\cup$!"
+                ],
+                [
+                  "$\\text{DCFL} \\cup \\text{DCFL} \\subseteq \\text{DCFL}$",
+                  "$\\{a^n b^n c^m\\} \\cup \\{a^m b^n c^n\\}$ is inherently ambiguous $\\notin \\text{DCFL}$!"
+                ],
+                [
+                  "$\\text{DCFL} \\cap \\text{DCFL} \\subseteq \\text{DCFL}$",
+                  "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\} \\notin \\text{CFL} \\supseteq \\text{DCFL}$"
+                ],
+                [
+                  "$\\text{DCFL}^R \\subseteq \\text{DCFL}$",
+                  "$L = \\{0a^nb^n\\} \\cup \\{1a^nb^{2n}\\}$ is DCFL, yet $L^R = \\{b^na^n0\\} \\cup \\{b^{2n}a^n1\\}$ hides the tag at the end!"
+                ],
+                [
+                  "$\\text{CFL} / \\text{CFL} \\subseteq \\text{CFL}$",
+                  "False — right quotient of two CFLs can even be non-recursive!"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 15.2 — Evaluating Mixed-Class Closure Expressions Safely",
+              "problem": "Determine the guaranteed closure class (and say YES or NO) for each statement:\n(a) If $L$ is a DCFL and $R$ is regular, is $L \\cup R$ always a DCFL?\n(b) If $L$ is a CFL and $R$ is regular, is $L \\setminus R$ always a CFL?\n(c) If $L$ is a CFL and $R$ is regular, is $R \\setminus L$ always a CFL?\n(d) If $L$ is a DCFL, is $R \\setminus L$ always a DCFL?",
+              "walkthrough": [
+                "For (a), apply De Morgan's Law! $L \\cup R = \\overline{\\bar{L} \\cap \\bar{R}}$. Since $L \\in \\text{DCFL}$, $\\bar{L} \\in \\text{DCFL}$. Since $R \\in \\text{REG}$, $\\bar{R} \\in \\text{REG}$. Their intersection $\\bar{L} \\cap \\bar{R}$ is in $\\text{DCFL}$ (closed under $\\cap \\text{REG}$!). Complementing once more keeps it in **DCFL**! $\\implies$ **YES!**",
+                "For (b), rewrite $L \\setminus R = L \\cap \\bar{R}$. Since $\\bar{R}$ is regular and $\\text{CFL} \\cap \\text{REG} = \\text{CFL}$, the result is **always a CFL**! $\\implies$ **YES!**",
+                "For (c), rewrite $R \\setminus L = R \\cap \\bar{L}$! Take $R = \\Sigma^*$: then $\\Sigma^* \\setminus L = \\bar{L}$, which need **NOT** be a CFL! $\\implies$ **NO!** (It can even fail to be a CFL!)",
+                "For (d), rewrite $R \\setminus L = R \\cap \\bar{L}$ — for a **DCFL**, $\\bar{L}$ IS a DCFL, and intersecting with regular $R$ keeps it in **DCFL**! $\\implies$ **YES!**"
+              ],
+              "answer": "(a) **YES** (DCFL); (b) **YES** (CFL); (c) **NO** (fails for $R = \\Sigma^*$); (d) **YES** (DCFL).",
+              "takeaway": "Always rewrite set difference $A \\setminus B$ as **$A \\cap \\bar{B}$**! Never trust intuition — let De Morgan + $\\cap \\text{REG}$ solve it in 2 lines flat!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "Answer TRUE or FALSE for each statement:\n1. If $L_1$ is a DCFL, then $L_1^R$ is always a DCFL.\n2. Every DCFL has an unambiguous CFG.\n3. If $L$ is a CFL and $R$ is regular, then $L / R$ (right quotient) is guaranteed to be a CFL.\n4. $\\{a^i b^j : i \\neq j\\}$ is non-regular, non-DCFL, or DCFL?",
+              "hint": "For (4), notice $\\{a^i b^j : i \\neq j\\} = (a^* b^*) \\setminus \\{a^n b^n\\}$ and apply Example 15.2(d)!",
+              "solution": "1. **FALSE** — counterexample $L = \\{0a^nb^n\\} \\cup \\{1a^nb^{2n}\\}$ is DCFL, while $L^R$ is NOT DCFL (tag moves to the end!).\n2. **TRUE** — every DCFL admits a deterministic LR(1) grammar, hence is unambiguous (so inherently ambiguous CFLs are never DCFLs!).\n3. **TRUE** — right quotient of a CFL (or DCFL!) by a regular language stays inside the same class.\n4. **DCFL!** Because $a^* b^*$ is regular and $\\{a^n b^n\\}$ is a DCFL, $(a^* b^*) \\setminus \\{a^n b^n\\} = (a^* b^*) \\cap \\overline{\\{a^n b^n\\}}$ is a **DCFL**!"
+            }
+          ]
         },
         {
           "topic_id": "turing_machines_variants_chomsky",
-          "number": "7",
+          "number": "16",
           "title": "Turing Machines, Variants, Closure Matrix & Chomsky Hierarchy",
           "difficulty": "High-Scoring",
           "est_minutes": 14,
@@ -1100,6 +2199,27 @@
               "type": "explain",
               "heading": "TM Variants & Post's Complement Theorem",
               "body": "Students often think adding extra hardware gives a TM magical power. It does **NOT**! Adding a stay-option, semi-infinite tape, multiple tracks, **multi-tape** ($k$ tapes, simulated on 1 tape in $O(T^2)$ time), **nondeterminism** (NDTM, simulated via BFS in $2^{O(T)}$ time), or even a RAM model yields the **exact same language classes** (`REC` and `RE`). Only **restricting** the tape to the input length $n$ — a **Linear Bounded Automaton (LBA)** — strictly weakens the machine to **Context-Sensitive Languages (`CSL`, Type 1)**!\n\nTo connect `REC` and `RE`, memorize **Post's Complement Theorem**: $L \\in \\text{REC} \\iff (L \\in \\text{RE} \\text{ AND } \\bar{L} \\in \\text{RE})$. Why? Run recognizers for $L$ and $\\bar{L}$ side-by-side (dovetailing one step at a time): every string lives in either $L$ or $\\bar{L}$, so one of them **must** eventually halt and tell you YES or NO! Instant consequence: if $L \\in \\text{RE} \\setminus \\text{REC}$, then $\\bar{L}$ **cannot** be in `RE`!"
+            },
+            {
+              "type": "formula",
+              "title": "Post's Complement Theorem & TM Variant Simulation Costs",
+              "latex": "$$L \\in \\text{REC} \\iff \\big(L \\in \\text{RE} \\land \\bar{L} \\in \\text{RE}\\big), \\qquad T_{1\\text{-tape}} = O(T_{k\\text{-tape}}^2), \\qquad T_{\\text{DTM}} = 2^{O(T_{\\text{NDTM}})}$$",
+              "meaning": "A language is decidable precisely when both it and its complement are recognizable (by dovetailing both machines), and adding extra tapes or non-determinism changes time complexity without enlarging REC or RE.",
+              "variables": [
+                {
+                  "symbol": "$\\text{REC}$",
+                  "meaning": "Recursive (decidable) languages — halting TM always outputs YES/NO"
+                },
+                {
+                  "symbol": "$\\text{RE}$",
+                  "meaning": "Recursively enumerable (recognizable) languages — TM may loop on $w \\notin L$"
+                },
+                {
+                  "symbol": "$\\bar{L}$",
+                  "meaning": "Complement $\\Sigma^* \\setminus L$"
+                }
+              ],
+              "tip": "Instant trap killer: if $L \\in \\text{RE} \\setminus \\text{REC}$, then $\\bar{L}$ is guaranteed NOT to be in RE!"
             },
             {
               "type": "example",
@@ -1315,11 +2435,12 @@
               "solution": "1. **NO** — by Post's Theorem, if both $L_1$ and $\\bar{L_1}$ were in `RE`, then $L_1$ would be in `REC` (contradiction).\n2. **YES** — $L_2 \\in \\text{REC} \\implies \\bar{L_2} \\in \\text{REC} \\subseteq \\text{RE}$. Since `RE` is closed under intersection, $L_1 \\cap \\bar{L_2} \\in \\text{RE}$ (note: it could even become `REC` if e.g. $L_2 = \\Sigma^*$, giving $\\emptyset$).\n3. **YES** — `REG` $\\subseteq$ `RE` and `RE` is closed under intersection.\n4. **NO** — multi-tape and nondeterministic TMs only speed up computation; they accept the exact same classes (`REC` and `RE`)."
             }
           ],
-          "how_gate_asks_it": "In GATE 'Identify Class' and 'Closure Property' questions, pause for 3 seconds and read the exact quantifiers: 'MUST be recursive' vs 'IS recursively enumerable'! Two sneaky traps repeat constantly: (1) `REC` closed under complement while `RE` is NOT, and (2) `CSL`/`REC` NOT closed under general homomorphism (only $\\epsilon$-free!)."
+          "how_gate_asks_it": "In GATE 'Identify Class' and 'Closure Property' questions, pause for 3 seconds and read the exact quantifiers: 'MUST be recursive' vs 'IS recursively enumerable'! Two sneaky traps repeat constantly: (1) `REC` closed under complement while `RE` is NOT, and (2) `CSL`/`REC` NOT closed under general homomorphism (only $\\epsilon$-free!).",
+          "textbook_ref": "Linz 3rd Ed, Ch. 9.1 (Standard TM), pp. 222-237; Ch. 10.1-10.5 (TM Variants & LBA), pp. 250-274; Ch. 11.1-11.4 (REC/RE & Chomsky Hierarchy), pp. 276-297"
         },
         {
           "topic_id": "decidability_rice_reductions_countability",
-          "number": "8",
+          "number": "17",
           "title": "Decidability, Rice's Theorem, Reductions & Countability",
           "difficulty": "Advanced Twist",
           "est_minutes": 16,
@@ -1466,6 +2587,27 @@
               "body": "A **mapping reduction** $A \\le_m B$ is an always-halting translator program $f$ such that $w \\in A \\iff f(w) \\in B$ (think: 'I can solve $A$ if you hand me an oracle for $B$, so $B$ is at least as hard as $A$!'). Lock in one unforgettable motto: **'Easiness flows LEFT ($B \\to A$); Hardness flows RIGHT ($A \\to B$).'** Specifically: if $B \\in \\text{REC}$ then $A \\in \\text{REC}$; if $A \\notin \\text{REC}$ then $B \\notin \\text{REC}$ — and the exact same two arrows hold for `RE`! Plus flipping both sides keeps the arrow: $A \\le_m B \\iff \\bar{A} \\le_m \\bar{B}$.\n\nCombine reductions with Post's Theorem and every famous TM language lands cleanly in one of 4 buckets: **REC** (decidable), **RE \\ REC** (semi-decidable: $A_{TM}, HALT_{TM}, \\overline{E_{TM}}$), **co-RE \\ REC** (complement is RE, itself is non-RE: $\\overline{A_{TM}}, \\overline{HALT_{TM}}, E_{TM}$), and **Neither RE nor co-RE** ($EQ_{TM}, ALL_{TM}, REG_{TM}$ — so hard that neither YES nor NO can be semi-decided!)."
             },
             {
+              "type": "formula",
+              "title": "Mapping Reduction Definition & All 4 Propagation Rules",
+              "latex": "$$A \\le_m B \\iff \\exists \\text{ computable total } f:\\; \\big(w \\in A \\iff f(w) \\in B\\big), \\qquad A \\le_m B \\iff \\bar{A} \\le_m \\bar{B}$$",
+              "meaning": "Translates any instance $w$ of source problem $A$ into an instance $f(w)$ of target problem $B$ with identical YES/NO verdict, proving $B$ is at least as hard as $A$.",
+              "variables": [
+                {
+                  "symbol": "$A, B$",
+                  "meaning": "Source language (known) and target language (being classified)"
+                },
+                {
+                  "symbol": "$f$",
+                  "meaning": "Always-halting computable function (no oracle calls allowed)"
+                },
+                {
+                  "symbol": "Flow rules",
+                  "meaning": "Easiness flows LEFT ($B \\to A$); Hardness flows RIGHT ($A \\to B$) for both REC and RE"
+                }
+              ],
+              "tip": "To prove $B$ is undecidable, ALWAYS reduce a known undecidable $A$ TO $B$ ($A \\le_m B$) — never backwards!"
+            },
+            {
               "type": "example",
               "title": "Example 8.2 — Reduction Direction & Classifying $E_{TM}$, $\\overline{E_{TM}}$, $EQ_{TM}$",
               "problem": "(a) Given $P \\le_m Q$, $Q \\le_m R$, $P$ is **undecidable**, and $S$ is **decidable** with $T \\le_m S$, classify $Q, R, T$. (b) Explain why $E_{TM} = \\{\\langle M \\rangle : L(M) = \\emptyset\\}$ is **co-RE (not RE)** while $\\overline{E_{TM}}$ ($L(M) \\neq \\emptyset$) is **RE (not REC)**.",
@@ -1533,7 +2675,131 @@
               "solution": "1. **YES (Decidable)** — complement the DPDA (closed under complement) and test emptiness of the resulting CFL (decidable!).\n2. **NO (Undecidable)** — even disjointness of two DPDAs is undecidable (reduces from PCP).\n3. **YES — solvable, and DECIDABLE in general.** Differences are $d_1 = 2 - 5 = -3$ and $d_2 = 5 - 1 = +4$; take 4 copies of $D_1$ and 3 copies of $D_2$ for length $4(2)+3(5) = 23 = 4(5)+3(1)$ ($a^{23}$ matches!). In general, unary PCP has a solution iff some $d_i = 0$ or both a $d_i > 0$ and a $d_j < 0$ exist.\n4. (a) All finite languages: **Countable** ($\\aleph_0$). (b) All infinite languages: **Uncountable** ($2^{\\aleph_0}$), because $\\mathcal{P}(\\Sigma^*) \\setminus \\{\\text{finite}\\}$ stays uncountable."
             }
           ],
-          "how_gate_asks_it": "Decidability accounts for roughly 1–2 guaranteed marks every single year! Watch for these three classic exam baits: (1) marking `DCFL` universality/equivalence as undecidable (they are **DECIDABLE**!), (2) blindly shouting 'Rice's Theorem!' on a question mentioning a fixed step bound (`halts in 100 steps`) or a **DFA/CFG** instead of a TM, and (3) reversing a reduction arrow ($A \\le_m B$ carries hardness LEFT-to-RIGHT and easiness RIGHT-to-LEFT!)."
+          "how_gate_asks_it": "Decidability accounts for roughly 1–2 guaranteed marks every single year! Watch for these three classic exam baits: (1) marking `DCFL` universality/equivalence as undecidable (they are **DECIDABLE**!), (2) blindly shouting 'Rice's Theorem!' on a question mentioning a fixed step bound (`halts in 100 steps`) or a **DFA/CFG** instead of a TM, and (3) reversing a reduction arrow ($A \\le_m B$ carries hardness LEFT-to-RIGHT and easiness RIGHT-to-LEFT!).",
+          "textbook_ref": "Linz 3rd Ed, Ch. 11.1 (Diagonalization & Non-RE), pp. 276-282; Ch. 12.1-12.4 (Halting, Reductions, Rice's Theorem, PCP & CFL Undecidability), pp. 300-322"
+        },
+        {
+          "topic_id": "mapping_reductions_rice_traps_pcp_countability",
+          "number": "18",
+          "title": "Mapping Reductions (A ≤m B), Rice's Theorem Traps, PCP & Countability Proofs",
+          "difficulty": "Advanced Twist",
+          "est_minutes": 17,
+          "pyq_focus": "Mapping Reduction, Rice's Theorem, Undecidability, Post Correspondence Problem, Countability, Diagonalization",
+          "textbook_ref": "Linz 3rd Ed, Ch. 11.1 (Diagonal Non-RE Language, Eq. 11.1), pp. 278-282; Ch. 12.1-12.3 (State-Entry Reduction, Rice's Theorem & PCP), pp. 301-317",
+          "big_idea": "Every undecidability proof uses one reusable trick — wrap an unknown TM $\\langle M, w \\rangle$ inside a tiny dummy machine $M'$ whose entire language switches cleanly between two behaviors depending on whether $M$ accepts $w$ — while Cantor's diagonal table proves non-RE languages MUST exist because languages outnumber Turing Machines!",
+          "how_gate_asks_it": "This is GATE's highest-yield theory twist: (1) telling apart **RE**, **co-RE**, and **Neither RE nor co-RE** (especially $FIN_{TM}$, $INF_{TM}$, $REG_{TM}$, $ALL_{TM}$, $EQ_{TM}$!), (2) catching sneaky **Rice's Theorem traps** (`L(M) is REC` IS undecidable while `L(M) is RE` IS decidable!), and (3) verifying a short binary PCP match sequence.",
+          "blocks": [
+            {
+              "type": "explain",
+              "heading": "The wrapper-TM template for building mapping reductions A ≤m B",
+              "body": "To build an explicit mapping reduction $A_{TM} \\le_m B$, your computable translator $f$ takes $\\langle M, w \\rangle$ and prints the code of a **brand-new wrapper machine $M'$** that ignores (or inspects) its own input $x$, runs $M$ on $w$ inside its head, and switches between two target languages $L_{\\text{yes}}$ (if $M$ accepts $w$) and $L_{\\text{no}}$ (if $M$ doesn't!). Crucially, $f$ itself **never executes $M$ on $w$** — it just writes out $M'$'s source code and halts instantly!\n\nWatch how versatile that one template is: pick $L_{\\text{no}} = \\emptyset$ and $L_{\\text{yes}} = \\Sigma^*$ (then $M'(x)$ simply runs $M$ on $w$ and accepts $x$ if $M$ accepts $w$!). That single machine instantly proves **$A_{TM} \\le_m \\overline{E_{TM}}$**, **$A_{TM} \\le_m INF_{TM}$**, and **$A_{TM} \\le_m ALL_{TM}$** — and by complement flip ($\\overline{A_{TM}} \\le_m E_{TM}, FIN_{TM}, \\overline{ALL_{TM}}$), it proves $E_{TM}, FIN_{TM}, \\overline{ALL_{TM}}$ are ALL **non-RE**!"
+            },
+            {
+              "type": "formula",
+              "title": "Core Reduction Chains & The 4 TM Hardness Regions",
+              "latex": "$$A_{TM} \\le_m HALT_{TM} \\le_m A_{TM}, \\qquad \\overline{A_{TM}} \\le_m E_{TM} \\text{ (co-RE)}, \\qquad A_{TM} \\le_m REG_{TM} \\text{ and } \\overline{A_{TM}} \\le_m REG_{TM} \\text{ (neither!)}$$",
+              "meaning": "Maps known undecidable/non-RE problems into target TM language problems; whenever BOTH $A_{TM} \\le_m B$ and $\\overline{A_{TM}} \\le_m B$ hold, $B$ sits completely outside both RE and co-RE!",
+              "variables": [
+                {
+                  "symbol": "$A_{TM}, HALT_{TM}$",
+                  "meaning": "In $\\text{RE} \\setminus \\text{REC}$ (semi-decidable; complements are non-RE)"
+                },
+                {
+                  "symbol": "$E_{TM}$ ($L=\\emptyset$)",
+                  "meaning": "In $\\text{co-RE} \\setminus \\text{REC}$ (not RE; complement $\\overline{E_{TM}}$ is RE via dovetailing)"
+                },
+                {
+                  "symbol": "$EQ_{TM}, ALL_{TM}, FIN_{TM}, REG_{TM}$",
+                  "meaning": "Neither RE nor co-RE (neither YES nor NO can be semi-decided!)"
+                }
+              ],
+              "tip": "For Linz's **State-Entry reduction** (p. 305): redirect every undefined transition of $M$ to enter a fresh state $q$ — so $M'$ enters $q$ on $w$ iff $M$ halts on $w$!"
+            },
+            {
+              "type": "example",
+              "title": "Example 18.1 — Proving FIN_TM & INF_TM Are Neither RE Nor co-RE",
+              "problem": "Prove that $FIN_{TM} = \\{\\langle M \\rangle : L(M) \\text{ is finite}\\}$ and its complement $INF_{TM} = \\{\\langle M \\rangle : L(M) \\text{ is infinite}\\}$ are **neither RE nor co-RE** by constructing two explicit wrapper machines.",
+              "walkthrough": [
+                "**Proof 1 ($FIN_{TM} \\notin \\text{RE}$):** Given $\\langle M, w \\rangle$, build $M_2(x)$: 'Ignore $x$, simulate $M$ on $w$; if $M$ accepts $w$, accept $x$.' Notice: if $\\langle M, w \\rangle \\in A_{TM}$, then $L(M_2) = \\Sigma^*$ (**infinite**); if $\\langle M, w \\rangle \\notin A_{TM}$, then $L(M_2) = \\emptyset$ (**finite**!). Thus $A_{TM} \\le_m INF_{TM}$ $\\iff$ $\\overline{A_{TM}} \\le_m FIN_{TM}$. Since $\\overline{A_{TM}} \\notin \\text{RE}$, **$FIN_{TM} \\notin \\text{RE}$**!",
+                "**Proof 2 ($INF_{TM} \\notin \\text{RE}$):** Given $\\langle M, w \\rangle$, build a clever step-bounded machine $M_1(x)$: 'Simulate $M$ on $w$ for **at most $|x|$ steps**. If $M$ did **NOT** accept $w$ within $|x|$ steps, **ACCEPT $x$**; otherwise REJECT $x$!' (Notice $M_1$ always halts on every $x$!)",
+                "Check both cases of $M_1$: if $M$ accepts $w$ in exactly $k$ steps, then $M_1$ accepts ONLY strings of length $< k$ — so $L(M_1)$ is **FINITE**! If $M$ never accepts $w$, then for every $x$, $M$ fails within $|x|$ steps — so $L(M_1) = \\Sigma^*$ (**INFINITE**!).",
+                "Thus $\\langle M, w \\rangle \\in A_{TM} \\iff L(M_1) \\in FIN_{TM}$, i.e., $A_{TM} \\le_m FIN_{TM}$ $\\iff$ $\\overline{A_{TM}} \\le_m INF_{TM}$. Since $\\overline{A_{TM}} \\notin \\text{RE}$, **$INF_{TM} \\notin \\text{RE}$**! Combining Proofs 1 and 2: **neither $FIN_{TM}$ nor $INF_{TM}$ is in RE or co-RE!**"
+              ],
+              "answer": "Both $FIN_{TM}$ and $INF_{TM}$ are **neither RE nor co-RE** (hence strictly harder than $A_{TM}$ and $E_{TM}$!).",
+              "takeaway": "Notice the subtle step-bound trick in $M_1(x)$: using **$|x|$ steps** turns an unbounded acceptance question into a finite-vs-$\\Sigma^*$ switch! You can reuse the exact same trick for $REG_{TM}$ (replace 'accept if not yet accepted' with 'accept if $x \\in a^n b^n$ and not yet accepted'!)."
+            },
+            {
+              "type": "explain",
+              "heading": "Rice's Theorem tricky traps & Cantor's diagonalization proof",
+              "body": "Students who memorize Rice's Theorem carelessly get bitten by four classic traps! (1) **'Is $L(M)$ recursive?' vs 'Is $L(M)$ RE?'**: some RE languages are recursive ($\\emptyset$) and some are not ($A_{TM}$), so `L(M) is REC` IS non-trivial semantic $\\implies$ **UNDECIDABLE**, whereas `L(M) is RE` is trivially YES for every TM $\\implies$ **DECIDABLE**! (2) **Pairs of TMs** like $L(M_1) = L(M_2)$: Rice formally covers single-TM properties, though fixing $M_1$ immediately gives undecidability via reduction. (3) **Bounded/syntactic specs** (`M writes '1' in ≤ 100 steps`) are **DECIDABLE**. (4) **Non-TM inputs** (DFA/CFG): Rice NEVER applies to DFAs or CFGs!\n\nFinally, **Cantor's diagonalization** (Linz Ch. 11.1, pp. 279-281) constructs an explicit non-RE language right in front of your eyes! Enumerate all strings $w_1, w_2, w_3, \\dots$ and all TMs $M_1, M_2, M_3, \\dots$ (both are **countable** because every TM has a finite binary encoding!). Define $L_d = \\{w_i : w_i \\notin L(M_i)\\}$ — flip every entry down the main diagonal of the membership table! If some TM $M_k$ recognized $L_d$, row $k$ would satisfy $w_k \\in L_d \\iff w_k \\notin L_d$ — **impossible!** Thus $L_d \\notin \\text{RE}$!"
+            },
+            {
+              "type": "table",
+              "heading": "Rice's Theorem Trap Checklist (All Input = Arbitrary TM ⟨M⟩)",
+              "headers": [
+                "Property Question",
+                "Semantic?",
+                "Non-trivial?",
+                "Verdict"
+              ],
+              "rows": [
+                [
+                  "Is $L(M)$ recursive (`REC`)?",
+                  "YES",
+                  "YES ($\\emptyset$ vs $A_{TM}$)",
+                  "**UNDECIDABLE** (Rice!)"
+                ],
+                [
+                  "Is $L(M)$ rec. enumerable (`RE`)?",
+                  "YES",
+                  "**NO** (always YES)",
+                  "**DECIDABLE** (trivial!)"
+                ],
+                [
+                  "Does $L(M)$ contain $\\ge 2$ strings?",
+                  "YES",
+                  "YES ($\\emptyset$ vs $\\Sigma^*$)",
+                  "**UNDECIDABLE** (Rice!)"
+                ],
+                [
+                  "Does $M$ write `1` on $\\epsilon$ in $\\le 100$ steps?",
+                  "**NO** (step-bound)",
+                  "—",
+                  "**DECIDABLE** (simulate!)"
+                ],
+                [
+                  "Does $M$ have an unreachable state?",
+                  "**NO** (syntax)",
+                  "—",
+                  "**DECIDABLE** (graph BFS!)"
+                ],
+                [
+                  "Is $L(M)$ context-free (for a **CFG** input)?",
+                  "Not a TM!",
+                  "—",
+                  "**DECIDABLE** (always YES for CFG!)"
+                ]
+              ]
+            },
+            {
+              "type": "example",
+              "title": "Example 18.2 — Diagonalization Table & Binary PCP Match (Linz Ex. 12.8)",
+              "problem": "(a) Suppose the first 4 entries of the TM membership table $T[i, j] = (w_j \\in L(M_i))$ have diagonal $(T[1,1], T[2,2], T[3,3], T[4,4]) = (\\text{Y}, \\text{N}, \\text{N}, \\text{Y})$. Which of $w_1, w_2, w_3, w_4$ belong to the diagonal language $L_d = \\{w_i : w_i \\notin L(M_i)\\}$? (b) Find the shortest match sequence for Linz Example 12.8 PCP dominoes: $D_1 = \\frac{11}{111}$, $D_2 = \\frac{100}{001}$, $D_3 = \\frac{111}{11}$.",
+              "walkthrough": [
+                "For (a), flip each diagonal bit: $T[1,1] = \\text{Y} \\implies w_1 \\notin L_d$; $T[2,2] = \\text{N} \\implies w_2 \\in L_d$; $T[3,3] = \\text{N} \\implies w_3 \\in L_d$; $T[4,4] = \\text{Y} \\implies w_4 \\notin L_d$. Therefore $\\{w_2, w_3\\} \\subseteq L_d$ and $w_1, w_4 \\notin L_d$ — guaranteeing $L_d$ differs from every row $M_i$ in position $i$!",
+                "For (b), check valid starting dominoes (prefixes must match!): $D_2$ (`100` vs `001`) fails at bit 1. $D_1$ (`11` vs `111`, **Bottom** ahead by `1`) works! $D_3$ (`111` vs `11`, **Top** ahead by `1`) works!",
+                "Start with $D_1$: Top = `11`, Bot = `111` (Bot ahead by `1`). Now append $D_3$: Top = `11` + `111` = **`11111`**, Bot = `111` + `11` = **`11111`**! Exact 5-bit match in just **2 dominoes**!"
+              ],
+              "answer": "(a) $w_2, w_3 \\in L_d$ and $w_1, w_4 \\notin L_d$; (b) Shortest PCP match: **$(D_1, D_3)$**, spelling **`11111`**.",
+              "takeaway": "Track only the **overhang** (`Bottom ahead by '1'`) in PCP — and remember Modified PCP (fixing $D_1$ first) is the exact bridge from the Halting Problem to proving CFG ambiguity and $L(G_1) \\cap L(G_2) = \\emptyset$ undecidable (Linz Ch. 12.4, pp. 318-322)!"
+            },
+            {
+              "type": "try_it",
+              "prompt": "(1) Given $A_{TM} \\le_m ALL_{TM}$ ($L(M) = \\Sigma^*$) via $M_2$ (accepts all $x$ iff $M$ accepts $w$), what does that imply about $\\overline{ALL_{TM}}$? (2) Solve the 4-domino PCP instance $D_1 = \\frac{b}{ca}$, $D_2 = \\frac{a}{ab}$, $D_3 = \\frac{ca}{a}$, $D_4 = \\frac{abc}{c}$ (find the unique 5-domino match sequence!).",
+              "hint": "For (1), flip both sides using $A \\le_m B \\iff \\bar{A} \\le_m \\bar{B}$. For (2), only ONE domino starts with matching first letters on top and bottom!",
+              "solution": "1. Flipping both sides gives $\\overline{A_{TM}} \\le_m \\overline{ALL_{TM}}$. Since $\\overline{A_{TM}} \\notin \\text{RE}$, **$\\overline{ALL_{TM}} \\notin \\text{RE}$** (and in fact $ALL_{TM}$ is neither RE nor co-RE!).\n2. Only **$D_2 = \\frac{a}{ab}$** starts with matching first letters (`a` vs `a`, Bot ahead by `b`). Follow the forced overhang: append $D_1 = \\frac{b}{ca}$ (`ab`/`abca`, Bot ahead `ca`) $\\to$ $D_3 = \\frac{ca}{a}$ (`abca`/`abcaa`, Bot ahead `a`) $\\to$ $D_2 = \\frac{a}{ab}$ (`abcaa`/`abcaaab`, Bot ahead `ab`) $\\to$ $D_4 = \\frac{abc}{c}$ (`abcaaabc`/`abcaaabc`, exact match!). Sequence: **$(D_2, D_1, D_3, D_2, D_4)$** matching **`abcaaabc`**!"
+            }
+          ]
         }
       ]
     }

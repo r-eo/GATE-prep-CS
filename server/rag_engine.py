@@ -306,6 +306,12 @@ def _index_notebook_notes(chunks: list[dict[str, Any]]) -> None:
                         body = _stringify_value(blk.get("body"))
                         if body:
                             t_parts.append(f"{h}: {body}" if h else body)
+                    elif b_type == "formula":
+                        ft = _stringify_value(blk.get("title"))
+                        fx = _stringify_value(blk.get("latex"))
+                        fm = _stringify_value(blk.get("meaning"))
+                        if fx or fm:
+                            t_parts.append(f"Key Formula ({ft}): {fx}\n{fm}")
                     elif b_type == "example":
                         et = _stringify_value(blk.get("title"))
                         ep = _stringify_value(blk.get("problem"))

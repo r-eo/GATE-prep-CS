@@ -18,6 +18,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "compiler_phases_lexical_token_counting"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "input_buffering_lex_priority_maximal_munch"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "thompson_nfa_subset_dfa_symbol_table_toolchain"
         }
       ],
       "formulas": [
@@ -65,6 +73,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "grammars_ambiguity_first_follow"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "ambiguity_proofs_precedence_indirect_left_recursion"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "left_factoring_first_follow_fixed_point_epsilon"
         }
       ],
       "formulas": [
@@ -129,6 +145,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "top_down_recursive_descent_ll1"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "recursive_descent_backtracking_left_recursion_loops"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "ll1_disjointness_error_recovery_dangling_else"
         }
       ],
       "formulas": [
@@ -171,6 +195,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "bottom_up_lr_parsers_hierarchy"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "shift_reduce_handles_viable_prefixes_operator_precedence"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "lr_item_sets_slr_lalr_merging_clr_conflicts"
         }
       ],
       "formulas": [
@@ -245,6 +277,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "sdt_s_attributed_l_attributed"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "synthesized_inherited_dependency_graphs_topological"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "embedded_action_markers_l_attributed_type_checking"
         }
       ],
       "formulas": [
@@ -296,6 +336,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "intermediate_code_tac_ast_dag_ssa_backpatching"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "quadruples_triples_indirect_array_addressing_tac"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "ssa_dominance_frontier_dag_opt_backpatching"
         }
       ],
       "formulas": [],
@@ -333,6 +381,14 @@
         {
           "chapter_id": "compiler_design_ch02_compiler_design",
           "topic_id": "code_opt_basic_blocks_liveness_runtime"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "machine_independent_opts_licm_peephole_reaching_defs"
+        },
+        {
+          "chapter_id": "compiler_design_ch02_compiler_design",
+          "topic_id": "liveness_graph_coloring_sethi_ullman_activation_records"
         }
       ],
       "formulas": [
